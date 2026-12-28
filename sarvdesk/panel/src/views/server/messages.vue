@@ -36,7 +36,7 @@
 <style scoped lang="scss" src="./page.scss"></style>
 <style scoped lang="scss">
 .el-card p { margin-bottom: 12px; }
-.el-card p.text { color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+.el-card p.text { max-width: none; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
 .contact { color: var(--ink); overflow-wrap: anywhere; }
 .done { opacity: .7; }
 </style>
