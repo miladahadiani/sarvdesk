@@ -29,6 +29,7 @@ export const useAppStore = defineStore({
       title: 'Sarvdesk Admin',
       hello: '',
       sideIsCollapse: false,
+      menuOpen: false,
       logo,
       langs: langs,
       lang: defaultLang,
@@ -47,7 +48,11 @@ export const useAppStore = defineStore({
 
   actions: {
     sideCollapse () {
-      this.setting.sideIsCollapse = !this.setting.sideIsCollapse
+      if (matchMedia('(max-width: 820px)').matches) {
+        this.setting.menuOpen = !this.setting.menuOpen
+      } else {
+        this.setting.sideIsCollapse = !this.setting.sideIsCollapse
+      }
     },
     setLang (lang) {
       console.log('setLang', lang)

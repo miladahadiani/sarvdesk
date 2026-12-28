@@ -109,5 +109,10 @@
       padding: 0 10px;
     }
   }
+
+  @media (max-width: 480px) {
+    .menu-item { margin-left: 10px; }
+    .nickname { max-width: 72px; overflow: hidden; padding: 0 4px; text-overflow: ellipsis; white-space: nowrap; }
+  }
 }
 </style>

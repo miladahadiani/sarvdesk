@@ -1,7 +1,7 @@
 <template>
   <header class="bar">
     <button class="fold" type="button" :aria-label="T('ToggleMenu')" @click="appStore.sideCollapse()">
-      <el-icon :size="18"><el-icon-expand v-if="appStore.setting.sideIsCollapse"/><el-icon-fold v-else/></el-icon>
+      <el-icon :size="18"><el-icon-expand v-if="appStore.setting.sideIsCollapse || !wide"/><el-icon-fold v-else/></el-icon>
     </button>
     <h1>{{ T(route.meta?.title) }}</h1>
     <setting/>
@@ -10,12 +10,14 @@
 
 <script setup>
   import { useRoute } from 'vue-router'
+  import { useMediaQuery } from '@vueuse/core'
   import Setting from '@/layout/components/setting/index.vue'
   import { useAppStore } from '@/store/app'
   import { T } from '@/utils/i18n'
 
   const route = useRoute()
   const appStore = useAppStore()
+  const wide = useMediaQuery('(min-width: 821px)')
 </script>
 
 <style lang="scss" scoped>
@@ -47,5 +49,9 @@ h1 { margin: 0; font-size: 24px; font-weight: 620; letter-spacing: -.02em; white
 
   &:hover { background: var(--action-soft); color: var(--action); }
 }
-@media (max-width: 820px) { .fold { display: none; } h1 { font-size: 20px; } }
+@media (max-width: 820px) {
+  .bar { height: 64px; gap: 8px; }
+  .fold { width: 44px; height: 44px; margin-left: -12px; }
+  h1 { overflow: hidden; font-size: 20px; text-overflow: ellipsis; }
+}
 </style>

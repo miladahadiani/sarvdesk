@@ -2,6 +2,7 @@
   <el-config-provider :locale="appStore.setting.locale.value">
     <div class="shell" :class="{ slim: appStore.setting.sideIsCollapse }">
       <g-aside/>
+      <div v-if="appStore.setting.menuOpen" class="shade" @click="appStore.setting.menuOpen = false"></div>
       <div class="page">
         <g-header/>
         <main class="app-main">
@@ -19,12 +20,18 @@
 <script setup>
   import { useAppStore } from '@/store/app'
   import { useTagsStore } from '@/store/tags'
-  import { ref } from 'vue'
+  import { onMounted, onUnmounted, ref, watch } from 'vue'
+  import { useRoute } from 'vue-router'
   import GAside from '@/layout/components/aside.vue'
   import GHeader from '@/layout/components/header.vue'
 
   const appStore = useAppStore()
   const cachedTags = ref(useTagsStore().cached)
+  const closeMenu = () => { appStore.setting.menuOpen = false }
+  const onKey = e => { if (e.key === 'Escape') closeMenu() }
+  watch(useRoute(), closeMenu)
+  onMounted(() => addEventListener('keydown', onKey))
+  onUnmounted(() => removeEventListener('keydown', onKey))
 </script>
 
 <style lang="scss" scoped>
@@ -39,7 +46,8 @@
 .page { min-width: 0; padding: 0 32px 40px; }
 
 @media (max-width: 820px) {
-  .shell, .shell.slim { grid-template-columns: 60px minmax(0, 1fr); }
+  .shell, .shell.slim { grid-template-columns: minmax(0, 1fr); }
   .page { padding: 0 16px 32px; }
+  .shade { position: fixed; inset: 0; z-index: 29; background: rgba(6, 18, 15, .5); }
 }
 </style>

@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [sarvdesk, sarvdesk-api]
-    paths: ["sarvdesk/api/**", ".github/workflows/sarvdesk-api.yml"]
+    paths: ["sarvdesk/api/**", "sarvdesk/panel/**", ".github/workflows/sarvdesk-api.yml"]
 
 permissions:
   contents: read
@@ -61,11 +61,42 @@ jobs:
       - name: Run it against the original image
         run: python3 test_e2e.py ./apimain
 
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+
+      - name: Build the panel
+        working-directory: sarvdesk/panel
+        run: npm ci --no-audit --no-fund && npm run build
+
+      - name: Pack
+        run: |
+          mkdir -p pack/sarvdesk-server
+          cp apimain LICENSE go.mod go.sum pack/sarvdesk-server/
+          cp -R ../panel/dist pack/sarvdesk-server/panel
+          cp ../panel/LICENSE pack/sarvdesk-server/panel/LICENSE.txt
+          tar -C pack --sort=name --owner=0 --group=0 -czf sarvdesk-server.tar.gz sarvdesk-server
+          sha256sum sarvdesk-server.tar.gz
+
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: sarvdesk-api
-          path: |
-            sarvdesk/api/apimain
-            sarvdesk/api/go.mod
-            sarvdesk/api/go.sum
+          name: sarvdesk-server
+          path: sarvdesk/api/sarvdesk-server.tar.gz
           if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: sarvdesk-server
+      - run: |
+          gh release create "server-${{ github.run_number }}" sarvdesk-server.tar.gz \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "Sarvdesk server ${{ github.run_number }} (test)" \
+            --notes "Tested build of sarvdesk/api and sarvdesk/panel from $GITHUB_SHA."
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -1,5 +1,5 @@
 <template>
-  <aside class="rail">
+  <aside class="rail" :class="{ open: appStore.setting.menuOpen }">
     <router-link to="/" class="brand">
       <span class="mark"><tree/></span>
       <span class="name">{{ T('Brand') }}</span>
@@ -92,13 +92,27 @@ h2 {
   &:focus-visible { outline-color: #fff; outline-offset: -2px; }
 }
 
-@mixin slim {
-  .brand { padding: 2px 13px 18px; }
-  .name, .link span { display: none; }
-  h2 { height: 1px; margin: 12px; background: rgba(255, 255, 255, .14); font-size: 0; }
-  .link { justify-content: center; padding: 10px 0; }
+@media (min-width: 821px) {
+  .slim .rail {
+    .brand { padding: 2px 13px 18px; }
+    .name, .link span { display: none; }
+    h2 { height: 1px; margin: 12px; background: rgba(255, 255, 255, .14); font-size: 0; }
+    .link { justify-content: center; padding: 10px 0; }
+  }
 }
 
-.slim .rail { @include slim; }
-@media (max-width: 820px) { .rail { padding-inline: 8px; @include slim; } }
+@media (max-width: 820px) {
+  .rail {
+    position: fixed;
+    z-index: 30;
+    width: min(280px, 84vw);
+    height: 100dvh;
+    visibility: hidden;
+    transform: translateX(-100%);
+    transition: transform .22s ease, visibility .22s;
+  }
+  .rail.open { visibility: visible; transform: none; }
+  .link { padding-block: 11px; }
+}
+@media (prefers-reduced-motion: reduce) { .rail { transition: none; } }
 </style>

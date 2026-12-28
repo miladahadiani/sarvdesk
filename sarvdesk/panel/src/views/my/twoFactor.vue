@@ -46,5 +46,6 @@
 <style scoped>
 .card { margin-top: 20px; }
 h2 { margin: 0; font-size: 16px; font-weight: 600; }
+.el-button { margin: 0 8px 8px 0 !important; }
 p { max-width: 60ch; margin: 8px 0 18px; color: var(--ink-2); line-height: 1.5; }
 </style>

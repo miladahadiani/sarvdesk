@@ -182,10 +182,13 @@ h2 { margin: 0; font-size: 16px; font-weight: 600; }
   .setup dl { padding: 0; }
 }
 @media (max-width: 560px) {
-  .crown { height: 320px; padding: 32px 0 32px 24px; }
-  .crown dl { inset: 32px 20px 32px 170px; }
+  .crown { height: 290px; padding: 32px 0 32px 24px; }
+  .crown dl { inset: 32px 20px 32px 156px; }
+  .crown dt { white-space: nowrap; }
   .crown dd { font-size: 28px; }
   .recent { padding: 24px 20px; }
+  .recent li { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; }
+  .recent .to { grid-row: 2; }
   .setup dl > div { grid-template-columns: 1fr auto; padding: 8px 0; gap: 2px 12px; }
   .setup dt { grid-column: 1 / -1; }
 }
