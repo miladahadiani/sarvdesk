@@ -220,6 +220,10 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                                   ?.color
                                   ?.withOpacity(0.5)),
                         ).marginOnly(top: 5),
+                        if (bind.isDisableSettings()) ...[
+                          const Spacer(),
+                          buildLanguageSwitch(context),
+                        ],
                         buildPopupMenu(context)
                       ],
                     ),
@@ -250,6 +254,30 @@ class _DesktopHomePageState extends State<DesktopHomePage>
           ),
         ],
       ),
+    );
+  }
+
+  // Settings are locked in this app, so the language is switched here.
+  Widget buildLanguageSwitch(BuildContext context) {
+    var current = bind.mainGetLocalOption(key: kCommConfKeyLang);
+    if (current.isEmpty || current == defaultOptionLang) {
+      current = Platform.localeName;
+    }
+    final isPersian = current.startsWith('fa');
+    return TextButton(
+      style: TextButton.styleFrom(
+        padding: const EdgeInsets.symmetric(horizontal: 8),
+        minimumSize: const Size(0, 25),
+        foregroundColor: MyTheme.accent,
+      ),
+      onPressed: () async {
+        final lang = isPersian ? 'en' : 'fa';
+        await bind.mainSetLocalOption(key: kCommConfKeyLang, value: lang);
+        reloadAllWindows();
+        bind.mainChangeLanguage(lang: lang);
+      },
+      child: Text(isPersian ? 'English' : 'فارسی',
+          style: const TextStyle(fontSize: 13)),
     );
   }
 

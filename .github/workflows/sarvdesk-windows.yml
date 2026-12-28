@@ -25,7 +25,7 @@ jobs:
   generate-bridge:
     uses: ./.github/workflows/bridge.yml
     with:
-      use-cache: false
+      use-cache: true
 
   topmost-window:
     uses: ./.github/workflows/third-party-RustDeskTempTopMostWindow.yml
