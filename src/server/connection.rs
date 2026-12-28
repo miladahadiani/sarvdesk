@@ -3216,7 +3216,9 @@ impl Connection<'_> {
                         return keep_alive;
                     }
                 }
-                self.try_start_cm(lr.my_id, lr.my_name, false);
+                if !crate::sarvdesk::password_and_click() {
+                    self.try_start_cm(lr.my_id, lr.my_name, false);
+                }
             } else {
                 let (failure, res) = self.check_failure(0).await;
                 if !res {
@@ -3227,9 +3229,18 @@ impl Connection<'_> {
                     self.check_update_temporary_password(false);
                     self.send_login_error(crate::client::LOGIN_MSG_PASSWORD_WRONG)
                         .await;
-                    self.try_start_cm(lr.my_id, lr.my_name, false);
+                    if !crate::sarvdesk::password_and_click() {
+                        self.try_start_cm(lr.my_id, lr.my_name, false);
+                    }
                 } else {
                     self.update_failure_with_scope(failure, true, 0, FailureScope::Default);
+                    if crate::sarvdesk::password_and_click() {
+                        // Only now does the person see the request, so Accept cannot skip the password.
+                        self.try_start_cm(lr.my_id, lr.my_name, false);
+                        self.send_login_error(crate::client::LOGIN_MSG_NO_PASSWORD_ACCESS)
+                            .await;
+                        return true;
+                    }
                     if !self.begin_trusted_device().await {
                         return false;
                     }

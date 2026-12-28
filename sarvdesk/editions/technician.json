@@ -1,0 +1,11 @@
+{
+  "app-name": "SarvdeskTechnician",
+  "conn-type": "outgoing",
+  "override-settings": {
+    "direct-server": "N",
+    "enable-lan-discovery": "N",
+    "allow-auto-update": "N",
+    "hide-powered-by-me": "Y",
+    "hide-server-settings": "Y"
+  }
+}

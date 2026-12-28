@@ -1,0 +1,6 @@
+{
+  "custom-rendezvous-server": "192.168.2.20",
+  "relay-server": "192.168.2.20",
+  "api-server": "http://192.168.2.20:21114",
+  "key": "tyMuuzf1vcUkq2w1QWGGJK42gJRXABN6Ov0tYBuMQ4k="
+}
