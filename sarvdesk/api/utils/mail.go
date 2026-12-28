@@ -78,24 +78,47 @@ func oneLine(s string) string {
 	return strings.Join(strings.Fields(s), " ")
 }
 
-func mailMessage(from *mail.Address, to []string, subject, text string, at time.Time) []byte {
-	var b bytes.Buffer
-	id, _ := RandomHex(12)
-	domain := from.Address[strings.LastIndex(from.Address, "@")+1:]
-	fmt.Fprintf(&b, "From: %s\r\nTo: %s\r\nSubject: %s\r\n", from.String(), strings.Join(to, ", "), mime.QEncoding.Encode("utf-8", oneLine(subject)))
-	fmt.Fprintf(&b, "Date: %s\r\nMessage-ID: <%s@%s>\r\n", at.Format(time.RFC1123Z), id, domain)
-	b.WriteString("MIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\nAuto-Submitted: auto-generated\r\n\r\n")
-	body := base64.StdEncoding.EncodeToString([]byte(text))
+type MailFile struct {
+	Name string
+	Data []byte
+}
+
+func writeBase64(b *bytes.Buffer, data []byte) {
+	body := base64.StdEncoding.EncodeToString(data)
 	for len(body) > 76 {
 		b.WriteString(body[:76] + "\r\n")
 		body = body[76:]
 	}
 	b.WriteString(body + "\r\n")
+}
+
+func mailMessage(from *mail.Address, to []string, subject, text string, file *MailFile, at time.Time) []byte {
+	var b bytes.Buffer
+	id, _ := RandomHex(12)
+	domain := from.Address[strings.LastIndex(from.Address, "@")+1:]
+	fmt.Fprintf(&b, "From: %s\r\nTo: %s\r\nSubject: %s\r\n", from.String(), strings.Join(to, ", "), mime.QEncoding.Encode("utf-8", oneLine(subject)))
+	fmt.Fprintf(&b, "Date: %s\r\nMessage-ID: <%s@%s>\r\n", at.Format(time.RFC1123Z), id, domain)
+	b.WriteString("MIME-Version: 1.0\r\nAuto-Submitted: auto-generated\r\n")
+	const plain = "Content-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
+	if file == nil {
+		b.WriteString(plain)
+		writeBase64(&b, []byte(text))
+		return b.Bytes()
+	}
+	fmt.Fprintf(&b, "Content-Type: multipart/mixed; boundary=%s\r\n\r\n--%s\r\n%s", id, id, plain)
+	writeBase64(&b, []byte(text))
+	fmt.Fprintf(&b, "--%s\r\nContent-Type: application/octet-stream\r\nContent-Transfer-Encoding: base64\r\nContent-Disposition: attachment; filename=%q\r\n\r\n", id, file.Name)
+	writeBase64(&b, file.Data)
+	fmt.Fprintf(&b, "--%s--\r\n", id)
 	return b.Bytes()
 }
 
 // Send delivers one message, or says which step failed.
 func (m *MailServer) Send(subject, text string) error {
+	return m.SendFile(subject, text, nil)
+}
+
+func (m *MailServer) SendFile(subject, text string, file *MailFile) error {
 	if err := m.Check(); err != nil {
 		return err
 	}
@@ -108,7 +131,11 @@ func (m *MailServer) Send(subject, text string) error {
 		conf = m.Tls
 	}
 	addr := net.JoinHostPort(m.Host, strconv.Itoa(m.Port))
-	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+	limit := 20 * time.Second
+	if file != nil {
+		limit = 5 * time.Minute
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), limit)
 	defer cancel()
 	dialer := &net.Dialer{Timeout: 10 * time.Second}
 	var conn net.Conn
@@ -157,7 +184,7 @@ func (m *MailServer) Send(subject, text string) error {
 	if err != nil {
 		return err
 	}
-	if _, err = w.Write(mailMessage(from, m.To, subject, text, time.Now())); err != nil {
+	if _, err = w.Write(mailMessage(from, m.To, subject, text, file, time.Now())); err != nil {
 		return err
 	}
 	if err = w.Close(); err != nil {

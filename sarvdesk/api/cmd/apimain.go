@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"io"
 	"os"
 	"strconv"
 	"time"
@@ -23,7 +24,7 @@ import (
 	"github.com/spf13/cobra"
 )
 
-const DatabaseVersion = 267
+const DatabaseVersion = 268
 
 // @title 管理系统API
 // @version 1.0
@@ -44,6 +45,7 @@ var rootCmd = &cobra.Command{
 	},
 	Run: func(cmd *cobra.Command, args []string) {
 		global.Logger.Info("API SERVER START")
+		go service.AllService.BackupService.RunBackups()
 		http.ApiInit()
 	},
 }
@@ -117,9 +119,35 @@ var resetTwoFactorCmd = &cobra.Command{
 	},
 }
 
+var openBackupCmd = &cobra.Command{
+	Use:   "open-backup [file] [new directory]",
+	Short: "Decrypt a backup. The key is read from the input.",
+	Args:  cobra.ExactArgs(2),
+	// This also runs on a server that has no database yet.
+	PersistentPreRun: func(cmd *cobra.Command, args []string) {},
+	Run: func(cmd *cobra.Command, args []string) {
+		key, err := io.ReadAll(io.LimitReader(os.Stdin, 1000))
+		var data []byte
+		if err == nil {
+			data, err = os.ReadFile(args[0])
+		}
+		var files []utils.BackupFile
+		if err == nil {
+			files, err = utils.OpenBackup(data, string(key))
+		}
+		if err == nil {
+			err = utils.ExtractBackup(files, args[1])
+		}
+		if err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
+	},
+}
+
 func init() {
 	rootCmd.PersistentFlags().StringVarP(&global.ConfigPath, "config", "c", "./conf/config.yaml", "choose config file")
-	rootCmd.AddCommand(resetPwdCmd, resetUserPwdCmd, resetTwoFactorCmd)
+	rootCmd.AddCommand(resetPwdCmd, resetUserPwdCmd, resetTwoFactorCmd, openBackupCmd)
 }
 func main() {
 	if err := rootCmd.Execute(); err != nil {
@@ -333,6 +361,7 @@ func Migrate(version uint) {
 		&model.DeviceGroup{},
 		&model.TwoFactor{},
 		&model.MailSetting{},
+		&model.BackupSetting{},
 	)
 	if err != nil {
 		global.Logger.Error("migrate err :=>", err)

@@ -11,6 +11,7 @@ import (
 	"io"
 	"math/big"
 	"mime"
+	"mime/multipart"
 	"net"
 	"net/mail"
 	"strings"
@@ -141,6 +142,32 @@ func TestMailIsDelivered(t *testing.T) {
 			if string(body) != text {
 				t.Errorf("got %q", body)
 			}
+		}
+	}
+}
+
+func TestMailAttachment(t *testing.T) {
+	f := startFakeMail(t, MailTls, "PLAIN")
+	data := []byte(strings.Repeat("\x00\xffbackup", 5000))
+	if err := f.server(MailTls).SendFile("Backup", "See the file.", &MailFile{"a.sarvdesk", data}); err != nil {
+		t.Fatal(err)
+	}
+	m, err := mail.ReadMessage(strings.NewReader(<-f.message))
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, params, err := mime.ParseMediaType(m.Header.Get("Content-Type"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	r := multipart.NewReader(m.Body, params["boundary"])
+	for _, want := range []string{"See the file.", string(data)} {
+		p, err := r.NextPart()
+		if err != nil {
+			t.Fatal(err)
+		}
+		if b, _ := io.ReadAll(base64.NewDecoder(base64.StdEncoding, p)); string(b) != want {
+			t.Error("part differs", p.Header)
 		}
 	}
 }

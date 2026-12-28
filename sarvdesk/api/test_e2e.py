@@ -2,7 +2,7 @@
 
     python3 test_e2e.py ./apimain
 """
-import base64, concurrent.futures, hashlib, hmac, json, os, shutil, socketserver, struct, subprocess, sys, tempfile, threading, time
+import base64, concurrent.futures, hashlib, hmac, json, os, shutil, socketserver, sqlite3, struct, subprocess, sys, tempfile, threading, time
 import email, email.header
 import urllib.error, urllib.request
 
@@ -52,6 +52,7 @@ def start(data, ours, *env):
     for e in env:
         args += ["-e", e]
     if ours:
+        args += ["-v", f"{server_data}:/app/server-data:ro"]
         args += ["-v", f"{BINARY}:/app/apimain:ro"]
     docker(*args, IMAGE)
     for _ in range(60):
@@ -113,7 +114,8 @@ class Mailbox(socketserver.StreamRequestHandler):
                 while (l := self.rfile.readline()) != b".\r\n":
                     lines.append(l)
                 m = email.message_from_bytes(b"".join(lines))
-                self.mails.append((to, str(email.header.make_header(email.header.decode_header(m["subject"]))), m.get_payload(decode=True).decode()))
+                parts = m.get_payload() if m.is_multipart() else [m]
+                self.mails.append((to, str(email.header.make_header(email.header.decode_header(m["subject"]))), parts[0].get_payload(decode=True).decode(), parts[1:]))
             if line.upper() == "QUIT":
                 say("221 bye")
                 return
@@ -130,7 +132,14 @@ def mail(subject, seconds=8):
         time.sleep(0.2)
 
 
+def make_due():
+    docker("stop", "api")
+    code = "import sqlite3,sys; d=sqlite3.connect(sys.argv[1]); d.execute('update backup_settings set last_try=0'); d.commit()"
+    subprocess.run(["sudo", "python3", "-c", code, f"{data}/rustdeskapi.db"], check=True)
+
+
 data = tempfile.mkdtemp()
+server_data = tempfile.mkdtemp()
 try:
     # The original server creates the database, with an admin, a technician and open sessions.
     start(data, False)
@@ -295,6 +304,72 @@ try:
     login("admin", PASSWORD, ip="10.3.0.9")
     check("a dead mail server does not slow sign-in", time.time() - t < 2)
 
+    # Backups, while the ID server is writing to its own database.
+    for name, text in (("id_ed25519", "PRIVATE-KEY"), ("id_ed25519.pub", "PUBLIC-KEY")):
+        with open(f"{server_data}/{name}", "w") as f:
+            f.write(text)
+    live = sqlite3.connect(f"{server_data}/db_v2.sqlite3")
+    live.execute("pragma journal_mode=wal")
+    live.execute("create table peer (id text)")
+    live.execute("insert into peer values ('123456789')")
+    live.commit()
+    save(to="owner@example.com")
+    docker("exec", "api", "./apimain", "reset-2fa", "admin")
+    d = login("admin", PASSWORD)["data"]
+    r = second(d["challenge"], totp(d["secret"]))["data"]
+    token, recovery = r["token"], r["recovery_codes"]
+    backup = lambda path="", body=None, t=None: call("/api/admin/backup" + path, body, t or token)[1]
+    b = backup()["data"]
+    check("backups start switched off", b["schedule"] == "off" and not b["has_key"] and b["list"] == [], b)
+    paths = [("", {"schedule": "daily", "hour": 3}), ("/key", {"code": "000000"}), ("/run", {}), ("/download?name=x", None), ("/upload", {}), ("", None)]
+    call("/api/admin/user/update", {"id": tech_id, "username": "tech", "group_id": 1, "is_admin": False, "status": 1}, token)
+    check("backups need an admin", all(backup(p, x, tech_token)["code"] == 403 and call("/api/admin/backup" + p, x)[1]["code"] == 403 for p, x in paths))
+    check("no backup without a key", backup("/run", {})["code"] == 101 and backup("", {"schedule": "daily", "hour": 3, "email": False})["code"] == 101)
+    check("a key needs a right code", backup("/key", {"code": "000000"})["code"] == 101 and not backup()["data"]["has_key"])
+    key = backup("/key", {"code": recovery[1]})["data"]["key"]
+    check("a key is made", len(key) == 39 and key not in json.dumps(backup()), key)
+    check("alert: new backup key", mail("new backup key"))
+    r = backup("/run", {"email": True})
+    check("a backup is made", r["code"] == 0, r)
+    m = mail("backup sarvdesk-", 15)
+    sealed = m[3][0].get_payload(decode=True) if m and m[3] else b""
+    check("it arrives by email", sealed.startswith(b"SARVDESK-BACKUP"), m and m[:3])
+    check("the mail says nothing secret", m and key not in m[2] and b"PRIVATE-KEY" not in sealed)
+    listed = backup()["data"]["list"]
+    with urllib.request.urlopen(urllib.request.Request(BASE + "/api/admin/backup/download?name=" + listed[0]["name"], headers={"api-token": token})) as f:
+        check("the download is the same file", f.read() == sealed)
+    check("other files cannot be downloaded", all(backup("/download?name=" + n)["code"] == 101 for n in ("../rustdeskapi.db", "/etc/passwd", "")))
+    work = tempfile.mkdtemp()
+    with open(f"{work}/b", "wb") as f:
+        f.write(sealed)
+    unpack = lambda k, out: subprocess.run([BINARY, "open-backup", "b", out], cwd=work, input=k, capture_output=True, text=True)
+    r = unpack("WRONG-KEY", "no")
+    check("a wrong key opens nothing", r.returncode == 1 and "key is wrong" in r.stderr and not os.path.exists(f"{work}/no"), r)
+    r = unpack(key.lower() + "\n", "out")
+    check("it opens on a server without Sarvdesk running", r.returncode == 0, r)
+    check("it holds the server key", open(f"{work}/out/server/id_ed25519").read() == "PRIVATE-KEY")
+    check("it holds the devices, also the newest", sqlite3.connect(f"{work}/out/server/db_v2.sqlite3").execute("select id from peer").fetchall() == [("123456789",)])
+    copy = sqlite3.connect(f"{work}/out/api/rustdeskapi.db")
+    check("it holds the accounts", {u for u, in copy.execute("select username from users")} >= {"admin", "tech"} and copy.execute("pragma integrity_check").fetchone() == ("ok",))
+    check("it holds the two-factor secrets", copy.execute("select count(*) from two_factors").fetchone()[0] >= 1)
+
+    def upload(k, content):
+        form = b"--x\r\nContent-Disposition: form-data; name=\"key\"\r\n\r\n" + k.encode() + b"\r\n--x\r\nContent-Disposition: form-data; name=\"file\"; filename=\"b\"\r\n\r\n" + content + b"\r\n--x--\r\n"
+        with urllib.request.urlopen(urllib.request.Request(BASE + "/api/admin/backup/upload", form, {"api-token": token, "content-type": "multipart/form-data; boundary=x"})) as f:
+            return json.load(f)["code"]
+    check("only a real backup is accepted for a restore", upload(key, b"junk") == 101 and upload("WRONG", sealed) == 101 and upload(key, sealed) == 0)
+    check("a schedule is saved", backup("", {"schedule": "daily", "hour": 3, "email": True})["code"] == 0)
+    start(data, True, "RUSTDESK_API_APP_BAN_THRESHOLD=5", "RUSTDESK_API_APP_CAPTCHA_THRESHOLD=100")
+    before = len(backup()["data"]["list"])
+    make_due()
+    start(data, True, "RUSTDESK_API_APP_BAN_THRESHOLD=5", "RUSTDESK_API_APP_CAPTCHA_THRESHOLD=100")
+    check("a missed backup is made by itself and emailed", mail("backup sarvdesk-", 20) and len(backup()["data"]["list"]) == before + 1)
+    os.rename(f"{server_data}/id_ed25519", f"{server_data}/gone")
+    check("a missing server key is an error, not a bad backup", "server key" in backup("/run", {})["message"] and len(backup()["data"]["list"]) == before + 1 and backup()["data"]["last_error"])
+    make_due()
+    start(data, True, "RUSTDESK_API_APP_BAN_THRESHOLD=5", "RUSTDESK_API_APP_CAPTCHA_THRESHOLD=100")
+    check("alert: a planned backup failed", mail("backup problem", 20))
+
     # Lost phone and lost recovery codes.
     out = docker("exec", "api", "./apimain", "reset-2fa", "admin")
     check("reset from the server", "Done. admin" in out, out)
@@ -312,3 +387,4 @@ finally:
     subprocess.run(["docker", "rm", "-f", "api"], capture_output=True)
     subprocess.run(["docker", "run", "--rm", "-v", f"{data}:/d", "alpine", "sh", "-c", "rm -rf /d/*"], capture_output=True)
     shutil.rmtree(data, ignore_errors=True)
+    shutil.rmtree(server_data, ignore_errors=True)
