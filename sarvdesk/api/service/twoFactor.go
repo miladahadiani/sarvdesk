@@ -2,6 +2,7 @@ package service
 
 import (
 	"errors"
+	"fmt"
 	"strings"
 	"sync"
 	"time"
@@ -138,6 +139,7 @@ func addTwoFactor(u *model.User, secret, code string) ([]string, error) {
 	if err != nil {
 		return nil, err
 	}
+	AllService.AlertService.SendAlert("2fa-on:"+u.Username, "two-factor sign-in set up for "+u.Username, u.Username+" added an authenticator app.")
 	// Sign out everything that got in with the password alone.
 	return codes, AllService.UserService.FlushToken(u)
 }
@@ -163,6 +165,8 @@ func checkTwoFactorCode(userId uint, code string) error {
 	for i, h := range hashes {
 		if h == hash {
 			left := append(append([]string{}, hashes[:i]...), hashes[i+1:]...)
+			name := AllService.UserService.InfoById(userId).Username
+			AllService.AlertService.SendAlert("recovery:"+hash, "recovery code used by "+name, fmt.Sprintf("%s used a recovery code instead of the authenticator app. %d codes are left.", name, len(left)))
 			return save(map[string]interface{}{"recovery": strings.Join(left, " "), "failures": 0, "locked_until": 0})
 		}
 	}
@@ -170,6 +174,8 @@ func checkTwoFactorCode(userId uint, code string) error {
 	if t.Failures+1 >= twoFactorMaxFailures {
 		values = map[string]interface{}{"failures": 0, "locked_until": now.Add(twoFactorLockTime).Unix()}
 		result = ErrTwoFactorLocked
+		name := AllService.UserService.InfoById(userId).Username
+		AllService.AlertService.SendAlert("lock:"+name, "wrong codes for "+name, "Someone entered the right password for "+name+" and then five wrong codes. Codes are locked for 15 minutes. If it was not "+name+", change that password now.")
 	}
 	if err := save(values); err != nil {
 		return err
@@ -204,5 +210,6 @@ func (s *TwoFactorService) ResetTwoFactor(u *model.User) error {
 	if err := DB.Where("user_id = ?", u.Id).Delete(&model.TwoFactor{}).Error; err != nil {
 		return err
 	}
+	AllService.AlertService.SendAlert("2fa-off:"+u.Username, "two-factor sign-in reset for "+u.Username, "The authenticator app of "+u.Username+" was removed. The next sign-in with the password sets up a new one.")
 	return AllService.UserService.FlushToken(u)
 }

@@ -23,7 +23,7 @@ import (
 	"github.com/spf13/cobra"
 )
 
-const DatabaseVersion = 266
+const DatabaseVersion = 267
 
 // @title 管理系统API
 // @version 1.0
@@ -228,6 +228,9 @@ func InitGlobal() {
 		BanDuration:      30 * time.Minute,
 	})
 	global.LoginLimiter.RegisterProvider(utils.B64StringCaptchaProvider{})
+	global.LoginLimiter.OnBan = func(ip string) {
+		service.AllService.AlertService.SendAlert("ban:"+ip, "sign-ins from "+ip+" blocked", "Too many wrong passwords or codes came from "+ip+". It is blocked for 30 minutes.")
+	}
 	DatabaseAutoUpdate()
 }
 
@@ -329,6 +332,7 @@ func Migrate(version uint) {
 		&model.ServerCmd{},
 		&model.DeviceGroup{},
 		&model.TwoFactor{},
+		&model.MailSetting{},
 	)
 	if err != nil {
 		global.Logger.Error("migrate err :=>", err)

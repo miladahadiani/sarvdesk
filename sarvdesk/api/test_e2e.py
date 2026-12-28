@@ -2,7 +2,8 @@
 
     python3 test_e2e.py ./apimain
 """
-import base64, concurrent.futures, hashlib, hmac, json, os, shutil, struct, subprocess, sys, tempfile, time
+import base64, concurrent.futures, hashlib, hmac, json, os, shutil, socketserver, struct, subprocess, sys, tempfile, threading, time
+import email, email.header
 import urllib.error, urllib.request
 
 IMAGE = os.environ.get("API_IMAGE", "lejianwen/rustdesk-api:latest")
@@ -93,6 +94,40 @@ def app_login(user, password, device="123456789", **extra):
 def app_second(secret, code, device="123456789", user="tech"):
     return call("/api/login", {"username": user, "secret": secret, "tfaCode": code, "verificationCode": code, "id": device,
                                "uuid": "dXVpZA==", "type": "email_code", "deviceInfo": {"os": "windows", "type": "client", "name": "PC"}})
+
+
+class Mailbox(socketserver.StreamRequestHandler):
+    mails = []
+
+    def handle(self):
+        say = lambda t: self.wfile.write(t.encode() + b"\r\n")
+        say("220 test")
+        to = []
+        for raw in self.rfile:
+            line = raw.decode().strip()
+            if line.upper().startswith("RCPT"):
+                to.append(line.split("<")[1].split(">")[0])
+            if line.upper() == "DATA":
+                say("354 go")
+                lines = []
+                while (l := self.rfile.readline()) != b".\r\n":
+                    lines.append(l)
+                m = email.message_from_bytes(b"".join(lines))
+                self.mails.append((to, str(email.header.make_header(email.header.decode_header(m["subject"]))), m.get_payload(decode=True).decode()))
+            if line.upper() == "QUIT":
+                say("221 bye")
+                return
+            say("250 ok")
+
+
+def mail(subject, seconds=8):
+    """The first new mail with this in its subject."""
+    for _ in range(seconds * 5):
+        for m in list(Mailbox.mails):
+            if subject in m[1]:
+                Mailbox.mails.remove(m)
+                return m
+        time.sleep(0.2)
 
 
 data = tempfile.mkdtemp()
@@ -207,6 +242,58 @@ try:
     for _ in range(5):
         app_login("tech", "wrong-password")
     check("the app's sign-in blocks too", app_login("tech", TECH_PASSWORD)[1].get("code") == 423)
+
+    # Email alerts.
+    start(data, True, "RUSTDESK_API_APP_BAN_THRESHOLD=5", "RUSTDESK_API_APP_CAPTCHA_THRESHOLD=100")
+    check("the image has root certificates for mail encryption", docker("exec", "api", "sh", "-c", "wc -c < /etc/ssl/cert.pem").strip() > "1")
+    server = socketserver.ThreadingTCPServer(("127.0.0.1", 0), Mailbox)
+    server.daemon_threads = True
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    docker("exec", "api", "./apimain", "reset-2fa", "admin")
+    d = login("admin", PASSWORD)["data"]
+    r = second(d["challenge"], totp(d["secret"]))["data"]
+    token, recovery = r["token"], r["recovery_codes"]
+    form = {"enabled": True, "host": "127.0.0.1", "port": server.server_address[1], "security": "none", "username": "", "password": "", "from": "alerts@example.com", "to": "owner@example.com"}
+    save = lambda **k: call("/api/admin/alert", {**form, **k}, token)[1]
+    check("alerts start switched off", call("/api/admin/alert", token=token)[1]["data"]["enabled"] is False)
+    check("alert settings need a sign-in", call("/api/admin/alert")[1]["code"] == 403 and call("/api/admin/alert/test", form)[1]["code"] == 403)
+    d = login("tech", TECH_PASSWORD)["data"]
+    tech_token = second(d["challenge"], totp(d["secret"]))["data"]["token"]
+    check("alert settings need an admin", call("/api/admin/alert", token=tech_token)[1]["code"] == 403 and call("/api/admin/alert", form, tech_token)[1]["code"] == 403)
+    check("a password needs encryption", "without encryption" in save(username="u", password="hidden-word")["message"])
+    check("bad addresses are refused", save(to="nonsense")["code"] == 101)
+    r = call("/api/admin/alert/test", form, token)[1]
+    m = mail("test alert")
+    check("the test arrives", r["code"] == 0 and m and m[0] == ["owner@example.com"], (r, m))
+    check("a dead mail server is reported", "could not connect" in call("/api/admin/alert/test", {**form, "port": 1}, token)[1]["message"])
+    check("secure settings are saved", save(enabled=False, host="mail.example.com", port=587, security="starttls", username="u", password="hidden-word")["code"] == 0)
+    s = call("/api/admin/alert", token=token)[1]["data"]
+    check("the mail password never comes back", s["has_password"] and "hidden-word" not in json.dumps(s), s)
+    check("a stored password is not sent to another server", "password again" in call("/api/admin/alert/test", {**form, "host": "127.0.0.1", "security": "starttls", "username": "u"}, token)[1]["message"])
+    check("settings are saved", save()["code"] == 0)
+    ch = login("admin", PASSWORD, ip="10.3.0.1")["data"]["challenge"]
+    check("sign-in with a recovery code", second(ch, recovery[0], ip="10.3.0.1")["code"] == 0)
+    check("alert: recovery code", mail("recovery code used by admin"))
+    m = mail("new sign-in by admin")
+    check("alert: new address", m and "10.3.0.1" in m[2], m)
+    for _ in range(6):
+        login("admin", "wrong-password", ip="10.3.0.2")
+    check("alert: blocked address", mail("10.3.0.2 blocked"))
+    d = login("admin", PASSWORD, ip="10.3.0.3")["data"]
+    for i in range(5):
+        second(d["challenge"], "000000", ip=f"10.3.1.{i}")
+    check("alert: right password, wrong codes", mail("wrong codes for admin"))
+    call("/api/admin/user/update", {"id": tech_id, "username": "tech", "group_id": 1, "is_admin": True, "status": 1}, token)
+    check("alert: new admin", mail("tech is now an admin"))
+    save(to="someone@example.com")
+    m = mail("settings changed")
+    check("the previous recipient hears about new settings", m and m[0] == ["owner@example.com"], m)
+    ch = login("admin", PASSWORD, ip="10.3.0.1")["data"]
+    check("a known address is quiet", mail("new sign-in", 2) is None)
+    save(port=1, to="someone@example.com")
+    t = time.time()
+    login("admin", PASSWORD, ip="10.3.0.9")
+    check("a dead mail server does not slow sign-in", time.time() - t < 2)
 
     # Lost phone and lost recovery codes.
     out = docker("exec", "api", "./apimain", "reset-2fa", "admin")

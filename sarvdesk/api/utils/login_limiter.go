@@ -45,6 +45,8 @@ type LoginLimiter struct {
 	bannedIPs   map[string]BanRecord
 	provider    CaptchaProvider
 	cleanupStop chan struct{}
+	// OnBan is called when an address is blocked. Set it before the server starts.
+	OnBan func(ip string)
 }
 
 var defaultSecurityPolicy = SecurityPolicy{
@@ -111,6 +113,9 @@ func (ll *LoginLimiter) RecordFailedAttempt(ip string) {
 	// 检查封禁条件
 	if ll.policy.BanThreshold > 0 && len(validAttempts) >= ll.policy.BanThreshold {
 		ll.banIP(ip, "excessive failed attempts")
+		if ll.OnBan != nil {
+			go ll.OnBan(ip)
+		}
 		return
 	}
 

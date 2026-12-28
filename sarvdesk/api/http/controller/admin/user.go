@@ -16,6 +16,14 @@ import (
 type User struct {
 }
 
+func alertNewAdmin(c *gin.Context, u *model.User, wasAdmin bool) {
+	if u.IsAdmin == nil || !*u.IsAdmin || wasAdmin {
+		return
+	}
+	by := service.AllService.UserService.CurUser(c).Username
+	service.AllService.AlertService.SendAlert("admin:"+u.Username, u.Username+" is now an admin", by+" gave admin rights to "+u.Username+" from "+c.ClientIP()+".")
+}
+
 // Detail 管理员
 // @Tags 用户
 // @Summary 管理员详情
@@ -67,6 +75,7 @@ func (ct *User) Create(c *gin.Context) {
 		response.Fail(c, 101, response.TranslateMsg(c, "OperationFailed")+err.Error())
 		return
 	}
+	alertNewAdmin(c, u, false)
 	response.Success(c, nil)
 }
 
@@ -124,11 +133,13 @@ func (ct *User) Update(c *gin.Context) {
 		return
 	}
 	u := f.ToUser()
+	wasAdmin := service.AllService.UserService.IsAdmin(service.AllService.UserService.InfoById(f.Id))
 	err := service.AllService.UserService.Update(u)
 	if err != nil {
 		response.Fail(c, 101, response.TranslateMsg(c, "OperationFailed")+err.Error())
 		return
 	}
+	alertNewAdmin(c, u, wasAdmin)
 	response.Success(c, nil)
 }
 

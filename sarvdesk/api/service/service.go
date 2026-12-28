@@ -25,6 +25,7 @@ type Service struct {
 	*LdapService
 	*AppService
 	*TwoFactorService
+	*AlertService
 }
 
 type Dependencies struct {

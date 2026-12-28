@@ -45,7 +45,7 @@ jobs:
       - name: Check
         run: |
           go vet ./utils ./service ./model ./http/... ./config ./cmd
-          go test ./utils ./service ./model ./config
+          go test -race ./utils ./service ./model ./config
 
       - name: Known vulnerabilities
         continue-on-error: true

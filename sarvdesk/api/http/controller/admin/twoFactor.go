@@ -39,6 +39,7 @@ func startTwoFactor(c *gin.Context, u *model.User) (waiting bool) {
 }
 
 func signInToPanel(c *gin.Context, u *model.User, platform string) string {
+	service.AllService.AlertService.AlertNewAddress(u, c.ClientIP())
 	ut := service.AllService.UserService.Login(u, &model.LoginLog{
 		UserId:   u.Id,
 		Client:   model.LoginLogClientWebAdmin,
