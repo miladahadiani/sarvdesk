@@ -66,6 +66,26 @@ jobs:
         with:
           version: ${{ env.LLVM_VERSION }}
 
+      - name: Provide unzip
+        # flutter-action calls unzip, which the runner image no longer includes.
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/tools"
+          cat > "$RUNNER_TEMP/tools/unzip" <<'EOF'
+          #!/usr/bin/env bash
+          set -e
+          while [[ $# -gt 0 ]]; do
+            case "$1" in
+              -d) dest="$2"; shift 2 ;;
+              -*) shift ;;
+              *) archive="$1"; shift ;;
+            esac
+          done
+          7z x -y -bso0 -bsp0 "$(cygpath -w "$archive")" "-o$(cygpath -w "${dest:-.}")"
+          EOF
+          chmod +x "$RUNNER_TEMP/tools/unzip"
+          cygpath -w "$RUNNER_TEMP/tools" >> "$GITHUB_PATH"
+
       - name: Install flutter
         id: flutter
         uses: subosito/flutter-action@2783a3f08e1baf891508463f8c6653c258246225  # v2.12.0; https://github.com/subosito/flutter-action/issues/277
@@ -73,6 +93,10 @@ jobs:
           channel: "stable"
           flutter-version: ${{ env.FLUTTER_VERSION }}
           architecture: x64
+
+      - name: Check flutter
+        shell: bash
+        run: flutter --version
 
       - name: Replace engine with rustdesk custom flutter engine
         run: |
