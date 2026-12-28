@@ -28,6 +28,7 @@ type Service struct {
 	*AlertService
 	*BackupService
 	*AppFileService
+	*HelpRequestService
 }
 
 type Dependencies struct {

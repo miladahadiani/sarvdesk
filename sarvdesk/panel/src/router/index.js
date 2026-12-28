@@ -217,6 +217,12 @@ export const asyncRoutes = [
         component: () => import('@/views/share_record/index.vue'),
       },
       {
+        path: '/messages',
+        name: 'Messages',
+        meta: { title: 'Messages', icon: 'ChatLineSquare' },
+        component: () => import('@/views/server/messages.vue'),
+      },
+      {
         path: '/apps',
         name: 'Apps',
         meta: { title: 'Apps', icon: 'Download' },

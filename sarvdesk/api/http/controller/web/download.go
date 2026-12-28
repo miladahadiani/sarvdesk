@@ -2,6 +2,7 @@ package web
 
 import (
 	_ "embed"
+	"errors"
 	"fmt"
 	"html/template"
 	"net/http"
@@ -9,6 +10,7 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
+	"github.com/lejianwen/rustdesk-api/v2/model"
 	"github.com/lejianwen/rustdesk-api/v2/service"
 )
 
@@ -24,6 +26,8 @@ type downloadText struct {
 	Lang, Dir, Other, OtherLang                         string
 	Title, Lead, Button, Empty, Version, Warning, About string
 	Steps                                               []string
+	Only, Ask, Name, Contact, Message, Send             string
+	Sent, Wrong, Many                                   string
 }
 
 var downloadTexts = map[string]downloadText{
@@ -34,6 +38,12 @@ var downloadTexts = map[string]downloadText{
 		Steps:   []string{"Open the file you downloaded.", "Tell our technician the ID and the password you see.", "Click Accept when the technician connects."},
 		Warning: "Share the password only if you contacted us yourself. To end the session at any time, close Sarvdesk.",
 		About:   "Sarvdesk is based on RustDesk. Source code",
+		Only:    "Sarvdesk is available only for Windows at the moment.",
+		Ask:     "Do you need it for Mac, a phone or another system, or do you have a comment? Tell us.",
+		Name:    "Your name (optional)", Contact: "Your phone number or email", Message: "Your message", Send: "Send",
+		Sent:  "Thank you. We have your message and will contact you.",
+		Wrong: "Please enter your phone number or email, and a message of up to 2000 characters.",
+		Many:  "Too many messages were sent. Please try again in an hour, or call us.",
 	},
 	"fa": {
 		Lang: "fa", Dir: "rtl", Other: "English", OtherLang: "en",
@@ -42,26 +52,65 @@ var downloadTexts = map[string]downloadText{
 		Steps:   []string{"فایل دانلودشده را باز کنید.", "شناسه و رمز عبوری را که می‌بینید به کارشناس ما بگویید.", "وقتی کارشناس وصل شد، روی «پذیرش» کلیک کنید."},
 		Warning: "رمز عبور را فقط وقتی بدهید که خودتان با ما تماس گرفته‌اید. برای پایان دادن به ارتباط، هر زمان سرودسک را ببندید.",
 		About:   "سرودسک بر پایهٔ RustDesk ساخته شده است. کد منبع",
+		Only:    "سرودسک فعلاً فقط برای ویندوز آماده است.",
+		Ask:     "برای مک، گوشی یا سیستم دیگری به آن نیاز دارید، یا نظری دارید؟ برای ما بنویسید.",
+		Name:    "نام شما (اختیاری)", Contact: "شمارهٔ تلفن یا ایمیل شما", Message: "پیام شما", Send: "ارسال",
+		Sent:  "سپاسگزاریم. پیام شما به ما رسید و با شما تماس می‌گیریم.",
+		Wrong: "لطفاً شمارهٔ تلفن یا ایمیل خود و پیامی تا ۲۰۰۰ نویسه بنویسید.",
+		Many:  "پیام‌های زیادی فرستاده شده است. لطفاً یک ساعت دیگر دوباره تلاش کنید یا با ما تماس بگیرید.",
 	},
 }
 
 type Download struct{}
 
 func (d *Download) Page(c *gin.Context) {
+	showDownload(c, http.StatusOK, nil, "")
+}
+
+// Message takes the form on the page. It answers with the same page, so it works without scripts.
+func (d *Download) Message(c *gin.Context) {
+	c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, 64<<10)
+	r := &model.HelpRequest{Name: c.PostForm("name"), Contact: c.PostForm("contact"), Message: c.PostForm("message"), Ip: c.ClientIP()}
+	// People never see this field, so only a program fills it in.
+	if c.PostForm("website") != "" {
+		c.Redirect(http.StatusSeeOther, "/download?lang="+pageLang(c)+"&sent=1#message")
+		return
+	}
+	err := service.AllService.HelpRequestService.AddHelpRequest(r)
+	switch {
+	case err == nil:
+		c.Redirect(http.StatusSeeOther, "/download?lang="+pageLang(c)+"&sent=1#message")
+	case errors.Is(err, service.ErrRequestText):
+		showDownload(c, http.StatusBadRequest, r, "text")
+	default:
+		showDownload(c, http.StatusTooManyRequests, r, "many")
+	}
+}
+
+func pageLang(c *gin.Context) string {
 	lang := c.Query("lang")
 	if lang == "" && strings.HasPrefix(strings.ToLower(c.GetHeader("Accept-Language")), "fa") {
 		lang = "fa"
 	}
-	text, ok := downloadTexts[lang]
-	if !ok {
-		text = downloadTexts["en"]
+	if _, ok := downloadTexts[lang]; !ok {
+		lang = "en"
 	}
+	return lang
+}
+
+func showDownload(c *gin.Context, status int, form *model.HelpRequest, problem string) {
+	text := downloadTexts[pageLang(c)]
+	if form == nil {
+		form = &model.HelpRequest{}
+	}
+	notice := map[string]string{"text": text.Wrong, "many": text.Many}[problem]
 	a := service.AllService.AppFileService.AppFile(service.AppSupport)
-	c.Header("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
+	c.Header("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
 	c.Header("X-Content-Type-Options", "nosniff")
 	c.Header("Cache-Control", "no-cache")
 	c.Header("Content-Type", "text/html; charset=utf-8")
-	_ = downloadPage.Execute(c.Writer, gin.H{"T": text, "Ready": a.Id != 0, "Version": a.Version, "Size": fmt.Sprintf("%.0f MB", float64(a.Size)/1e6)})
+	c.Status(status)
+	_ = downloadPage.Execute(c.Writer, gin.H{"T": text, "Form": form, "Notice": notice, "Sent": c.Query("sent") == "1", "Ready": a.Id != 0, "Version": a.Version, "Size": fmt.Sprintf("%.0f MB", float64(a.Size)/1e6)})
 }
 
 func (d *Download) Icon(c *gin.Context) {
@@ -90,6 +139,7 @@ func SendApp(c *gin.Context, edition string) bool {
 	c.Header("Cache-Control", "no-cache")
 	c.Header("Content-Type", "application/vnd.microsoft.portable-executable")
 	c.Header("Last-Modified", time.Unix(a.At, 0).UTC().Format(http.TimeFormat))
-	c.FileAttachment(path, name)
+	c.Header("Content-Disposition", `attachment; filename="`+name+`"`)
+	c.File(path)
 	return true
 }

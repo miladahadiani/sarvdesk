@@ -401,6 +401,37 @@ try:
     check("technicians cannot remove apps", call("/api/admin/apps/delete", {"edition": "support"}, tech_token)[1]["code"] == 403)
     check("an app is removed", call("/api/admin/apps/delete", {"edition": "support"}, token)[1]["code"] == 0 and b"not available yet" in raw("/download")[2])
 
+    # Messages from customers.
+    def write(ip, follow=True, **fields):
+        import urllib.parse
+        req = urllib.request.Request(BASE + "/download?lang=fa", urllib.parse.urlencode(fields).encode(), {"x-forwarded-for": ip})
+        try:
+            with urllib.request.urlopen(req) as f:
+                return f.status, f.url, f.read().decode()
+        except urllib.error.HTTPError as e:
+            return e.code, e.url, e.read().decode()
+    inbox = lambda t=None: call("/api/admin/messages", token=t or token)[1]
+    r = write("10.4.0.1", name="Ali", contact="<b>0912</b>", message="Mac please\n<script>alert(1)</script>")
+    check("a customer can send a message", r[0] == 200 and "sent=1" in r[1], r[:2])
+    m = mail("message from a customer")
+    check("alert: message", m and "Mac please" in m[2] and "0912" in m[2], m)
+    r = write("10.4.0.1", contact='"><script>x', message="")
+    check("an incomplete message is explained, and stays escaped", r[0] == 400 and "<script>" not in r[2] and "&lt;script&gt;" in r[2])
+    check("a long message is refused", write("10.4.0.1", contact="a", message="x" * 2001)[0] == 400)
+    write("10.4.0.1", contact="a", message="spam", website="x")
+    check("a robot's message is dropped", len(inbox()["data"]["list"]) == 1)
+    codes = [write("10.4.0.2", contact="a", message=f"m{i}")[0] for i in range(7)]
+    check("one address cannot flood the inbox", codes == [200] * 5 + [429] * 2, codes)
+    for i in range(20):
+        write(f"10.4.1.{i}", contact="a", message="m")
+    time.sleep(3)
+    check("a flood does not flood the mailbox", sum("message from a customer" in m[1] for m in Mailbox.mails) == 9, [m[1] for m in Mailbox.mails])
+    check("messages need a sign-in", call("/api/admin/messages")[1]["code"] == 403)
+    first = next(x for x in inbox(tech_token)["data"]["list"] if x["name"] == "Ali")
+    check("a technician marks it done", call("/api/admin/messages/done", {"id": first["id"], "done": True}, tech_token)[1]["code"] == 0 and call("/api/admin/messages/open", token=token)[1]["data"] == 25)
+    check("done messages go last, with a name", inbox()["data"]["list"][-1]["done_by"] == "tech")
+    check("only admins delete messages", call("/api/admin/messages/delete", {"id": first["id"]}, tech_token)[1]["code"] == 403 and call("/api/admin/messages/delete", {"id": first["id"]}, token)[1]["code"] == 0 and len(inbox()["data"]["list"]) == 25)
+
     # Lost phone and lost recovery codes.
     out = docker("exec", "api", "./apimain", "reset-2fa", "admin")
     check("reset from the server", "Done. admin" in out, out)

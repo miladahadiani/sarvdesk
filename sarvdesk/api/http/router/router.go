@@ -12,6 +12,7 @@ func WebInit(g *gin.Engine) {
 	g.GET("/", i.Index)
 	d := &web.Download{}
 	g.GET("/download", d.Page)
+	g.POST("/download", d.Message)
 	g.GET("/download/icon.svg", d.Icon)
 	g.GET("/download/sarvdesk", d.Support)
 	g.HEAD("/download/sarvdesk", d.Support)

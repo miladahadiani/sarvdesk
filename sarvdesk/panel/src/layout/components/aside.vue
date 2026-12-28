@@ -10,6 +10,7 @@
         <router-link v-for="r in group.items" :key="r.name" :to="{ name: r.name }" class="link" :title="T(r.meta.title)">
           <el-icon :size="17"><component :is="`el-icon-${r.meta.icon}`"/></el-icon>
           <span>{{ T(r.meta.title) }}</span>
+          <b v-if="r.name === 'Messages' && waiting" class="count">{{ waiting }}</b>
         </router-link>
       </section>
     </nav>
@@ -17,14 +18,16 @@
 </template>
 
 <script setup>
-  import { computed } from 'vue'
+  import { computed, ref, watch } from 'vue'
+  import { useRoute } from 'vue-router'
+  import { openMessages } from '@/api/server'
   import { useRouteStore } from '@/store/router'
   import { useAppStore } from '@/store/app'
   import { T } from '@/utils/i18n'
   import Tree from '@/components/brand/tree.vue'
 
   const layout = [
-    { title: '', names: ['Overview', 'Apps', 'Help'] },
+    { title: '', names: ['Overview', 'Messages', 'Apps', 'Help'] },
     { title: 'NavComputers', names: ['Peer', 'DeviceGroup', 'UserAddressBook', 'UserAddressBookName', 'UserTag'] },
     { title: 'NavPeople', names: ['UserList', 'UserGroup', 'UserToken', 'Oauth'] },
     { title: 'NavActivity', names: ['AuditConn', 'AuditFile', 'LoginLog', 'ShareRecord'] },
@@ -32,6 +35,9 @@
     { title: 'NavMine', names: ['MyInfo', 'MyPeer', 'MyAddressBookList', 'MyAddressBookCollection', 'MyTagList', 'MyShareRecordList', 'MyLoginLog'] },
   ]
   const appStore = useAppStore()
+  const waiting = ref(0)
+  const route = useRoute()
+  watch(() => route.path, async () => { waiting.value = (await openMessages().catch(_ => null))?.data || 0 }, { immediate: true })
   const groups = computed(() => {
     const all = useRouteStore().routes.flatMap(r => r.children || [])
     const webClient = appStore.setting.appConfig.web_client
@@ -55,6 +61,8 @@
   background: var(--rail);
   color: var(--rail-ink);
 }
+
+.count { margin-inline-start: auto; padding: 1px 8px; border-radius: 99px; background: var(--rail-ink); color: var(--cypress); font-size: 12px; font-weight: 650; }
 
 .brand {
   display: flex;

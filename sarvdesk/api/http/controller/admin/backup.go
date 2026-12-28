@@ -77,7 +77,8 @@ func (ct *Backup) Download(c *gin.Context) {
 		response.Fail(c, 101, response.TranslateMsg(c, "ItemNotFound"))
 		return
 	}
-	c.FileAttachment(path, name)
+	c.Header("Content-Disposition", `attachment; filename="`+name+`"`)
+	c.File(path)
 }
 
 // Upload checks a backup from another server and keeps it for the installer.

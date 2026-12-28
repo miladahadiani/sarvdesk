@@ -25,3 +25,8 @@ export const uploadApp = (data, onUploadProgress) => {
   for (const k of ['code', 'edition', 'version', 'file']) form.append(k, data[k])
   return post('/apps', form, { timeout: 1800000, onUploadProgress })
 }
+
+export const messages = () => request({ url: '/messages' })
+export const openMessages = () => request({ url: '/messages/open' })
+export const markMessage = (id, done) => post('/messages/done', { id, done })
+export const deleteMessage = id => post('/messages/delete', { id })

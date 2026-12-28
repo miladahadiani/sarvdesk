@@ -696,6 +696,9 @@
   "Apps": {
     "One": "Apps"
   },
+  "Messages": {
+    "One": "Messages"
+  },
   "EmailAlerts": {
     "One": "Email alerts"
   },

@@ -24,7 +24,7 @@ import (
 	"github.com/spf13/cobra"
 )
 
-const DatabaseVersion = 269
+const DatabaseVersion = 270
 
 // @title 管理系统API
 // @version 1.0
@@ -363,6 +363,7 @@ func Migrate(version uint) {
 		&model.MailSetting{},
 		&model.BackupSetting{},
 		&model.AppFile{},
+		&model.HelpRequest{},
 	)
 	if err != nil {
 		global.Logger.Error("migrate err :=>", err)

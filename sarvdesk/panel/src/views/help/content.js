@@ -9,6 +9,7 @@ export const helpTopics = (server, apiPort) => [
     id: 'pages', title: 'What each page is for', body: [
       { head: ['Part of the menu', 'Use it to'], rows: [
         ['Overview', 'See what is online and what happened lately'],
+        ['Messages', 'Read what customers send from the download page'],
         ['Apps', 'Copy the customers\' download link, and publish new versions'],
         ['Computers', 'Find computers, group them, and keep address books'],
         ['People', 'Manage technicians, teams and active sign-ins'],
@@ -105,6 +106,7 @@ export const helpTopics = (server, apiPort) => [
       ] },
       { qa: [
         ['Do installed apps update by themselves?', 'No. They keep their version until someone downloads and opens the new one. The ID stays the same when it is installed over the old version.'],
+        ['Can customers ask for a Mac or phone version?', 'Yes. The page says that only Windows is available now, and has a form. What they write arrives under Messages, and by email when email alerts are on.'],
         ['Where do technicians get their app?', 'They sign in to this panel and open Apps. The Technician app is never on the public page.'],
         ['Windows shows a warning about an unknown publisher', 'It appears until the apps are signed with your company\'s certificate.'],
         ['The new version has a problem', 'Upload the previous file again. Keep a copy of every version you publish.'],
@@ -121,7 +123,7 @@ export const helpTopics = (server, apiPort) => [
         'When the test arrives, turn alerts on and save.',
       ] },
       { qa: [
-        ['When do I get one?', 'A panel sign-in from a new address, a blocked address, wrong two-factor codes after the right password, a recovery code used, two-factor set up or reset, a new admin, a new app uploaded, a new backup key, and a failed backup.'],
+        ['When do I get one?', 'A panel sign-in from a new address, a blocked address, wrong two-factor codes after the right password, a recovery code used, two-factor set up or reset, a new admin, a message from a customer, a new app uploaded, a new backup key, and a failed backup.'],
         ['The test says the password was refused', 'Many providers refuse the normal password here. Use an app password, or ask the provider to allow SMTP for this mailbox.'],
         ['The test says it could not connect', 'Check the server name and port. Many data centers block outgoing mail ports until you ask, so contact yours if both 587 and 465 fail.'],
         ['The test is sent but never arrives', 'Look in the junk folder, and use a sender address that belongs to the mailbox.'],

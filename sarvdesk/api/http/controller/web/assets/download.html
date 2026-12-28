@@ -25,6 +25,16 @@ a:focus-visible { outline: 3px solid var(--action); outline-offset: 3px; }
 ol { margin: 40px 0 28px; padding-inline-start: 24px; }
 li { padding: 6px 0; padding-inline-start: 6px; }
 .warn { padding: 16px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); }
+section { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
+h2 { margin: 0 0 6px; font-size: 21px; }
+section .warn { margin-top: 18px; }
+.bad { border-color: #b3412f; }
+form { display: grid; gap: 16px; margin-top: 22px; }
+label { display: grid; gap: 6px; }
+input, textarea { width: 100%; padding: 11px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; resize: vertical; }
+input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 2px solid var(--action); outline-offset: 1px; }
+button { justify-self: start; padding: 11px 26px; border: 0; border-radius: 10px; background: var(--action); color: var(--on); font: inherit; font-weight: 600; cursor: pointer; }
+.trap { position: absolute; inset-inline-start: -9999px; }
 footer { color: var(--soft); font-size: 14px; }
 </style>
 </head>
@@ -38,6 +48,18 @@ footer { color: var(--soft); font-size: 14px; }
 <ol>{{range .T.Steps}}<li>{{.}}</li>{{end}}</ol>
 <p class="warn">{{.T.Warning}}</p>
 {{else}}<p class="warn" style="margin-top:32px">{{.T.Empty}}</p>{{end}}
+<section id="message">
+<h2>{{.T.Only}}</h2>
+{{if .Sent}}<p class="warn" role="status">{{.T.Sent}}</p>{{else}}<p>{{.T.Ask}}</p>
+{{if .Notice}}<p class="warn bad" role="alert">{{.Notice}}</p>{{end}}
+<form method="post" action="/download?lang={{.T.Lang}}#message">
+<label>{{.T.Name}}<input name="name" maxlength="100" autocomplete="name" value="{{.Form.Name}}"></label>
+<label>{{.T.Contact}}<input name="contact" maxlength="200" required dir="auto" value="{{.Form.Contact}}"></label>
+<label>{{.T.Message}}<textarea name="message" rows="4" maxlength="2000" required dir="auto">{{.Form.Message}}</textarea></label>
+<label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+<button>{{.T.Send}}</button>
+</form>{{end}}
+</section>
 </main>
 <footer>{{.T.About}}: <a href="https://github.com/miladahadiani/sarvdesk" dir="ltr">github.com/miladahadiani/sarvdesk</a></footer>
 </body>
