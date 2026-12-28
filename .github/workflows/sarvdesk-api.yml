@@ -1,0 +1,59 @@
+name: Sarvdesk API server
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [sarvdesk, sarvdesk-api]
+    paths: ["sarvdesk/api/**", ".github/workflows/sarvdesk-api.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sarvdesk-api
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: sarvdesk/api
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          persist-credentials: false
+
+      - name: Get packages
+        # The original project publishes no go.sum, so the first run records one here.
+        run: |
+          go version
+          if [[ -f go.sum ]]; then go mod download && go mod verify; else go mod tidy; fi
+
+      - name: Check
+        run: |
+          go vet ./utils ./service ./model ./http/... ./config ./cmd
+          go test ./utils ./service ./model ./config
+
+      - name: Known vulnerabilities
+        continue-on-error: true
+        run: go run golang.org/x/vuln/cmd/govulncheck@latest ./cmd
+
+      - name: Build
+        run: |
+          CGO_ENABLED=1 go build -trimpath -tags "netgo osusergo sqlite_omit_load_extension" \
+            -ldflags "-s -w -extldflags '-static'" -o apimain ./cmd
+          file apimain
+          sha256sum apimain
+
+      - name: Run it against the original image
+        run: python3 test_e2e.py ./apimain
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: sarvdesk-api
+          path: |
+            sarvdesk/api/apimain
+            sarvdesk/api/go.mod
+            sarvdesk/api/go.sum
+          if-no-files-found: error
