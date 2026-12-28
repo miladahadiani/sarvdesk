@@ -369,6 +369,15 @@ class MyTheme {
     }),
   );
 
+  static ThemeData withLanguageFont(ThemeData theme) {
+    if (!isPersianUi()) return theme;
+    const font = 'Vazirmatn';
+    return theme.copyWith(
+      textTheme: theme.textTheme.apply(fontFamily: font),
+      primaryTextTheme: theme.primaryTextTheme.apply(fontFamily: font),
+    );
+  }
+
   static ThemeData lightTheme = ThemeData(
     // https://stackoverflow.com/questions/77537315/after-upgrading-to-flutter-3-16-the-app-bar-background-color-button-size-and
     useMaterial3: false,
@@ -2839,6 +2848,15 @@ void reloadCurrentWindow() {
     debugPrint(
         "reload current window failed, global BuildContext does not exist");
   }
+}
+
+bool isPersianUi() {
+  final lang = bind.mainGetLocalOption(key: kCommConfKeyLang);
+  if (lang.isEmpty || lang == defaultOptionLang) {
+    return WidgetsBinding.instance.platformDispatcher.locale.languageCode ==
+        'fa';
+  }
+  return lang.startsWith('fa');
 }
 
 /// call this to reload all windows, including main + all sub windows.

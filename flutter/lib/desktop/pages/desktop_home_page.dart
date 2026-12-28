@@ -259,11 +259,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
 
   // Settings are locked in this app, so the language is switched here.
   Widget buildLanguageSwitch(BuildContext context) {
-    var current = bind.mainGetLocalOption(key: kCommConfKeyLang);
-    if (current.isEmpty || current == defaultOptionLang) {
-      current = Platform.localeName;
-    }
-    final isPersian = current.startsWith('fa');
+    final isPersian = isPersianUi();
     return TextButton(
       style: TextButton.styleFrom(
         padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -277,7 +273,8 @@ class _DesktopHomePageState extends State<DesktopHomePage>
         bind.mainChangeLanguage(lang: lang);
       },
       child: Text(isPersian ? 'English' : 'فارسی',
-          style: const TextStyle(fontSize: 13)),
+          style: TextStyle(
+              fontSize: 13, fontFamily: isPersian ? null : 'Vazirmatn')),
     );
   }
 

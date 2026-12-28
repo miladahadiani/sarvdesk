@@ -383,6 +383,7 @@ try:
     exe = b"MZ" + bytes(58) + struct.pack("<I", 64) + b"PE\0\0" + struct.pack("<HHIIIHH", 0x8664, 0, 0, 0, 0, 0, 2) + bytes(200)
     page = raw("/download")
     check("the page opens before there is an app", b"not available yet" in page[2] and raw("/download/sarvdesk")[3].endswith("/download"))
+    check("the Persian font is served, and nothing else", raw("/download/fonts/vazirmatn-arabic.woff2")[2][:4] == b"wOF2" and call("/download/fonts/download.html")[0] == 404 and call("/download/fonts/..%2Fdownload.go")[0] == 404)
     check("technicians cannot upload", upload_app(tech_token, "000000", exe)["code"] == 403)
     check("an upload needs a right code", upload_app(token, "000000", exe)["code"] == 101)
     check("only Windows apps are accepted", ".exe" in upload_app(token, recovery[2], b"#!/bin/sh")["message"])

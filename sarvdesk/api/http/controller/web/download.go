@@ -1,11 +1,12 @@
 package web
 
 import (
-	_ "embed"
+	"embed"
 	"errors"
 	"fmt"
 	"html/template"
 	"net/http"
+	"path"
 	"strings"
 	"time"
 
@@ -16,6 +17,9 @@ import (
 
 //go:embed assets/icon.svg
 var downloadIcon []byte
+
+//go:embed assets/*.woff2
+var downloadFonts embed.FS
 
 //go:embed assets/download.html
 var downloadHtml string
@@ -105,12 +109,22 @@ func showDownload(c *gin.Context, status int, form *model.HelpRequest, problem s
 	}
 	notice := map[string]string{"text": text.Wrong, "many": text.Many}[problem]
 	a := service.AllService.AppFileService.AppFile(service.AppSupport)
-	c.Header("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
+	c.Header("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
 	c.Header("X-Content-Type-Options", "nosniff")
 	c.Header("Cache-Control", "no-cache")
 	c.Header("Content-Type", "text/html; charset=utf-8")
 	c.Status(status)
 	_ = downloadPage.Execute(c.Writer, gin.H{"T": text, "Form": form, "Notice": notice, "Sent": c.Query("sent") == "1", "Ready": a.Id != 0, "Version": a.Version, "Size": fmt.Sprintf("%.0f MB", float64(a.Size)/1e6)})
+}
+
+func (d *Download) Font(c *gin.Context) {
+	font, err := downloadFonts.ReadFile("assets/" + path.Base(c.Param("name")))
+	if err != nil {
+		c.Status(http.StatusNotFound)
+		return
+	}
+	c.Header("Cache-Control", "max-age=31536000")
+	c.Data(http.StatusOK, "font/woff2", font)
 }
 
 func (d *Download) Icon(c *gin.Context) {
@@ -131,7 +145,7 @@ func SendApp(c *gin.Context, edition string) bool {
 	if a.Id == 0 {
 		return false
 	}
-	path, name := s.AppFilePath(a)
+	file, name := s.AppFilePath(a)
 	if c.Request.Method == http.MethodGet && c.GetHeader("Range") == "" {
 		s.CountAppDownload(a)
 	}
@@ -140,6 +154,6 @@ func SendApp(c *gin.Context, edition string) bool {
 	c.Header("Content-Type", "application/vnd.microsoft.portable-executable")
 	c.Header("Last-Modified", time.Unix(a.At, 0).UTC().Format(http.TimeFormat))
 	c.Header("Content-Disposition", `attachment; filename="`+name+`"`)
-	c.File(path)
+	c.File(file)
 	return true
 }

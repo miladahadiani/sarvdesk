@@ -177,6 +177,13 @@ flutter:
     - family: More
       fonts:
         - asset: assets/more.ttf
+    - family: Vazirmatn
+      fonts:
+        - asset: assets/Vazirmatn-Regular.ttf
+        - asset: assets/Vazirmatn-Medium.ttf
+          weight: 500
+        - asset: assets/Vazirmatn-Bold.ttf
+          weight: 700
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware.
