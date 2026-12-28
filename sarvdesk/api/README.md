@@ -7,7 +7,6 @@ Changes:
 
 - Two-factor sign-in with an authenticator app for local users, in the panel and in the app.
   Required by default. `RUSTDESK_API_APP_REQUIRE_2FA=false` makes it optional.
-- An address that is blocked after too many failures can no longer sign in. The original marked it but let it continue.
 - Session tokens come from a secure random source instead of the user name and the time.
 - `apimain reset-2fa <username>` removes a lost authenticator app.
 

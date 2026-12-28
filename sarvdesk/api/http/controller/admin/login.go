@@ -37,11 +37,7 @@ func (ct *Login) Login(c *gin.Context) {
 	// 检查登录限制
 	loginLimiter := global.LoginLimiter
 	clientIp := c.ClientIP()
-	banned, needCaptcha := loginLimiter.CheckSecurityStatus(clientIp)
-	if banned {
-		response.Fail(c, 101, service.LoginBannedMessage)
-		return
-	}
+	_, needCaptcha := loginLimiter.CheckSecurityStatus(clientIp)
 
 	f := &admin.Login{}
 	err := c.ShouldBindJSON(f)
@@ -100,7 +96,7 @@ func (ct *Login) Captcha(c *gin.Context) {
 	clientIp := c.ClientIP()
 	banned, needCaptcha := loginLimiter.CheckSecurityStatus(clientIp)
 	if banned {
-		response.Fail(c, 101, service.LoginBannedMessage)
+		response.Fail(c, 101, response.TranslateMsg(c, "LoginBanned"))
 		return
 	}
 	if !needCaptcha {
@@ -157,7 +153,7 @@ func (ct *Login) LoginOptions(c *gin.Context) {
 	clientIp := c.ClientIP()
 	banned, needCaptcha := loginLimiter.CheckSecurityStatus(clientIp)
 	if banned {
-		response.Fail(c, 101, service.LoginBannedMessage)
+		response.Fail(c, 101, response.TranslateMsg(c, "LoginBanned"))
 		return
 	}
 	ops := service.AllService.OauthService.GetOauthProviders()

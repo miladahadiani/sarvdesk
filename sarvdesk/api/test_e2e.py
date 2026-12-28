@@ -194,15 +194,19 @@ try:
     check("a right code waits for the lock", "15 minutes" in second(d["challenge"], totp(secret), ip="10.1.2.2")["message"])
     check("so does a recovery code", "15 minutes" in second(d["challenge"], recovery[1], ip="10.1.2.3")["message"])
 
-    # Blocked addresses. The original let them continue.
+    # Blocked addresses.
     start(data, True, "RUSTDESK_API_APP_BAN_THRESHOLD=5", "RUSTDESK_API_APP_CAPTCHA_THRESHOLD=100")
     for _ in range(5):
         login("admin", "wrong-password", ip="10.2.0.1")
-    check("a blocked address cannot use the right password", "30 minutes" in login("admin", PASSWORD, ip="10.2.0.1")["message"])
+    check("a blocked address cannot use the right password", login("admin", PASSWORD, ip="10.2.0.1")["code"] == 423)
     check("other addresses still can", login("admin", PASSWORD, ip="10.2.0.2")["code"] == 0)
+    d = login("admin", PASSWORD, ip="10.2.0.3")["data"]
+    for _ in range(5):
+        second(d["challenge"], "000000", ip="10.2.0.3")
+    check("wrong codes block an address too", login("admin", PASSWORD, ip="10.2.0.3")["code"] == 423)
     for _ in range(5):
         app_login("tech", "wrong-password")
-    check("the app's sign-in blocks too", "30 minutes" in app_login("tech", TECH_PASSWORD)[1]["error"])
+    check("the app's sign-in blocks too", app_login("tech", TECH_PASSWORD)[1].get("code") == 423)
 
     # Lost phone and lost recovery codes.
     out = docker("exec", "api", "./apimain", "reset-2fa", "admin")

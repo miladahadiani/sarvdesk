@@ -36,10 +36,6 @@ func (l *Login) Login(c *gin.Context) {
 	// 检查登录限制
 	loginLimiter := global.LoginLimiter
 	clientIp := c.ClientIP()
-	if banned, _ := loginLimiter.CheckSecurityStatus(clientIp); banned {
-		response.Error(c, service.LoginBannedMessage)
-		return
-	}
 
 	f := &api.LoginForm{}
 	err := c.ShouldBindJSON(f)

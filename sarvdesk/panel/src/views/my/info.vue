@@ -30,11 +30,13 @@
         </el-form-item>
       </el-form>
     </el-card>
+    <two-factor/>
     <changePwdDialog v-model:visible="changePwdVisible"></changePwdDialog>
   </div>
 </template>
 
 <script setup>
+  import TwoFactor from '@/views/my/twoFactor.vue'
   import changePwdDialog from '@/components/changePwdDialog.vue'
   import { ref } from 'vue'
   import { useUserStore } from '@/store/user'

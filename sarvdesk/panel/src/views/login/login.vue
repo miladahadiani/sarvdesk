@@ -1,7 +1,10 @@
 <template>
   <div class="login-container">
     <div class="login-tree"><tree/></div>
-    <div class="login-card">
+    <div v-if="pending" class="login-card">
+      <two-factor :key="pending.challenge" :pending="pending" :platform="platform" @done="finish" @restart="restart"/>
+    </div>
+    <div v-else class="login-card">
       <h1>{{ T('SignInTitle') }}</h1>
 
       <el-form v-if="!disablePwd" label-position="top" class="login-form">
@@ -48,6 +51,7 @@
   import { ElMessage } from 'element-plus'
   import { T } from '@/utils/i18n'
   import Tree from '@/components/brand/tree.vue'
+  import TwoFactor from '@/views/login/twoFactor.vue'
   import { useRoute, useRouter } from 'vue-router'
   import { loginOptions, captcha } from '@/api/login'
   import { getCode, removeCode } from '@/utils/auth'
@@ -88,14 +92,28 @@
   const login = async () => {
     const res = await userStore.login(form).catch(e => e)
     if (!res.code) {
-      ElMessage.success(T('LoginSuccess'))
-      router.push({ path: redirect || '/', replace: true })
+      if (res.two_factor) {
+        pending.value = res
+        return
+      }
+      finish()
       return
     }
     if (res.code === 110) {
       // need captcha
       loadCaptcha()
     }
+  }
+
+  const pending = ref(null)
+  const finish = (user) => {
+    if (user) userStore.finishLogin(user)
+    ElMessage.success(T('LoginSuccess'))
+    router.push({ path: redirect || '/', replace: true })
+  }
+  const restart = () => {
+    pending.value = null
+    form.password = ''
   }
 
   const loadCaptcha = async () => {

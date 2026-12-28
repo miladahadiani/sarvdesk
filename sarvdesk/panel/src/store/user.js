@@ -42,8 +42,10 @@ export const useUserStore = defineStore({
 
     async login (form) {
       const res = await login(form).catch(e => e)
-      console.log('login', res)
       if (!res.code) {
+        if (res.data.two_factor) {
+          return res.data
+        }
         useAppStore().loadConfig()
         const userData = res.data
         this.saveUserData(userData)
@@ -51,6 +53,11 @@ export const useUserStore = defineStore({
       } else {
         return Promise.reject(res)
       }
+    },
+    finishLogin (userData) {
+      const { recovery_codes, ...user } = userData
+      useAppStore().loadConfig()
+      this.saveUserData(user)
     },
     async info () {
       const res = await current().catch(_ => false)

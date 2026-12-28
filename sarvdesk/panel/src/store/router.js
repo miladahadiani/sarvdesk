@@ -33,7 +33,7 @@ export const useRouteStore = defineStore({
       if (accessRouteNames.includes('*')) {
         this.routes = asyncRoutes
       } else {
-        this.routes = filterRoute(asyncRoutes, [...accessRouteNames, 'Overview'])
+        this.routes = filterRoute(asyncRoutes, [...accessRouteNames, 'Overview', 'Help'])
       }
 
       this.routes.forEach(route => {

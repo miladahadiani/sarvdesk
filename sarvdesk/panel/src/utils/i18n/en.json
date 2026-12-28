@@ -605,5 +605,92 @@
   },
   "Started": {
     "One": "Started"
+  },
+  "TwoFactorSetupTitle": {
+    "One": "Protect your account"
+  },
+  "TwoFactorSetupNote": {
+    "One": "Scan this with an authenticator app, such as Google Authenticator or Microsoft Authenticator. Then enter the code it shows."
+  },
+  "TwoFactorQr": {
+    "One": "QR code for your authenticator app"
+  },
+  "TwoFactorNoCamera": {
+    "One": "Enter a key instead"
+  },
+  "TwoFactorTitle": {
+    "One": "Enter your code"
+  },
+  "TwoFactorNote": {
+    "One": "Open your authenticator app and enter the code for Sarvdesk."
+  },
+  "TwoFactorRecoveryNote": {
+    "One": "Enter one of the codes you saved when you set up two-factor sign-in."
+  },
+  "SixDigitCode": {
+    "One": "6-digit code"
+  },
+  "RecoveryCode": {
+    "One": "Recovery code"
+  },
+  "UseRecoveryCode": {
+    "One": "Use a recovery code"
+  },
+  "UseAppCode": {
+    "One": "Use my authenticator app"
+  },
+  "StartAgain": {
+    "One": "Start again"
+  },
+  "RecoveryTitle": {
+    "One": "Save your recovery codes"
+  },
+  "RecoveryNote": {
+    "One": "If you lose your phone, one of these codes signs you in. Each works once, and they are only shown now."
+  },
+  "RecoverySaved": {
+    "One": "I saved these codes somewhere safe"
+  },
+  "Continue": {
+    "One": "Continue"
+  },
+  "Download": {
+    "One": "Download"
+  },
+  "TwoFactorSection": {
+    "One": "Two-factor sign-in"
+  },
+  "TwoFactorOn": {
+    "One": "On. You have {param} recovery codes left."
+  },
+  "TwoFactorOff": {
+    "One": "Off. Your account is protected by its password only."
+  },
+  "NewRecoveryCodes": {
+    "One": "Get new recovery codes"
+  },
+  "NewRecoveryCodesNote": {
+    "One": "Your old recovery codes stop working. Enter a code from your authenticator app to continue."
+  },
+  "NewPhone": {
+    "One": "Move to a new phone"
+  },
+  "NewPhoneNote": {
+    "One": "This signs you out everywhere. You set up the new phone when you sign in again. Enter a code to continue."
+  },
+  "CodeOrRecovery": {
+    "One": "6-digit code or recovery code"
+  },
+  "ResetTwoFactor": {
+    "One": "Reset 2FA"
+  },
+  "ResetTwoFactorNote": {
+    "One": "This signs {param} out and lets them set up a new phone. Make sure it is really them asking. Enter your own code to continue."
+  },
+  "ResetTwoFactorDone": {
+    "One": "{param} can set up a new phone at the next sign-in"
+  },
+  "Help": {
+    "One": "Help"
   }
 }

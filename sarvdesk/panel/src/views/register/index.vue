@@ -78,6 +78,10 @@
     if (!res) {
       return
     }
+    if (res.data.two_factor) {
+      router.push('/login')
+      return
+    }
     userStore.saveUserData(res.data)
     useAppStore().loadConfig()
     ElMessage.success('Submit')

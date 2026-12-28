@@ -60,10 +60,6 @@ func recordWrongCode(c *gin.Context, err error) {
 
 // TwoFactor finishes a sign-in with the code from the authenticator app.
 func (ct *Login) TwoFactor(c *gin.Context) {
-	if banned, _ := global.LoginLimiter.CheckSecurityStatus(c.ClientIP()); banned {
-		response.Fail(c, 101, service.LoginBannedMessage)
-		return
-	}
 	f := &twoFactorForm{}
 	if err := c.ShouldBindJSON(f); err != nil {
 		response.Fail(c, 101, response.TranslateMsg(c, "ParamsError"))

@@ -25,8 +25,6 @@ var (
 	ErrTwoFactorSetup   = errors.New("Set up two-factor sign-in first: open the admin panel and sign in there once.")
 )
 
-const LoginBannedMessage = "Too many failed attempts from your address. Try again in 30 minutes."
-
 // TwoFactorChallenge is a sign-in whose password was right and whose code is still missing.
 type TwoFactorChallenge struct {
 	UserId uint

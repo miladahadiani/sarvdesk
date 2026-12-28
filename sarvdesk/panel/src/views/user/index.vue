@@ -36,12 +36,13 @@
         <el-table-column prop="remark" :label="T('Remark')" align="center"/>
         <el-table-column prop="created_at" :label="T('CreatedAt')" align="center" min-width="190"/>
         <el-table-column prop="updated_at" :label="T('UpdatedAt')" align="center" min-width="190"/>
-        <el-table-column :label="T('Actions')" align="center" width="560" fixed="right">
+        <el-table-column :label="T('Actions')" align="center" width="650" fixed="right">
           <template #default="{row}">
             <el-button @click="toTag(row)">{{ T('UserTags') }}</el-button>
             <el-button @click="toAddressBook(row)">{{ T('UserAddressBook') }}</el-button>
             <el-button @click="toEdit(row)">{{ T('Edit') }}</el-button>
             <el-button type="warning" @click="changePass(row)">{{ T('ResetPassword') }}</el-button>
+            <el-button v-if="secured.includes(row.id)" @click="reset2fa(row)">{{ T('ResetTwoFactor') }}</el-button>
             <el-button type="danger" @click="remove(row)">{{ T('Delete') }}</el-button>
           </template>
         </el-table-column>
@@ -60,12 +61,15 @@
 </template>
 
 <script setup>
+  import { protectedUsers, resetUser } from '@/api/two_factor'
+  import { askCode } from '@/utils/askCode'
+
   import { useRepositories, useDel, useToEditOrAdd, useChangePwd } from '@/views/user/composables'
   import { T } from '@/utils/i18n'
   import { DISABLE_STATUS, ENABLE_STATUS } from '@/utils/common_options'
   import { update } from '@/api/user'
   import { ElMessageBox, ElMessage } from 'element-plus'
-  import { onMounted, watch } from 'vue'
+  import { onMounted, ref, watch } from 'vue'
   //列表
   const {
     listRes,
@@ -111,6 +115,17 @@
     }
   }
 
+
+  const secured = ref([])
+  const loadSecured = async () => { secured.value = (await protectedUsers().catch(_ => null))?.data || [] }
+  loadSecured()
+  const reset2fa = async (row) => {
+    const code = await askCode(T('ResetTwoFactor'), T('ResetTwoFactorNote', { param: row.username }))
+    if (code && await resetUser(row.id, code).catch(_ => null)) {
+      ElMessage.success(T('ResetTwoFactorDone', { param: row.username }))
+      loadSecured()
+    }
+  }
 </script>
 
 <style scoped>
