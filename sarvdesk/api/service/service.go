@@ -27,6 +27,7 @@ type Service struct {
 	*TwoFactorService
 	*AlertService
 	*BackupService
+	*AppFileService
 }
 
 type Dependencies struct {

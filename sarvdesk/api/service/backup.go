@@ -184,7 +184,7 @@ func collectBackup() ([]utils.BackupFile, error) {
 	if err = DB.Exec("VACUUM INTO ?", accounts).Error; err != nil {
 		return nil, err
 	}
-	var files []utils.BackupFile
+	files := []utils.BackupFile{{Name: "about.txt", Data: []byte("Made on " + time.Now().Format("2 January 2006 at 15:04 MST") + " by " + Config.Rustdesk.ApiServer + "\n")}}
 	add := func(name, path string) error {
 		b, err := os.ReadFile(path)
 		if err == nil {

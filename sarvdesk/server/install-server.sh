@@ -2,6 +2,8 @@
 # Installs the Sarvdesk admin panel and its server, with two-factor sign-in.
 # Run as root on a server that sarvdesk-setup.sh prepared.
 #   bash install-server.sh          install or update
+#   bash install-server.sh restore  replace everything with the backup uploaded in the panel
+#   bash install-server.sh restore FILE   the same, with a backup file on this server
 #   bash install-server.sh remove   go back to the original (accounts and data stay)
 set -Eeuo pipefail
 BASE="${BASE:-/docker/sarvdesk}"
@@ -25,6 +27,61 @@ if [[ "${1:-}" == "remove" ]]; then
   rm -f docker-compose.override.yml
   restart
   echo "The original panel is back. Sign-in needs only a password again."
+  exit 0
+fi
+
+if [[ "${1:-}" == "restore" ]]; then
+  file="${2:-data/api/restore.sarvdesk}"
+  [[ -x app/apimain ]] || { echo "ERROR: run 'bash install-server.sh' first, then restore." >&2; exit 1; }
+  [[ -f "$file" ]] || { echo "ERROR: no backup found. Upload it on the panel's Backup page first." >&2; exit 1; }
+  umask 077
+  tmp="$(mktemp -d)"
+  trap 'rm -rf "$tmp"' EXIT
+  read -r -p "Backup key: " key
+  printf '%s' "$key" | ./app/apimain open-backup "$file" "$tmp/open" \
+    || { echo "Nothing was changed." >&2; exit 1; }
+  for need in api/rustdeskapi.db server/id_ed25519 server/id_ed25519.pub; do
+    [[ -s "$tmp/open/$need" ]] || { echo "ERROR: the backup has no $need. Nothing was changed." >&2; exit 1; }
+  done
+  cat "$tmp/open/about.txt" 2>/dev/null || true
+  echo "This replaces the accounts, devices, history and server key on this server."
+  read -r -p "Type yes to continue: " answer
+  [[ "$answer" == "yes" ]] || { echo "Nothing was changed."; exit 1; }
+
+  docker compose stop api hbbs hbbr
+  before="backups/before-restore-$(date +%Y%m%d-%H%M%S)"
+  mkdir -p "$before"
+  cp -a data/api data/server .env "$before/"
+  put_back() {
+    trap - ERR
+    echo "The restore did not work, so the previous data is being put back." >&2
+    docker compose stop api hbbs hbbr || true
+    rm -rf data/api data/server
+    cp -a "$before/api" "$before/server" data/
+    cp -a "$before/.env" .env
+    docker compose up -d
+    exit 1
+  }
+  trap put_back ERR
+  rm -f data/api/rustdeskapi.db{,-wal,-shm,-journal} data/server/db_v2.sqlite3{,-wal,-shm,-journal}
+  cp "$tmp/open/api/rustdeskapi.db" data/api/
+  cp "$tmp/open/server/"* data/server/
+  public="$(tr -d '\r\n' < data/server/id_ed25519.pub)"
+  sed -i "s|^PUBLIC_KEY=.*|PUBLIC_KEY=$public|" .env
+  docker compose up -d --force-recreate hbbr hbbs api
+  if ! healthy; then docker compose logs --tail 30 api; put_back; fi
+  sleep 3
+  for name in hbbs hbbr api; do
+    [[ "$(docker inspect -f '{{.State.Running}} {{.RestartCount}}' "sarvdesk-$name")" == "true 0" ]] || put_back
+  done
+  trap - ERR
+  # The passwords are now the ones from the backup.
+  [[ ! -f admin-password.txt ]] || mv admin-password.txt "$before/"
+  rm -f data/api/restore.sarvdesk
+  echo
+  echo "Done. Sign in with the usernames, passwords and authenticator apps of the old server."
+  echo "The data from before is in $BASE/$before"
+  echo "Now point your server's name to this server's address, and turn the old server off."
   exit 0
 fi
 
@@ -61,6 +118,7 @@ services:
     volumes:
       - ./app/apimain:/app/apimain:ro
       - ./app/panel:/app/resources/admin:ro
+      - ./data/server:/app/server-data:ro
 EOF
 restart
 if ! healthy; then

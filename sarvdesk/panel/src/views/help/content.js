@@ -6,6 +6,19 @@ export const firewallRules = (server, apiPort) => [
 
 export const helpTopics = (server, apiPort) => [
   {
+    id: 'pages', title: 'What each page is for', body: [
+      { head: ['Part of the menu', 'Use it to'], rows: [
+        ['Overview', 'See what is online and what happened lately'],
+        ['Apps', 'Copy the customers\' download link, and publish new versions'],
+        ['Computers', 'Find computers, group them, and keep address books'],
+        ['People', 'Manage technicians, teams and active sign-ins'],
+        ['Activity', 'See who connected where, file transfers and sign-ins'],
+        ['Server', 'Set up email alerts and backups'],
+        ['My account', 'Change your own password, phone and address book'],
+      ] },
+    ],
+  },
+  {
     id: 'support', title: 'Help a customer now', body: [
       { steps: [
         'Ask the customer to open Sarvdesk. It shows their ID and a one-time password.',
@@ -82,9 +95,77 @@ export const helpTopics = (server, apiPort) => [
     ],
   },
   {
+    id: 'apps', title: 'Apps and new versions', body: [
+      { p: 'The Apps page keeps the newest version of each app. Customers always use the same link, which ends in /download, and get the newest Support app there without an account.' },
+      { steps: [
+        'Try the new version on a lab computer first.',
+        'Open Apps, choose the file, and check the app and the version.',
+        'Choose Upload and enter your two-factor code. The new version is public right away.',
+        'Open the customer link and download the app once yourself, to be sure.',
+      ] },
+      { qa: [
+        ['Do installed apps update by themselves?', 'No. They keep their version until someone downloads and opens the new one. The ID stays the same when it is installed over the old version.'],
+        ['Where do technicians get their app?', 'They sign in to this panel and open Apps. The Technician app is never on the public page.'],
+        ['Windows shows a warning about an unknown publisher', 'It appears until the apps are signed with your company\'s certificate.'],
+        ['The new version has a problem', 'Upload the previous file again. Keep a copy of every version you publish.'],
+      ] },
+    ],
+  },
+  {
+    id: 'alerts', title: 'Email alerts', body: [
+      { p: 'The server can email you when something needs a person. Set it up under Email alerts.' },
+      { steps: [
+        'Enter your mail provider\'s SMTP server, port and encryption. Port 587 uses STARTTLS and port 465 uses TLS.',
+        'Enter the mailbox\'s username and password. If the mailbox has two-factor sign-in, make an app password for Sarvdesk at your provider.',
+        'Enter who gets the alerts, then choose Send a test.',
+        'When the test arrives, turn alerts on and save.',
+      ] },
+      { qa: [
+        ['When do I get one?', 'A panel sign-in from a new address, a blocked address, wrong two-factor codes after the right password, a recovery code used, two-factor set up or reset, a new admin, a new app uploaded, a new backup key, and a failed backup.'],
+        ['The test says the password was refused', 'Many providers refuse the normal password here. Use an app password, or ask the provider to allow SMTP for this mailbox.'],
+        ['The test says it could not connect', 'Check the server name and port. Many data centers block outgoing mail ports until you ask, so contact yours if both 587 and 465 fail.'],
+        ['The test is sent but never arrives', 'Look in the junk folder, and use a sender address that belongs to the mailbox.'],
+        ['Will I hear if the whole server is down?', 'No. A server that is off cannot send mail. Use a separate monitoring service that checks it from outside.'],
+      ] },
+    ],
+  },
+  {
+    id: 'backup', title: 'Backups', body: [
+      { p: 'A backup holds the accounts, two-factor sign-in, address books, devices, history, mail settings and the server key. It is always encrypted, and only your backup key opens it.' },
+      { steps: [
+        'Open Backup and choose Make a backup key. Store the key in a password manager or on paper, away from the server and the mailbox.',
+        'Choose daily or weekly, turn on Email the backup, and save.',
+        'Choose Back up now once, and check that the file arrives.',
+        'A few times a year, restore a backup on the lab server to be sure it works.',
+      ] },
+      { qa: [
+        ['I lost the backup key', 'Make a new one and back up again right away. Backups made with the old key cannot be opened any more.'],
+        ['The email has no attachment', 'The backup is over 14 MB, which many mail servers refuse. Download it from the Backup page.'],
+        ['Are the apps in the backup?', 'No. Upload them again on the new server.'],
+        ['How many are kept?', 'The newest 14 stay on the server. Keep copies somewhere else too, because they are lost with the server.'],
+      ] },
+    ],
+  },
+  {
+    id: 'move', title: 'Move to another server', body: [
+      { p: 'Installed apps know the server by its name and its key. If they use a name, such as id.example.com, they follow you to the new server by themselves. If they use a number, such as 203.0.113.10, every app has to be replaced after a move.' },
+      { steps: [
+        'Prepare the new server with sarvdesk-setup.sh, using the same names as the old one, and then install-server.sh.',
+        'On the old server, choose Back up now and download the file.',
+        'On the new server, open Backup, and upload the file under Restore from another server.',
+        'On the new server, run: cd /docker/sarvdesk && bash install-server.sh restore',
+        'Sign in on the new server with your usual username, password and code, and check Computers and Users.',
+        'Upload the apps again under Apps.',
+        'Change the DNS record of the server name, and of the panel name, to the new address.',
+        'When the computers are online on the new server, turn the old one off.',
+      ] },
+      { p: 'Lower the DNS record\'s time to live to 5 minutes the day before, so the apps follow quickly. Sessions and changes made on the old server after the backup do not move.' },
+    ],
+  },
+  {
     id: 'care', title: 'Looking after the server', body: [
       { steps: [
-        'Keep a copy of /docker/sarvdesk/data in another place. It holds the accounts and the server key.',
+        'Turn on scheduled backups, and keep a copy away from the server.',
         'Never share data/server/id_ed25519. If it is lost, every installed app has to be replaced.',
         'Try updates on the lab server before the live one.',
       ] },

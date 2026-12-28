@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="{{.T.Lang}}" dir="{{.T.Dir}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sarvdesk</title>
+<link rel="icon" href="/download/icon.svg">
+<style>
+:root { --page: #f2f6f4; --surface: #fff; --ink: #10211e; --soft: #546d67; --line: #dbe5e1; --action: #17705a; --on: #fff; }
+@media (prefers-color-scheme: dark) { :root { --page: #0c1715; --surface: #13221f; --ink: #e6f0ec; --soft: #93aaa3; --line: #243833; --action: #4cbf9b; --on: #06231b; } }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--page); color: var(--ink); font: 17px/1.6 "Segoe UI", Tahoma, -apple-system, sans-serif; }
+header, main, footer { width: 100%; max-width: 680px; margin: 0 auto; padding: 24px; }
+header { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 19px; }
+header img { width: 40px; height: 40px; }
+header a { margin-inline-start: auto; font-size: 16px; font-weight: 400; }
+a { color: var(--action); }
+main { flex: 1; padding-top: 40px; }
+h1 { margin: 0 0 12px; font-size: clamp(30px, 6vw, 44px); line-height: 1.2; font-weight: 650; text-wrap: balance; }
+p { margin: 0; color: var(--soft); }
+.get { display: inline-block; margin: 32px 0 10px; padding: 15px 30px; border-radius: 12px; background: var(--action); color: var(--on); font-weight: 600; text-decoration: none; }
+.get:hover { filter: brightness(1.08); }
+a:focus-visible { outline: 3px solid var(--action); outline-offset: 3px; }
+.meta { font-size: 15px; }
+ol { margin: 40px 0 28px; padding-inline-start: 24px; }
+li { padding: 6px 0; padding-inline-start: 6px; }
+.warn { padding: 16px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); }
+footer { color: var(--soft); font-size: 14px; }
+</style>
+</head>
+<body>
+<header><img src="/download/icon.svg" alt=""><span>Sarvdesk</span><a href="?lang={{.T.OtherLang}}" lang="{{.T.OtherLang}}">{{.T.Other}}</a></header>
+<main>
+<h1>{{.T.Title}}</h1>
+<p>{{.T.Lead}}</p>
+{{if .Ready}}<a class="get" href="/download/sarvdesk">{{.T.Button}}</a>
+<p class="meta">{{.T.Version}} <bdi>{{.Version}}</bdi>, <bdi>{{.Size}}</bdi></p>
+<ol>{{range .T.Steps}}<li>{{.}}</li>{{end}}</ol>
+<p class="warn">{{.T.Warning}}</p>
+{{else}}<p class="warn" style="margin-top:32px">{{.T.Empty}}</p>{{end}}
+</main>
+<footer>{{.T.About}}: <a href="https://github.com/miladahadiani/sarvdesk" dir="ltr">github.com/miladahadiani/sarvdesk</a></footer>
+</body>
+</html>

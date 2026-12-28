@@ -1,0 +1,29 @@
+.page { max-width: 860px; display: grid; gap: 20px; }
+.lead { max-width: 65ch; margin: 0; color: var(--ink-2); line-height: 1.55; }
+.foot { margin: 0; color: var(--ink-2); line-height: 1.55; }
+.foot a { color: var(--action); }
+h2 { margin: 0 0 6px; font-size: 17px; font-weight: 620; }
+.el-card p { max-width: 65ch; margin: 0 0 16px; color: var(--ink-2); line-height: 1.55; }
+.el-card p.problem { padding: 12px 14px; border-radius: 9px; background: var(--alert-soft); color: var(--alert); }
+.pair { display: grid; grid-template-columns: 2fr 1.4fr 1fr; gap: 0 18px; }
+.pair.even { grid-template-columns: 1fr 1fr; }
+.el-select { width: 100%; }
+.files { margin: 0; padding: 0; list-style: none; }
+.files li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 10px 0; border-top: 1px solid var(--line); }
+.files span:first-child { flex: 1 1 200px; }
+.files .size { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.key {
+  display: block;
+  margin: 0 0 16px;
+  padding: 16px 20px;
+  border-radius: 9px;
+  background: var(--action-soft);
+  color: var(--ink);
+  font: inherit;
+  font-size: 17px;
+  line-height: 1.7;
+  letter-spacing: .03em;
+}
+.command { display: block; margin: 0 0 14px; padding: 12px 14px; overflow-x: auto; border-radius: 9px; background: var(--action-soft); font-size: 13px; white-space: nowrap; }
+.file { max-width: 100%; margin-bottom: 18px; color: var(--ink-2); font: inherit; }
+@media (max-width: 720px) { .pair, .pair.even { grid-template-columns: minmax(0, 1fr); } }

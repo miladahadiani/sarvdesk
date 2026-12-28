@@ -52,6 +52,7 @@ func Init(g *gin.Engine) {
 	DeviceGroupBind(adg)
 	AlertBind(adg)
 	BackupBind(adg)
+	AppsBind(adg)
 	//访问静态文件
 	//g.StaticFS("/upload", http.Dir(global.Config.Gin.ResourcesPath+"/upload"))
 }
@@ -73,6 +74,15 @@ func BackupBind(rg *gin.RouterGroup) {
 	aR.POST("/run", cont.Run)
 	aR.GET("/download", cont.Download)
 	aR.POST("/upload", cont.Upload)
+}
+
+func AppsBind(rg *gin.RouterGroup) {
+	cont := &admin.Apps{}
+	aR := rg.Group("/apps")
+	aR.GET("", cont.List)
+	aR.GET("/file", cont.File)
+	aR.POST("", middleware.AdminPrivilege(), cont.Upload)
+	aR.POST("/delete", middleware.AdminPrivilege(), cont.Delete)
 }
 
 func RustdeskCmdBind(adg *gin.RouterGroup) {

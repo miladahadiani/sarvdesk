@@ -9,6 +9,7 @@ Changes:
   Required by default. `RUSTDESK_API_APP_REQUIRE_2FA=false` makes it optional.
 - Email alerts over SMTP, set up in the panel.
 - Encrypted backups, on a schedule and by email, with `apimain open-backup` to read them.
+- A public page at `/download` with the newest support app, uploaded in the panel.
 - Session tokens come from a secure random source instead of the user name and the time.
 - `apimain reset-2fa <username>` removes a lost authenticator app.
 

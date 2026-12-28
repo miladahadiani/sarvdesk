@@ -1,0 +1,27 @@
+import request from '@/utils/request'
+
+const post = (url, data, more) => request({ url, method: 'post', data, ...more })
+
+export const alerts = () => request({ url: '/alert' })
+export const saveAlerts = data => post('/alert', data)
+export const testAlerts = data => post('/alert/test', data)
+
+export const backups = () => request({ url: '/backup' })
+export const saveBackups = data => post('/backup', data)
+export const newBackupKey = code => post('/backup/key', { code })
+// Emailing a large file can take minutes.
+export const runBackup = email => post('/backup/run', { email }, { timeout: 330000 })
+export const uploadBackup = (file, key) => {
+  const form = new FormData()
+  form.append('key', key)
+  form.append('file', file)
+  return post('/backup/upload', form, { timeout: 600000 })
+}
+
+export const apps = () => request({ url: '/apps' })
+export const removeApp = edition => post('/apps/delete', { edition })
+export const uploadApp = (data, onUploadProgress) => {
+  const form = new FormData()
+  for (const k of ['code', 'edition', 'version', 'file']) form.append(k, data[k])
+  return post('/apps', form, { timeout: 1800000, onUploadProgress })
+}

@@ -217,6 +217,24 @@ export const asyncRoutes = [
         component: () => import('@/views/share_record/index.vue'),
       },
       {
+        path: '/apps',
+        name: 'Apps',
+        meta: { title: 'Apps', icon: 'Download' },
+        component: () => import('@/views/server/apps.vue'),
+      },
+      {
+        path: '/emailAlerts',
+        name: 'EmailAlerts',
+        meta: { title: 'EmailAlerts', icon: 'Message' },
+        component: () => import('@/views/server/alerts.vue'),
+      },
+      {
+        path: '/backup',
+        name: 'Backup',
+        meta: { title: 'Backup', icon: 'FolderChecked' },
+        component: () => import('@/views/server/backup.vue'),
+      },
+      {
         path: '/serverCmd',
         name: 'ServerCmd',
         meta: { title: 'ServerCmd', icon: 'Tools' /*keepAlive: true*/ },

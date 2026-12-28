@@ -370,6 +370,37 @@ try:
     start(data, True, "RUSTDESK_API_APP_BAN_THRESHOLD=5", "RUSTDESK_API_APP_CAPTCHA_THRESHOLD=100")
     check("alert: a planned backup failed", mail("backup problem", 20))
 
+    # Uploading the apps, and the public download page.
+    def raw(path, t=None, **headers):
+        with urllib.request.urlopen(urllib.request.Request(BASE + path, headers={**({"api-token": t} if t else {}), **headers})) as f:
+            return f.status, dict(f.headers), f.read(), f.url
+
+    def upload_app(t, code, content, edition="support", version="1.5.5"):
+        fields = b"".join(b'--x\r\nContent-Disposition: form-data; name="%s"\r\n\r\n%s\r\n' % (k.encode(), v.encode()) for k, v in (("code", code), ("edition", edition), ("version", version)))
+        form = fields + b'--x\r\nContent-Disposition: form-data; name="file"; filename="a.exe"\r\n\r\n' + content + b"\r\n--x--\r\n"
+        with urllib.request.urlopen(urllib.request.Request(BASE + "/api/admin/apps", form, {"api-token": t, "content-type": "multipart/form-data; boundary=x"})) as f:
+            return json.load(f)
+    exe = b"MZ" + bytes(58) + struct.pack("<I", 64) + b"PE\0\0" + struct.pack("<HHIIIHH", 0x8664, 0, 0, 0, 0, 0, 2) + bytes(200)
+    page = raw("/download")
+    check("the page opens before there is an app", b"not available yet" in page[2] and raw("/download/sarvdesk")[3].endswith("/download"))
+    check("technicians cannot upload", upload_app(tech_token, "000000", exe)["code"] == 403)
+    check("an upload needs a right code", upload_app(token, "000000", exe)["code"] == 101)
+    check("only Windows apps are accepted", ".exe" in upload_app(token, recovery[2], b"#!/bin/sh")["message"])
+    check("strange versions are refused", "version" in upload_app(token, recovery[3], exe, version="../../x")["message"])
+    r = upload_app(token, recovery[4], exe)
+    check("an app is uploaded", r["code"] == 0 and r["data"]["sha256"] == hashlib.sha256(exe).hexdigest(), r)
+    check("alert: new app", mail("new app uploaded"))
+    got = raw("/download/sarvdesk")
+    check("anyone gets the newest support app", got[2] == exe and "Sarvdesk-1.5.5.exe" in got[1]["Content-Disposition"], got[1])
+    check("the page shows the version", b"1.5.5" in raw("/download")[2] and 'dir="rtl"' in raw("/download", **{"accept-language": "fa-IR,fa"})[2].decode() and 'dir="rtl"' in raw("/download?lang=fa")[2].decode())
+    check("the technician app is uploaded", upload_app(token, recovery[5], exe + b"t", "technician", "1.5.6")["code"] == 0)
+    check("it needs a sign-in", call("/api/admin/apps/file?edition=technician")[1]["code"] == 403 and b"echnician-" not in raw("/download")[2])
+    got = raw("/api/admin/apps/file?edition=technician", tech_token)
+    check("technicians can download it", got[2] == exe + b"t" and "SarvdeskTechnician-1.5.6.exe" in got[1]["Content-Disposition"], got[1])
+    check("downloads are counted", [a["downloads"] for a in call("/api/admin/apps", token=token)[1]["data"]["list"]] == [1, 1])
+    check("technicians cannot remove apps", call("/api/admin/apps/delete", {"edition": "support"}, tech_token)[1]["code"] == 403)
+    check("an app is removed", call("/api/admin/apps/delete", {"edition": "support"}, token)[1]["code"] == 0 and b"not available yet" in raw("/download")[2])
+
     # Lost phone and lost recovery codes.
     out = docker("exec", "api", "./apimain", "reset-2fa", "admin")
     check("reset from the server", "Done. admin" in out, out)

@@ -1,0 +1,96 @@
+<template>
+  <div v-if="state" class="page">
+    <el-card>
+      <h2>Link for customers</h2>
+      <p>This page always offers the newest Support app, in English and Persian. The link never changes, so you can put it on your website or in a message.</p>
+      <code class="command">{{ link }}</code>
+      <el-button type="primary" @click="handleClipboard(link, $event)">Copy the link</el-button>
+      <el-button tag="a" :href="link" target="_blank" rel="noopener">Open it</el-button>
+    </el-card>
+
+    <el-card>
+      <h2>Current apps</h2>
+      <p>Only the Support app is public. The others can be downloaded here after signing in.</p>
+      <p v-if="!state.list.length">Nothing has been uploaded yet.</p>
+      <ul v-else class="files">
+        <li v-for="a in state.list" :key="a.edition">
+          <span>{{ NAMES[a.edition] }}, version {{ a.version }}</span>
+          <span class="size">{{ Math.round(a.size / 1e6) }} MB, uploaded {{ day(a.at) }}, {{ a.downloads === 1 ? '1 download' : `${a.downloads} downloads` }}</span>
+          <span>
+            <el-button size="small" @click="saveFile(`/apps/file?edition=${a.edition}`)">Download</el-button>
+            <el-button v-if="state.can_change" size="small" @click="remove(a)">Remove</el-button>
+          </span>
+        </li>
+      </ul>
+    </el-card>
+
+    <el-card v-if="state.can_change">
+      <h2>Upload a new version</h2>
+      <p>It replaces the current version right away. Computers that already have the app keep their version until someone downloads it again.</p>
+      <el-form label-position="top" @submit.prevent>
+        <input :key="round" class="file" type="file" accept=".exe" aria-label="App file" @change="pick">
+        <div class="pair even">
+          <el-form-item label="App">
+            <el-select v-model="form.edition">
+              <el-option v-for="(n, k) in NAMES" :key="k" :label="n" :value="k"/>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="Version">
+            <el-input v-model="form.version" placeholder="1.5.5"/>
+          </el-form-item>
+        </div>
+        <el-button type="primary" :disabled="!form.file || !form.version || busy" :loading="busy" @click="upload">{{ busy ? `Uploading ${percent}%` : 'Upload' }}</el-button>
+      </el-form>
+    </el-card>
+  </div>
+</template>
+
+<script setup>
+  import { ref } from 'vue'
+  import { ElMessage, ElMessageBox } from 'element-plus'
+  import { apps, removeApp, uploadApp } from '@/api/server'
+  import { askCode } from '@/utils/askCode'
+  import { handleClipboard } from '@/utils/clipboard'
+  import { saveFile } from '@/utils/saveFile'
+
+  const NAMES = { support: 'Sarvdesk Support', unattended: 'Sarvdesk Unattended', technician: 'Sarvdesk Technician' }
+  const link = `${location.origin}/download`
+  const state = ref(null)
+  const empty = () => ({ edition: 'support', version: '', file: null })
+  const form = ref(empty())
+  const busy = ref(false)
+  const percent = ref(0)
+  const round = ref(0)
+
+  const load = async () => { state.value = (await apps().catch(_ => null))?.data }
+  load()
+
+  const day = s => new Date(s * 1000).toLocaleDateString('en-CA', { dateStyle: 'medium' })
+  const pick = e => {
+    const file = e.target.files[0]
+    form.value.file = file
+    if (!file) return
+    form.value.version = file.name.match(/\d+(\.\d+)+/)?.[0] || form.value.version
+    form.value.edition = /technician/i.test(file.name) ? 'technician' : /unattended/i.test(file.name) ? 'unattended' : 'support'
+  }
+  const upload = async () => {
+    const { edition, version, file } = form.value
+    const code = await askCode(`Publish ${NAMES[edition]} ${version}`, `Everyone who downloads the app from now on runs this file: ${file.name}. Enter your code to continue.`)
+    if (!code) return
+    busy.value = true
+    percent.value = 0
+    const res = await uploadApp({ ...form.value, code }, e => { percent.value = Math.round((e.progress || 0) * 100) }).catch(_ => null)
+    busy.value = false
+    if (!res) return
+    ElMessage.success(`${NAMES[edition]} ${version} is published`)
+    form.value = empty()
+    round.value++
+    load()
+  }
+  const remove = async a => {
+    const yes = await ElMessageBox.confirm(`${NAMES[a.edition]} can no longer be downloaded. Installed apps keep working.`, 'Remove this app?', { confirmButtonText: 'Remove', cancelButtonText: 'Cancel' }).catch(_ => null)
+    if (yes && await removeApp(a.edition).catch(_ => null)) load()
+  }
+</script>
+
+<style scoped lang="scss" src="./page.scss"></style>

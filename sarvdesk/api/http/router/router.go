@@ -10,6 +10,11 @@ import (
 func WebInit(g *gin.Engine) {
 	i := &web.Index{}
 	g.GET("/", i.Index)
+	d := &web.Download{}
+	g.GET("/download", d.Page)
+	g.GET("/download/icon.svg", d.Icon)
+	g.GET("/download/sarvdesk", d.Support)
+	g.HEAD("/download/sarvdesk", d.Support)
 
 	if global.Config.App.WebClient == 1 {
 		g.GET("/webclient-config/index.js", i.ConfigJs)

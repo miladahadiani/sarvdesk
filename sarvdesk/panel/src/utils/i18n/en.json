@@ -692,5 +692,14 @@
   },
   "Help": {
     "One": "Help"
+  },
+  "Apps": {
+    "One": "Apps"
+  },
+  "EmailAlerts": {
+    "One": "Email alerts"
+  },
+  "Backup": {
+    "One": "Backup"
   }
 }
