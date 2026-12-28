@@ -1,0 +1,194 @@
+/* Sarvdesk: cypress green taken from the logo, cool neutrals, one action colour. */
+:root {
+  --cypress: #1b3d38;
+  --page: #f2f6f4;
+  --surface: #ffffff;
+  --ink: #10211e;
+  --ink-2: #546d67;
+  --line: #dbe5e1;
+  --action: #17705a;
+  --action-soft: #e0f0ea;
+  --alert: #b3412f;
+  --alert-soft: #f9e9e5;
+  --rail: #1b3d38;
+  --rail-ink: #cfe2db;
+  --rail-active: rgba(255, 255, 255, .12);
+  --font: "Instrument Sans Variable", "Vazirmatn Variable", -apple-system, "Segoe UI", sans-serif;
+
+  --basicBlack: var(--ink);
+  --basicWhite: #fff;
+  --primaryColor: var(--action);
+  --tag-bg-color: var(--action-soft);
+}
+
+html.dark {
+  --page: #0c1715;
+  --surface: #13221f;
+  --ink: #e6f0ec;
+  --ink-2: #93aaa3;
+  --line: #243833;
+  --action: #4cbf9b;
+  --action-soft: #17352d;
+  --alert: #f0917f;
+  --alert-soft: #3a211c;
+  --rail: #10211e;
+}
+
+:root, html.dark {
+  --el-font-family: var(--font);
+  --el-color-primary: var(--action);
+  --el-color-primary-light-3: color-mix(in srgb, var(--action) 82%, var(--surface));
+  --el-color-primary-light-5: color-mix(in srgb, var(--action) 50%, var(--surface));
+  --el-color-primary-light-7: color-mix(in srgb, var(--action) 30%, var(--surface));
+  --el-color-primary-light-8: color-mix(in srgb, var(--action) 20%, var(--surface));
+  --el-color-primary-light-9: var(--action-soft);
+  --el-color-primary-dark-2: color-mix(in srgb, var(--action) 85%, #000);
+  --el-color-success: var(--action);
+  --el-color-success-light-9: var(--action-soft);
+  --el-color-danger: var(--alert);
+  --el-color-danger-light-9: var(--alert-soft);
+  --el-bg-color: var(--surface);
+  --el-bg-color-page: var(--page);
+  --el-bg-color-overlay: var(--surface);
+  --el-fill-color-blank: var(--surface);
+  --el-fill-color-light: color-mix(in srgb, var(--ink) 5%, var(--surface));
+  --el-fill-color-lighter: color-mix(in srgb, var(--ink) 3%, var(--surface));
+  --el-text-color-primary: var(--ink);
+  --el-text-color-regular: var(--ink);
+  --el-text-color-secondary: var(--ink-2);
+  --el-border-color: var(--line);
+  --el-border-color-light: var(--line);
+  --el-border-color-lighter: var(--line);
+  --el-border-radius-base: 9px;
+  --el-border-radius-small: 7px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--page);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+
+/* Buttons: one solid action per screen, the rest stay quiet until needed. */
+.el-button {
+  font-weight: 550;
+
+  & + .el-button { margin-left: 8px; }
+}
+
+.el-button--primary {
+  --el-button-text-color: #fff;
+  --el-button-hover-text-color: #fff;
+  --el-button-active-text-color: #fff;
+}
+
+html.dark .el-button--primary {
+  --el-button-text-color: #06231b;
+  --el-button-hover-text-color: #06231b;
+  --el-button-active-text-color: #06231b;
+}
+
+.el-button--success, .el-button--warning, .el-button--info {
+  --el-button-text-color: var(--action);
+  --el-button-bg-color: var(--action-soft);
+  --el-button-border-color: transparent;
+  --el-button-hover-text-color: var(--action);
+  --el-button-hover-bg-color: color-mix(in srgb, var(--action) 22%, var(--surface));
+  --el-button-hover-border-color: transparent;
+  --el-button-active-text-color: var(--action);
+  --el-button-active-bg-color: color-mix(in srgb, var(--action) 28%, var(--surface));
+  --el-button-active-border-color: transparent;
+}
+
+.el-button--danger {
+  --el-button-text-color: var(--alert);
+  --el-button-bg-color: transparent;
+  --el-button-border-color: transparent;
+  --el-button-hover-text-color: var(--alert);
+  --el-button-hover-bg-color: var(--alert-soft);
+  --el-button-hover-border-color: transparent;
+  --el-button-active-text-color: var(--alert);
+  --el-button-active-bg-color: var(--alert-soft);
+  --el-button-active-border-color: transparent;
+}
+
+/* Lists: the filter row sits on the page, the table is the only panel. */
+.app-main .el-card {
+  --el-card-border-radius: 14px;
+  border-color: var(--line);
+  box-shadow: none;
+}
+
+.app-main .el-card.list-query,
+.app-main .el-card.list-page {
+  background: transparent;
+  border: 0;
+
+  > .el-card__body { padding: 0; }
+}
+
+.list-query {
+  .el-form--inline .el-form-item { margin: 0 14px 14px 0; }
+  .el-form-item__label { width: auto !important; color: var(--ink-2); padding-right: 8px; }
+  .el-select { --el-select-width: 160px; }
+  .el-input { --el-input-width: 160px; }
+}
+
+.list-body {
+  margin: 4px 0 16px;
+
+  > .el-card__body { padding: 0; }
+  > .el-card__body > div:not(.el-table) { padding: 10px 12px 0; margin: 0 0 8px !important; }
+}
+
+.el-table {
+  --el-table-header-text-color: var(--ink-2);
+  --el-table-header-bg-color: var(--surface);
+  --el-table-tr-bg-color: var(--surface);
+  --el-table-row-hover-bg-color: color-mix(in srgb, var(--action) 5%, var(--surface));
+  --el-table-border-color: var(--line);
+  font-variant-numeric: tabular-nums;
+
+  th.el-table__cell { font-weight: 550; }
+  .el-table__cell { padding: 11px 0; }
+  .el-table__cell.is-center:not(.el-table-column--selection) { text-align: start; }
+  .cell { padding-inline: 14px; }
+}
+
+.el-table--border {
+  &::before, &::after, .el-table__inner-wrapper::after { display: none; }
+  .el-table__cell { border-right: 0 !important; }
+}
+
+.el-table__border-left-patch { display: none; }
+
+.table-actions .el-button { margin: 3px; }
+
+/* A row repeats its buttons, so none of them is solid. */
+.el-table .el-button--primary, .list-query .el-button--primary ~ .el-button--primary {
+  --el-button-text-color: var(--action);
+  --el-button-bg-color: var(--action-soft);
+  --el-button-border-color: transparent;
+  --el-button-hover-text-color: var(--action);
+}
+
+.el-tag--warning { --el-tag-bg-color: color-mix(in srgb, #b8862b 16%, var(--surface)); --el-tag-text-color: color-mix(in srgb, #b8862b 72%, var(--ink)); }
+.el-tag { --el-tag-border-radius: 7px; border-color: transparent; }
+
+.el-pagination.is-background .el-pager li, .el-pagination.is-background button { background: transparent; }
+.el-pagination.is-background .el-pager li.is-active { background: var(--action); }
+html.dark .el-pagination.is-background .el-pager li.is-active { color: #06231b; }
+
+.el-dialog { border-radius: 16px; padding: 24px; }
+.el-dialog__title { font-weight: 600; }
+.dialog-form { max-width: 600px; margin: 16px auto; }
+
+#nprogress .bar { background: var(--action) !important; }
