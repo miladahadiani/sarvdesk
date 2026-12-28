@@ -5,7 +5,7 @@
     <el-card>
       <h2>Backup key</h2>
       <template v-if="state.has_key">
-        <p>Made on {{ day(state.key_made_at) }}. Nobody can look it up again, so if it is lost, make a new one and back up again.</p>
+        <p>Your key from {{ day(state.key_made_at) }} is in use. The panel never shows it again, so if it is lost, make a new one and back up again.</p>
         <el-button @click="makeKey">Make a new key</el-button>
       </template>
       <template v-else>
