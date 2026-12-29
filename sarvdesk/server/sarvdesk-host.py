@@ -12,6 +12,8 @@ APT_CONF = os.environ.get("SARVDESK_APT_CONF", "/etc/apt/apt.conf.d/52sarvdesk-a
 RUN = os.environ.get("SARVDESK_RUN", "/run")
 ASK, STATUS, LOG = BASE + "/ask/request", BASE + "/state/status.json", BASE + "/state/log.txt"
 REQUEST = re.compile(r"(check|update|restart|settings) ([0-9a-f]{16})(?: (on|off) ((?:[01]\d|2[0-3]):[0-5]\d))?")
+# A removal that touches one of these is left to a person.
+PRECIOUS = re.compile(r"docker|containerd|openssh|systemd|ubuntu|linux-|netplan|networkd|cloud-|sudo|ufw|apt|dpkg|libc6|python3$|unattended|grub|shim|qemu")
 ENV = {"PATH": os.environ["PATH"] if "SARVDESK_TEST" in os.environ else "/usr/sbin:/usr/bin:/sbin:/bin", "LC_ALL": "C.UTF-8", "DEBIAN_FRONTEND": "noninteractive", "NEEDRESTART_MODE": "a"}
 APT = ["apt-get", "-q", "-y", "-o", "DPkg::Lock::Timeout=900", "-o", "Dpkg::Options::=--force-confdef", "-o", "Dpkg::Options::=--force-confold"]
 
@@ -56,6 +58,19 @@ def waiting():
         if m:
             found.append({"name": m[1], "to": m[3], "from": m[4], "security": "-security" in m[2]})
     return sorted(found, key=lambda p: (not p["security"], p["name"]))
+
+
+def finish_held():
+    """Ubuntu holds an update back when it replaces another package. It goes ahead only when all
+    that would go are packages nobody asked for, which Ubuntu had added by itself."""
+    if not waiting():
+        return True
+    plan = output("apt-get", "-s", "dist-upgrade")
+    gone = re.findall(r"^Remv (\S+)", plan, re.M)
+    unasked = set(output("apt-mark", "showauto").split())
+    if not re.search(r"^Inst ", plan, re.M) or any(p not in unasked or PRECIOUS.search(p) for p in gone):
+        return True
+    return logged(APT + ["dist-upgrade"])
 
 
 def settings():
@@ -154,7 +169,7 @@ def main():
     elif action == "check":
         ok = logged(APT + ["update"])
     elif action == "update":
-        ok = logged(APT + ["update"]) and logged(APT + ["--with-new-pkgs", "upgrade"])
+        ok = logged(APT + ["update"]) and logged(APT + ["--with-new-pkgs", "upgrade"]) and finish_held()
     else:
         ok = logged(["systemctl", "reboot"])
         if ok:

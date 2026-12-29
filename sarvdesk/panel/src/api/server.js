@@ -8,7 +8,7 @@ export const ubuntuUpdates = () => request({ url: '/system/updates' })
 export const askUbuntu = data => post('/system/updates', data)
 
 export const alerts = () => request({ url: '/alert' })
-export const recentAlerts = () => request({ url: '/alert/recent' })
+export const recentAlerts = all => request({ url: '/alert/recent', params: all ? { all: 1 } : {} })
 export const saveAlerts = data => post('/alert', data)
 export const testAlerts = data => post('/alert/test', data)
 

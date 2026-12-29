@@ -223,6 +223,12 @@ export const asyncRoutes = [
         component: () => import('@/views/server/messages.vue'),
       },
       {
+        path: '/alerts',
+        name: 'Alerts',
+        meta: { title: 'Alerts', icon: 'Bell' },
+        component: () => import('@/views/server/allAlerts.vue'),
+      },
+      {
         path: '/apps',
         name: 'Apps',
         meta: { title: 'Apps', icon: 'Download' },

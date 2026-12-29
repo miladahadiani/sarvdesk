@@ -54,8 +54,8 @@ var systemState = struct {
 	SystemState
 }{}
 
-// The parts answer under these names inside the server's own network.
-var systemParts = [][2]string{{"ID server", "hbbs:21115"}, {"Relay server", "hbbr:21117"}}
+// All parts share the server's own network.
+var systemParts = [][2]string{{"ID server", "127.0.0.1:21115"}, {"Relay server", "127.0.0.1:21117"}}
 
 func hostName() string {
 	b, _ := os.ReadFile(hostRelease)

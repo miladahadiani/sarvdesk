@@ -98,8 +98,12 @@ func storeAlert(subject, text string) {
 	}
 }
 
-func (s *AlertService) RecentAlerts() (list []*model.AlertLog) {
-	DB.Order("id desc").Limit(alertsShown).Find(&list)
+func (s *AlertService) RecentAlerts(all bool) (list []*model.AlertLog) {
+	limit := alertsShown
+	if all {
+		limit = alertsKept
+	}
+	DB.Order("id desc").Limit(limit).Find(&list)
 	return list
 }
 

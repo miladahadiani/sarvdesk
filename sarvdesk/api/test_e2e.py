@@ -143,6 +143,9 @@ server_data = tempfile.mkdtemp()
 host = tempfile.mkdtemp()
 os.makedirs(f"{host}/ask")
 os.makedirs(f"{host}/state")
+# Stands in for the relay, so that one of the two services runs.
+relay = socketserver.ThreadingTCPServer(("127.0.0.1", 21117), socketserver.BaseRequestHandler)
+threading.Thread(target=relay.serve_forever, daemon=True).start()
 try:
     # The original server creates the database, with an admin, a technician and open sessions.
     start(data, False)
@@ -453,6 +456,7 @@ try:
     check("only admins delete messages", call("/api/admin/messages/delete", {"id": first["id"]}, tech_token)[1]["code"] == 403 and call("/api/admin/messages/delete", {"id": first["id"]}, token)[1]["code"] == 0 and len(inbox()["data"]["list"]) == 25)
 
     check("alerts are only for admins", recent(tech_token)["code"] == 403 and call("/api/admin/alert/recent")[1]["code"] == 403 and call("/api/admin/messages/open", token=tech_token)[1]["data"]["alert"] == 0)
+    check("all alerts can be seen", len(call("/api/admin/alert/recent?all=1", token=token)[1]["data"]) >= len(recent(token)["data"]) > 0 and call("/api/admin/alert/recent?all=1", token=tech_token)[1]["code"] == 403)
     check("customers' words are not among the alerts", not any("customer" in a["subject"] for a in recent(token)["data"]))
 
     # The state of the server.
@@ -464,7 +468,7 @@ try:
     with open("/proc/meminfo") as f:
         total = int(f.readline().split()[1]) * 1024
     check("the panel shows the server's state", r["cores"] == os.cpu_count() and r["memory"]["total"] == total and 0 < r["memory"]["used"] < total and 0 < r["disk_used"] < r["disk_total"] and 0 <= r["cpu"] <= 100 and r["uptime"] > 0 and r["history"], r)
-    check("a service that is off is shown as off", [p["up"] for p in r["parts"]] == [False, False], r)
+    check("a service that runs is shown as running, one that is off as off", [p["up"] for p in r["parts"]] == [False, True], r)
     check("the state is only for admins", call("/api/admin/system")[1]["code"] == 403 and call("/api/admin/system", token=tech_token)[1]["code"] == 403)
 
     # Ubuntu updates: the panel only leaves a request.

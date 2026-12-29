@@ -9,7 +9,8 @@ for d in (tools, run, base + "/data/host/ask"):
 ask, state = base + "/data/host/ask/request", base + "/data/host/state/"
 for name, text in {
     "apt": 'echo "Listing..."; echo "zlib/noble-updates 2.0 amd64 [upgradable from: 1.0]"; echo "openssl/noble-updates,noble-security 3.1 amd64 [upgradable from: 3.0]"',
-    "apt-get": f'echo "apt-get $*" >> {root}/calls; [ ! -f {root}/broken ]',
+    "apt-get": f'[ "$1" = -s ] && {{ cat {root}/plan; exit; }}; echo "apt-get $*" >> {root}/calls; [ ! -f {root}/broken ]',
+    "apt-mark": "echo libglapi-mesa; echo docker-ce",
     "apt-config": "true",
     "systemctl": f'echo "systemctl $*" >> {root}/calls',
 }.items():
@@ -61,6 +62,13 @@ s = go(f"update {ID}")
 assert s["task"]["phase"] == "done" and "--with-new-pkgs upgrade" in calls(), s
 with open(state + "log.txt") as f:
     assert "$ apt-get" in f.read()
+
+for plan, goes in (("Remv libglapi-mesa [24.0]\nInst libgl1-amber-dri [21.3]", True), ("Inst zlib [1.0]", True), ("", False),
+                   ("Remv docker-ce [5]\nInst zlib [1.0]", False), ("Remv nginx [1]\nInst zlib [1.0]", False)):
+    with open(root + "/plan", "w") as f:
+        f.write(plan + "\n")
+    before = calls().count(" dist-upgrade")
+    assert go(f"update {ID}")["task"]["phase"] == "done" and calls().count(" dist-upgrade") - before == goes, plan
 
 open(root + "/broken", "w").close()
 assert go(f"update {ID}")["task"]["phase"] == "failed"

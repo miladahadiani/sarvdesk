@@ -10,6 +10,7 @@
         <p>{{ L('Last checked: {0}', [u.checked ? showDate(u.checked, true) : L('never')]) }}</p>
         <p v-if="busy" class="note" role="status"><el-icon class="is-loading"><el-icon-loading/></el-icon>{{ L(DOING[task?.phase === 'running' ? task.action : 'wait']) }}</p>
         <p v-else-if="task?.phase === 'failed'" class="problem">{{ L('The last task did not finish. See the log below.') }}</p>
+        <p v-else-if="held" class="problem">{{ L('Ubuntu held these back, because installing them would remove something else or because it gives them to a few servers at a time. Try again tomorrow, or ask whoever looks after the server.') }}</p>
         <el-button v-if="u.waiting.length" type="primary" :disabled="busy" @click="update">{{ L('Update now') }}</el-button>
         <el-button :disabled="busy" @click="ask({ action: 'check' })">{{ L('Look for updates') }}</el-button>
         <ul v-if="u.waiting.length" class="files list">
@@ -77,8 +78,10 @@
   const shown = computed(() => all.value ? u.value.waiting : u.value.waiting.slice(0, FEW))
   const changed = computed(() => form.value.auto !== u.value.auto || form.value.restart_at !== u.value.restart_at)
   const hours = computed(() => [...new Set([...Array.from({ length: 24 }, (_, h) => `${String(h).padStart(2, '0')}:00`), u.value.restart_at])].sort())
+  const held = computed(() => task.value?.action === 'update' && task.value.phase === 'done' && u.value.waiting.length)
   const title = computed(() => {
     const security = u.value.waiting.filter(p => p.security).length
+    if (u.value.waiting.length === 1) return L(security ? '1 security update is waiting' : '1 update is waiting')
     return u.value.waiting.length ? L('{0} updates are waiting, {1} for security', [u.value.waiting.length, security]) : L('Ubuntu is up to date')
   })
 

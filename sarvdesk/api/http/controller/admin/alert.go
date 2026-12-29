@@ -23,7 +23,7 @@ func (ct *Alert) Detail(c *gin.Context) {
 }
 
 func (ct *Alert) Recent(c *gin.Context) {
-	response.Success(c, service.AllService.AlertService.RecentAlerts())
+	response.Success(c, service.AllService.AlertService.RecentAlerts(c.Query("all") != ""))
 }
 
 func readMailForm(c *gin.Context) *model.MailSetting {

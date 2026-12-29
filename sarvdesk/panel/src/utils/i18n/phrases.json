@@ -483,10 +483,6 @@
   "Téléversez de nouveau le fichier précédent. Gardez une copie de chaque version publiée.",
   "فایل پیشین را دوباره بارگذاری کنید. از هر نسخه‌ای که منتشر می‌کنید یک کپی نگه دارید."
  ],
- "Admins see alerts in the top corner of this panel, and the bell keeps the latest ones. The server can also email them. Set that up under Email alerts.": [
-  "Les administrateurs voient les alertes dans le coin supérieur de ce panneau, et la cloche conserve les plus récentes. Le serveur peut aussi les envoyer par courriel. Configurez cela dans Alertes par courriel.",
-  "مدیران هشدارها را در گوشهٔ بالای این پنل می‌بینند و زنگوله تازه‌ترین‌ها را نگه می‌دارد. سرور می‌تواند آن‌ها را ایمیل هم بکند. این را در بخش هشدارهای ایمیلی تنظیم کنید."
- ],
  "Enter your mail provider's SMTP server, port and encryption. Port 587 uses STARTTLS and port 465 uses TLS.": [
   "Entrez le serveur SMTP, le port et le chiffrement de votre fournisseur de courriel. Le port 587 utilise STARTTLS et le port 465 utilise TLS.",
   "سرور SMTP، درگاه و رمزنگاری ارائه‌دهندهٔ ایمیل خود را وارد کنید. درگاه 587 از STARTTLS و درگاه 465 از TLS استفاده می‌کند."
@@ -2038,5 +2034,45 @@
  "Computers in the same network as the server reach it directly, so the router never sees that traffic.": [
   "Les ordinateurs du même réseau que le serveur le joignent directement, le routeur ne voit donc jamais ce trafic.",
   "رایانه‌های هم‌شبکه با سرور مستقیم به آن می‌رسند، پس روتر آن ترافیک را نمی‌بیند."
+ ],
+ "See all alerts": [
+  "Voir toutes les alertes",
+  "دیدن همهٔ هشدارها"
+ ],
+ "Everything the server warned you about, newest first. The last 500 alerts stay here.": [
+  "Tout ce que le serveur vous a signalé, du plus récent au plus ancien. Les 500 dernières alertes restent ici.",
+  "هر هشداری که سرور داده است، از تازه‌ترین. ۵۰۰ هشدار آخر اینجا می‌ماند."
+ ],
+ "Search the alerts": [
+  "Chercher dans les alertes",
+  "جستجو در هشدارها"
+ ],
+ "No alert has these words.": [
+  "Aucune alerte ne contient ces mots.",
+  "هیچ هشداری این کلمه‌ها را ندارد."
+ ],
+ "Get these alerts by email": [
+  "Recevoir ces alertes par courriel",
+  "دریافت این هشدارها با ایمیل"
+ ],
+ "1 update is waiting": [
+  "1 mise à jour en attente",
+  "۱ به‌روزرسانی در انتظار است"
+ ],
+ "1 security update is waiting": [
+  "1 mise à jour de sécurité en attente",
+  "۱ به‌روزرسانی امنیتی در انتظار است"
+ ],
+ "Ubuntu held these back, because installing them would remove something else or because it gives them to a few servers at a time. Try again tomorrow, or ask whoever looks after the server.": [
+  "Ubuntu a retenu ces mises à jour, parce qu’elles supprimeraient autre chose ou parce qu’Ubuntu les distribue à quelques serveurs à la fois. Réessayez demain, ou demandez à la personne qui s’occupe du serveur.",
+  "اوبونتو این‌ها را نگه داشته است، چون نصبشان چیز دیگری را حذف می‌کند یا چون آن‌ها را کم‌کم به سرورها می‌دهد. فردا دوباره امتحان کنید یا از مسئول سرور بپرسید."
+ ],
+ "Admins see alerts in the top corner of this panel, and the bell shows the latest ones. The Alerts page keeps the last 500, with a search. The server can also email them. Set that up under Email alerts.": [
+  "Les administrateurs voient les alertes dans le coin supérieur de ce panneau, et la cloche montre les plus récentes. La page Alertes garde les 500 dernières, avec une recherche. Le serveur peut aussi les envoyer par courriel. Réglez cela sous Alertes par courriel.",
+  "مدیران هشدارها را در گوشهٔ بالای این پنل می‌بینند و زنگوله تازه‌ترین‌ها را نشان می‌دهد. صفحهٔ هشدارها ۵۰۰ مورد آخر را با امکان جستجو نگه می‌دارد. سرور می‌تواند آن‌ها را ایمیل هم بکند. این را در بخش هشدارهای ایمیلی تنظیم کنید."
+ ],
+ "See everything the server warned you about": [
+  "Voir tout ce que le serveur vous a signalé",
+  "دیدن همهٔ هشدارهایی که سرور داده است"
  ]
 }

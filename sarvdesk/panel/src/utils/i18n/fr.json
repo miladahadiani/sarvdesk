@@ -699,6 +699,9 @@
   "Messages": {
     "One": "Messages"
   },
+  "Alerts": {
+    "One": "Alertes"
+  },
   "EmailAlerts": {
     "One": "Alertes par courriel"
   },

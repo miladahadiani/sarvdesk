@@ -23,6 +23,7 @@ export const helpTopics = [
       { head: ['Part of the menu', 'Use it to'], rows: [
         ['Overview', 'See what is online and what happened lately'],
         ['Messages', 'Answer help requests from the app and messages from the download page'],
+        ['Alerts', 'See everything the server warned you about'],
         ['Apps', 'Copy the customers\' download link, and publish new versions'],
         ['Computers', 'Find computers, group them, and keep address books'],
         ['People', 'Manage technicians, teams and active sign-ins'],
@@ -163,7 +164,7 @@ export const helpTopics = [
   },
   {
     id: 'alerts', title: 'Alerts', body: [
-      { p: 'Admins see alerts in the top corner of this panel, and the bell keeps the latest ones. The server can also email them. Set that up under Email alerts.' },
+      { p: 'Admins see alerts in the top corner of this panel, and the bell shows the latest ones. The Alerts page keeps the last 500, with a search. The server can also email them. Set that up under Email alerts.' },
       { steps: [
         'Enter your mail provider\'s SMTP server, port and encryption. Port 587 uses STARTTLS and port 465 uses TLS.',
         'Enter the mailbox\'s username and password. If the mailbox has two-factor sign-in, make an app password for Sarvdesk at your provider.',
