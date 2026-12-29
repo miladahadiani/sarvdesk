@@ -184,7 +184,7 @@ html .el-table .el-button--primary, html .list-query .el-button--primary ~ .el-b
   --el-button-hover-text-color: var(--action);
 }
 
-.el-tag--warning { --el-tag-bg-color: color-mix(in srgb, #b8862b 16%, var(--surface)); --el-tag-text-color: color-mix(in srgb, #b8862b 72%, var(--ink)); }
+.el-tag.el-tag--warning { --el-tag-bg-color: color-mix(in srgb, #b8862b 16%, var(--surface)); --el-tag-text-color: color-mix(in srgb, #b8862b 72%, var(--ink)); }
 .el-tag { --el-tag-border-radius: 7px; border-color: transparent; }
 
 .el-pagination.is-background .el-pager li, .el-pagination.is-background button { background: transparent; }
