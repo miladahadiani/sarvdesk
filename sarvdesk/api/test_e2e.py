@@ -363,7 +363,9 @@ try:
     before = len(backup()["data"]["list"])
     make_due()
     start(data, True, "RUSTDESK_API_APP_BAN_THRESHOLD=5", "RUSTDESK_API_APP_CAPTCHA_THRESHOLD=100")
-    check("a missed backup is made by itself and emailed", mail("backup sarvdesk-", 20) and len(backup()["data"]["list"]) == before + 1)
+    m = mail("backup sarvdesk-", 20)
+    b = backup()["data"]
+    check("a missed backup is made by itself and emailed", m and len(b["list"]) == before + 1, (m and m[1], before, b))
     os.rename(f"{server_data}/id_ed25519", f"{server_data}/gone")
     check("a missing server key is an error, not a bad backup", "server key" in backup("/run", {})["message"] and len(backup()["data"]["list"]) == before + 1 and backup()["data"]["last_error"])
     make_due()

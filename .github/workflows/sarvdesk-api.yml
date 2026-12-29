@@ -59,7 +59,7 @@ jobs:
           sha256sum apimain
 
       - name: Run it against the original image
-        run: python3 test_e2e.py ./apimain
+        run: for i in $(seq 10); do python3 test_e2e.py ./apimain > /tmp/o 2>&1 || { tail -25 /tmp/o; exit 1; }; tail -1 /tmp/o; done
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
