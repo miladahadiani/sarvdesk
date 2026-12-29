@@ -193,7 +193,17 @@ start_all() {
   if [[ "$same_id_server" == no ]]; then docker compose up -d --force-recreate hbbr hbbs; fi
 }
 start_all
-if ! { healthy && connected; }; then
+# Without this line in its log, the ID server runs without the sign-in rule.
+guarded() {
+  [[ "$same_id_server" == no ]] || return 0
+  for _ in $(seq 1 10); do
+    if docker compose logs hbbs 2>&1 | grep -c "Technicians have to sign in: true" >/dev/null; then return 0; fi
+    sleep 1
+  done
+  echo "The ID server does not ask for a sign-in." >&2
+  return 1
+}
+if ! { healthy && connected && guarded; }; then
   docker compose logs --tail 30 api hbbs hbbr
   echo "The new server did not start, so the previous one is being put back." >&2
   docker compose stop api
