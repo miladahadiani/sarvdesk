@@ -42,3 +42,8 @@ jobs:
           dart format --output=none --set-exit-if-changed lib/desktop/widgets/ask_for_help.dart lib/desktop/widgets/company_footer.dart lib/desktop/widgets/own_password.dart lib/desktop/pages/desktop_setting_page.dart lib/models/help_desk_model.dart test/ask_for_help_test.dart || true
           flutter analyze --no-fatal-infos --no-fatal-warnings lib/main.dart lib/common.dart lib/desktop/pages/desktop_home_page.dart lib/desktop/widgets/ask_for_help.dart lib/desktop/widgets/company_footer.dart lib/desktop/widgets/own_password.dart lib/desktop/pages/desktop_setting_page.dart lib/models/help_desk_model.dart test/ask_for_help_test.dart
           flutter test test/ask_for_help_test.dart
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: pictures
+          path: flutter/build/pictures

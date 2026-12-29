@@ -13,7 +13,7 @@ import (
 
 const (
 	alertQuiet   = 15 * time.Minute
-	alertPerHour = 30
+	alertPerHour = 40
 	alertsKept   = 500
 	alertsShown  = 30
 )

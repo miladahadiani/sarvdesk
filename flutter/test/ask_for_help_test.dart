@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -306,9 +305,9 @@ void main() {
           final image = await box.toImage(pixelRatio: 1.5);
           final png = await image.toByteData(format: ui.ImageByteFormat.png);
           final name = 'help-$step-${persian ? 'fa' : 'en'}';
-          // Read from the build log to look at the result.
-          // ignore: avoid_print
-          print('PICTURE $name ${base64Encode(png!.buffer.asUint8List())}');
+          File('build/pictures/$name.png')
+            ..createSync(recursive: true)
+            ..writeAsBytesSync(png!.buffer.asUint8List());
         });
       }
     }
