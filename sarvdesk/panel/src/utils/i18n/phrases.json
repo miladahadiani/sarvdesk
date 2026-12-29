@@ -1970,5 +1970,73 @@
  "{0} was refused: {1}": [
   "{0} a été refusé : {1}",
   "{0} پذیرفته نشد: {1}"
+ ],
+ "Firewall rules for MikroTik": [
+  "Règles de pare-feu pour MikroTik",
+  "قواعد فایروال برای میکروتیک"
+ ],
+ "Copy the rules": [
+  "Copier les règles",
+  "کپی قواعد"
+ ],
+ "These are the same outgoing rules for a customer with a MikroTik router. Export its configuration first.": [
+  "Voici les mêmes règles sortantes pour un client qui a un routeur MikroTik. Exportez d’abord sa configuration.",
+  "این‌ها همان قواعد خروجی برای مشتری دارای روتر میکروتیک هستند. نخست از پیکربندی آن خروجی بگیرید."
+ ],
+ "In WinBox, open New Terminal, press Ctrl+X for safe mode, and paste the rules.": [
+  "Dans WinBox, ouvrez New Terminal, appuyez sur Ctrl+X pour le mode sans échec et collez les règles.",
+  "در WinBox بخش New Terminal را باز کنید، برای حالت امن Ctrl+X را بزنید و قواعد را بچسبانید."
+ ],
+ "Open IP > Firewall > Filter Rules, and drag Sarvdesk 1 to 4, in that order, above every rule that drops forward traffic.": [
+  "Ouvrez IP > Firewall > Filter Rules et glissez les règles Sarvdesk 1 à 4, dans cet ordre, au-dessus de toute règle qui bloque le trafic « forward ».",
+  "بخش IP > Firewall > Filter Rules را باز کنید و قواعد Sarvdesk 1 تا 4 را به همین ترتیب بالای همهٔ قواعدی بکشید که ترافیک forward را مسدود می‌کنند."
+ ],
+ "Open Sarvdesk on a computer there, and check that it says Ready and that you can connect.": [
+  "Ouvrez Sarvdesk sur un ordinateur de ce réseau et vérifiez qu’il est prêt et que vous pouvez vous y connecter.",
+  "سرودسک را روی رایانه‌ای در آن شبکه باز کنید و مطمئن شوید که آماده است و می‌توانید وصل شوید."
+ ],
+ "Press Ctrl+X in the terminal again to keep the changes. If the router disconnects you before that, it takes them back.": [
+  "Appuyez de nouveau sur Ctrl+X dans le terminal pour conserver les changements. Si le routeur vous déconnecte avant, il les annule.",
+  "برای نگه داشتن تغییرات دوباره در ترمینال Ctrl+X را بزنید. اگر پیش از آن ارتباطتان با روتر قطع شود، تغییرات برگردانده می‌شوند."
+ ],
+ "The router says that WAN does not exist": [
+  "Le routeur indique que WAN n’existe pas",
+  "روتر می‌گوید WAN وجود ندارد"
+ ],
+ "The rules use the WAN interface list of the standard MikroTik setup. Add the internet port to a list named WAN under Interfaces > Interface List.": [
+  "Les règles utilisent la liste d’interfaces WAN de la configuration MikroTik standard. Ajoutez le port Internet à une liste nommée WAN dans Interfaces > Interface List.",
+  "قواعد از فهرست WAN در پیکربندی استاندارد میکروتیک استفاده می‌کنند. در بخش Interfaces > Interface List درگاه اینترنت را به فهرستی با نام WAN بیفزایید."
+ ],
+ "The IPv6 lines give an error": [
+  "Les lignes IPv6 donnent une erreur",
+  "سطرهای IPv6 خطا می‌دهند"
+ ],
+ "IPv6 is off on that router, so you can leave them out.": [
+  "IPv6 est désactivé sur ce routeur, vous pouvez donc les omettre.",
+  "در آن روتر IPv6 خاموش است، پس می‌توانید آن‌ها را کنار بگذارید."
+ ],
+ "What about incoming traffic?": [
+  "Et le trafic entrant?",
+  "ترافیک ورودی چه می‌شود؟"
+ ],
+ "The standard MikroTik setup already blocks it. Check that no NAT rule forwards ports 21115 to 21119 to a computer.": [
+  "La configuration MikroTik standard le bloque déjà. Vérifiez qu’aucune règle NAT ne redirige les ports 21115 à 21119 vers un ordinateur.",
+  "پیکربندی استاندارد میکروتیک خودش آن را مسدود می‌کند. مطمئن شوید هیچ قاعدهٔ NAT درگاه‌های 21115 تا 21119 را به رایانه‌ای هدایت نمی‌کند."
+ ],
+ "Can I use a name for the server?": [
+  "Puis-je utiliser un nom pour le serveur?",
+  "می‌توانم برای سرور از نام استفاده کنم؟"
+ ],
+ "Yes. Put the name in the address list in place of the number, and the router keeps the address up to date.": [
+  "Oui. Mettez le nom dans la liste d’adresses à la place du numéro, et le routeur garde l’adresse à jour.",
+  "بله. در فهرست نشانی‌ها به‌جای عدد، نام را بنویسید تا روتر نشانی را به‌روز نگه دارد."
+ ],
+ "Why does nothing change in my lab?": [
+  "Pourquoi rien ne change-t-il dans mon réseau de test?",
+  "چرا در شبکهٔ آزمایشی من چیزی عوض نمی‌شود؟"
+ ],
+ "Computers in the same network as the server reach it directly, so the router never sees that traffic.": [
+  "Les ordinateurs du même réseau que le serveur le joignent directement, le routeur ne voit donc jamais ce trafic.",
+  "رایانه‌های هم‌شبکه با سرور مستقیم به آن می‌رسند، پس روتر آن ترافیک را نمی‌بیند."
  ]
 }

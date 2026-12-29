@@ -15,7 +15,7 @@ for (const f of files('src')) {
   for (const m of s.matchAll(/\bL\(((?:[^()'\[]|'(?:[^'\\\n]|\\.)*')*)/g)) strings(m[1]).forEach(t => used.add(t))
 }
 const { helpTopics, firewallRules } = await import(new URL('./src/views/help/content.js', import.meta.url))
-const collect = (v, k) => typeof v === 'string' ? k !== 'id' && used.add(v) : Object.entries(v).forEach(([i, x]) => collect(x, i))
+const collect = (v, k) => typeof v === 'string' ? k !== 'id' && k !== 'code' && used.add(v) : Object.entries(v).forEach(([i, x]) => collect(x, i))
 collect(helpTopics)
 collect(firewallRules)
 

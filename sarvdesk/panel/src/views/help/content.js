@@ -4,6 +4,19 @@ export const firewallRules = [
   ['3', 'Incoming', 'Block', 'Every address', 'All ports, with no port forwarding'],
 ]
 
+const mikrotik = `/ip firewall address-list
+add list=sarvdesk address={server} comment="Sarvdesk server"
+
+/ip firewall filter
+add chain=forward action=accept protocol=tcp dst-address-list=sarvdesk dst-port=21115-21117,{port} comment="Sarvdesk 1: allow TCP"
+add chain=forward action=accept protocol=udp dst-address-list=sarvdesk dst-port=21116 comment="Sarvdesk 2: allow UDP"
+add chain=forward action=drop protocol=tcp dst-port=21115-21119 out-interface-list=WAN comment="Sarvdesk 3: block other servers, TCP"
+add chain=forward action=drop protocol=udp dst-port=21116 out-interface-list=WAN comment="Sarvdesk 4: block other servers, UDP"
+
+/ipv6 firewall filter
+add chain=forward action=drop protocol=tcp dst-port=21115-21119 out-interface-list=WAN comment="Sarvdesk 5: block other servers, IPv6 TCP"
+add chain=forward action=drop protocol=udp dst-port=21116 out-interface-list=WAN comment="Sarvdesk 6: block other servers, IPv6 UDP"`
+
 export const helpTopics = [
   {
     id: 'pages', title: 'What each page is for', body: [
@@ -64,6 +77,25 @@ export const helpTopics = [
       { p: 'Rule 1 lets Sarvdesk reach your server. Rule 2 stops standard RustDesk from reaching other servers on its usual ports. Do not block TCP 443 to other addresses, because normal websites use it.' },
       { p: 'If your server gets a new IP address, every customer who uses these rules has to update rule 1.' },
       { p: 'The rules do not check who is connecting, they do not cover laptops outside that network, and they do not stop other remote-control tools.' },
+    ],
+  },
+  {
+    id: 'mikrotik', title: 'Firewall rules for MikroTik', body: [
+      { p: 'These are the same outgoing rules for a customer with a MikroTik router. Export its configuration first.' },
+      { code: mikrotik },
+      { steps: [
+        'In WinBox, open New Terminal, press Ctrl+X for safe mode, and paste the rules.',
+        'Open IP > Firewall > Filter Rules, and drag Sarvdesk 1 to 4, in that order, above every rule that drops forward traffic.',
+        'Open Sarvdesk on a computer there, and check that it says Ready and that you can connect.',
+        'Press Ctrl+X in the terminal again to keep the changes. If the router disconnects you before that, it takes them back.',
+      ] },
+      { qa: [
+        ['The router says that WAN does not exist', 'The rules use the WAN interface list of the standard MikroTik setup. Add the internet port to a list named WAN under Interfaces > Interface List.'],
+        ['The IPv6 lines give an error', 'IPv6 is off on that router, so you can leave them out.'],
+        ['What about incoming traffic?', 'The standard MikroTik setup already blocks it. Check that no NAT rule forwards ports 21115 to 21119 to a computer.'],
+        ['Can I use a name for the server?', 'Yes. Put the name in the address list in place of the number, and the router keeps the address up to date.'],
+        ['Why does nothing change in my lab?', 'Computers in the same network as the server reach it directly, so the router never sees that traffic.'],
+      ] },
     ],
   },
   {
