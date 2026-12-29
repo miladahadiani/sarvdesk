@@ -1,6 +1,8 @@
 package admin
 
 import (
+	"errors"
+
 	"github.com/gin-gonic/gin"
 	"github.com/lejianwen/rustdesk-api/v2/http/response"
 	"github.com/lejianwen/rustdesk-api/v2/service"
@@ -21,7 +23,7 @@ func (ct *HelpRequest) List(c *gin.Context) {
 
 func (ct *HelpRequest) Open(c *gin.Context) {
 	open, newest := service.AllService.HelpRequestService.OpenHelpRequests()
-	res := gin.H{"open": open, "newest": newest, "alert": uint(0)}
+	res := gin.H{"open": open, "newest": newest, "answer": service.AllService.HelpRequestService.NewestCustomerReply(), "alert": uint(0)}
 	if u := service.AllService.UserService.CurUser(c); service.AllService.UserService.IsAdmin(u) {
 		res["alert"] = service.AllService.AlertService.NewestAlert()
 	}
@@ -62,6 +64,28 @@ func (ct *HelpRequest) Take(c *gin.Context) {
 	}
 	if !ok {
 		response.Fail(c, 101, "Someone else already took this request, or it is closed.")
+		return
+	}
+	response.Success(c, nil)
+}
+
+func (ct *HelpRequest) Reply(c *gin.Context) {
+	f := &struct {
+		Id   uint   `json:"id" binding:"required"`
+		Text string `json:"text"`
+	}{}
+	if err := c.ShouldBindJSON(f); err != nil {
+		response.Fail(c, 101, response.TranslateMsg(c, "ParamsError"))
+		return
+	}
+	u := service.AllService.UserService.CurUser(c)
+	err := service.AllService.HelpRequestService.ReplyAsTechnician(f.Id, f.Text, u.Username)
+	if errors.Is(err, service.ErrRequestText) {
+		response.Fail(c, 101, "Write an answer of at most 2000 characters.")
+		return
+	}
+	if err != nil {
+		response.Fail(c, 101, response.TranslateMsg(c, "OperationFailed"))
 		return
 	}
 	response.Success(c, nil)

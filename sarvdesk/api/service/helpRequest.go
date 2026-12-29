@@ -11,6 +11,7 @@ import (
 
 	"github.com/lejianwen/rustdesk-api/v2/model"
 	"github.com/lejianwen/rustdesk-api/v2/utils"
+	"gorm.io/gorm"
 )
 
 const (
@@ -22,6 +23,8 @@ const (
 	// For each of the two kinds. Together fewer than SendAlert allows, so a flood cannot hide a security alert.
 	requestMailsPerHour = 10
 	requestsShown       = 200
+	repliesPerHour      = 20
+	replyMailsPerHour   = 5
 	closedByCustomer    = "the customer"
 
 	HelpWaiting = "waiting"
@@ -32,6 +35,7 @@ const (
 var (
 	ErrRequestText = errors.New("message or contact is missing or too long")
 	ErrRequestMany = errors.New("too many messages")
+	ErrRequestGone = errors.New("this ticket does not exist")
 	requestDevice  = regexp.MustCompile(`^[0-9A-Za-z_-]{6,32}$`)
 	requestLock    sync.Mutex
 )
@@ -97,11 +101,107 @@ func helpRequestByToken(token string) *model.HelpRequest {
 	return r
 }
 
-// HelpRequestState tells the app how its own request is going. A deleted request counts as done.
-func (s *HelpRequestService) HelpRequestState(token string) string {
+// CustomerTicket is what the app shows of its own request. A deleted one counts as done, without a number.
+type CustomerTicket struct {
+	Token   string             `json:"token,omitempty"`
+	State   string             `json:"state"`
+	Number  uint               `json:"number"`
+	Message string             `json:"message"`
+	At      int64              `json:"at"`
+	Replies []*model.HelpReply `json:"replies"`
+}
+
+func (s *HelpRequestService) CustomerTicket(token string) *CustomerTicket {
 	r := helpRequestByToken(token)
+	if r.Id == 0 {
+		return &CustomerTicket{State: HelpDone, Replies: []*model.HelpReply{}}
+	}
+	addReplies([]*model.HelpRequest{r})
+	// Usernames are for signing in, so customers do not get to see them.
+	for _, p := range r.Replies {
+		if p.By != "" {
+			p.By = "technician"
+		}
+	}
+	return &CustomerTicket{State: helpRequestState(r), Number: r.Number, Message: r.Message, At: r.At, Replies: r.Replies}
+}
+
+func addReplies(list []*model.HelpRequest) {
+	byId, ids := map[uint]*model.HelpRequest{}, []uint{}
+	for _, r := range list {
+		byId[r.Id], ids = r, append(ids, r.Id)
+	}
+	var replies []*model.HelpReply
+	DB.Where("request_id in ?", ids).Order("id").Find(&replies)
+	for _, p := range replies {
+		byId[p.RequestId].Replies = append(byId[p.RequestId].Replies, p)
+	}
+}
+
+func replyText(text string) (string, error) {
+	text = strings.TrimSpace(text)
+	if text == "" || utf8.RuneCountInString(text) > 2000 {
+		return "", ErrRequestText
+	}
+	return text, nil
+}
+
+// ReplyAsCustomer adds the customer's words, and opens a closed ticket again.
+func (s *HelpRequestService) ReplyAsCustomer(token, text string) error {
+	text, err := replyText(text)
+	if err != nil {
+		return err
+	}
+	requestLock.Lock()
+	defer requestLock.Unlock()
+	r := helpRequestByToken(token)
+	if r.Id == 0 {
+		return ErrRequestGone
+	}
+	hour := time.Now().Add(-time.Hour).Unix()
+	var same, all int64
+	DB.Model(&model.HelpReply{}).Where("written_by = '' and sent_at > ? and request_id = ?", hour, r.Id).Count(&same)
+	DB.Model(&model.HelpReply{}).Where("written_by = '' and sent_at > ?", hour).Count(&all)
+	if same >= repliesPerHour || all >= requestsPerHour*2 {
+		return ErrRequestMany
+	}
+	err = DB.Transaction(func(tx *gorm.DB) error {
+		if err := tx.Create(&model.HelpReply{RequestId: r.Id, Text: text, At: time.Now().Unix()}).Error; err != nil {
+			return err
+		}
+		return tx.Model(&model.HelpRequest{}).Where("id = ? and done_at > 0", r.Id).
+			Updates(map[string]interface{}{"done_at": 0, "done_by": "", "taken_at": 0, "taken_by": ""}).Error
+	})
+	if err == nil && all < replyMailsPerHour {
+		AllService.AlertService.SendAlert(fmt.Sprint("request:reply:", r.Id), fmt.Sprintf("answer in ticket #%d", r.Number),
+			fmt.Sprintf("Name: %s\nContact: %s\nSarvdesk ID: %s\n\n%s\n\nAnswer on the Messages page. The customer sees it in the app.", r.Name, r.Contact, r.Device, text))
+	}
+	return err
+}
+
+// ReplyAsTechnician answers in the app, so it is only for requests from there. Whoever answers first takes the ticket.
+func (s *HelpRequestService) ReplyAsTechnician(id uint, text, by string) error {
+	text, err := replyText(text)
+	if err != nil {
+		return err
+	}
+	return DB.Transaction(func(tx *gorm.DB) error {
+		r := &model.HelpRequest{}
+		tx.Where("id = ? and device <> ''", id).First(r)
+		if r.Id == 0 {
+			return ErrRequestGone
+		}
+		if err := tx.Create(&model.HelpReply{RequestId: r.Id, By: by, Text: text, At: time.Now().Unix()}).Error; err != nil {
+			return err
+		}
+		return tx.Model(&model.HelpRequest{}).Where("id = ? and taken_at = 0 and done_at = 0", id).
+			Updates(map[string]interface{}{"taken_at": time.Now().Unix(), "taken_by": by}).Error
+	})
+}
+
+func helpRequestState(r *model.HelpRequest) string {
 	switch {
-	case r.Id == 0 || r.DoneAt > 0:
+	case r.DoneAt > 0:
 		return HelpDone
 	case r.TakenAt > 0:
 		return HelpTaken
@@ -132,7 +232,15 @@ func (s *HelpRequestService) TakeHelpRequest(id uint, take bool, by string) (boo
 
 func (s *HelpRequestService) HelpRequests() (list []*model.HelpRequest) {
 	DB.Order("done_at > 0, id desc").Limit(requestsShown).Find(&list)
+	addReplies(list)
 	return list
+}
+
+// NewestCustomerReply returns the id of the last thing a customer added to a ticket.
+func (s *HelpRequestService) NewestCustomerReply() uint {
+	p := &model.HelpReply{}
+	DB.Select("id").Where("written_by = ''").Order("id desc").Limit(1).Find(p)
+	return p.Id
 }
 
 // OpenHelpRequests returns how many are open and the number of the newest one.
@@ -152,5 +260,10 @@ func (s *HelpRequestService) SetHelpRequestDone(id uint, done bool, by string) e
 }
 
 func (s *HelpRequestService) DeleteHelpRequest(id uint) error {
-	return DB.Delete(&model.HelpRequest{}, id).Error
+	return DB.Transaction(func(tx *gorm.DB) error {
+		if err := tx.Where("request_id = ?", id).Delete(&model.HelpReply{}).Error; err != nil {
+			return err
+		}
+		return tx.Delete(&model.HelpRequest{}, id).Error
+	})
 }

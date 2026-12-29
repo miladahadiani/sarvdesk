@@ -534,8 +534,34 @@ try:
     check("a stranger cannot cancel it", state(t) == "waiting")
     call("/api/help/cancel", {"token": t})
     check("the customer can cancel", state(t) == "done" and any(x["done_by"] == "the customer" for x in inbox()["data"]["list"]))
+
+    # Tickets: both sides write, and a closed one can be opened again.
+    ticket = lambda t: call("/api/help/state", {"token": t})[1]["data"]
+    say = lambda text, who=None: call("/api/admin/messages/reply", {"id": h, "text": text}, who or tech_token)[1]
+    answer = lambda t, text: call("/api/help/reply", {"token": t, "text": text})[1]
+    entry = lambda: next(x for x in inbox()["data"]["list"] if x["id"] == h)
+    t0 = help_token
+    check("a ticket has a number", ticket(t0)["number"] == 1000 + h == entry()["number"] and ticket(t0)["message"] == "Printer")
+    check("writing needs a sign-in and a text", call("/api/admin/messages/reply", {"id": h, "text": "x"})[1]["code"] == 403 and say(" ")["code"] == 101 and say("x" * 2001)["code"] == 101)
+    r = answer(t0, "It is back <b>")
+    check("the customer opens a closed ticket again by writing", r["code"] == 0 and r["data"]["state"] == "waiting" and entry()["done_at"] == 0 and entry()["replies"][-1]["text"] == "It is back <b>", r)
+    m = mail(f"answer in ticket #{1000 + h}")
+    check("alert: answer in a ticket", m and "It is back" in m[2] and t0 not in m[2], m)
+    check("the panel hears of it", call("/api/admin/messages/open", token=token)[1]["data"]["answer"] == entry()["replies"][-1]["id"])
+    check("the technician answers, and takes it by that", say("Turn it off and on")["code"] == 0 and entry()["taken_by"] == "tech")
+    r = ticket(t0)
+    check("the customer sees the answer, but no username", r["state"] == "taken" and [(x["by"], x["text"]) for x in r["replies"]] == [("", "It is back <b>"), ("technician", "Turn it off and on")] and '"tech"' not in json.dumps(r), r)
+    check("a stranger cannot write or read", answer("wrong", "x")["code"] == 104 and answer("", "x")["code"] == 104 and ticket("wrong")["number"] == 0)
+    check("an empty answer is refused", answer(t0, " ")["code"] == 101)
+    r = call("/api/help/list", {"tokens": [t0, "wrong", "", t]})[1]["data"]
+    check("the app can list its own tickets", [x["token"] for x in r] == [t0, t] and r[1]["state"] == "done", r)
+    page = next(x["id"] for x in inbox()["data"]["list"] if not x["device"])
+    check("a message from the web page cannot be answered in an app", call("/api/admin/messages/reply", {"id": page, "text": "x"}, token)[1]["code"] == 101)
+    codes = [answer(t0, f"n{i}")["code"] for i in range(21)]
+    check("a ticket cannot be flooded", codes == [0] * 19 + [102] * 2, codes)
+    check("deleting takes the answers along", call("/api/admin/messages/delete", {"id": h}, token)[1]["code"] == 0 and ticket(t0) == {"state": "done", "number": 0, "message": "", "at": 0, "replies": []})
     codes = [ask()["code"] for _ in range(5)]
-    check("one computer cannot flood", codes[:3] == [0] * 3 and codes[3] != 0 and codes[4] != 0, codes)
+    check("one computer cannot flood", codes[:4] == [0] * 4 and codes[4] != 0, codes)
     check("a stranger cannot use up another computer's requests", ask(ip="10.5.0.2")["code"] == 0)
     check("others in the same office still can ask", ask(id="222333444")["code"] == 0)
 

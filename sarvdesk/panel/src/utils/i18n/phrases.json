@@ -143,10 +143,6 @@
   "Copiez l’ID dans Sarvdesk Technician et connectez-vous. Le client clique sur Accepter.",
   "شناسه را در Sarvdesk Technician وارد کنید و وصل شوید. مشتری روی پذیرش کلیک می‌کند."
  ],
- "When you are finished, choose Mark as done.": [
-  "Quand vous avez terminé, choisissez Marquer comme terminé.",
-  "وقتی کار تمام شد، «انجام شد» را انتخاب کنید."
- ],
  "Can I trust the ID in a request?": [
   "Puis-je me fier à l’ID d’une demande?",
   "آیا می‌توانم به شناسهٔ درون درخواست اعتماد کنم؟"
@@ -295,10 +291,6 @@
   "Un technicien quitte l’équipe",
   "کارشناسی از تیم می‌رود"
  ],
- "Disable the account under Users, delete their entries under Active sign-ins, and change the passwords of the unattended computers they knew.": [
-  "Désactivez le compte dans Utilisateurs, supprimez ses entrées dans Connexions actives et changez les mots de passe des ordinateurs sans surveillance qu’il connaissait.",
-  "حساب را در بخش کاربران غیرفعال کنید، موارد او را در ورودهای فعال حذف کنید و رمز رایانه‌های بدون مراقبی را که می‌دانست عوض کنید."
- ],
  "What is the difference between teams?": [
   "Quelle est la différence entre les équipes?",
   "تفاوت تیم‌ها چیست؟"
@@ -310,10 +302,6 @@
  "Does this panel decide who can connect?": [
   "Est-ce ce panneau qui décide qui peut se connecter?",
   "آیا این پنل تعیین می‌کند چه کسی می‌تواند وصل شود؟"
- ],
- "No. It organises computers and people. A computer lets someone in when they have its ID and password, and in the Support app also when the customer clicks Accept.": [
-  "Non. Il organise les ordinateurs et les personnes. Un ordinateur laisse entrer quelqu’un qui a son ID et son mot de passe, et avec l’application Support, le client doit aussi cliquer sur Accepter.",
-  "نه. پنل رایانه‌ها و افراد را سامان می‌دهد. رایانه کسی را راه می‌دهد که شناسه و رمز آن را داشته باشد، و در برنامهٔ Support مشتری هم باید روی پذیرش کلیک کند."
  ],
  "Two-factor sign-in": [
   "Connexion à deux facteurs",
@@ -2082,5 +2070,89 @@
  "Mark as read": [
   "Marquer comme lue",
   "خواندم"
+ ],
+ "Yes. Only a technician who is signed in to Sarvdesk Technician can start a session, and the server checks that each time. They also need the ID and password of the computer, and in the Support app the customer has to click Accept.": [
+  "Oui. Seul un technicien connecté à Sarvdesk Technician peut ouvrir une session, et le serveur le vérifie chaque fois. Il lui faut aussi l’ID et le mot de passe de l’ordinateur, et dans l’app de soutien le client doit cliquer sur Accepter.",
+  "بله. فقط کارشناسی که در Sarvdesk Technician وارد حساب خود شده است می‌تواند ارتباط را شروع کند و سرور هر بار این را بررسی می‌کند. شناسه و رمز رایانه هم لازم است و در برنامهٔ پشتیبانی، مشتری باید «پذیرش» را بزند."
+ ],
+ "Disable the account under Users. From then on they cannot start a session. End a session that is still open by closing Sarvdesk on that computer, and change the passwords of the unattended computers they knew.": [
+  "Désactivez le compte sous Utilisateurs. Dès lors, cette personne ne peut plus ouvrir de session. Pour mettre fin à une session en cours, fermez Sarvdesk sur l’ordinateur concerné, et changez les mots de passe des ordinateurs sans surveillance qu’elle connaissait.",
+  "حساب او را در بخش کاربران غیرفعال کنید. از آن لحظه نمی‌تواند ارتباطی را شروع کند. برای پایان دادن به ارتباطی که هنوز باز است، سرودسک را روی آن رایانه ببندید و رمز رایانه‌های بدون حضوری را که می‌دانست عوض کنید."
+ ],
+ "Write to the customer under the ticket when a call is not needed. They read it in Sarvdesk and can answer there.": [
+  "Écrivez au client sous le billet quand un appel n’est pas nécessaire. Il lit votre message dans Sarvdesk et peut y répondre.",
+  "اگر تماس لازم نیست، زیر تیکت برای مشتری بنویسید. او پیام را در سرودسک می‌خواند و همان‌جا جواب می‌دهد."
+ ],
+ "When you are finished, choose Mark as done.": [
+  "Quand vous avez terminé, choisissez Marquer comme terminé.",
+  "وقتی کار تمام شد، «انجام شد» را بزنید."
+ ],
+ "What is the number for?": [
+  "À quoi sert le numéro ?",
+  "شماره برای چیست؟"
+ ],
+ "Each request is a ticket with its own number, which the customer sees too. Use it when you talk about it.": [
+  "Chaque demande est un billet avec son propre numéro, que le client voit aussi. Utilisez-le quand vous en parlez.",
+  "هر درخواست یک تیکت با شمارهٔ خودش است که مشتری هم آن را می‌بیند. وقتی دربارهٔ آن حرف می‌زنید از این شماره استفاده کنید."
+ ],
+ "The customer has the same problem again": [
+  "Le client a de nouveau le même problème",
+  "مشتری دوباره همان مشکل را دارد"
+ ],
+ "They can write in the closed ticket, under Earlier tickets in the app. That opens it again, with everything written before.": [
+  "Il peut écrire dans le billet fermé, sous Billets précédents dans l’app. Cela le rouvre, avec tout ce qui a été écrit avant.",
+  "او می‌تواند در برنامه، بخش تیکت‌های قبلی، در تیکت بسته‌شده بنویسد. تیکت با همهٔ نوشته‌های قبلی دوباره باز می‌شود."
+ ],
+ "Sign in first, then connect": [
+  "Connectez-vous d’abord, puis ouvrez la session",
+  "اول وارد حساب شوید، بعد وصل شوید"
+ ],
+ "Sign in to Sarvdesk Technician under Settings > Account. If you are signed in, sign out and in again, and check under Users that your account is enabled.": [
+  "Connectez-vous à Sarvdesk Technician sous Paramètres > Compte. Si vous êtes déjà connecté, déconnectez-vous puis reconnectez-vous, et vérifiez sous Utilisateurs que votre compte est activé.",
+  "در Sarvdesk Technician از بخش تنظیمات > حساب وارد شوید. اگر وارد شده‌اید، یک بار خارج و دوباره وارد شوید و در بخش کاربران ببینید حساب شما فعال باشد."
+ ],
+ "The server could not check your sign-in": [
+  "Le serveur n’a pas pu vérifier votre connexion",
+  "سرور نتوانست ورود شما را بررسی کند"
+ ],
+ "The admin panel is not running, so nobody can start a session. Restart the server.": [
+  "Le panneau d’administration ne fonctionne pas, donc personne ne peut ouvrir de session. Redémarrez le serveur.",
+  "پنل مدیریت کار نمی‌کند، پس هیچ‌کس نمی‌تواند ارتباطی را شروع کند. سرور را دوباره راه‌اندازی کنید."
+ ],
+ "A customer answered": [
+  "Un client a répondu",
+  "یک مشتری جواب داد"
+ ],
+ "Open Messages to see the ticket.": [
+  "Ouvrez Messages pour voir le billet.",
+  "برای دیدن تیکت، پیام‌ها را باز کنید."
+ ],
+ "The customer waits for an answer": [
+  "Le client attend une réponse",
+  "مشتری منتظر جواب است"
+ ],
+ "Conversation": [
+  "Conversation",
+  "گفتگو"
+ ],
+ "The customer": [
+  "Le client",
+  "مشتری"
+ ],
+ "Write an answer. The customer sees it in the app.": [
+  "Écrivez une réponse. Le client la voit dans l’app.",
+  "جواب را بنویسید. مشتری آن را در برنامه می‌بیند."
+ ],
+ "Answer": [
+  "Réponse",
+  "جواب"
+ ],
+ "Send": [
+  "Envoyer",
+  "ارسال"
+ ],
+ "Write an answer of at most 2000 characters.": [
+  "Écrivez une réponse d’au plus 2000 caractères.",
+  "جوابی با حداکثر ۲۰۰۰ نویسه بنویسید."
  ]
 }

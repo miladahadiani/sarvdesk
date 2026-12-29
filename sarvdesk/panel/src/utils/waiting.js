@@ -7,7 +7,7 @@ const SEEN = 'alert_seen'
 const POPUPS = 3
 
 // What waits for a person, shared by the menu, the bell and the Messages page.
-export const waiting = reactive({ open: 0, newest: null, alert: null, alerts: [], unread: [] })
+export const waiting = reactive({ open: 0, newest: null, answer: null, alert: null, alerts: [], unread: [] })
 
 const seen = () => Number(localStorage.getItem(SEEN)) || 0
 const count = () => { waiting.unread = waiting.alerts.filter(a => a.id > seen()) }
@@ -41,6 +41,9 @@ export const checkWaiting = async (openInbox, openAlerts) => {
   if (waiting.newest !== null && d.newest > waiting.newest) {
     await popup('info', L('A customer needs help'), L('Open Messages to see the request.'), openInbox)
   }
+  if (waiting.answer !== null && d.answer > waiting.answer) {
+    await popup('info', L('A customer answered'), L('Open Messages to see the ticket.'), openInbox)
+  }
   if (d.alert && d.alert !== waiting.alert) {
     const known = waiting.alert
     waiting.alerts = (await recentAlerts().catch(_ => null))?.data || []
@@ -53,7 +56,7 @@ export const checkWaiting = async (openInbox, openAlerts) => {
     }
   }
   waiting.alert ??= 0
-  Object.assign(waiting, { open: d.open, newest: Math.max(d.newest, waiting.newest || 0) })
+  Object.assign(waiting, { open: d.open, newest: Math.max(d.newest, waiting.newest || 0), answer: Math.max(d.answer || 0, waiting.answer || 0) })
   const waits = d.open + waiting.unread.length
   document.title = (waits ? `(${waits}) ` : '') + document.title.replace(/^\(\d+\) /, '')
 }

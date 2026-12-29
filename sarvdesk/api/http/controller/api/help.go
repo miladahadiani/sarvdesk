@@ -15,6 +15,8 @@ const (
 	helpTextWrong = 101
 	helpTooMany   = 102
 	helpFailed    = 103
+	helpGone      = 104
+	helpListed    = 30
 )
 
 // Help takes requests from the customer app, which has no account.
@@ -61,8 +63,53 @@ type helpToken struct {
 func (h *Help) State(c *gin.Context) {
 	f := &helpToken{}
 	if readHelp(c, f) {
-		response.Success(c, gin.H{"state": service.AllService.HelpRequestService.HelpRequestState(f.Token)})
+		response.Success(c, service.AllService.HelpRequestService.CustomerTicket(f.Token))
 	}
+}
+
+func (h *Help) Reply(c *gin.Context) {
+	f := &struct {
+		helpToken
+		Text string `json:"text"`
+	}{}
+	if !readHelp(c, f) {
+		return
+	}
+	err := service.AllService.HelpRequestService.ReplyAsCustomer(f.Token, f.Text)
+	switch {
+	case err == nil:
+		response.Success(c, service.AllService.HelpRequestService.CustomerTicket(f.Token))
+	case errors.Is(err, service.ErrRequestText):
+		response.Fail(c, helpTextWrong, err.Error())
+	case errors.Is(err, service.ErrRequestMany):
+		response.Fail(c, helpTooMany, err.Error())
+	case errors.Is(err, service.ErrRequestGone):
+		response.Fail(c, helpGone, err.Error())
+	default:
+		service.Logger.Error("Help reply: ", err)
+		response.Fail(c, helpFailed, response.TranslateMsg(c, "OperationFailed"))
+	}
+}
+
+// List shows the app the tickets it keeps the tokens of.
+func (h *Help) List(c *gin.Context) {
+	f := &struct {
+		Tokens []string `json:"tokens"`
+	}{}
+	if !readHelp(c, f) {
+		return
+	}
+	list := []*service.CustomerTicket{}
+	for i, token := range f.Tokens {
+		if i == helpListed {
+			break
+		}
+		if t := service.AllService.HelpRequestService.CustomerTicket(token); t.Number > 0 {
+			t.Token = token
+			list = append(list, t)
+		}
+	}
+	response.Success(c, list)
 }
 
 func (h *Help) Cancel(c *gin.Context) {

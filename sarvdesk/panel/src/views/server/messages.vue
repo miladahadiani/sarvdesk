@@ -3,9 +3,19 @@
     <p class="lead">{{ L('Help requests from the Sarvdesk app, and messages from your download page. New ones appear here by themselves.') }}</p>
     <el-card v-if="!state.list.length"><p style="margin: 0">{{ L('There are no messages yet.') }}</p></el-card>
     <el-card v-for="m in state.list" :key="m.id" :class="{ done: m.done_at }">
-      <h2 dir="auto">{{ m.name || L('No name given') }}</h2>
+      <h2 dir="auto">{{ m.name || L('No name given') }} <bdi class="number">#{{ m.number }}</bdi> <el-tag v-if="waits(m)" type="warning" size="small">{{ L('The customer waits for an answer') }}</el-tag></h2>
       <p>{{ L(m.device ? 'Help request, {0}, from {1}' : 'Message, {0}, from {1}', [day(m.at), m.ip]) }}</p>
       <p class="text" dir="auto">{{ m.message }}</p>
+      <ul v-if="m.replies.length" class="talk" :aria-label="L('Conversation')">
+        <li v-for="r in m.replies" :key="r.id" :class="{ ours: r.by }">
+          <span class="who">{{ r.by || L('The customer') }}, {{ day(r.at) }}</span>
+          <span class="text" dir="auto">{{ r.text }}</span>
+        </li>
+      </ul>
+      <form v-if="m.device" class="answer" @submit.prevent="answer(m)">
+        <el-input v-model="drafts[m.id]" type="textarea" :autosize="{ minRows: 1, maxRows: 8 }" maxlength="2000" dir="auto" :placeholder="L('Write an answer. The customer sees it in the app.')" :aria-label="L('Answer')"/>
+        <el-button native-type="submit" :type="drafts[m.id]?.trim() ? 'primary' : ''" :disabled="!drafts[m.id]?.trim() || sending === m.id">{{ L('Send') }}</el-button>
+      </form>
       <p>{{ L('Contact:') }} <bdi class="contact">{{ m.contact }}</bdi></p>
       <p v-if="m.device">{{ L('Sarvdesk ID:') }} <bdi class="contact">{{ m.device }}</bdi></p>
       <p v-if="m.taken_at && !m.done_at" class="taken">{{ L('{0} is helping since {1}', [m.taken_by, day(m.taken_at)]) }}</p>
@@ -22,17 +32,29 @@
 <script setup>
   import { ref, watch } from 'vue'
   import { ElMessageBox } from 'element-plus'
-  import { deleteMessage, markMessage, messages, takeMessage } from '@/api/server'
+  import { answerMessage, deleteMessage, markMessage, messages, takeMessage } from '@/api/server'
   import { handleClipboard } from '@/utils/clipboard'
   import { waiting } from '@/utils/waiting'
   import { L, showDate } from '@/utils/i18n'
 
   const state = ref(null)
+  const drafts = ref({})
+  const sending = ref(0)
   const load = async () => { state.value = (await messages().catch(_ => null))?.data }
   load()
-  watch(() => [waiting.open, waiting.newest], load)
+  watch(() => [waiting.open, waiting.newest, waiting.answer], load)
 
   const day = s => showDate(s, true)
+  const waits = m => !m.done_at && m.replies.length && !m.replies.at(-1).by
+  const answer = async m => {
+    if (!drafts.value[m.id]?.trim() || sending.value) return
+    sending.value = m.id
+    if (await answerMessage(m.id, drafts.value[m.id]).catch(_ => null)) {
+      drafts.value[m.id] = ''
+      await load()
+    }
+    sending.value = 0
+  }
   const mark = async m => { if (await markMessage(m.id, !m.done_at).catch(_ => null)) load() }
   const take = async m => {
     await takeMessage(m.id, !m.taken_at).catch(_ => null)
@@ -52,4 +74,13 @@
 .el-card p.taken { color: var(--action); font-weight: 550; }
 .el-button { margin: 0 10px 8px 0; }
 .done { opacity: .7; }
+.done:focus-within { opacity: 1; }
+.number { color: var(--ink-2); font-weight: 500; font-variant-numeric: tabular-nums; }
+.talk { display: grid; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+.talk li { display: grid; gap: 2px; max-width: min(85%, 60ch); padding: 9px 14px; border-radius: 14px; background: var(--page); justify-self: start; }
+.talk li.ours { background: var(--action-soft); justify-self: end; }
+.talk .who { color: var(--ink-2); font-size: 12px; }
+.talk .text { color: var(--ink); line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.answer { display: flex; align-items: flex-end; gap: 10px; margin-bottom: 14px; }
+.answer .el-button { margin: 0; }
 </style>

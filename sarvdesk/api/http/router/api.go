@@ -36,6 +36,8 @@ func ApiInit(g *gin.Engine) {
 		frg.POST("/help", h.Ask)
 		frg.POST("/help/state", h.State)
 		frg.POST("/help/cancel", h.Cancel)
+		frg.POST("/help/reply", h.Reply)
+		frg.POST("/help/list", h.List)
 	}
 
 	{
