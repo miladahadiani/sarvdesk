@@ -32,7 +32,9 @@ def call(path, body=None, token=None, app=False, ip=None):
     req = urllib.request.Request(BASE + path, None if body is None else json.dumps(body).encode(), headers)
     try:
         with urllib.request.urlopen(req, timeout=10) as r:
-            return r.status, json.loads(r.read() or b"{}")
+            raw = r.read()
+            # A computer's report is answered in plain text.
+            return r.status, json.loads(raw or b"{}") if raw != b"SYSINFO_UPDATED" else {}
     except urllib.error.HTTPError as e:
         raw = e.read()
         try:
