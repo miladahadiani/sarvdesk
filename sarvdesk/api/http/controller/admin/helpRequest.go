@@ -11,6 +11,7 @@ type HelpRequest struct{}
 type helpRequestForm struct {
 	Id   uint `json:"id"`
 	Done bool `json:"done"`
+	Take bool `json:"take"`
 }
 
 func (ct *HelpRequest) List(c *gin.Context) {
@@ -19,7 +20,8 @@ func (ct *HelpRequest) List(c *gin.Context) {
 }
 
 func (ct *HelpRequest) Open(c *gin.Context) {
-	response.Success(c, service.AllService.HelpRequestService.OpenHelpRequests())
+	open, newest := service.AllService.HelpRequestService.OpenHelpRequests()
+	response.Success(c, gin.H{"open": open, "newest": newest})
 }
 
 func changeHelpRequest(c *gin.Context, change func(f *helpRequestForm) error) {
@@ -40,6 +42,25 @@ func (ct *HelpRequest) Done(c *gin.Context) {
 	changeHelpRequest(c, func(f *helpRequestForm) error {
 		return service.AllService.HelpRequestService.SetHelpRequestDone(f.Id, f.Done, u.Username)
 	})
+}
+
+func (ct *HelpRequest) Take(c *gin.Context) {
+	u := service.AllService.UserService.CurUser(c)
+	f := &helpRequestForm{}
+	if err := c.ShouldBindJSON(f); err != nil || f.Id == 0 {
+		response.Fail(c, 101, response.TranslateMsg(c, "ParamsError"))
+		return
+	}
+	ok, err := service.AllService.HelpRequestService.TakeHelpRequest(f.Id, f.Take, u.Username)
+	if err != nil {
+		response.Fail(c, 101, response.TranslateMsg(c, "OperationFailed"))
+		return
+	}
+	if !ok {
+		response.Fail(c, 101, "Someone else already took this request, or it is closed.")
+		return
+	}
+	response.Success(c, nil)
 }
 
 func (ct *HelpRequest) Delete(c *gin.Context) {

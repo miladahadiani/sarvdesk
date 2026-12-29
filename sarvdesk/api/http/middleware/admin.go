@@ -35,7 +35,10 @@ func BackendUserAuth() gin.HandlerFunc {
 		c.Set("curUser", user)
 		c.Set("token", token)
 		//如果时间小于1天,token自动续期
-		service.AllService.UserService.AutoRefreshAccessToken(ut)
+		// The panel asks for new messages by itself, which must not keep a forgotten tab signed in.
+		if c.FullPath() != "/api/admin/messages/open" {
+			service.AllService.UserService.AutoRefreshAccessToken(ut)
+		}
 
 		c.Next()
 	}

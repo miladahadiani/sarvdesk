@@ -29,4 +29,5 @@ export const uploadApp = (data, onUploadProgress) => {
 export const messages = () => request({ url: '/messages' })
 export const openMessages = () => request({ url: '/messages/open' })
 export const markMessage = (id, done) => post('/messages/done', { id, done })
+export const takeMessage = (id, take) => post('/messages/take', { id, take })
 export const deleteMessage = id => post('/messages/delete', { id })

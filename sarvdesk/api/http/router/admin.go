@@ -92,6 +92,7 @@ func HelpRequestBind(rg *gin.RouterGroup) {
 	aR.GET("", cont.List)
 	aR.GET("/open", cont.Open)
 	aR.POST("/done", cont.Done)
+	aR.POST("/take", cont.Take)
 	aR.POST("/delete", middleware.AdminPrivilege(), cont.Delete)
 }
 

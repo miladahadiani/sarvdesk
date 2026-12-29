@@ -9,7 +9,7 @@ export const helpTopics = (server, apiPort) => [
     id: 'pages', title: 'What each page is for', body: [
       { head: ['Part of the menu', 'Use it to'], rows: [
         ['Overview', 'See what is online and what happened lately'],
-        ['Messages', 'Read what customers send from the download page'],
+        ['Messages', 'Answer help requests from the app and messages from the download page'],
         ['Apps', 'Copy the customers\' download link, and publish new versions'],
         ['Computers', 'Find computers, group them, and keep address books'],
         ['People', 'Manage technicians, teams and active sign-ins'],
@@ -28,6 +28,22 @@ export const helpTopics = (server, apiPort) => [
         'Ask them to click Accept. The session starts only after both.',
       ] },
       { p: 'Ask for the password only in a call that you or the customer started on purpose. Nobody from your team should ever ask for it in an unexpected call or message.' },
+    ],
+  },
+  {
+    id: 'requests', title: 'Help requests from the app', body: [
+      { p: 'Customers can choose Ask for help in Sarvdesk and write what is wrong. The request arrives under Messages with their Sarvdesk ID and phone number, and by email when email alerts are on.' },
+      { steps: [
+        'Open Messages and choose I\'ll take it. The customer sees that a technician is on it, and your colleagues see that it is yours.',
+        'Call the customer at the number in the request, and ask for the one-time password.',
+        'Copy the ID into Sarvdesk Technician and connect. The customer clicks Accept.',
+        'When you are finished, choose Mark as done.',
+      ] },
+      { qa: [
+        ['Can I trust the ID in a request?', 'Treat it as a note, not as proof, because anyone can write a request. The call, the password and the Accept click are what protect the customer.'],
+        ['I took it by mistake', 'Choose Give it back. The customer sees that the request is waiting again.'],
+        ['How fast do I see a new one?', 'Within about 15 seconds while the panel is open in a browser tab.'],
+      ] },
     ],
   },
   {
@@ -123,7 +139,7 @@ export const helpTopics = (server, apiPort) => [
         'When the test arrives, turn alerts on and save.',
       ] },
       { qa: [
-        ['When do I get one?', 'A panel sign-in from a new address, a blocked address, wrong two-factor codes after the right password, a recovery code used, two-factor set up or reset, a new admin, a message from a customer, a new app uploaded, a new backup key, and a failed backup.'],
+        ['When do I get one?', 'A panel sign-in from a new address, a blocked address, wrong two-factor codes after the right password, a recovery code used, two-factor set up or reset, a new admin, a help request or message from a customer, a new app uploaded, a new backup key, and a failed backup.'],
         ['The test says the password was refused', 'Many providers refuse the normal password here. Use an app password, or ask the provider to allow SMTP for this mailbox.'],
         ['The test says it could not connect', 'Check the server name and port. Many data centers block outgoing mail ports until you ask, so contact yours if both 587 and 465 fail.'],
         ['The test is sent but never arrives', 'Look in the junk folder, and use a sender address that belongs to the mailbox.'],

@@ -32,6 +32,13 @@ func ApiInit(g *gin.Engine) {
 	}
 
 	{
+		h := &api.Help{}
+		frg.POST("/help", h.Ask)
+		frg.POST("/help/state", h.State)
+		frg.POST("/help/cancel", h.Cancel)
+	}
+
+	{
 		l := &api.Login{}
 		// 如果返回oidc则可以通过oidc登录
 		frg.GET("/login-options", l.LoginOptions)

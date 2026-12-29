@@ -429,9 +429,42 @@ try:
     check("a flood does not flood the mailbox", sum("message from a customer" in m[1] for m in Mailbox.mails) == 9, [m[1] for m in Mailbox.mails])
     check("messages need a sign-in", call("/api/admin/messages")[1]["code"] == 403)
     first = next(x for x in inbox(tech_token)["data"]["list"] if x["name"] == "Ali")
-    check("a technician marks it done", call("/api/admin/messages/done", {"id": first["id"], "done": True}, tech_token)[1]["code"] == 0 and call("/api/admin/messages/open", token=token)[1]["data"] == 25)
+    check("a technician marks it done", call("/api/admin/messages/done", {"id": first["id"], "done": True}, tech_token)[1]["code"] == 0 and call("/api/admin/messages/open", token=token)[1]["data"]["open"] == 25)
     check("done messages go last, with a name", inbox()["data"]["list"][-1]["done_by"] == "tech")
     check("only admins delete messages", call("/api/admin/messages/delete", {"id": first["id"]}, tech_token)[1]["code"] == 403 and call("/api/admin/messages/delete", {"id": first["id"]}, token)[1]["code"] == 0 and len(inbox()["data"]["list"]) == 25)
+
+    # Help requests from the app.
+    ask = lambda ip="10.5.0.1", **k: call("/api/help", {"id": "147726904", "name": "Sara", "contact": "0912", "message": "Printer", **k}, ip=ip)[1]
+    state = lambda t: call("/api/help/state", {"token": t})[1]["data"]["state"]
+    r = ask()
+    help_token = r["data"]["token"]
+    check("the app can ask for help, also after a flood of messages", r["code"] == 0 and len(help_token) == 48, r)
+    m = mail("help request from 0912")
+    check("alert: help request with the ID", m and "147726904" in m[2] and "Printer" in m[2] and help_token not in m[2], m)
+    check("bad requests are refused", all(ask(**k)["code"] != 0 for k in ({"id": ""}, {"id": "../x"}, {"contact": ""}, {"message": " "}, {"message": "x" * 2001})))
+    check("it waits", state(help_token) == "waiting")
+    text = json.dumps(inbox())
+    check("the panel never shows the app's token", help_token not in text and "147726904" in text)
+    h = next(x["id"] for x in inbox()["data"]["list"] if x["device"])
+    check("the panel sees the newest", call("/api/admin/messages/open", token=token)[1]["data"]["newest"] == h)
+    check("taking needs a sign-in", call("/api/admin/messages/take", {"id": h, "take": True})[1]["code"] == 403)
+    with concurrent.futures.ThreadPoolExecutor(8) as pool:
+        won = list(pool.map(lambda i: call("/api/admin/messages/take", {"id": h, "take": True}, tech_token if i % 2 else token)[1]["code"] == 0, range(8)))
+    check("only one technician can take it", won.count(True) == 1, won)
+    check("the customer sees that", state(help_token) == "taken")
+    check("it can be given back", call("/api/admin/messages/take", {"id": h, "take": False}, token)[1]["code"] == 0 and state(help_token) == "waiting")
+    call("/api/admin/messages/done", {"id": h, "done": True}, token)
+    check("the customer sees the end", state(help_token) == "done" and state("wrong") == "done" and state("") == "done")
+    check("a closed request cannot be taken", call("/api/admin/messages/take", {"id": h, "take": True}, token)[1]["code"] == 101)
+    t = ask()["data"]["token"]
+    call("/api/help/cancel", {"token": "wrong"})
+    check("a stranger cannot cancel it", state(t) == "waiting")
+    call("/api/help/cancel", {"token": t})
+    check("the customer can cancel", state(t) == "done" and any(x["done_by"] == "the customer" for x in inbox()["data"]["list"]))
+    codes = [ask()["code"] for _ in range(5)]
+    check("one computer cannot flood", codes[:3] == [0] * 3 and codes[3] != 0 and codes[4] != 0, codes)
+    check("a stranger cannot use up another computer's requests", ask(ip="10.5.0.2")["code"] == 0)
+    check("others in the same office still can ask", ask(id="222333444")["code"] == 0)
 
     # Lost phone and lost recovery codes.
     out = docker("exec", "api", "./apimain", "reset-2fa", "admin")

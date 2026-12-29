@@ -10,7 +10,7 @@ Changes:
 - Email alerts over SMTP, set up in the panel.
 - Encrypted backups, on a schedule and by email, with `apimain open-backup` to read them.
 - A public page at `/download` with the newest support app, uploaded in the panel.
-- Messages that customers send from the download page.
+- Messages from the download page and help requests from the app (`/api/help`), in one inbox.
 - Session tokens come from a secure random source instead of the user name and the time.
 - `apimain reset-2fa <username>` removes a lost authenticator app.
 

@@ -10,7 +10,7 @@
         <router-link v-for="r in group.items" :key="r.name" :to="{ name: r.name }" class="link" :title="T(r.meta.title)">
           <el-icon :size="17"><component :is="`el-icon-${r.meta.icon}`"/></el-icon>
           <span>{{ T(r.meta.title) }}</span>
-          <b v-if="r.name === 'Messages' && waiting" class="count">{{ waiting }}</b>
+          <b v-if="r.name === 'Messages' && waiting.open" class="count">{{ waiting.open }}</b>
         </router-link>
       </section>
     </nav>
@@ -18,9 +18,9 @@
 </template>
 
 <script setup>
-  import { computed, ref, watch } from 'vue'
-  import { useRoute } from 'vue-router'
-  import { openMessages } from '@/api/server'
+  import { computed, onUnmounted, watch } from 'vue'
+  import { useRoute, useRouter } from 'vue-router'
+  import { checkWaiting, waiting } from '@/utils/waiting'
   import { useRouteStore } from '@/store/router'
   import { useAppStore } from '@/store/app'
   import { T } from '@/utils/i18n'
@@ -35,9 +35,12 @@
     { title: 'NavMine', names: ['MyInfo', 'MyPeer', 'MyAddressBookList', 'MyAddressBookCollection', 'MyTagList', 'MyShareRecordList', 'MyLoginLog'] },
   ]
   const appStore = useAppStore()
-  const waiting = ref(0)
   const route = useRoute()
-  watch(() => route.path, async () => { waiting.value = (await openMessages().catch(_ => null))?.data || 0 }, { immediate: true })
+  const router = useRouter()
+  const check = () => checkWaiting(() => router.push({ name: 'Messages' }))
+  watch(() => route.path, check, { immediate: true })
+  const timer = setInterval(check, 15000)
+  onUnmounted(() => clearInterval(timer))
   const groups = computed(() => {
     const all = useRouteStore().routes.flatMap(r => r.children || [])
     const webClient = appStore.setting.appConfig.web_client
