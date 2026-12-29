@@ -164,7 +164,7 @@ export const helpTopics = [
   },
   {
     id: 'alerts', title: 'Alerts', body: [
-      { p: 'Admins see alerts in the top corner of this panel, and the bell shows the latest ones. The Alerts page keeps the last 500, with a search. The server can also email them. Set that up under Email alerts.' },
+      { p: 'Admins see alerts in the top corner of this panel, and the bell shows the ones you have not read. The Alerts page keeps the last 500, with a search. The server can also email them. Set that up under Email alerts.' },
       { steps: [
         'Enter your mail provider\'s SMTP server, port and encryption. Port 587 uses STARTTLS and port 465 uses TLS.',
         'Enter the mailbox\'s username and password. If the mailbox has two-factor sign-in, make an app password for Sarvdesk at your provider.',

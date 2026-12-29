@@ -7,15 +7,17 @@ const SEEN = 'alert_seen'
 const POPUPS = 3
 
 // What waits for a person, shared by the menu, the bell and the Messages page.
-export const waiting = reactive({ open: 0, newest: null, alert: null, alerts: [], unseen: 0 })
+export const waiting = reactive({ open: 0, newest: null, alert: null, alerts: [], unread: [] })
 
 const seen = () => Number(localStorage.getItem(SEEN)) || 0
-const count = () => { waiting.unseen = waiting.alerts.filter(a => a.id > seen()).length }
+const count = () => { waiting.unread = waiting.alerts.filter(a => a.id > seen()) }
 
 export const markAlertsSeen = () => {
   localStorage.setItem(SEEN, waiting.alert || 0)
   count()
 }
+
+export const readAlert = id => { waiting.unread = waiting.unread.filter(a => a.id !== id) }
 
 // Each one needs a moment to get its height, or the next would cover it.
 const popup = async (type, title, message, onClick) => {
@@ -52,6 +54,6 @@ export const checkWaiting = async (openInbox, openAlerts) => {
   }
   waiting.alert ??= 0
   Object.assign(waiting, { open: d.open, newest: Math.max(d.newest, waiting.newest || 0) })
-  const waits = d.open + waiting.unseen
+  const waits = d.open + waiting.unread.length
   document.title = (waits ? `(${waits}) ` : '') + document.title.replace(/^\(\d+\) /, '')
 }

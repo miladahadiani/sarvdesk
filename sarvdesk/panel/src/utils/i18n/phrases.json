@@ -2067,12 +2067,20 @@
   "Ubuntu a retenu ces mises à jour, parce qu’elles supprimeraient autre chose ou parce qu’Ubuntu les distribue à quelques serveurs à la fois. Réessayez demain, ou demandez à la personne qui s’occupe du serveur.",
   "اوبونتو این‌ها را نگه داشته است، چون نصبشان چیز دیگری را حذف می‌کند یا چون آن‌ها را کم‌کم به سرورها می‌دهد. فردا دوباره امتحان کنید یا از مسئول سرور بپرسید."
  ],
- "Admins see alerts in the top corner of this panel, and the bell shows the latest ones. The Alerts page keeps the last 500, with a search. The server can also email them. Set that up under Email alerts.": [
-  "Les administrateurs voient les alertes dans le coin supérieur de ce panneau, et la cloche montre les plus récentes. La page Alertes garde les 500 dernières, avec une recherche. Le serveur peut aussi les envoyer par courriel. Réglez cela sous Alertes par courriel.",
-  "مدیران هشدارها را در گوشهٔ بالای این پنل می‌بینند و زنگوله تازه‌ترین‌ها را نشان می‌دهد. صفحهٔ هشدارها ۵۰۰ مورد آخر را با امکان جستجو نگه می‌دارد. سرور می‌تواند آن‌ها را ایمیل هم بکند. این را در بخش هشدارهای ایمیلی تنظیم کنید."
- ],
  "See everything the server warned you about": [
   "Voir tout ce que le serveur vous a signalé",
   "دیدن همهٔ هشدارهایی که سرور داده است"
+ ],
+ "Admins see alerts in the top corner of this panel, and the bell shows the ones you have not read. The Alerts page keeps the last 500, with a search. The server can also email them. Set that up under Email alerts.": [
+  "Les administrateurs voient les alertes dans le coin supérieur de ce panneau, et la cloche montre celles que vous n’avez pas lues. La page Alertes garde les 500 dernières, avec une recherche. Le serveur peut aussi les envoyer par courriel. Réglez cela sous Alertes par courriel.",
+  "مدیران هشدارها را در گوشهٔ بالای این پنل می‌بینند و زنگوله هشدارهای خوانده‌نشده را نشان می‌دهد. صفحهٔ هشدارها ۵۰۰ مورد آخر را با امکان جستجو نگه می‌دارد. سرور می‌تواند آن‌ها را ایمیل هم بکند. این را در بخش هشدارهای ایمیلی تنظیم کنید."
+ ],
+ "No new alerts.": [
+  "Aucune nouvelle alerte.",
+  "هشدار تازه‌ای نیست."
+ ],
+ "Mark as read": [
+  "Marquer comme lue",
+  "خواندم"
  ]
 }

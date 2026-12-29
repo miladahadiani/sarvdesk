@@ -1,21 +1,24 @@
 <template>
   <el-popover v-if="isAdmin" v-model:visible="open" trigger="click" :width="360" placement="bottom-end" popper-class="alerts" @hide="markAlertsSeen">
     <template #reference>
-      <button class="bell" type="button" :aria-label="waiting.unseen ? L('New alerts: {0}', [waiting.unseen]) : L('Alerts')">
+      <button class="bell" type="button" :aria-label="waiting.unread.length ? L('New alerts: {0}', [waiting.unread.length]) : L('Alerts')">
         <el-icon :size="21"><el-icon-bell/></el-icon>
-        <b v-if="waiting.unseen">{{ waiting.unseen }}</b>
+        <b v-if="waiting.unread.length">{{ waiting.unread.length }}</b>
       </button>
     </template>
     <h2>{{ L('Alerts') }}</h2>
-    <p v-if="!waiting.alerts.length">{{ L('No alerts yet.') }}</p>
+    <p v-if="!waiting.unread.length">{{ L('No new alerts.') }}</p>
     <ul v-else>
-      <li v-for="a in waiting.alerts" :key="a.id" :class="{ fresh: a.id > before }">
+      <li v-for="a in waiting.unread" :key="a.id">
         <strong>{{ P(a.subject) }}</strong>
         <p>{{ P(a.text) }}</p>
-        <time>{{ showDate(a.at, true) }}</time>
+        <div class="end">
+          <time>{{ showDate(a.at, true) }}</time>
+          <button type="button" @click="readAlert(a.id)">{{ L('Mark as read') }}</button>
+        </div>
       </li>
     </ul>
-    <button v-if="waiting.alerts.length" class="all" type="button" @click="showAll">{{ L('See all alerts') }}</button>
+    <button class="all" type="button" @click="showAll">{{ L('See all alerts') }}</button>
   </el-popover>
 </template>
 
@@ -24,14 +27,12 @@
   import { useRoute, useRouter } from 'vue-router'
   import { useUserStore } from '@/store/user'
   import { L, P, showDate } from '@/utils/i18n'
-  import { checkWaiting, markAlertsSeen, waiting } from '@/utils/waiting'
+  import { checkWaiting, markAlertsSeen, readAlert, waiting } from '@/utils/waiting'
 
   const route = useRoute()
   const router = useRouter()
   const isAdmin = computed(() => useUserStore().route_names.includes('*'))
   const open = ref(false)
-  const before = ref(0)
-  watch(open, now => { if (now) before.value = Number(localStorage.getItem('alert_seen')) || 0 })
 
   const showAll = () => { open.value = false; router.push({ name: 'Alerts' }) }
   const check = () => checkWaiting(() => router.push({ name: 'Messages' }), () => { open.value = true })
@@ -71,7 +72,8 @@
 h2 { margin: 2px 0 6px; font-size: 16px; font-weight: 620; color: var(--ink); }
 ul { max-height: min(60vh, 480px); margin: 0 -12px; padding: 0; overflow-y: auto; list-style: none; }
 li { padding: 12px; border-top: 1px solid var(--line); }
-li.fresh { background: var(--action-soft); }
+.end { display: flex; justify-content: space-between; align-items: center; }
+.end button { padding: 0; border: 0; background: none; color: var(--action); font: inherit; font-size: 13px; cursor: pointer; }
 strong { color: var(--ink); font-weight: 600; }
 strong::first-letter { text-transform: uppercase; }
 p { margin: 3px 0 5px; color: var(--ink-2); line-height: 1.5; overflow-wrap: anywhere; }
