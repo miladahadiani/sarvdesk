@@ -11,33 +11,55 @@ import 'package:flutter_test/flutter_test.dart';
 
 class _FakeDesk implements HelpDesk {
   @override
-  String savedToken = '';
+  List<String> savedTokens = [];
   @override
   HelpContact savedContact = const HelpContact('', '');
   String current = 'waiting';
+  int number = 1042;
+  List<HelpMessage> talk = [];
   String? sent;
   Object? error;
 
+  void _fail() {
+    if (error != null) throw error!;
+  }
+
   @override
-  Future<void> saveToken(String token) async => savedToken = token;
+  Future<void> saveTokens(List<String> tokens) async => savedTokens = tokens;
   @override
   Future<void> saveContact(HelpContact contact) async => savedContact = contact;
   @override
   Future<String> ask(HelpContact contact, String message) async {
-    if (error != null) throw error!;
+    _fail();
     sent = '${contact.name}|${contact.contact}|$message';
+    talk = [HelpMessage(message, DateTime(2026, 12, 28, 9, 5), mine: true)];
+    current = 'waiting';
     return 'token';
   }
 
   @override
-  Future<String> state(String token) async {
-    if (error != null) throw error!;
-    return current;
+  Future<HelpTicket> ticket(String token) async {
+    _fail();
+    return HelpTicket(token, number, current, [...talk]);
+  }
+
+  @override
+  Future<List<HelpTicket>> tickets(List<String> tokens) async {
+    _fail();
+    return [for (final t in tokens) await ticket(t)];
+  }
+
+  @override
+  Future<HelpTicket> reply(String token, String text) async {
+    _fail();
+    talk.add(HelpMessage(text, DateTime(2026, 12, 28, 9, 9), mine: true));
+    if (current == 'done') current = 'waiting';
+    return ticket(token);
   }
 
   @override
   Future<void> cancel(String token) async {
-    if (error != null) throw error!;
+    _fail();
     current = 'done';
   }
 }
@@ -94,7 +116,7 @@ void main() {
     await tester.tap(find.text('Send'));
     await tester.pumpAndSettle();
     expect(desk.sent, 'Sara|0912|Printer');
-    expect(desk.savedToken, 'token');
+    expect(desk.savedTokens, ['token']);
     expect(desk.savedContact.contact, '0912');
     expect(find.textContaining('was sent'), findsOneWidget);
 
@@ -107,8 +129,9 @@ void main() {
     await tester.pump(const Duration(seconds: 10));
     await tester.pumpAndSettle();
     expect(find.textContaining('is closed'), findsOneWidget);
-    expect(desk.savedToken, isEmpty);
 
+    await tester.tap(find.text('Back'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Ask for help'));
     await tester.pumpAndSettle();
     expect(find.text('0912'), findsOneWidget);
@@ -132,24 +155,87 @@ void main() {
     expect(find.textContaining('Too many'), findsOneWidget);
   });
 
-  testWidgets('a request survives a restart and can be cancelled',
-      (tester) async {
+  testWidgets('both sides write in a ticket', (tester) async {
     final desk = _FakeDesk()
-      ..savedToken = 'token'
-      ..current = 'taken';
+      ..savedTokens = ['token']
+      ..current = 'taken'
+      ..talk = [HelpMessage('Printer', DateTime(2026), mine: true)];
     await tester.pumpWidget(app(desk));
     await tester.pumpAndSettle();
     expect(find.textContaining('A technician is taking care'), findsOneWidget);
+    expect(find.textContaining('#1042'), findsOneWidget);
+
+    desk.talk.add(HelpMessage('Restart it', DateTime(2026), mine: false));
+    await tester.pump(const Duration(seconds: 10));
+    await tester.pumpAndSettle();
+    expect(find.text('Restart it'), findsOneWidget);
+    expect(find.text('Technician'), findsOneWidget);
 
     desk.error = Exception('offline');
-    await tester.pump(const Duration(seconds: 10));
-    expect(find.textContaining('A technician is taking care'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'Still broken');
+    await tester.tap(find.text('Send'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('could not be sent'), findsOneWidget);
+    expect(find.text('Still broken'), findsOneWidget);
 
     desk.error = null;
-    await tester.tap(find.text('Cancel the request'));
+    await tester.tap(find.text('Send'));
+    await tester.pumpAndSettle();
+    expect(desk.talk.last.text, 'Still broken');
+    expect(tester.widget<TextField>(find.byType(TextField).last).controller!.text,
+        isEmpty);
+
+    await tester.tap(find.text('Close the ticket'));
+    await tester.pumpAndSettle();
+    expect(desk.current, 'done');
+    expect(find.text('Ask for help'), findsOneWidget);
+  });
+
+  testWidgets('a closed ticket can be opened again', (tester) async {
+    final desk = _FakeDesk()
+      ..savedTokens = ['token']
+      ..current = 'done'
+      ..talk = [HelpMessage('Printer', DateTime(2026), mine: true)];
+    await tester.pumpWidget(app(desk));
     await tester.pumpAndSettle();
     expect(find.text('Ask for help'), findsOneWidget);
-    expect(desk.savedToken, isEmpty);
+    await tester.tap(find.text('Earlier tickets'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Printer'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('is closed'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'Again');
+    await tester.tap(find.text('Send'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('was sent'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('a deleted ticket is forgotten', (tester) async {
+    final desk = _FakeDesk()..savedTokens = ['token', 'older'];
+    await tester.pumpWidget(app(desk));
+    await tester.pumpAndSettle();
+    desk
+      ..number = 0
+      ..current = 'done';
+    await tester.pump(const Duration(seconds: 10));
+    await tester.pumpAndSettle();
+    expect(find.text('Ask for help'), findsOneWidget);
+    expect(desk.savedTokens, ['older']);
+  });
+
+  testWidgets('it connects again after a start without internet',
+      (tester) async {
+    final desk = _FakeDesk()
+      ..savedTokens = ['token']
+      ..error = Exception('offline');
+    await tester.pumpWidget(app(desk));
+    await tester.pumpAndSettle();
+    desk.error = null;
+    await tester.pump(const Duration(seconds: 10));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('#1042'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
   });
 
   testWidgets('it fits in both languages', (tester) async {
@@ -160,11 +246,22 @@ void main() {
     }
     await font.load();
     for (final persian in [false, true]) {
-      for (final step in ['closed', 'form', 'taken']) {
+      for (final step in ['home', 'form', 'talk', 'list']) {
         final key = GlobalKey();
         final desk = _FakeDesk()
-          ..savedToken = step == 'taken' ? 'token' : ''
-          ..current = 'taken';
+          ..savedTokens = step == 'form' ? [] : ['token']
+          ..current = step == 'talk' ? 'taken' : 'done'
+          ..talk = [
+            HelpMessage(persian ? 'چاپگر کار نمی‌کند.' : 'The printer is dead.',
+                DateTime(2026, 12, 28, 9, 5),
+                mine: true),
+            HelpMessage(
+                persian
+                    ? 'لطفاً آن را خاموش و دوباره روشن کنید.'
+                    : 'Please turn it off and on again.',
+                DateTime(2026, 12, 28, 9, 7),
+                mine: false),
+          ];
         await tester.pumpWidget(const SizedBox());
         await tester.pumpWidget(app(desk, persian: persian, key: key));
         await tester.pumpAndSettle();
@@ -172,6 +269,10 @@ void main() {
           await tester.tap(find.byType(ElevatedButton));
           await tester.pumpAndSettle();
           await tester.tap(find.byType(ElevatedButton));
+          await tester.pumpAndSettle();
+        }
+        if (step == 'list') {
+          await tester.tap(find.byType(OutlinedButton));
           await tester.pumpAndSettle();
         }
         expect(tester.takeException(), isNull);

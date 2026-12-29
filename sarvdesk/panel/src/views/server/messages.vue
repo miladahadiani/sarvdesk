@@ -3,17 +3,17 @@
     <p class="lead">{{ L('Help requests from the Sarvdesk app, and messages from your download page. New ones appear here by themselves.') }}</p>
     <el-card v-if="!state.list.length"><p style="margin: 0">{{ L('There are no messages yet.') }}</p></el-card>
     <el-card v-for="m in state.list" :key="m.id" :class="{ done: m.done_at }">
-      <h2 dir="auto">{{ m.name || L('No name given') }} <bdi class="number">#{{ m.number }}</bdi> <el-tag v-if="waits(m)" type="warning" size="small">{{ L('The customer waits for an answer') }}</el-tag></h2>
+      <h2><bdi>{{ m.name || L('No name given') }}</bdi> <bdi class="number">#{{ m.number }}</bdi> <el-tag v-if="waits(m)" type="warning" size="small">{{ L('The customer waits for an answer') }}</el-tag></h2>
       <p>{{ L(m.device ? 'Help request, {0}, from {1}' : 'Message, {0}, from {1}', [day(m.at), m.ip]) }}</p>
       <p class="text" dir="auto">{{ m.message }}</p>
       <ul v-if="m.replies.length" class="talk" :aria-label="L('Conversation')">
         <li v-for="r in m.replies" :key="r.id" :class="{ ours: r.by }">
-          <span class="who">{{ r.by || L('The customer') }}, {{ day(r.at) }}</span>
+          <span class="who"><bdi>{{ r.by || L('The customer') }}</bdi> · <bdi>{{ day(r.at) }}</bdi></span>
           <span class="text" dir="auto">{{ r.text }}</span>
         </li>
       </ul>
       <form v-if="m.device" class="answer" @submit.prevent="answer(m)">
-        <el-input v-model="drafts[m.id]" type="textarea" :autosize="{ minRows: 1, maxRows: 8 }" maxlength="2000" dir="auto" :placeholder="L('Write an answer. The customer sees it in the app.')" :aria-label="L('Answer')"/>
+        <el-input v-model="drafts[m.id]" type="textarea" :autosize="{ minRows: 1, maxRows: 8 }" maxlength="2000" :dir="drafts[m.id] ? 'auto' : null" :placeholder="L('Write an answer. The customer sees it in the app.')" :aria-label="L('Answer')"/>
         <el-button native-type="submit" :type="drafts[m.id]?.trim() ? 'primary' : ''" :disabled="!drafts[m.id]?.trim() || sending === m.id">{{ L('Send') }}</el-button>
       </form>
       <p>{{ L('Contact:') }} <bdi class="contact">{{ m.contact }}</bdi></p>
