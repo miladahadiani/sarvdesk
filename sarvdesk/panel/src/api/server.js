@@ -2,7 +2,10 @@ import request from '@/utils/request'
 
 const post = (url, data, more) => request({ url, method: 'post', data, ...more })
 
+export const systemState = () => request({ url: '/system' })
+
 export const alerts = () => request({ url: '/alert' })
+export const recentAlerts = () => request({ url: '/alert/recent' })
 export const saveAlerts = data => post('/alert', data)
 export const testAlerts = data => post('/alert/test', data)
 

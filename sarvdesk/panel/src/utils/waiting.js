@@ -1,23 +1,54 @@
 import { reactive } from 'vue'
 import { ElNotification } from 'element-plus'
-import { openMessages } from '@/api/server'
+import { openMessages, recentAlerts } from '@/api/server'
+import { L, P } from '@/utils/i18n'
 
-// How many customers wait for an answer, shared by the menu and the Messages page.
-export const waiting = reactive({ open: 0, newest: null })
+const SEEN = 'alert_seen'
+const POPUPS = 3
 
-export const checkWaiting = async onOpen => {
+// What waits for a person, shared by the menu, the bell and the Messages page.
+export const waiting = reactive({ open: 0, newest: null, alert: null, alerts: [], unseen: 0 })
+
+const seen = () => Number(localStorage.getItem(SEEN)) || 0
+const count = () => { waiting.unseen = waiting.alerts.filter(a => a.id > seen()).length }
+
+export const markAlertsSeen = () => {
+  localStorage.setItem(SEEN, waiting.alert || 0)
+  count()
+}
+
+const popup = (type, title, message, onClick) => {
+  const note = ElNotification({
+    title,
+    message,
+    type,
+    // The end of the line is on the left in Persian, and so is the bell.
+    position: document.documentElement.dir === 'rtl' ? 'top-left' : 'top-right',
+    offset: 72,
+    duration: 0,
+    customClass: 'clickable',
+    onClick: () => { note.close(); onClick() },
+  })
+}
+
+export const checkWaiting = async (openInbox, openAlerts) => {
   const d = (await openMessages().catch(_ => null))?.data
   if (!d) return
   if (waiting.newest !== null && d.newest > waiting.newest) {
-    const note = ElNotification({
-      title: 'A customer needs help',
-      message: 'Open Messages to see the request.',
-      type: 'info',
-      duration: 0,
-      customClass: 'clickable',
-      onClick: () => { note.close(); onOpen() },
-    })
+    popup('info', L('A customer needs help'), L('Open Messages to see the request.'), openInbox)
   }
+  if (d.alert && d.alert !== waiting.alert) {
+    const known = waiting.alert
+    waiting.alerts = (await recentAlerts().catch(_ => null))?.data || []
+    waiting.alert = d.alert
+    count()
+    if (known !== null) {
+      waiting.alerts.filter(a => a.id > known).slice(0, POPUPS).reverse()
+        .forEach(a => popup('warning', P(a.subject), P(a.text), openAlerts))
+    }
+  }
+  waiting.alert ??= 0
   Object.assign(waiting, { open: d.open, newest: Math.max(d.newest, waiting.newest || 0) })
-  document.title = (d.open ? `(${d.open}) ` : '') + document.title.replace(/^\(\d+\) /, '')
+  const waits = d.open + waiting.unseen
+  document.title = (waits ? `(${waits}) ` : '') + document.title.replace(/^\(\d+\) /, '')
 }

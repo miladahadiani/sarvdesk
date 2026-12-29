@@ -11,16 +11,16 @@
     <el-card class="list-body" shadow="hover">
       <el-table :data="listRes.list" v-loading="listRes.loading" border @selection-change="handleSelectionChange">
         <el-table-column type="selection" align="center" width="50"/>
-        <el-table-column prop="client" label="client" align="center" width="120"/>
+        <el-table-column prop="client" :label="L('App')" align="center" width="120"/>
         <el-table-column prop="peer.id" :label="T('Peer')" align="center">
           <template #default="{row}">
             {{ row.device_id ? row.device_id : peer?.id }}
           </template>
         </el-table-column>
-        <el-table-column prop="uuid" label="uuid" align="center"/>
-        <el-table-column prop="ip" label="ip" align="center" width="150"/>
-        <el-table-column prop="type" label="type" align="center" width="100"/>
-        <el-table-column prop="platform" label="Platform/UA" align="center" width="120" show-overflow-tooltip/>
+        <el-table-column prop="uuid" :label="L('Device key')" align="center"/>
+        <el-table-column prop="ip" :label="L('IP address')" align="center" width="150"/>
+        <el-table-column prop="type" :label="L('Type')" align="center" width="100"/>
+        <el-table-column prop="platform" :label="L('Platform')" align="center" width="120" show-overflow-tooltip/>
         <el-table-column prop="created_at" :label="T('CreatedAt')" align="center" min-width="190"/>
         <el-table-column :label="T('Actions')" align="center" width="400">
           <template #default="{row}">
@@ -44,7 +44,7 @@
 <script setup>
   import { onActivated, onMounted, ref, watch } from 'vue'
   import { useRepositories } from '@/views/login/log.js'
-  import { T } from '@/utils/i18n'
+  import { L, T } from '@/utils/i18n'
 
   const {
     listRes,

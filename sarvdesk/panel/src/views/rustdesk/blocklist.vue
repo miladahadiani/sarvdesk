@@ -2,7 +2,7 @@
   <el-card class="simple-card" shadow="hover" v-loading="form.loading">
     <template #header>
       <div class="card-header">
-        <span>BLOCK_LIST</span>
+        <span>{{ L('Blocklist') }}</span>
       </div>
     </template>
     <el-form :disabled="!canSend">
@@ -17,10 +17,10 @@
     </el-form>
     <el-dialog v-model="form.form_visible" :title="form.form_type">
       <el-form label-width="100px">
-        <el-form-item label="IP">
+        <el-form-item :label="L('IP address')">
           <el-input v-model="form.form_input"></el-input>
-          <div>多个IP以 | 分割</div>
-          <div v-if="form.form_type==='delete'">, 全部填 <strong>all</strong></div>
+          <div>{{ L('Separate several addresses with |') }}</div>
+          <div v-if="form.form_type==='delete'">{{ L('Enter all to remove every address') }}</div>
         </el-form-item>
         <el-form-item>
           <el-button @click="form.form_visible=false">{{ T('Cancel') }}</el-button>
@@ -32,7 +32,7 @@
 </template>
 <script setup>
 
-  import { T } from '@/utils/i18n'
+  import { L, T } from '@/utils/i18n'
   import { reactive, watch } from 'vue'
   import { sendCmd } from '@/api/rustdesk'
   import { ElMessage } from 'element-plus'

@@ -2,7 +2,7 @@
   <el-card class="simple-card" shadow="hover" v-loading="form.loading">
     <template #header>
       <div class="card-header">
-        <span>RELAY_SERVERS</span>
+        <span>{{ L('Relay servers') }}</span>
       </div>
     </template>
     <el-form :disabled="!canSend">
@@ -18,7 +18,7 @@
 </template>
 <script setup>
 
-  import { T } from '@/utils/i18n'
+  import { L, T } from '@/utils/i18n'
   import { reactive, watch } from 'vue'
   import { sendCmd } from '@/api/rustdesk'
   import { ElMessage } from 'element-plus'

@@ -21,7 +21,7 @@
     <el-card class="list-body" shadow="hover">
       <el-table :data="listRes.list" v-loading="listRes.loading" border @selection-change="handleSelectionChange">
         <el-table-column type="selection" align="center" width="50"/>
-        <el-table-column prop="id" label="id" align="center" width="100"/>
+        <el-table-column prop="id" :label="L('ID')" align="center" width="100"/>
         <el-table-column :label="T('Owner')" align="center">
           <template #default="{row}">
             <span v-if="row.user_id"> <el-tag>{{ allUsers?.find(u => u.id === row.user_id)?.username }}</el-tag> </span>
@@ -61,7 +61,7 @@
   import { onActivated, onMounted, ref, watch } from 'vue'
   import { loadAllUsers } from '@/global'
   import { useRepositories } from '@/views/user/token.js'
-  import { T } from '@/utils/i18n'
+  import { L, T } from '@/utils/i18n'
 
   const { allUsers, getAllUsers } = loadAllUsers()
   getAllUsers()

@@ -3,7 +3,7 @@ import { ElMessage } from 'element-plus'
 import { getToken, removeToken } from '@/utils/auth'
 import { useUserStore } from '@/store/user'
 import { pinia } from '@/store'
-import { useAppStore } from '@/store/app'
+import { L, P } from '@/utils/i18n'
 
 // create an axios instance
 const service = axios.create({
@@ -25,12 +25,8 @@ service.interceptors.request.use(
       config.headers['api-token'] = token
     }
 
-    const app = useAppStore()
-    const lang = app.setting.lang
-    if (lang) {
-      // console.log('lang', lang)
-      config.headers['Accept-Language'] = lang
-    }
+    // Messages come back in English and are translated by P().
+    config.headers['Accept-Language'] = 'en'
 
     return config
   },
@@ -64,7 +60,7 @@ service.interceptors.response.use(
     // if the custom code is not 20000, it is judged as an error.
     if (res.code !== 0) {
       ElMessage({
-        message: res.message || 'error',
+        message: P(res.message) || 'error',
         type: 'error',
         duration: 5 * 1000,
       })
@@ -81,8 +77,9 @@ service.interceptors.response.use(
   error => {
     if (error.code === 'ECONNABORTED'
       && error.message.indexOf('timeout') > -1) {
-      error.message = 'Connection Time Out!'
+      error.message = L('The connection took too long. Try again.')
     }
+    if (error.code === 'ERR_NETWORK') error.message = L('The server cannot be reached. Check your connection.')
     ElMessage({
       message: error.message,
       type: 'error',

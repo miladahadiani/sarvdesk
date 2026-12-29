@@ -1,10 +1,10 @@
-export const firewallRules = (server, apiPort) => [
-  ['1', 'Outgoing', 'Allow', server, `TCP 21115-21117, UDP 21116, TCP ${apiPort}`],
+export const firewallRules = [
+  ['1', 'Outgoing', 'Allow', '{server}', 'TCP 21115-21117, UDP 21116, TCP {port}'],
   ['2', 'Outgoing', 'Block', 'Every other address', 'TCP 21115-21119, UDP 21116'],
   ['3', 'Incoming', 'Block', 'Every address', 'All ports, with no port forwarding'],
 ]
 
-export const helpTopics = (server, apiPort) => [
+export const helpTopics = [
   {
     id: 'pages', title: 'What each page is for', body: [
       { head: ['Part of the menu', 'Use it to'], rows: [
@@ -14,7 +14,7 @@ export const helpTopics = (server, apiPort) => [
         ['Computers', 'Find computers, group them, and keep address books'],
         ['People', 'Manage technicians, teams and active sign-ins'],
         ['Activity', 'See who connected where, file transfers and sign-ins'],
-        ['Server', 'Set up email alerts and backups'],
+        ['Server', 'See how the server is doing, and set up email alerts and backups'],
         ['My account', 'Change your own password, phone and address book'],
       ] },
     ],
@@ -60,8 +60,8 @@ export const helpTopics = (server, apiPort) => [
   {
     id: 'firewall', title: 'Customer firewall rules', body: [
       { p: 'Most networks need no change, because Sarvdesk only connects outward. A business that filters its traffic can use these rules on its edge firewall, in this order.' },
-      { head: ['Order', 'Direction', 'Action', 'To or from', 'Ports'], rows: firewallRules(server, apiPort) },
-      { p: `Rule 1 lets Sarvdesk reach your server. Rule 2 stops standard RustDesk from reaching other servers on its usual ports. Do not block TCP 443 to other addresses, because normal websites use it.` },
+      { head: ['Order', 'Direction', 'Action', 'To or from', 'Ports'], rows: firewallRules },
+      { p: 'Rule 1 lets Sarvdesk reach your server. Rule 2 stops standard RustDesk from reaching other servers on its usual ports. Do not block TCP 443 to other addresses, because normal websites use it.' },
       { p: 'If your server gets a new IP address, every customer who uses these rules has to update rule 1.' },
       { p: 'The rules do not check who is connecting, they do not cover laptops outside that network, and they do not stop other remote-control tools.' },
     ],
@@ -72,7 +72,7 @@ export const helpTopics = (server, apiPort) => [
         ['TCP 21115', 'Connection test', 'Customers and technicians'],
         ['TCP and UDP 21116', 'Finding computers by ID', 'Customers and technicians'],
         ['TCP 21117', 'Relay for remote sessions', 'Customers and technicians'],
-        [`TCP ${apiPort}`, 'Sign-in and this panel', 'Technicians and admins'],
+        ['TCP {port}', 'Sign-in and this panel', 'Technicians and admins'],
         ['TCP 22', 'Server maintenance (SSH)', 'Only your own address'],
       ] },
     ],
@@ -102,7 +102,7 @@ export const helpTopics = (server, apiPort) => [
   {
     id: 'problems', title: 'When a connection fails', body: [
       { qa: [
-        ['Sarvdesk does not say Ready', `The computer cannot reach ${server}. Check its internet connection, then the firewall rules above.`],
+        ['Sarvdesk does not say Ready', 'The computer cannot reach {server}. Check its internet connection, then the firewall rules above.'],
         ['The ID is offline', 'Sarvdesk is closed, the computer is asleep, or it lost its connection.'],
         ['Key mismatch', 'The app was made for another server. Download it again from your own page.'],
         ['Wrong password', 'The one-time password changes. Ask the customer to read the one on their screen now.'],
@@ -130,8 +130,8 @@ export const helpTopics = (server, apiPort) => [
     ],
   },
   {
-    id: 'alerts', title: 'Email alerts', body: [
-      { p: 'The server can email you when something needs a person. Set it up under Email alerts.' },
+    id: 'alerts', title: 'Alerts', body: [
+      { p: 'Admins see alerts in the top corner of this panel, and the bell keeps the latest ones. The server can also email them. Set that up under Email alerts.' },
       { steps: [
         'Enter your mail provider\'s SMTP server, port and encryption. Port 587 uses STARTTLS and port 465 uses TLS.',
         'Enter the mailbox\'s username and password. If the mailbox has two-factor sign-in, make an app password for Sarvdesk at your provider.',
@@ -139,11 +139,21 @@ export const helpTopics = (server, apiPort) => [
         'When the test arrives, turn alerts on and save.',
       ] },
       { qa: [
-        ['When do I get one?', 'A panel sign-in from a new address, a blocked address, wrong two-factor codes after the right password, a recovery code used, two-factor set up or reset, a new admin, a help request or message from a customer, a new app uploaded, a new backup key, and a failed backup.'],
+        ['When do I get one?', 'A panel sign-in from a new address, a blocked address, wrong two-factor codes after the right password, a recovery code used, two-factor set up or reset, a new admin, a help request or message from a customer, a new app uploaded, changed alert settings, a new backup key, and a failed backup.'],
         ['The test says the password was refused', 'Many providers refuse the normal password here. Use an app password, or ask the provider to allow SMTP for this mailbox.'],
         ['The test says it could not connect', 'Check the server name and port. Many data centers block outgoing mail ports until you ask, so contact yours if both 587 and 465 fail.'],
         ['The test is sent but never arrives', 'Look in the junk folder, and use a sender address that belongs to the mailbox.'],
         ['Will I hear if the whole server is down?', 'No. A server that is off cannot send mail. Use a separate monitoring service that checks it from outside.'],
+      ] },
+    ],
+  },
+  {
+    id: 'status', title: 'How the server is doing', body: [
+      { p: 'Server status shows the processor, memory and disk of the server, and whether its services answer.' },
+      { qa: [
+        ['The disk is almost full', 'Download old backups and uploaded files you want to keep, then enlarge the disk at your provider. A full disk stops new sign-ins, history and backups.'],
+        ['The processor is busy for a long time', 'Sessions through the relay use it most. If it stays above 80% on normal days, choose a server with more cores.'],
+        ['A service does not answer', 'On the server, run: cd /docker/sarvdesk && docker compose up -d'],
       ] },
     ],
   },

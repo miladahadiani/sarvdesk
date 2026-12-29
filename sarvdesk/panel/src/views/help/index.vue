@@ -15,11 +15,11 @@
           <div v-else-if="b.rows" class="scroll">
             <table>
               <thead><tr><th v-for="h in b.head" :key="h">{{ h }}</th></tr></thead>
-              <tbody><tr v-for="r in b.rows" :key="r.join()"><td v-for="(c, n) in r" :key="n">{{ c }}</td></tr></tbody>
+              <tbody><tr v-for="r in b.rows" :key="r.join()"><td v-for="(c, n) in r" :key="n" dir="auto">{{ c }}</td></tr></tbody>
             </table>
           </div>
         </template>
-        <el-button v-if="t.id === 'firewall'" @click="handleClipboard(rulesText, $event)">Copy the rules for the customer</el-button>
+        <el-button v-if="t.id === 'firewall'" @click="handleClipboard(rulesText, $event)">{{ L('Copy the rules for the customer') }}</el-button>
       </section>
     </article>
   </div>
@@ -29,16 +29,19 @@
   import { computed } from 'vue'
   import { useAppStore } from '@/store/app'
   import { handleClipboard } from '@/utils/clipboard'
-  import { T } from '@/utils/i18n'
+  import { L, T } from '@/utils/i18n'
   import { helpTopics, firewallRules } from '@/views/help/content'
 
   const conf = computed(() => useAppStore().setting.rustdeskConfig)
-  const server = computed(() => (conf.value.id_server || '').replace(/:\d+$/, '') || 'your server')
+  const server = computed(() => (conf.value.id_server || '').replace(/:\d+$/, '') || L('your server'))
   const panel = computed(() => (conf.value.api_server || '').match(/^https?:\/\/[^:/]+(?::(\d+))?/))
   const apiPort = computed(() => panel.value?.[1] || (conf.value.api_server?.startsWith('https') ? '443' : '80'))
-  const topics = computed(() => helpTopics(server.value, apiPort.value))
-  const rulesText = computed(() => firewallRules(server.value, apiPort.value)
-    .map(([n, direction, action, to, ports]) => `${n}. ${direction}: ${action} | To/from: ${to} | ${ports}`).join('\n'))
+  const translate = v => typeof v === 'string'
+    ? L(v).replace('{server}', server.value).replace('{port}', apiPort.value)
+    : Array.isArray(v) ? v.map(translate)
+      : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === 'id' ? x : translate(x)]))
+  const topics = computed(() => translate(helpTopics))
+  const rulesText = computed(() => translate(firewallRules).map(r => r.join(' | ')).join('\n'))
   const go = id => document.getElementById(`help-${id}`).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
 </script>
 

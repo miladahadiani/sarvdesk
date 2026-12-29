@@ -14,12 +14,14 @@ import (
 const (
 	alertQuiet   = 15 * time.Minute
 	alertPerHour = 30
+	alertsKept   = 500
+	alertsShown  = 30
 )
 
 // AlertService emails the owner about events that may need a person. It never delays a sign-in.
 type AlertService struct{}
 
-type alert struct{ subject, text string }
+type alert struct{ key, subject, what, text string }
 
 var alertState = struct {
 	sync.Mutex
@@ -78,7 +80,33 @@ func (s *AlertService) SaveMailSetting(m *model.MailSetting, by, ip string) erro
 			}()
 		}
 	}
-	return DB.Save(m).Error
+	if err := DB.Save(m).Error; err != nil {
+		return err
+	}
+	storeAlert("email alert settings changed", fmt.Sprintf("%s changed the email alert settings from %s.", by, ip))
+	return nil
+}
+
+func storeAlert(subject, text string) {
+	a := &model.AlertLog{Subject: subject, Text: text, At: time.Now().Unix()}
+	if err := DB.Create(a).Error; err != nil {
+		Logger.Error("Alert not stored: ", err)
+		return
+	}
+	if a.Id > alertsKept {
+		DB.Where("id <= ?", a.Id-alertsKept).Delete(&model.AlertLog{})
+	}
+}
+
+func (s *AlertService) RecentAlerts() (list []*model.AlertLog) {
+	DB.Order("id desc").Limit(alertsShown).Find(&list)
+	return list
+}
+
+func (s *AlertService) NewestAlert() uint {
+	a := &model.AlertLog{}
+	DB.Select("id").Order("id desc").Limit(1).Find(a)
+	return a.Id
 }
 
 func (s *AlertService) SendTestMail(m *model.MailSetting) error {
@@ -94,7 +122,7 @@ func alertText(what string) string {
 		what, time.Now().Format("2 January 2006, 15:04 MST"), Config.Rustdesk.ApiServer)
 }
 
-// SendAlert queues a message. Alerts with the same key are sent once every 15 minutes.
+// SendAlert queues a message for the panel and for email. Alerts with the same key are sent once every 15 minutes.
 func (s *AlertService) SendAlert(key, subject, what string) {
 	alertState.start.Do(func() { go sendAlerts() })
 	alertState.Lock()
@@ -116,11 +144,12 @@ func (s *AlertService) SendAlert(key, subject, what string) {
 	if alertState.sent > alertPerHour {
 		return
 	}
+	text := what
 	if alertState.sent == alertPerHour {
-		what += "\n\nThis is the last alert for this hour, because there were many. Check the panel for the rest."
+		text += "\n\nThis is the last alert for this hour, because there were many. Check the panel for the rest."
 	}
 	select {
-	case alertState.queue <- alert{"Sarvdesk: " + subject, alertText(what)}:
+	case alertState.queue <- alert{key, subject, what, alertText(text)}:
 	default:
 		Logger.Warn("Alert dropped, the queue is full: ", subject)
 	}
@@ -128,13 +157,17 @@ func (s *AlertService) SendAlert(key, subject, what string) {
 
 func sendAlerts() {
 	for a := range alertState.queue {
+		// Messages from customers have their own page and popup.
+		if !strings.HasPrefix(a.key, "request:") {
+			storeAlert(a.subject, a.what)
+		}
 		m := AllService.AlertService.MailSetting()
 		if !m.Enabled {
 			continue
 		}
 		server, err := mailServer(m)
 		if err == nil {
-			err = server.Send(a.subject, a.text)
+			err = server.Send("Sarvdesk: "+a.subject, a.text)
 		}
 		if err != nil {
 			Logger.Error("Alert not sent: ", err)

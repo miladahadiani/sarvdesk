@@ -22,6 +22,10 @@ func (ct *Alert) Detail(c *gin.Context) {
 	})
 }
 
+func (ct *Alert) Recent(c *gin.Context) {
+	response.Success(c, service.AllService.AlertService.RecentAlerts())
+}
+
 func readMailForm(c *gin.Context) *model.MailSetting {
 	f := &mailForm{}
 	if err := c.ShouldBindJSON(f); err != nil {

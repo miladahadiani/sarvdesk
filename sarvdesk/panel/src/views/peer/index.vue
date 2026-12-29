@@ -2,7 +2,7 @@
   <div>
     <el-card class="list-query" shadow="hover">
       <el-form inline label-width="60px">
-        <el-form-item label="ID">
+        <el-form-item :label="L('ID')">
           <el-input v-model="listQuery.id" clearable/>
         </el-form-item>
         <el-form-item :label="T('Hostname')">
@@ -22,7 +22,7 @@
         <el-form-item :label="T('Username')">
           <el-input v-model="listQuery.username" clearable/>
         </el-form-item>
-        <el-form-item label="IP">
+        <el-form-item :label="L('IP address')">
           <el-input v-model="listQuery.ip" clearable/>
         </el-form-item>
         <el-form-item>
@@ -69,12 +69,12 @@
       <el-table :data="listRes.list" v-loading="listRes.loading" border size="small" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center"/>
         <template v-for="c in visibleColumns.filter(cc => cc.visible)" :key="c">
-          <el-table-column v-if="c.name==='id'" prop="id" label="ID" align="center" width="150">
+          <el-table-column v-if="c.name==='id'" prop="id" :label="L('ID')" align="center" width="150">
             <template #default="{row}">
               <span>{{ row.id }} <el-icon @click="handleClipboard(row.id, $event)"><CopyDocument/></el-icon></span>
             </template>
           </el-table-column>
-          <el-table-column v-if="c.name==='cpu'" prop="cpu" label="CPU" align="center" width="100" show-overflow-tooltip/>
+          <el-table-column v-if="c.name==='cpu'" prop="cpu" :label="L('CPU')" align="center" width="100" show-overflow-tooltip/>
           <el-table-column v-if="c.name==='hostname'" prop="hostname" :label="T('Hostname')" align="center" width="120"/>
           <el-table-column v-if="c.name==='memory'" prop="memory" :label="T('Memory')" align="center" width="120"/>
           <el-table-column v-if="c.name==='os'" prop="os" :label="T('Os')" align="center" width="120" show-overflow-tooltip/>
@@ -122,7 +122,7 @@
     </el-card>
     <el-dialog v-model="formVisible" :title="!formData.row_id?T('Create'):T('Update')" width="800">
       <el-form class="dialog-form" ref="form" :model="formData" label-width="120px">
-        <el-form-item label="ID" prop="id" required>
+        <el-form-item :label="L('ID')" prop="id" required>
           <el-input v-model="formData.id"></el-input>
         </el-form-item>
         <el-form-item :label="T('Group')" prop="group_id">
@@ -141,7 +141,7 @@
         <el-form-item :label="T('Hostname')" prop="hostname">
           <el-input v-model="formData.hostname"></el-input>
         </el-form-item>
-        <el-form-item label="CPU" prop="cpu">
+        <el-form-item :label="L('CPU')" prop="cpu">
           <el-input v-model="formData.cpu"></el-input>
         </el-form-item>
         <el-form-item :label="T('Memory')" prop="memory">
@@ -205,7 +205,7 @@
       </el-form>
     </el-dialog>
 
-    <el-dialog v-model="columnSettingVisible" title="Column Setting">
+    <el-dialog v-model="columnSettingVisible" :title="L('Columns')">
       <div v-for="(row, key) in visibleColumns" :key="key" style="margin-bottom: 10px;display: flex;align-items: center">
         <div style="width: 200px">
           <el-checkbox v-model="row.visible" :label="true">{{ T(row.label) }}</el-checkbox>
@@ -235,7 +235,7 @@
   import { list as groupList } from '@/api/device_group'
   import { ElMessage, ElMessageBox } from 'element-plus'
   import { toWebClientLink } from '@/utils/webclient'
-  import { T } from '@/utils/i18n'
+  import { L, T } from '@/utils/i18n'
   import { timeAgo } from '@/utils/time'
   import { jsonToCsv, downBlob } from '@/utils/file'
   import { loadAllUsers } from '@/global'
@@ -447,7 +447,7 @@
     return false
   }
   const toImport = () => {
-    ElMessage.warning('暂未实现')
+    ElMessage.warning(L('This is not available yet.'))
   }
 
   const ABFormVisible = ref(false)

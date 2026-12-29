@@ -35,18 +35,18 @@
             <el-form-item>
               <el-button type="primary" @click="handlerQuery">{{ T('Filter') }}</el-button>
               <el-button @click="toAdd">{{ T('Add') }}</el-button>
-              <el-button type="success" :disabled="!canSendIdServerCmd" @click="showCmd({cmd:'',option:'',target:ID_TARGET})">{{ T('Send') }} To Id</el-button>
-              <el-button type="success" :disabled="!canSendRelayServerCmd" @click="showCmd({cmd:'',option:'',target:RELAY_TARGET})">{{ T('Send') }} To Relay</el-button>
+              <el-button type="success" :disabled="!canSendIdServerCmd" @click="showCmd({cmd:'',option:'',target:ID_TARGET})">{{ T('Send') }} ({{ L('ID server') }})</el-button>
+              <el-button type="success" :disabled="!canSendRelayServerCmd" @click="showCmd({cmd:'',option:'',target:RELAY_TARGET})">{{ T('Send') }} ({{ L('Relay server') }})</el-button>
             </el-form-item>
           </el-form>
         </el-card>
         <el-card class="list-body" shadow="hover">
           <el-table :data="listRes.list" v-loading="listRes.loading" border>
-            <el-table-column prop="cmd" label="cmd" align="center"></el-table-column>
-            <el-table-column prop="alias" label="alias" align="center"></el-table-column>
-            <el-table-column prop="option" label="option" align="center"></el-table-column>
-            <el-table-column prop="explain" label="explain" align="center"></el-table-column>
-            <el-table-column label="actions" align="center">
+            <el-table-column prop="cmd" :label="L('Command')" align="center"></el-table-column>
+            <el-table-column prop="alias" :label="L('Alias')" align="center"></el-table-column>
+            <el-table-column prop="option" :label="L('Option')" align="center"></el-table-column>
+            <el-table-column prop="explain" :label="L('Note')" align="center"></el-table-column>
+            <el-table-column :label="L('Actions')" align="center">
               <template #default="{row}">
                 <el-button type="success" :disabled="!canSendCmd(row.target)" @click="showCmd(row)">{{ T('Send') }}</el-button>
                 <el-button v-if="row.id" type="primary" @click="toUpdate(row)">{{ T('Edit') }}</el-button>
@@ -57,22 +57,22 @@
 
           <el-dialog v-model="formVisible">
             <el-form label-width="150">
-              <el-form-item label="cmd">
+              <el-form-item :label="L('Command')">
                 <el-input v-model="formData.cmd"></el-input>
               </el-form-item>
-              <el-form-item label="alias">
+              <el-form-item :label="L('Alias')">
                 <el-input v-model="formData.alias"></el-input>
               </el-form-item>
-              <el-form-item label="option">
+              <el-form-item :label="L('Option')">
                 <el-input v-model="formData.option"></el-input>
               </el-form-item>
-              <el-form-item label="target">
+              <el-form-item :label="L('Target')">
                 <el-radio-group v-model="formData.target">
-                  <el-radio label="id_server" value="21115"></el-radio>
-                  <el-radio label="relay_server" value="21117"></el-radio>
+                  <el-radio :label="L('ID server')" value="21115"></el-radio>
+                  <el-radio :label="L('Relay server')" value="21117"></el-radio>
                 </el-radio-group>
               </el-form-item>
-              <el-form-item label="explain">
+              <el-form-item :label="L('Note')">
                 <el-input v-model="formData.explain"></el-input>
               </el-form-item>
               <el-form-item>
@@ -84,12 +84,12 @@
 
           <el-dialog :title="T('SendCmd')" v-model="showCmdForm">
             <el-form label-width="150" :disabled="!canSendCmd(customCmd.target)">
-              <el-form-item label="cmd">
+              <el-form-item :label="L('Command')">
                 <el-input v-model="customCmd.cmd"></el-input>
               </el-form-item>
-              <el-form-item label="option">
+              <el-form-item :label="L('Option')">
                 <el-input v-model="customCmd.option"></el-input>
-                <el-text v-if="customCmd.example.trim()" style="margin-top: 5px">Example:
+                <el-text v-if="customCmd.example.trim()" style="margin-top: 5px">{{ L('Example:') }}
                   <el-text type="primary">{{ customCmd.example }}</el-text>
                 </el-text>
               </el-form-item>
@@ -118,7 +118,7 @@
 <script setup>
   import { create, list, remove, sendCmd, update } from '@/api/rustdesk'
   import { onMounted, reactive, ref } from 'vue'
-  import { T } from '@/utils/i18n'
+  import { L, T } from '@/utils/i18n'
   import { ElMessage, ElMessageBox } from 'element-plus'
   import { ID_TARGET, RELAY_TARGET } from '@/views/rustdesk/options'
   import blocklist from '@/views/rustdesk/blocklist.vue'

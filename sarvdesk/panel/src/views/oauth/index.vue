@@ -10,7 +10,7 @@
     </el-card>
     <el-card class="list-body" shadow="hover">
       <el-table :data="listRes.list" v-loading="listRes.loading" border>
-        <el-table-column prop="id" label="ID" align="center"/>
+        <el-table-column prop="id" :label="L('ID')" align="center"/>
         <el-table-column prop="op" :label="T('IdP')" align="center"/>
         <el-table-column prop="oauth_type" :label="T('Type')" align="center"/>
         <el-table-column prop="auto_register" :label="T('AutoRegister')" align="center"/>
@@ -37,26 +37,26 @@
     </el-card>
     <el-dialog v-model="formVisible" :title="!formData.id?T('Create') :T('Update')" width="800">
       <el-form class="dialog-form" ref="form" :model="formData" :rules="rules" label-width="120px">
-        <el-form-item label="Type" prop="oauth_type">
+        <el-form-item :label="L('Type')" prop="oauth_type">
           <el-radio-group v-model="formData.oauth_type" :disabled="!!formData.id">
             <el-radio v-for="item in types" :key="item.value" :value="item.value" style="display: block">
               {{ item.label }}
             </el-radio>
           </el-radio-group>
         </el-form-item>
-        <el-form-item v-if="formData.oauth_type === 'oidc'" label="IdP" prop="op">
+        <el-form-item v-if="formData.oauth_type === 'oidc'" :label="L('IdP')" prop="op">
           <el-input v-model="formData.op" :placeholder="T('Your IdP Name')"></el-input>
         </el-form-item>
-        <el-form-item v-if="formData.oauth_type === 'oidc'" label="Issuer" prop="issuer">
+        <el-form-item v-if="formData.oauth_type === 'oidc'" :label="L('Issuer')" prop="issuer">
           <el-input v-model="formData.issuer" :placeholder="`${T('Check your IdP docs, without')} '/.well-known/openid-configuration'`"></el-input>
         </el-form-item>
-        <el-form-item v-show="formData.oauth_type === 'oidc'" label="Scopes" prop="scopes">
+        <el-form-item v-show="formData.oauth_type === 'oidc'" :label="L('Scopes')" prop="scopes">
           <el-input v-model="formData.scopes" :placeholder="`${T('Optional, default is')} 'openid,profile,email'`"></el-input>
         </el-form-item>
-        <el-form-item label="ClientId" prop="client_id">
+        <el-form-item :label="L('Client ID')" prop="client_id">
           <el-input v-model="formData.client_id"></el-input>
         </el-form-item>
-        <el-form-item label="ClientSecret" prop="client_secret">
+        <el-form-item :label="L('Client secret')" prop="client_secret">
           <el-input
               v-model="formData.client_secret"
               :type="formData.id ? 'password' : 'text'"
@@ -64,24 +64,24 @@
           >
           </el-input>
         </el-form-item>
-        <el-form-item label="RedirectUrl" prop="redirect_url">
+        <el-form-item :label="L('Redirect URL')" prop="redirect_url">
           <div @click="copyRedirectUrl">{{ defaultRedirect() }}
             <el-icon>
               <CopyDocument></CopyDocument>
             </el-icon>
           </div>
         </el-form-item>
-        <el-form-item label="PkceEnable" prop="pkce_enable">
+        <el-form-item :label="L('Use PKCE')" prop="pkce_enable">
           <el-switch v-model="formData.pkce_enable"
                      :active-value="true"
                      :inactive-value="false">
           </el-switch>
         </el-form-item>
 
-        <el-form-item v-if="formData.pkce_enable" label="PkceMethod" prop="pkce_method">
-          <el-select v-model="formData.pkce_method" placeholder="Select PKCE Method">
-            <el-option label="S256 (Recommended)" value="S256"></el-option>
-            <el-option label="Plain" value="plain"></el-option>
+        <el-form-item v-if="formData.pkce_enable" :label="L('PKCE method')" prop="pkce_method">
+          <el-select v-model="formData.pkce_method" placeholder="{{ L('PKCE method') }}">
+            <el-option :label="L('S256 (Recommended)')" value="S256"></el-option>
+            <el-option :label="L('Plain')" value="plain"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item :label="T('AutoRegister')" prop="auto_register">
@@ -104,7 +104,7 @@
   import { onMounted, reactive, watch, ref, onActivated } from 'vue'
   import { list, create, update, detail, remove } from '@/api/oauth'
   import { ElMessage, ElMessageBox } from 'element-plus'
-  import { T } from '@/utils/i18n'
+  import { L, T } from '@/utils/i18n'
   import { handleClipboard } from '@/utils/clipboard'
   import { useAppStore } from '@/store/app'
   import { CopyDocument } from '@element-plus/icons'

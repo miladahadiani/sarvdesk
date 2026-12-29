@@ -4,6 +4,7 @@
       <el-icon :size="18"><el-icon-expand v-if="appStore.setting.sideIsCollapse || !wide"/><el-icon-fold v-else/></el-icon>
     </button>
     <h1>{{ T(route.meta?.title) }}</h1>
+    <bell/>
     <setting/>
   </header>
 </template>
@@ -11,6 +12,7 @@
 <script setup>
   import { useRoute } from 'vue-router'
   import { useMediaQuery } from '@vueuse/core'
+  import Bell from '@/layout/components/bell.vue'
   import Setting from '@/layout/components/setting/index.vue'
   import { useAppStore } from '@/store/app'
   import { T } from '@/utils/i18n'
@@ -33,7 +35,7 @@
   backdrop-filter: blur(14px);
 }
 
-h1 { margin: 0; font-size: 24px; font-weight: 620; letter-spacing: -.02em; white-space: nowrap; }
+h1 { margin: 0; margin-inline-end: auto; font-size: 24px; font-weight: 620; letter-spacing: -.02em; white-space: nowrap; }
 
 .fold {
   display: grid;

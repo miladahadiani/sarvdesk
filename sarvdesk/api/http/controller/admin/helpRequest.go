@@ -21,7 +21,11 @@ func (ct *HelpRequest) List(c *gin.Context) {
 
 func (ct *HelpRequest) Open(c *gin.Context) {
 	open, newest := service.AllService.HelpRequestService.OpenHelpRequests()
-	response.Success(c, gin.H{"open": open, "newest": newest})
+	res := gin.H{"open": open, "newest": newest, "alert": uint(0)}
+	if u := service.AllService.UserService.CurUser(c); service.AllService.UserService.IsAdmin(u) {
+		res["alert"] = service.AllService.AlertService.NewestAlert()
+	}
+	response.Success(c, res)
 }
 
 func changeHelpRequest(c *gin.Context, change func(f *helpRequestForm) error) {

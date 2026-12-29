@@ -84,7 +84,6 @@
 
 <style lang="scss" scoped>
 .setting {
-  margin-left: auto;
   display: flex;
   align-items: center;
   justify-content: space-around;

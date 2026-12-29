@@ -1,0 +1,777 @@
+{
+  "Login": {
+    "One": "ورود"
+  },
+  "Logout": {
+    "One": "خروج"
+  },
+  "Register": {
+    "One": "ثبت‌نام"
+  },
+  "Confirm": {
+    "One": "تأیید"
+  },
+  "Username": {
+    "One": "نام کاربری"
+  },
+  "Password": {
+    "One": "رمز عبور"
+  },
+  "LoginSuccess": {
+    "One": "وارد شدید"
+  },
+  "ForgotPassword": {
+    "One": "فراموشی رمز عبور"
+  },
+  "ResetPassword": {
+    "One": "بازنشانی رمز عبور"
+  },
+  "ChangePassword": {
+    "One": "تغییر رمز عبور"
+  },
+  "Userinfo": {
+    "One": "مشخصات من"
+  },
+  "ParamRequired": {
+    "One": "{param} لازم است"
+  },
+  "HasBind": {
+    "One": "متصل"
+  },
+  "NoBind": {
+    "One": "متصل نشده"
+  },
+  "UnBind": {
+    "One": "قطع اتصال"
+  },
+  "ToBind": {
+    "One": "اتصال"
+  },
+  "Confirm?": {
+    "One": "{param}: مطمئن هستید؟"
+  },
+  "Cancel": {
+    "One": "انصراف"
+  },
+  "Platform": {
+    "One": "سیستم"
+  },
+  "Status": {
+    "One": "وضعیت"
+  },
+  "Actions": {
+    "One": "کارها"
+  },
+  "Filter": {
+    "One": "جست‌وجو"
+  },
+  "Add": {
+    "One": "افزودن"
+  },
+  "Hostname": {
+    "One": "نام رایانه"
+  },
+  "Alias": {
+    "One": "نام مستعار"
+  },
+  "Hash": {
+    "One": "هش"
+  },
+  "Tags": {
+    "One": "برچسب‌ها"
+  },
+  "Edit": {
+    "One": "ویرایش"
+  },
+  "Delete": {
+    "One": "حذف"
+  },
+  "Create": {
+    "One": "ساختن"
+  },
+  "Update": {
+    "One": "به‌روزرسانی"
+  },
+  "LoginName": {
+    "One": "نام ورود"
+  },
+  "Submit": {
+    "One": "ثبت"
+  },
+  "OperationSuccess": {
+    "One": "ذخیره شد"
+  },
+  "Owner": {
+    "One": "مالک"
+  },
+  "Name": {
+    "One": "نام"
+  },
+  "Color": {
+    "One": "رنگ"
+  },
+  "CreatedAt": {
+    "One": "زمان ایجاد"
+  },
+  "UpdatedAt": {
+    "One": "آخرین تغییر"
+  },
+  "Memory": {
+    "One": "حافظه"
+  },
+  "Os": {
+    "One": "سیستم‌عامل"
+  },
+  "Uuid": {
+    "One": "کلید دستگاه"
+  },
+  "Version": {
+    "One": "نسخه"
+  },
+  "Type": {
+    "One": "نوع"
+  },
+  "Group": {
+    "One": "گروه"
+  },
+  "CommonGroup": {
+    "One": "تیم معمولی"
+  },
+  "CommonGroupNote": {
+    "One": "فقط مدیران اعضای تیم و دستگاه‌هایشان را می‌بینند"
+  },
+  "SharedGroup": {
+    "One": "تیم مشترک"
+  },
+  "SharedGroupNote": {
+    "One": "همهٔ کاربران اعضای تیم و دستگاه‌هایشان را می‌بینند"
+  },
+  "Nickname": {
+    "One": "نام نمایشی"
+  },
+  "UserTags": {
+    "One": "برچسب‌ها"
+  },
+  "UserAddressBook": {
+    "One": "دفترچهٔ نشانی"
+  },
+  "IsAdmin": {
+    "One": "مدیر است"
+  },
+  "PleaseInputNewPassword": {
+    "One": "رمز عبور تازه را وارد کنید"
+  },
+  "AutoRegister": {
+    "One": "ثبت‌نام خودکار"
+  },
+  "AutoRegisterNote": {
+    "One": "اگر روشن باشد، هنگام ورود با OAuth بدون حساب متصل، خودکار حسابی ساخته می‌شود"
+  },
+  "ThirdName": {
+    "One": "نام بیرونی"
+  },
+  "Close": {
+    "One": "بستن"
+  },
+  "OauthBinding": {
+    "One": "در حال تأیید اتصال حساب هستید"
+  },
+  "OauthLogining": {
+    "One": "در حال تأیید ورود هستید"
+  },
+  "OauthCloseNote": {
+    "One": "اگر این درخواست از شما نیست، صفحه را ببندید"
+  },
+  "OperationSuccessAndCloseAfter3Seconds": {
+    "One": "انجام شد. صفحه پس از ۳ ثانیه بسته می‌شود"
+  },
+  "ConfirmOauth": {
+    "One": "تأیید"
+  },
+  "Device": {
+    "One": "دستگاه"
+  },
+  "ChangeLang": {
+    "One": "تغییر زبان"
+  },
+  "My": {
+    "One": "حساب من"
+  },
+  "Info": {
+    "One": "اطلاعات"
+  },
+  "AddressBooks": {
+    "One": "رایانه‌های ذخیره‌شدهٔ من"
+  },
+  "System": {
+    "One": "سامانه"
+  },
+  "PeerManage": {
+    "One": "همهٔ رایانه‌ها"
+  },
+  "AddressBookManage": {
+    "One": "موارد دفترچه‌ها"
+  },
+  "GroupManage": {
+    "One": "تیم‌ها"
+  },
+  "UserManage": {
+    "One": "کاربران"
+  },
+  "UserAdd": {
+    "One": "افزودن کاربر"
+  },
+  "UserEdit": {
+    "One": "ویرایش کاربر"
+  },
+  "TagsManage": {
+    "One": "برچسب‌ها"
+  },
+  "OauthManage": {
+    "One": "روش‌های ورود"
+  },
+  "LoginLog": {
+    "One": "ورودها"
+  },
+  "LastOnlineTime": {
+    "One": "آخرین حضور"
+  },
+  "JustNow": {
+    "One": "همین حالا"
+  },
+  "MinutesAgo": {
+    "One": "{param} دقیقه پیش",
+    "Other": "{param} دقیقه پیش"
+  },
+  "HoursAgo": {
+    "One": "{param} ساعت پیش",
+    "Other": "{param} ساعت پیش"
+  },
+  "DaysAgo": {
+    "One": "{param} روز پیش",
+    "Other": "{param} روز پیش"
+  },
+  "MonthsAgo": {
+    "One": "{param} ماه پیش",
+    "Other": "{param} ماه پیش"
+  },
+  "YearsAgo": {
+    "One": "{param} سال پیش",
+    "Other": "{param} سال پیش"
+  },
+  "MinutesLess": {
+    "One": "کمتر از {param} دقیقه",
+    "Other": "کمتر از {param} دقیقه"
+  },
+  "HoursLess": {
+    "One": "کمتر از {param} ساعت",
+    "Other": "کمتر از {param} ساعت"
+  },
+  "DaysLess": {
+    "One": "کمتر از {param} روز",
+    "Other": "کمتر از {param} روز"
+  },
+  "Export": {
+    "One": "خروجی گرفتن"
+  },
+  "AddToAddressBook": {
+    "One": "افزودن به دفترچه"
+  },
+  "BatchDelete": {
+    "One": "حذف انتخاب‌شده‌ها"
+  },
+  "PleaseSelectData": {
+    "One": "مواردی را انتخاب کنید"
+  },
+  "PasswordType": {
+    "One": "نوع رمز عبور"
+  },
+  "OncePassword": {
+    "One": "رمز یک‌بارمصرف"
+  },
+  "FixedPassword": {
+    "One": "رمز ثابت"
+  },
+  "FixedPasswordWarning": {
+    "One": "رمز ثابت ممکن است لو برود. بهتر است از رمز یک‌بارمصرف استفاده کنید."
+  },
+  "ExpireTime": {
+    "One": "زمان انقضا"
+  },
+  "ShareByWebClient": {
+    "One": "اشتراک از راه وب"
+  },
+  "Minutes": {
+    "One": "{param} دقیقه",
+    "Other": "{param} دقیقه"
+  },
+  "Hours": {
+    "One": "{param} ساعت",
+    "Other": "{param} ساعت"
+  },
+  "Days": {
+    "One": "{param} روز",
+    "Other": "{param} روز"
+  },
+  "Weeks": {
+    "One": "{param} هفته",
+    "Other": "{param} هفته"
+  },
+  "Months": {
+    "One": "{param} ماه",
+    "Other": "{param} ماه"
+  },
+  "Forever": {
+    "One": "همیشگی"
+  },
+  "Error": {
+    "One": "خطا"
+  },
+  "IDNotExist": {
+    "One": "این شناسه وجود ندارد"
+  },
+  "RemoteDesktopOffline": {
+    "One": "رایانهٔ راه دور آفلاین است"
+  },
+  "KeyMismatch": {
+    "One": "کلید هم‌خوانی ندارد"
+  },
+  "KeyOveruse": {
+    "One": "از کلید بیش از حد استفاده شده است"
+  },
+  "Link": {
+    "One": "اتصال"
+  },
+  "CopySuccess": {
+    "One": "کپی شد"
+  },
+  "CopyFailed": {
+    "One": "کپی نشد"
+  },
+  "Timeout": {
+    "One": "زمان به پایان رسید"
+  },
+  "AuditConnLog": {
+    "One": "ارتباط‌ها"
+  },
+  "Peer": {
+    "One": "شناسهٔ رایانه"
+  },
+  "FromPeer": {
+    "One": "متصل از"
+  },
+  "FromName": {
+    "One": "شخص"
+  },
+  "CloseTime": {
+    "One": "پایان"
+  },
+  "AuditFileLog": {
+    "One": "انتقال فایل‌ها"
+  },
+  "Common": {
+    "One": "کنترل از راه دور"
+  },
+  "File": {
+    "One": "انتقال فایل"
+  },
+  "Num": {
+    "One": "تعداد"
+  },
+  "Ip": {
+    "One": "نشانی IP"
+  },
+  "FileName": {
+    "One": "نام فایل"
+  },
+  "FileInfo": {
+    "One": "مشخصات فایل"
+  },
+  "Path": {
+    "One": "مسیر"
+  },
+  "IndexNum": {
+    "One": "شماره"
+  },
+  "ToRemote": {
+    "One": "به رایانهٔ راه دور"
+  },
+  "ToLocal": {
+    "One": "به این رایانه"
+  },
+  "AddressBookName": {
+    "One": "دفترچه‌های من"
+  },
+  "AddRule": {
+    "One": "افزودن قاعده"
+  },
+  "ShareRules": {
+    "One": "قواعد اشتراک"
+  },
+  "Rule": {
+    "One": "قاعده"
+  },
+  "Read": {
+    "One": "خواندن"
+  },
+  "ReadWrite": {
+    "One": "خواندن و نوشتن"
+  },
+  "FullControl": {
+    "One": "دسترسی کامل"
+  },
+  "ShareTo": {
+    "One": "اشتراک با"
+  },
+  "MyAddressBook": {
+    "One": "دفترچهٔ نشانی من"
+  },
+  "AddressBook": {
+    "One": "دفترچهٔ نشانی"
+  },
+  "AddressBookNameManage": {
+    "One": "دفترچه‌های نشانی"
+  },
+  "MyAddressBookTips": {
+    "One": "«دفترچهٔ نشانی من» پیش‌فرض است و نمی‌توان آن را تغییر داد یا حذف کرد."
+  },
+  "LastOnlineIp": {
+    "One": "آخرین نشانی IP"
+  },
+  "OldPassword": {
+    "One": "رمز عبور قبلی"
+  },
+  "NewPasswordEqualOldPassword": {
+    "One": "رمز تازه باید با رمز قبلی فرق داشته باشد"
+  },
+  "NewPassword": {
+    "One": "رمز عبور تازه"
+  },
+  "ConfirmPassword": {
+    "One": "تکرار رمز عبور"
+  },
+  "PasswordNotMatchConfirmPassword": {
+    "One": "دو رمز عبور یکسان نیستند"
+  },
+  "ToLogin": {
+    "One": "رفتن به ورود"
+  },
+  "UserToken": {
+    "One": "ورودهای فعال"
+  },
+  "BatchAddToAB": {
+    "One": "افزودن انتخاب‌شده‌ها به دفترچه"
+  },
+  "BatchEditTags": {
+    "One": "ویرایش گروهی برچسب‌ها"
+  },
+  "User": {
+    "One": "کاربر"
+  },
+  "ShareRecord": {
+    "One": "پیوندهای اشتراکی"
+  },
+  "Second": {
+    "One": "ثانیه"
+  },
+  "Captcha": {
+    "One": "نویسه‌های تصویر"
+  },
+  "ServerCmd": {
+    "One": "ابزارهای سرور"
+  },
+  "Simple": {
+    "One": "ساده"
+  },
+  "Advanced": {
+    "One": "پیشرفته"
+  },
+  "Available": {
+    "One": "در دسترس"
+  },
+  "NotAvailable": {
+    "One": "در دسترس نیست"
+  },
+  "ServerCmdTips": {
+    "One": "این امکان آزمایشی است. API و hbbs و hbbr باید روی یک نشانی داخلی باشند. برای اطلاعات بیشتر {wiki} را ببینید"
+  },
+  "Refresh": {
+    "One": "تازه‌سازی"
+  },
+  "Save": {
+    "One": "ذخیره"
+  },
+  "SendCustom": {
+    "One": "فرستادن فرمان دلخواه"
+  },
+  "Send": {
+    "One": "فرستادن"
+  },
+  "SendCmd": {
+    "One": "فرستادن فرمان"
+  },
+  "Result": {
+    "One": "نتیجه"
+  },
+  "DeviceGroupManage": {
+    "One": "گروه‌های رایانه"
+  },
+  "Drop file here or click to upload": {
+    "One": "فایل را اینجا رها کنید یا برای بارگذاری کلیک کنید"
+  },
+  "Please upload csv file": {
+    "One": "یک فایل CSV بارگذاری کنید"
+  },
+  "Columns": {
+    "One": "ستون‌ها"
+  },
+  "You can reference export file": {
+    "One": "می‌توانید از فایل خروجی الگو بگیرید"
+  },
+  "Remark": {
+    "One": "توضیح"
+  },
+  "Brand": {
+    "One": "سرودسک"
+  },
+  "Overview": {
+    "One": "نمای کلی"
+  },
+  "NavComputers": {
+    "One": "رایانه‌ها"
+  },
+  "NavPeople": {
+    "One": "افراد"
+  },
+  "NavActivity": {
+    "One": "فعالیت‌ها"
+  },
+  "NavServer": {
+    "One": "سرور"
+  },
+  "NavMine": {
+    "One": "حساب من"
+  },
+  "ToggleMenu": {
+    "One": "نمایش یا پنهان کردن منو"
+  },
+  "OnlineNow": {
+    "One": "آنلاین"
+  },
+  "RecentConnections": {
+    "One": "ارتباط‌های تازه"
+  },
+  "ShowAll": {
+    "One": "نمایش همه"
+  },
+  "NoConnectionsYet": {
+    "One": "هنوز ارتباطی نیست. همین که کارشناسی به رایانه‌ای وصل شود اینجا دیده می‌شود."
+  },
+  "NotCompleted": {
+    "One": "ناتمام"
+  },
+  "ServerDetails": {
+    "One": "مشخصات سرور"
+  },
+  "ServerDetailsNote": {
+    "One": "این مقدارها را در برنامه‌ای وارد کنید که سرور شما در آن تعریف نشده است."
+  },
+  "IdServer": {
+    "One": "سرور شناسه"
+  },
+  "RelayServer": {
+    "One": "سرور رله"
+  },
+  "ApiServer": {
+    "One": "سرور API"
+  },
+  "Key": {
+    "One": "کلید"
+  },
+  "Copy": {
+    "One": "کپی"
+  },
+  "SignInTitle": {
+    "One": "ورود به سرودسک"
+  },
+  "Email": {
+    "One": "ایمیل"
+  },
+  "MyPeer": {
+    "One": "رایانه‌های من"
+  },
+  "IdP": {
+    "One": "ارائه‌دهنده"
+  },
+  "Started": {
+    "One": "آغاز"
+  },
+  "TwoFactorSetupTitle": {
+    "One": "از حساب خود محافظت کنید"
+  },
+  "TwoFactorSetupNote": {
+    "One": "این کد را با یک برنامهٔ احراز هویت مانند Google Authenticator یا Microsoft Authenticator اسکن کنید. سپس کدی را که نشان می‌دهد وارد کنید."
+  },
+  "TwoFactorQr": {
+    "One": "کد QR برای برنامهٔ احراز هویت"
+  },
+  "TwoFactorNoCamera": {
+    "One": "وارد کردن کلید به‌جای اسکن"
+  },
+  "TwoFactorTitle": {
+    "One": "کد خود را وارد کنید"
+  },
+  "TwoFactorNote": {
+    "One": "برنامهٔ احراز هویت را باز کنید و کد سرودسک را وارد کنید."
+  },
+  "TwoFactorRecoveryNote": {
+    "One": "یکی از کدهایی را که هنگام راه‌اندازی ورود دومرحله‌ای نگه داشتید وارد کنید."
+  },
+  "SixDigitCode": {
+    "One": "کد ۶ رقمی"
+  },
+  "RecoveryCode": {
+    "One": "کد بازیابی"
+  },
+  "UseRecoveryCode": {
+    "One": "استفاده از کد بازیابی"
+  },
+  "UseAppCode": {
+    "One": "استفاده از برنامهٔ احراز هویت"
+  },
+  "StartAgain": {
+    "One": "شروع دوباره"
+  },
+  "RecoveryTitle": {
+    "One": "کدهای بازیابی خود را نگه دارید"
+  },
+  "RecoveryNote": {
+    "One": "اگر گوشی خود را گم کنید، با یکی از این کدها وارد می‌شوید. هر کدام یک بار کار می‌کند و فقط همین حالا نشان داده می‌شوند."
+  },
+  "RecoverySaved": {
+    "One": "این کدها را در جای امنی نگه داشتم"
+  },
+  "Continue": {
+    "One": "ادامه"
+  },
+  "Download": {
+    "One": "دانلود"
+  },
+  "TwoFactorSection": {
+    "One": "ورود دومرحله‌ای"
+  },
+  "TwoFactorOn": {
+    "One": "روشن است. کدهای بازیابی باقی‌مانده: {param}."
+  },
+  "TwoFactorOff": {
+    "One": "خاموش است. حساب شما فقط با رمز عبور محافظت می‌شود."
+  },
+  "NewRecoveryCodes": {
+    "One": "گرفتن کدهای بازیابی تازه"
+  },
+  "NewRecoveryCodesNote": {
+    "One": "کدهای بازیابی قبلی از کار می‌افتند. برای ادامه، کدی از برنامهٔ احراز هویت خود وارد کنید."
+  },
+  "NewPhone": {
+    "One": "انتقال به گوشی تازه"
+  },
+  "NewPhoneNote": {
+    "One": "از همه‌جا خارج می‌شوید و در ورود بعدی گوشی تازه را راه‌اندازی می‌کنید. برای ادامه یک کد وارد کنید."
+  },
+  "CodeOrRecovery": {
+    "One": "کد ۶ رقمی یا کد بازیابی"
+  },
+  "ResetTwoFactor": {
+    "One": "بازنشانی ورود دومرحله‌ای"
+  },
+  "ResetTwoFactorNote": {
+    "One": "{param} خارج می‌شود و می‌تواند گوشی تازه‌ای راه‌اندازی کند. مطمئن شوید که خود او درخواست کرده است. برای ادامه، کد خودتان را وارد کنید."
+  },
+  "ResetTwoFactorDone": {
+    "One": "{param} در ورود بعدی می‌تواند گوشی تازه‌ای راه‌اندازی کند"
+  },
+  "Help": {
+    "One": "راهنما"
+  },
+  "Apps": {
+    "One": "برنامه‌ها"
+  },
+  "Messages": {
+    "One": "پیام‌ها"
+  },
+  "EmailAlerts": {
+    "One": "هشدارهای ایمیلی"
+  },
+  "Backup": {
+    "One": "پشتیبان"
+  },
+  "ID": {
+    "One": "شناسه"
+  },
+  "Id": {
+    "One": "شناسه"
+  },
+  "Success": {
+    "One": "انجام شد"
+  },
+  "Size": {
+    "One": "اندازه"
+  },
+  "More": {
+    "One": "بیشتر"
+  },
+  "View": {
+    "One": "دیدن"
+  },
+  "Information": {
+    "One": "اطلاعات"
+  },
+  "Import": {
+    "One": "وارد کردن"
+  },
+  "Token": {
+    "One": "توکن"
+  },
+  "Op": {
+    "One": "ارائه‌دهنده"
+  },
+  "Bind": {
+    "One": "اتصال"
+  },
+  "PkceEnable": {
+    "One": "استفاده از PKCE"
+  },
+  "PkceMethod": {
+    "One": "روش PKCE"
+  },
+  "InvalidParam": {
+    "One": "مقدار نادرست"
+  },
+  "Cpu": {
+    "One": "پردازنده"
+  },
+  "or login in with": {
+    "One": "یا ورود با"
+  },
+  "Your IdP Name": {
+    "One": "نام ارائه‌دهندهٔ شما"
+  },
+  "Check your IdP docs, without": {
+    "One": "مستندات ارائه‌دهندهٔ خود را ببینید، بدون"
+  },
+  "Optional, default is": {
+    "One": "اختیاری، پیش‌فرض:"
+  },
+  "For OIDC login without a password, enter any 4-20 letters": {
+    "One": "برای ورود OIDC بدون رمز، ۴ تا ۲۰ حرف دلخواه وارد کنید"
+  },
+  "OauthLogin": {
+    "One": "ورود بیرونی"
+  },
+  "OauthBind": {
+    "One": "اتصال حساب"
+  },
+  "ServerStatus": {
+    "One": "وضعیت سرور"
+  }
+}

@@ -14,7 +14,7 @@
     </el-card>
     <el-card class="list-body" shadow="hover">
       <el-table :data="listRes.list" v-loading="listRes.loading" border>
-        <el-table-column prop="id" label="ID" align="center"></el-table-column>
+        <el-table-column prop="id" :label="L('ID')" align="center"></el-table-column>
         <el-table-column prop="username" :label="T('Username')" align="center" min-width="130"/>
         <el-table-column prop="email" :label="T('Email')" align="center" min-width="170"/>
         <el-table-column prop="nickname" :label="T('Nickname')" align="center" min-width="120"/>
@@ -65,7 +65,7 @@
   import { askCode } from '@/utils/askCode'
 
   import { useRepositories, useDel, useToEditOrAdd, useChangePwd } from '@/views/user/composables'
-  import { T } from '@/utils/i18n'
+  import { L, T } from '@/utils/i18n'
   import { DISABLE_STATUS, ENABLE_STATUS } from '@/utils/common_options'
   import { update } from '@/api/user'
   import { ElMessageBox, ElMessage } from 'element-plus'

@@ -26,7 +26,7 @@
     </el-card>
     <el-card class="list-body" shadow="hover">
       <el-table :data="listRes.list" v-loading="listRes.loading" border>
-        <el-table-column prop="id" label="ID" align="center"/>
+        <el-table-column prop="id" :label="L('ID')" align="center"/>
         <el-table-column :label="T('Owner')" align="center">
           <template #default="{row}">
             <span v-if="row.user_id"> <el-tag>{{ allUsers?.find(u => u.id === row.user_id)?.username }}</el-tag> </span>
@@ -110,7 +110,7 @@
 <script setup>
   import { onMounted, reactive, watch, ref, onActivated } from 'vue'
   import { useRepositories } from '@/views/tag/index'
-  import { T } from '@/utils/i18n'
+  import { L, T } from '@/utils/i18n'
   import { loadAllUsers } from '@/global'
 
   const { allUsers, getAllUsers } = loadAllUsers()

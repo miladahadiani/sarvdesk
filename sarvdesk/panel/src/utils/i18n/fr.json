@@ -1,18 +1,18 @@
 {
   "Login": {
-    "One": "Connexion"
+    "One": "Se connecter"
   },
   "Logout": {
-    "One": "Déconnexion"
+    "One": "Se déconnecter"
   },
   "Register": {
-    "One": "S'inscrire"
+    "One": "S’inscrire"
   },
   "Confirm": {
     "One": "Confirmer"
   },
   "Username": {
-    "One": "Nom d'utilisateur"
+    "One": "Nom d’utilisateur"
   },
   "Password": {
     "One": "Mot de passe"
@@ -27,28 +27,28 @@
     "One": "Réinitialiser le mot de passe"
   },
   "ChangePassword": {
-    "One": "Modifier le mot de passe"
+    "One": "Changer le mot de passe"
   },
   "Userinfo": {
-    "One": "Informations utilisateur"
+    "One": "Mes renseignements"
   },
   "ParamRequired": {
     "One": "{param} est obligatoire"
   },
   "HasBind": {
-    "One": "A une liaison"
+    "One": "Lié"
   },
   "NoBind": {
-    "One": "Aucune liaison"
+    "One": "Non lié"
   },
   "UnBind": {
-    "One": "Délier"
+    "One": "Dissocier"
   },
   "ToBind": {
     "One": "Lier"
   },
   "Confirm?": {
-    "One": "{param} Confirmer?"
+    "One": "{param} : confirmer?"
   },
   "Cancel": {
     "One": "Annuler"
@@ -63,13 +63,13 @@
     "One": "Actions"
   },
   "Filter": {
-    "One": "Filtre"
+    "One": "Rechercher"
   },
   "Add": {
     "One": "Ajouter"
   },
   "Hostname": {
-    "One": "Nom d'hôte"
+    "One": "Nom de l’ordinateur"
   },
   "Alias": {
     "One": "Alias"
@@ -78,7 +78,7 @@
     "One": "Hachage"
   },
   "Tags": {
-    "One": "Etiquettes"
+    "One": "Étiquettes"
   },
   "Edit": {
     "One": "Modifier"
@@ -90,7 +90,7 @@
     "One": "Créer"
   },
   "Update": {
-    "One": "Mise à jour"
+    "One": "Mettre à jour"
   },
   "LoginName": {
     "One": "Nom de connexion"
@@ -99,7 +99,7 @@
     "One": "Envoyer"
   },
   "OperationSuccess": {
-    "One": "Opération réussie"
+    "One": "Enregistré"
   },
   "Owner": {
     "One": "Propriétaire"
@@ -120,10 +120,10 @@
     "One": "Mémoire"
   },
   "Os": {
-    "One": "Os"
+    "One": "Système"
   },
   "Uuid": {
-    "One": "Uuid"
+    "One": "Clé de l’appareil"
   },
   "Version": {
     "One": "Version"
@@ -135,112 +135,109 @@
     "One": "Groupe"
   },
   "CommonGroup": {
-    "One": "Groupe commun"
+    "One": "Équipe standard"
   },
   "CommonGroupNote": {
-    "One": "Seuls les administrateurs peuvent voir les membres du groupe et leurs appareils"
+    "One": "Seuls les administrateurs voient les membres de l’équipe et leurs appareils"
   },
   "SharedGroup": {
-    "One": "Groupe partagé"
+    "One": "Équipe partagée"
   },
   "SharedGroupNote": {
-    "One": "Tous les utilisateurs peuvent voir les membres du groupe et leurs appareils"
+    "One": "Tous les membres voient les membres de l’équipe et leurs appareils"
   },
   "Nickname": {
-    "One": "Pseudonyme"
+    "One": "Surnom"
   },
   "UserTags": {
-    "One": "Etiquettes utilisateur"
+    "One": "Étiquettes"
   },
   "UserAddressBook": {
-    "One": "Carnet d'adresses utilisateur"
+    "One": "Carnet d’adresses"
   },
   "IsAdmin": {
-    "One": "Est administrateur"
+    "One": "Administrateur"
   },
   "PleaseInputNewPassword": {
-    "One": "Veuillez saisir nouveau mot de passe"
+    "One": "Entrez un nouveau mot de passe"
   },
   "AutoRegister": {
-    "One": "Enregistrement automatique"
+    "One": "Inscription automatique"
   },
   "AutoRegisterNote": {
-    "One": "Si activé, un compte sera automatiquement enregistré lorsqu'un utilisateur se connectera avec OAuth sans lier un compte existant"
+    "One": "Si cette option est activée, un compte est créé automatiquement quand une personne se connecte avec OAuth sans compte lié"
   },
   "ThirdName": {
-    "One": "Troisième nom"
+    "One": "Nom externe"
   },
   "Close": {
     "One": "Fermer"
   },
   "OauthBinding": {
-    "One": "Vous autorisez la liaison"
+    "One": "Vous autorisez l’association du compte"
   },
   "OauthLogining": {
     "One": "Vous autorisez la connexion"
   },
   "OauthCloseNote": {
-    "One": "Si vous ne l'autorisez pas, veuillez fermer la page directement"
+    "One": "Si vous n’avez pas demandé cette autorisation, fermez cette page"
   },
   "OperationSuccessAndCloseAfter3Seconds": {
-    "One": "Opération réussie, fermer après 3 secondes"
+    "One": "Réussi. Cette page se ferme dans 3 secondes"
   },
   "ConfirmOauth": {
-    "One": "Confirmer Oauth"
-  },
-  "View": {
-    "One": "Informations"
+    "One": "Confirmer l’autorisation"
   },
   "Device": {
     "One": "Appareil"
   },
   "ChangeLang": {
-    "One": "Changer la langue"
+    "One": "Changer de langue"
   },
   "My": {
-    "One": "Moi"
+    "One": "Mon compte"
   },
   "Info": {
     "One": "Info"
   },
   "AddressBooks": {
-    "One": "Carnets d'adresses"
+    "One": "Mes ordinateurs enregistrés"
   },
   "System": {
     "One": "Système"
   },
   "PeerManage": {
-    "One": "Appareils"
+    "One": "Tous les ordinateurs"
   },
   "AddressBookManage": {
-    "One": "Carnets d'adresses"
+    "One": "Entrées des carnets"
   },
   "GroupManage": {
-    "One": "Groupes"
+    "One": "Équipes"
   },
   "UserManage": {
     "One": "Utilisateurs"
   },
   "UserAdd": {
-    "One": "Ajout d'utilisateur"
+    "One": "Ajouter un utilisateur"
   },
   "UserEdit": {
-    "One": "Utilisateur Modifier"
+    "One": "Modifier un utilisateur"
   },
   "TagsManage": {
-    "One": "Etiquettes"
+    "One": "Étiquettes"
   },
   "OauthManage": {
-    "One": "Oauth"
+    "One": "Méthodes de connexion"
   },
   "LoginLog": {
-    "One": "Journal de connexion"
+    "One": "Connexions au compte"
   },
   "LastOnlineTime": {
-    "One": "Dernière heure de connexion"
+    "One": "Dernière connexion"
   },
   "JustNow": {
-    "One": "Juste maintenant"
+    "One": "À l’instant"
   },
   "MinutesAgo": {
     "One": "Il y a {param} minute",
@@ -255,36 +252,36 @@
     "Other": "Il y a {param} jours"
   },
   "MonthsAgo": {
-    "One": " Il y a {param} mois",
-    "Autre": "Il y a {param} mois"
+    "One": "Il y a {param} mois",
+    "Other": "Il y a {param} mois"
   },
   "YearsAgo": {
     "One": "Il y a {param} an",
-    "Autre": "Il y a {param} ans"
+    "Other": "Il y a {param} ans"
   },
   "MinutesLess": {
     "One": "Moins de {param} minute",
-    "Autre": "Moins de {param} minutes"
+    "Other": "Moins de {param} minutes"
   },
   "HoursLess": {
     "One": "Moins de {param} heure",
-    "Autre": "Moins de {param} heures"
+    "Other": "Moins de {param} heures"
   },
   "DaysLess": {
     "One": "Moins de {param} jour",
-    "Autre": "Moins de {param} jours"
+    "Other": "Moins de {param} jours"
   },
   "Export": {
     "One": "Exporter"
   },
   "AddToAddressBook": {
-    "One": "Ajouter au carnet d'adresses"
+    "One": "Ajouter au carnet d’adresses"
   },
   "BatchDelete": {
-    "One": "Suppression par lot"
+    "One": "Supprimer la sélection"
   },
   "PleaseSelectData": {
-    "One": "Veuillez sélectionner des données"
+    "One": "Sélectionnez des données"
   },
   "PasswordType": {
     "One": "Type de mot de passe"
@@ -296,118 +293,120 @@
     "One": "Mot de passe fixe"
   },
   "FixedPasswordWarning": {
-    "One": "Les mots de passe fixes peuvent être divulgués, veuillez donc les utiliser avec prudence et l'utilisation de mots de passe à usage unique est recommandée"
+    "One": "Un mot de passe fixe peut être divulgué. Utilisez plutôt un mot de passe à usage unique."
   },
   "ExpireTime": {
-    "One": "Heure d'expiration"
+    "One": "Expiration"
+  },
+  "ShareByWebClient": {
+    "One": "Partager par le client Web"
   },
   "Minutes": {
-    "One": "{param} Minute",
-    "Other": "{param} Minutes"
+    "One": "{param} minute",
+    "Other": "{param} minutes"
   },
   "Hours": {
-    "One": "{param} Heure",
-    "Other": "{param} Heures"
+    "One": "{param} heure",
+    "Other": "{param} heures"
   },
   "Days": {
-    "One": "{param} Jour",
-    "Other": "{param} Jours"
+    "One": "{param} jour",
+    "Other": "{param} jours"
   },
   "Weeks": {
-    "One": "{param} Semaine",
-    "Other": "{param} Semaines"
+    "One": "{param} semaine",
+    "Other": "{param} semaines"
   },
   "Months": {
-    "One": "{param} Mois",
-    "Other": "{param} Mois"
+    "One": "{param} mois",
+    "Other": "{param} mois"
   },
   "Forever": {
-    "One": "Forever"
+    "One": "Sans expiration"
   },
   "Error": {
     "One": "Erreur"
   },
   "IDNotExist": {
-    "One": "L'ID n'existe pas"
+    "One": "Cet ID n’existe pas"
   },
   "RemoteDesktopOffline": {
-    "One": "Le bureau à distance est hors ligne"
+    "One": "L’ordinateur distant est hors ligne"
   },
   "KeyMismatch": {
-    "One": "Non-correspondance de clé"
+    "One": "La clé ne correspond pas"
   },
   "KeyOveruse": {
-    "One": "Surutilisation de clé"
+    "One": "La clé est trop utilisée"
   },
   "Link": {
-    "One": "Lien"
+    "One": "Se connecter"
   },
   "CopySuccess": {
-    "One": "Copie réussie"
+    "One": "Copié"
   },
   "CopyFailed": {
-    "One": "Copie échouée"
+    "One": "La copie a échoué"
   },
   "Timeout": {
-    "One": "Expiration du délai"
+    "One": "Délai dépassé"
   },
   "AuditConnLog": {
-    "One": "Journal de connexion"
+    "One": "Connexions à distance"
   },
   "Peer": {
-    "One": "Appareil",
-    "Other": "Appareils distants"
+    "One": "ID de l’ordinateur"
   },
   "FromPeer": {
-    "One": "Par Appareil distant"
+    "One": "Connecté depuis"
   },
   "FromName": {
-    "One": "Par nom"
+    "One": "Personne"
   },
   "CloseTime": {
-    "One": "Heure de clôture"
+    "One": "Fin"
   },
   "AuditFileLog": {
-    "One": "Fichier Journal"
+    "One": "Transferts de fichiers"
   },
   "Common": {
-    "One": "Commun"
+    "One": "Contrôle à distance"
   },
   "File": {
-    "One": "Fichier"
+    "One": "Transfert de fichiers"
   },
   "Num": {
-    "One": "Num"
+    "One": "Nombre"
   },
   "Ip": {
-    "One": "Ip"
+    "One": "Adresse IP"
   },
   "FileName": {
     "One": "Nom du fichier"
   },
   "FileInfo": {
-    "One": "Informations sur le fichier"
+    "One": "Détails du fichier"
   },
   "Path": {
     "One": "Chemin"
   },
   "IndexNum": {
-    "One": "Num. index"
+    "One": "Numéro"
   },
   "ToRemote": {
-    "One": "Vers distant"
+    "One": "Vers l’ordinateur distant"
   },
   "ToLocal": {
-    "One": "Vers local"
+    "One": "Vers cet ordinateur"
   },
   "AddressBookName": {
-    "One": "Nom du carnet d'adresses"
+    "One": "Mes carnets d’adresses"
   },
   "AddRule": {
     "One": "Ajouter une règle"
   },
   "ShareRules": {
-    "One": "Partager des règles"
+    "One": "Règles de partage"
   },
   "Rule": {
     "One": "Règle"
@@ -425,25 +424,25 @@
     "One": "Partager avec"
   },
   "MyAddressBook": {
-    "One": "Mon carnet d'adresses"
+    "One": "Mon carnet d’adresses"
   },
   "AddressBook": {
-    "One": "Carnet d'adresses"
+    "One": "Carnet d’adresses"
   },
   "AddressBookNameManage": {
-    "One": "Noms du carnet d'adresses"
+    "One": "Carnets d’adresses"
   },
   "MyAddressBookTips": {
-    "One": "\"Mon carnet d'adresses\" est la valeur par défaut du système, ne peut pas être modifié ou supprimé"
+    "One": "« Mon carnet d’adresses » est le carnet par défaut. Il ne peut être ni modifié ni supprimé."
   },
   "LastOnlineIp": {
-    "One": "Dernière adresse IP en ligne"
+    "One": "Dernière adresse IP"
   },
   "OldPassword": {
     "One": "Ancien mot de passe"
   },
   "NewPasswordEqualOldPassword": {
-    "One": "Le nouveau mot de passe est identique à l'ancien mot de passe"
+    "One": "Le nouveau mot de passe doit être différent de l’ancien"
   },
   "NewPassword": {
     "One": "Nouveau mot de passe"
@@ -452,40 +451,34 @@
     "One": "Confirmer le mot de passe"
   },
   "PasswordNotMatchConfirmPassword": {
-    "One": "Les mots de passe ne correspondent pas"
+    "One": "Les deux mots de passe ne correspondent pas"
   },
   "ToLogin": {
-    "One": "Pour se connecter"
+    "One": "Aller à la connexion"
   },
   "UserToken": {
-    "One": "Jeton Utilisateur"
-  },
-  "Token": {
-    "One": "Jeton"
-  },
-  "MyPeer": {
-    "One": "Mon appareil"
+    "One": "Connexions actives"
   },
   "BatchAddToAB": {
-    "One": "Ajout par lots au carnet d'adresses"
+    "One": "Ajouter la sélection au carnet"
   },
   "BatchEditTags": {
-    "One": "Modification par lots des étiquettes"
+    "One": "Modifier les étiquettes"
   },
   "User": {
     "One": "Utilisateur"
   },
   "ShareRecord": {
-    "One": "Enregistrement des partages"
+    "One": "Liens partagés"
   },
   "Second": {
     "One": "Seconde"
   },
   "Captcha": {
-    "One": "Captcha"
+    "One": "Caractères de l’image"
   },
   "ServerCmd": {
-    "One": "Commande serveur"
+    "One": "Outils du serveur"
   },
   "Simple": {
     "One": "Simple"
@@ -500,7 +493,7 @@
     "One": "Non disponible"
   },
   "ServerCmdTips": {
-    "One": "Cette fonctionnalité est expérimentale. Veuillez vous assurer que l'API et hbbs et hbbr sont sur la même adresse de boucle locale. Pour plus d'informations, veuillez consulter le {wiki}"
+    "One": "Cette fonction est expérimentale. L’API, hbbs et hbbr doivent utiliser la même adresse de bouclage. Pour en savoir plus, consultez le {wiki}"
   },
   "Refresh": {
     "One": "Actualiser"
@@ -509,30 +502,276 @@
     "One": "Enregistrer"
   },
   "SendCustom": {
-    "One": "Envoyer personnalisé"
+    "One": "Envoyer une commande personnalisée"
   },
   "Send": {
     "One": "Envoyer"
   },
   "SendCmd": {
-    "One": "Envoyer Cmd"
+    "One": "Envoyer une commande"
   },
   "Result": {
     "One": "Résultat"
   },
+  "DeviceGroupManage": {
+    "One": "Groupes d’ordinateurs"
+  },
   "Drop file here or click to upload": {
-    "One": "Déposez le fichier ici ou cliquez pour télécharger"
+    "One": "Déposez un fichier ici ou cliquez pour le téléverser"
   },
   "Please upload csv file": {
-    "One": "Veuillez télécharger le fichier csv"
+    "One": "Téléversez un fichier CSV"
   },
   "Columns": {
     "One": "Colonnes"
   },
   "You can reference export file": {
-    "One": "Vous pouvez vous référer au fichier d'exportation"
+    "One": "Vous pouvez vous baser sur un fichier exporté"
   },
   "Remark": {
     "One": "Remarque"
+  },
+  "Brand": {
+    "One": "Sarvdesk"
+  },
+  "Overview": {
+    "One": "Aperçu"
+  },
+  "NavComputers": {
+    "One": "Ordinateurs"
+  },
+  "NavPeople": {
+    "One": "Personnes"
+  },
+  "NavActivity": {
+    "One": "Activité"
+  },
+  "NavServer": {
+    "One": "Serveur"
+  },
+  "NavMine": {
+    "One": "Mon compte"
+  },
+  "ToggleMenu": {
+    "One": "Afficher ou masquer le menu"
+  },
+  "OnlineNow": {
+    "One": "En ligne"
+  },
+  "RecentConnections": {
+    "One": "Connexions récentes"
+  },
+  "ShowAll": {
+    "One": "Tout afficher"
+  },
+  "NoConnectionsYet": {
+    "One": "Aucune connexion pour l’instant. Elles apparaissent ici dès qu’un technicien se connecte à un ordinateur."
+  },
+  "NotCompleted": {
+    "One": "Non terminée"
+  },
+  "ServerDetails": {
+    "One": "Renseignements du serveur"
+  },
+  "ServerDetailsNote": {
+    "One": "Entrez ces valeurs dans une application où votre serveur n’est pas intégré."
+  },
+  "IdServer": {
+    "One": "Serveur d’ID"
+  },
+  "RelayServer": {
+    "One": "Serveur relais"
+  },
+  "ApiServer": {
+    "One": "Serveur API"
+  },
+  "Key": {
+    "One": "Clé"
+  },
+  "Copy": {
+    "One": "Copier"
+  },
+  "SignInTitle": {
+    "One": "Se connecter à Sarvdesk"
+  },
+  "Email": {
+    "One": "Courriel"
+  },
+  "MyPeer": {
+    "One": "Mes ordinateurs"
+  },
+  "IdP": {
+    "One": "Fournisseur"
+  },
+  "Started": {
+    "One": "Début"
+  },
+  "TwoFactorSetupTitle": {
+    "One": "Protégez votre compte"
+  },
+  "TwoFactorSetupNote": {
+    "One": "Balayez ce code avec une application d’authentification, comme Google Authenticator ou Microsoft Authenticator. Entrez ensuite le code affiché."
+  },
+  "TwoFactorQr": {
+    "One": "Code QR pour votre application d’authentification"
+  },
+  "TwoFactorNoCamera": {
+    "One": "Entrer plutôt une clé"
+  },
+  "TwoFactorTitle": {
+    "One": "Entrez votre code"
+  },
+  "TwoFactorNote": {
+    "One": "Ouvrez votre application d’authentification et entrez le code de Sarvdesk."
+  },
+  "TwoFactorRecoveryNote": {
+    "One": "Entrez un des codes conservés lors de la configuration de la connexion à deux facteurs."
+  },
+  "SixDigitCode": {
+    "One": "Code à 6 chiffres"
+  },
+  "RecoveryCode": {
+    "One": "Code de récupération"
+  },
+  "UseRecoveryCode": {
+    "One": "Utiliser un code de récupération"
+  },
+  "UseAppCode": {
+    "One": "Utiliser mon application d’authentification"
+  },
+  "StartAgain": {
+    "One": "Recommencer"
+  },
+  "RecoveryTitle": {
+    "One": "Conservez vos codes de récupération"
+  },
+  "RecoveryNote": {
+    "One": "Si vous perdez votre téléphone, un de ces codes vous permet de vous connecter. Chacun sert une seule fois, et ils ne sont affichés que maintenant."
+  },
+  "RecoverySaved": {
+    "One": "J’ai conservé ces codes en lieu sûr"
+  },
+  "Continue": {
+    "One": "Continuer"
+  },
+  "Download": {
+    "One": "Télécharger"
+  },
+  "TwoFactorSection": {
+    "One": "Connexion à deux facteurs"
+  },
+  "TwoFactorOn": {
+    "One": "Activée. Codes de récupération restants : {param}."
+  },
+  "TwoFactorOff": {
+    "One": "Désactivée. Votre compte est protégé seulement par son mot de passe."
+  },
+  "NewRecoveryCodes": {
+    "One": "Obtenir de nouveaux codes de récupération"
+  },
+  "NewRecoveryCodesNote": {
+    "One": "Vos anciens codes de récupération ne fonctionneront plus. Pour continuer, entrez un code de votre application d’authentification."
+  },
+  "NewPhone": {
+    "One": "Passer à un nouveau téléphone"
+  },
+  "NewPhoneNote": {
+    "One": "Vous serez déconnecté partout. Vous configurerez le nouveau téléphone à la prochaine connexion. Entrez un code pour continuer."
+  },
+  "CodeOrRecovery": {
+    "One": "Code à 6 chiffres ou code de récupération"
+  },
+  "ResetTwoFactor": {
+    "One": "Réinitialiser la 2FA"
+  },
+  "ResetTwoFactorNote": {
+    "One": "{param} sera déconnecté et pourra configurer un nouveau téléphone. Assurez-vous que la demande vient bien de cette personne. Entrez votre propre code pour continuer."
+  },
+  "ResetTwoFactorDone": {
+    "One": "{param} pourra configurer un nouveau téléphone à la prochaine connexion"
+  },
+  "Help": {
+    "One": "Aide"
+  },
+  "Apps": {
+    "One": "Applications"
+  },
+  "Messages": {
+    "One": "Messages"
+  },
+  "EmailAlerts": {
+    "One": "Alertes par courriel"
+  },
+  "Backup": {
+    "One": "Sauvegarde"
+  },
+  "ID": {
+    "One": "ID"
+  },
+  "Id": {
+    "One": "ID"
+  },
+  "Success": {
+    "One": "Réussi"
+  },
+  "Size": {
+    "One": "Taille"
+  },
+  "More": {
+    "One": "Plus"
+  },
+  "View": {
+    "One": "Voir"
+  },
+  "Information": {
+    "One": "Renseignements"
+  },
+  "Import": {
+    "One": "Importer"
+  },
+  "Token": {
+    "One": "Jeton"
+  },
+  "Op": {
+    "One": "Fournisseur"
+  },
+  "Bind": {
+    "One": "Lier"
+  },
+  "PkceEnable": {
+    "One": "Utiliser PKCE"
+  },
+  "PkceMethod": {
+    "One": "Méthode PKCE"
+  },
+  "InvalidParam": {
+    "One": "Valeur non valide"
+  },
+  "Cpu": {
+    "One": "Processeur"
+  },
+  "or login in with": {
+    "One": "ou se connecter avec"
+  },
+  "Your IdP Name": {
+    "One": "Nom de votre fournisseur"
+  },
+  "Check your IdP docs, without": {
+    "One": "Consultez la documentation de votre fournisseur, sans"
+  },
+  "Optional, default is": {
+    "One": "Facultatif, par défaut"
+  },
+  "For OIDC login without a password, enter any 4-20 letters": {
+    "One": "Pour une connexion OIDC sans mot de passe, entrez de 4 à 20 lettres quelconques"
+  },
+  "OauthLogin": {
+    "One": "Connexion externe"
+  },
+  "OauthBind": {
+    "One": "Lier un compte"
+  },
+  "ServerStatus": {
+    "One": "État du serveur"
   }
 }

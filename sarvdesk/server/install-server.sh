@@ -119,6 +119,7 @@ services:
       - ./app/apimain:/app/apimain:ro
       - ./app/panel:/app/resources/admin:ro
       - ./data/server:/app/server-data:ro
+      - /etc/os-release:/app/host-release:ro
 EOF
 restart
 if ! healthy; then

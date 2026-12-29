@@ -16,7 +16,7 @@
     </el-card>
     <el-card class="list-body" shadow="hover">
       <el-table :data="listRes.list" v-loading="listRes.loading" border>
-        <el-table-column prop="id" label="ID" align="center"/>
+        <el-table-column prop="id" :label="L('ID')" align="center"/>
         <el-table-column prop="collection_id" :label="T('AddressBook')" align="center" width="150">
           <template #default="{row}">
             <span v-if="row.collection_id === 0">{{ T('MyAddressBook') }}</span>
@@ -85,7 +85,7 @@
 <script setup>
   import { onMounted, watch, onActivated } from 'vue'
   import { useRepositories } from '@/views/tag'
-  import { T } from '@/utils/i18n'
+  import { L, T } from '@/utils/i18n'
 
   const {
     listRes,

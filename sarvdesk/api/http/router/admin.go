@@ -54,6 +54,7 @@ func Init(g *gin.Engine) {
 	BackupBind(adg)
 	AppsBind(adg)
 	HelpRequestBind(adg)
+	adg.GET("/system", middleware.AdminPrivilege(), (&admin.System{}).State)
 	//访问静态文件
 	//g.StaticFS("/upload", http.Dir(global.Config.Gin.ResourcesPath+"/upload"))
 }
@@ -64,6 +65,7 @@ func AlertBind(rg *gin.RouterGroup) {
 	aR.GET("", cont.Detail)
 	aR.POST("", cont.Save)
 	aR.POST("/test", cont.Test)
+	aR.GET("/recent", cont.Recent)
 }
 
 func BackupBind(rg *gin.RouterGroup) {

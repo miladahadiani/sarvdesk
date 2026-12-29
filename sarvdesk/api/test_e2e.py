@@ -304,6 +304,11 @@ try:
     login("admin", PASSWORD, ip="10.3.0.9")
     check("a dead mail server does not slow sign-in", time.time() - t < 2)
 
+    recent = lambda t: call("/api/admin/alert/recent", token=t)[1]
+    subjects = [a["subject"] for a in recent(token)["data"]]
+    check("the panel keeps the alerts", all(any(x in s for s in subjects) for x in ("recovery code used by admin", "new sign-in by admin", "10.3.0.2 blocked", "wrong codes for admin", "tech is now an admin", "settings changed")), subjects)
+    check("the newest alert is announced", call("/api/admin/messages/open", token=token)[1]["data"]["alert"] == recent(token)["data"][0]["id"])
+
     # Backups, while the ID server is writing to its own database.
     for name, text in (("id_ed25519", "PRIVATE-KEY"), ("id_ed25519.pub", "PUBLIC-KEY")):
         with open(f"{server_data}/{name}", "w") as f:
@@ -443,6 +448,21 @@ try:
     check("a technician marks it done", call("/api/admin/messages/done", {"id": first["id"], "done": True}, tech_token)[1]["code"] == 0 and call("/api/admin/messages/open", token=token)[1]["data"]["open"] == 25)
     check("done messages go last, with a name", inbox()["data"]["list"][-1]["done_by"] == "tech")
     check("only admins delete messages", call("/api/admin/messages/delete", {"id": first["id"]}, tech_token)[1]["code"] == 403 and call("/api/admin/messages/delete", {"id": first["id"]}, token)[1]["code"] == 0 and len(inbox()["data"]["list"]) == 25)
+
+    check("alerts are only for admins", recent(tech_token)["code"] == 403 and call("/api/admin/alert/recent")[1]["code"] == 403 and call("/api/admin/messages/open", token=tech_token)[1]["data"]["alert"] == 0)
+    check("customers' words are not among the alerts", not any("customer" in a["subject"] for a in recent(token)["data"]))
+
+    # The state of the server.
+    for _ in range(20):
+        r = call("/api/admin/system", token=token)[1]["data"]
+        if r["history"]:
+            break
+        time.sleep(0.5)
+    with open("/proc/meminfo") as f:
+        total = int(f.readline().split()[1]) * 1024
+    check("the panel shows the server's state", r["cores"] == os.cpu_count() and r["memory"]["total"] == total and 0 < r["memory"]["used"] < total and 0 < r["disk_used"] < r["disk_total"] and 0 <= r["cpu"] <= 100 and r["uptime"] > 0 and r["history"], r)
+    check("a service that is off is shown as off", [p["up"] for p in r["parts"]] == [False, False], r)
+    check("the state is only for admins", call("/api/admin/system")[1]["code"] == 403 and call("/api/admin/system", token=tech_token)[1]["code"] == 403)
 
     # Help requests from the app.
     ask = lambda ip="10.5.0.1", **k: call("/api/help", {"id": "147726904", "name": "Sara", "contact": "0912", "message": "Printer", **k}, ip=ip)[1]

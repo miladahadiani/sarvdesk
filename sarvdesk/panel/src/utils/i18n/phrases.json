@@ -1,0 +1,1754 @@
+{
+ "Outgoing": [
+  "Sortant",
+  "خروجی"
+ ],
+ "Incoming": [
+  "Entrant",
+  "ورودی"
+ ],
+ "Allow": [
+  "Autoriser",
+  "اجازه"
+ ],
+ "Block": [
+  "Bloquer",
+  "مسدود"
+ ],
+ "Every other address": [
+  "Toutes les autres adresses",
+  "همهٔ نشانی‌های دیگر"
+ ],
+ "Every address": [
+  "Toutes les adresses",
+  "همهٔ نشانی‌ها"
+ ],
+ "All ports, with no port forwarding": [
+  "Tous les ports, sans redirection de port",
+  "همهٔ درگاه‌ها، بدون هدایت درگاه"
+ ],
+ "What each page is for": [
+  "À quoi sert chaque page",
+  "هر صفحه برای چیست"
+ ],
+ "Part of the menu": [
+  "Section du menu",
+  "بخش منو"
+ ],
+ "Use it to": [
+  "Elle sert à",
+  "کاربرد"
+ ],
+ "Overview": [
+  "Aperçu",
+  "نمای کلی"
+ ],
+ "See what is online and what happened lately": [
+  "Voir ce qui est en ligne et l’activité récente",
+  "دیدن موارد آنلاین و رویدادهای تازه"
+ ],
+ "Messages": [
+  "Messages",
+  "پیام‌ها"
+ ],
+ "Answer help requests from the app and messages from the download page": [
+  "Répondre aux demandes d’aide de l’application et aux messages de la page de téléchargement",
+  "رسیدگی به درخواست‌های کمک از برنامه و پیام‌های صفحهٔ دانلود"
+ ],
+ "Apps": [
+  "Applications",
+  "برنامه‌ها"
+ ],
+ "Copy the customers' download link, and publish new versions": [
+  "Copier le lien de téléchargement des clients et publier les nouvelles versions",
+  "کپی پیوند دانلود مشتریان و انتشار نسخه‌های تازه"
+ ],
+ "Computers": [
+  "Ordinateurs",
+  "رایانه‌ها"
+ ],
+ "Find computers, group them, and keep address books": [
+  "Trouver des ordinateurs, les regrouper et tenir des carnets d’adresses",
+  "یافتن و گروه‌بندی رایانه‌ها و نگه‌داری دفترچه‌های نشانی"
+ ],
+ "People": [
+  "Personnes",
+  "افراد"
+ ],
+ "Manage technicians, teams and active sign-ins": [
+  "Gérer les techniciens, les équipes et les connexions actives",
+  "مدیریت کارشناسان، تیم‌ها و ورودهای فعال"
+ ],
+ "Activity": [
+  "Activité",
+  "فعالیت‌ها"
+ ],
+ "See who connected where, file transfers and sign-ins": [
+  "Voir qui s’est connecté où, les transferts de fichiers et les connexions",
+  "دیدن اینکه چه کسی به کجا وصل شده، انتقال فایل‌ها و ورودها"
+ ],
+ "Server": [
+  "Serveur",
+  "سرور"
+ ],
+ "My account": [
+  "Mon compte",
+  "حساب من"
+ ],
+ "Change your own password, phone and address book": [
+  "Modifier votre mot de passe, votre téléphone et votre carnet d’adresses",
+  "تغییر رمز عبور، گوشی و دفترچهٔ نشانی خودتان"
+ ],
+ "Help a customer now": [
+  "Aider un client maintenant",
+  "همین حالا به مشتری کمک کنید"
+ ],
+ "Ask the customer to open Sarvdesk. It shows their ID and a one-time password.": [
+  "Demandez au client d’ouvrir Sarvdesk. Son ID et un mot de passe à usage unique s’y affichent.",
+  "از مشتری بخواهید سرودسک را باز کند. شناسه و رمز یک‌بارمصرف او نمایش داده می‌شود."
+ ],
+ "Open Sarvdesk Technician, enter the ID, and connect.": [
+  "Ouvrez Sarvdesk Technician, entrez l’ID et connectez-vous.",
+  "برنامهٔ Sarvdesk Technician را باز کنید، شناسه را وارد کنید و وصل شوید."
+ ],
+ "Enter the one-time password they read to you.": [
+  "Entrez le mot de passe à usage unique que le client vous lit.",
+  "رمز یک‌بارمصرفی را که برایتان می‌خواند وارد کنید."
+ ],
+ "Ask them to click Accept. The session starts only after both.": [
+  "Demandez-lui de cliquer sur Accepter. La session commence seulement après ces deux étapes.",
+  "از او بخواهید روی پذیرش کلیک کند. ارتباط فقط پس از هر دو آغاز می‌شود."
+ ],
+ "Ask for the password only in a call that you or the customer started on purpose. Nobody from your team should ever ask for it in an unexpected call or message.": [
+  "Demandez le mot de passe seulement lors d’un appel que vous ou le client avez voulu. Personne de votre équipe ne doit le demander dans un appel ou un message inattendu.",
+  "رمز عبور را فقط در تماسی بپرسید که شما یا مشتری خودخواسته آغاز کرده‌اید. هیچ‌یک از اعضای تیم نباید در تماس یا پیام ناگهانی آن را بپرسد."
+ ],
+ "Help requests from the app": [
+  "Demandes d’aide de l’application",
+  "درخواست‌های کمک از برنامه"
+ ],
+ "Customers can choose Ask for help in Sarvdesk and write what is wrong. The request arrives under Messages with their Sarvdesk ID and phone number, and by email when email alerts are on.": [
+  "Dans Sarvdesk, les clients peuvent choisir Ask for help et décrire le problème. La demande arrive dans Messages avec leur ID Sarvdesk et leur numéro de téléphone, et par courriel si les alertes par courriel sont activées.",
+  "مشتریان می‌توانند در سرودسک «درخواست کمک» را انتخاب کنند و مشکل را بنویسند. درخواست همراه با شناسهٔ سرودسک و شمارهٔ تلفن به بخش پیام‌ها می‌رسد، و اگر هشدارهای ایمیلی روشن باشد با ایمیل هم فرستاده می‌شود."
+ ],
+ "Open Messages and choose I'll take it. The customer sees that a technician is on it, and your colleagues see that it is yours.": [
+  "Ouvrez Messages et choisissez Je m’en occupe. Le client voit qu’un technicien s’en occupe, et vos collègues voient que c’est vous.",
+  "پیام‌ها را باز کنید و «رسیدگی می‌کنم» را انتخاب کنید. مشتری می‌بیند که کارشناسی در حال رسیدگی است و همکارانتان می‌بینند که آن شما هستید."
+ ],
+ "Call the customer at the number in the request, and ask for the one-time password.": [
+  "Appelez le client au numéro indiqué dans la demande et demandez le mot de passe à usage unique.",
+  "با شمارهٔ نوشته‌شده در درخواست با مشتری تماس بگیرید و رمز یک‌بارمصرف را بپرسید."
+ ],
+ "Copy the ID into Sarvdesk Technician and connect. The customer clicks Accept.": [
+  "Copiez l’ID dans Sarvdesk Technician et connectez-vous. Le client clique sur Accepter.",
+  "شناسه را در Sarvdesk Technician وارد کنید و وصل شوید. مشتری روی پذیرش کلیک می‌کند."
+ ],
+ "When you are finished, choose Mark as done.": [
+  "Quand vous avez terminé, choisissez Marquer comme terminé.",
+  "وقتی کار تمام شد، «انجام شد» را انتخاب کنید."
+ ],
+ "Can I trust the ID in a request?": [
+  "Puis-je me fier à l’ID d’une demande?",
+  "آیا می‌توانم به شناسهٔ درون درخواست اعتماد کنم؟"
+ ],
+ "Treat it as a note, not as proof, because anyone can write a request. The call, the password and the Accept click are what protect the customer.": [
+  "Voyez-le comme une note, pas comme une preuve, car n’importe qui peut écrire une demande. Ce sont l’appel, le mot de passe et le clic sur Accepter qui protègent le client.",
+  "آن را یادداشت بدانید نه مدرک، چون هر کسی می‌تواند درخواست بنویسد. آنچه از مشتری محافظت می‌کند تماس، رمز عبور و کلیک روی پذیرش است."
+ ],
+ "I took it by mistake": [
+  "Je l’ai prise par erreur",
+  "اشتباهی آن را برداشتم"
+ ],
+ "Choose Give it back. The customer sees that the request is waiting again.": [
+  "Choisissez Remettre en attente. Le client voit que la demande est de nouveau en attente.",
+  "«برگرداندن به صف» را انتخاب کنید. مشتری می‌بیند که درخواست دوباره در انتظار است."
+ ],
+ "How fast do I see a new one?": [
+  "En combien de temps une nouvelle demande apparaît-elle?",
+  "درخواست تازه را چقدر زود می‌بینم؟"
+ ],
+ "Within about 15 seconds while the panel is open in a browser tab.": [
+  "En 15 secondes environ, tant que le panneau est ouvert dans un onglet du navigateur.",
+  "تا حدود ۱۵ ثانیه، وقتی پنل در یک برگهٔ مرورگر باز باشد."
+ ],
+ "Computers with nobody there": [
+  "Ordinateurs sans personne sur place",
+  "رایانه‌هایی که کسی کنارشان نیست"
+ ],
+ "Get the customer's written permission.": [
+  "Obtenez l’autorisation écrite du client.",
+  "اجازهٔ کتبی مشتری را بگیرید."
+ ],
+ "Set a different long, random password on each computer, and keep it in a password manager.": [
+  "Sur chaque ordinateur, définissez un mot de passe différent, long et aléatoire, et conservez-le dans un gestionnaire de mots de passe.",
+  "برای هر رایانه رمز عبور بلند، تصادفی و متفاوتی بگذارید و آن را در برنامهٔ مدیریت رمز نگه دارید."
+ ],
+ "Add the computer to that customer's address book here, without the password.": [
+  "Ajoutez l’ordinateur au carnet d’adresses de ce client, sans le mot de passe.",
+  "رایانه را بدون رمز عبور به دفترچهٔ نشانی همان مشتری در اینجا بیفزایید."
+ ],
+ "Check Activity > Connections regularly.": [
+  "Vérifiez régulièrement Activité > Connexions à distance.",
+  "بخش فعالیت‌ها > ارتباط‌ها را مرتب بررسی کنید."
+ ],
+ "Uninstall it when the work with that customer ends.": [
+  "Désinstallez l’application quand le travail avec ce client se termine.",
+  "وقتی کار با آن مشتری تمام شد، برنامه را حذف کنید."
+ ],
+ "Customer firewall rules": [
+  "Règles de pare-feu pour les clients",
+  "قواعد فایروال مشتری"
+ ],
+ "Most networks need no change, because Sarvdesk only connects outward. A business that filters its traffic can use these rules on its edge firewall, in this order.": [
+  "La plupart des réseaux n’exigent aucun changement, car Sarvdesk établit seulement des connexions sortantes. Une entreprise qui filtre son trafic peut utiliser ces règles sur son pare-feu périmétrique, dans cet ordre.",
+  "بیشتر شبکه‌ها به تغییری نیاز ندارند، چون سرودسک فقط ارتباط خروجی برقرار می‌کند. شرکتی که ترافیک خود را فیلتر می‌کند می‌تواند این قواعد را به همین ترتیب در فایروال مرزی خود به کار ببرد."
+ ],
+ "Order": [
+  "Ordre",
+  "ترتیب"
+ ],
+ "Direction": [
+  "Direction",
+  "جهت"
+ ],
+ "Action": [
+  "Action",
+  "کار"
+ ],
+ "To or from": [
+  "Vers ou depuis",
+  "به یا از"
+ ],
+ "Ports": [
+  "Ports",
+  "درگاه‌ها"
+ ],
+ "Rule 1 lets Sarvdesk reach your server. Rule 2 stops standard RustDesk from reaching other servers on its usual ports. Do not block TCP 443 to other addresses, because normal websites use it.": [
+  "La règle 1 permet à Sarvdesk de joindre votre serveur. La règle 2 empêche l’application RustDesk standard de joindre d’autres serveurs sur ses ports habituels. Ne bloquez pas TCP 443 vers d’autres adresses, car les sites Web ordinaires l’utilisent.",
+  "قاعدهٔ ۱ به سرودسک اجازه می‌دهد به سرور شما برسد. قاعدهٔ ۲ نمی‌گذارد RustDesk معمولی از درگاه‌های همیشگی خود به سرورهای دیگر برسد. TCP 443 را به نشانی‌های دیگر نبندید، چون وب‌سایت‌های عادی از آن استفاده می‌کنند."
+ ],
+ "If your server gets a new IP address, every customer who uses these rules has to update rule 1.": [
+  "Si votre serveur change d’adresse IP, chaque client qui utilise ces règles doit mettre à jour la règle 1.",
+  "اگر نشانی IP سرور شما عوض شود، هر مشتری که از این قواعد استفاده می‌کند باید قاعدهٔ ۱ را به‌روز کند."
+ ],
+ "The rules do not check who is connecting, they do not cover laptops outside that network, and they do not stop other remote-control tools.": [
+  "Ces règles ne vérifient pas qui se connecte, ne couvrent pas les portables hors de ce réseau et n’arrêtent pas les autres outils de contrôle à distance.",
+  "این قواعد بررسی نمی‌کنند چه کسی وصل می‌شود، لپ‌تاپ‌های بیرون از آن شبکه را پوشش نمی‌دهند و جلوی ابزارهای دیگر کنترل از راه دور را نمی‌گیرند."
+ ],
+ "Ports on your server": [
+  "Ports de votre serveur",
+  "درگاه‌های سرور شما"
+ ],
+ "Used for": [
+  "Utilité",
+  "کاربرد"
+ ],
+ "Who needs it": [
+  "Qui en a besoin",
+  "چه کسی نیاز دارد"
+ ],
+ "Connection test": [
+  "Test de connexion",
+  "آزمایش اتصال"
+ ],
+ "Customers and technicians": [
+  "Clients et techniciens",
+  "مشتریان و کارشناسان"
+ ],
+ "TCP and UDP 21116": [
+  "TCP et UDP 21116",
+  "TCP و UDP 21116"
+ ],
+ "Finding computers by ID": [
+  "Trouver les ordinateurs par ID",
+  "یافتن رایانه‌ها با شناسه"
+ ],
+ "Relay for remote sessions": [
+  "Relais des sessions à distance",
+  "رلهٔ ارتباط‌های راه دور"
+ ],
+ "Sign-in and this panel": [
+  "Connexion et ce panneau",
+  "ورود و همین پنل"
+ ],
+ "Technicians and admins": [
+  "Techniciens et administrateurs",
+  "کارشناسان و مدیران"
+ ],
+ "Server maintenance (SSH)": [
+  "Entretien du serveur (SSH)",
+  "نگه‌داری سرور (SSH)"
+ ],
+ "Only your own address": [
+  "Seulement votre propre adresse",
+  "فقط نشانی خودتان"
+ ],
+ "Technicians and access": [
+  "Techniciens et accès",
+  "کارشناسان و دسترسی"
+ ],
+ "Give each technician their own account under People > Users, and keep admin rights for as few people as possible. Customers do not need an account.": [
+  "Donnez à chaque technicien son propre compte dans Personnes > Utilisateurs, et limitez les droits d’administrateur au moins de personnes possible. Les clients n’ont pas besoin de compte.",
+  "برای هر کارشناس در بخش افراد > کاربران حساب جداگانه بسازید و دسترسی مدیر را به کمترین افراد ممکن بدهید. مشتریان به حساب نیاز ندارند."
+ ],
+ "A technician leaves the team": [
+  "Un technicien quitte l’équipe",
+  "کارشناسی از تیم می‌رود"
+ ],
+ "Disable the account under Users, delete their entries under Active sign-ins, and change the passwords of the unattended computers they knew.": [
+  "Désactivez le compte dans Utilisateurs, supprimez ses entrées dans Connexions actives et changez les mots de passe des ordinateurs sans surveillance qu’il connaissait.",
+  "حساب را در بخش کاربران غیرفعال کنید، موارد او را در ورودهای فعال حذف کنید و رمز رایانه‌های بدون مراقبی را که می‌دانست عوض کنید."
+ ],
+ "What is the difference between teams?": [
+  "Quelle est la différence entre les équipes?",
+  "تفاوت تیم‌ها چیست؟"
+ ],
+ "In a shared team, members see each other's computers. In a standard team, only admins see them.": [
+  "Dans une équipe partagée, les membres voient les ordinateurs des autres. Dans une équipe standard, seuls les administrateurs les voient.",
+  "در تیم مشترک، اعضا رایانه‌های یکدیگر را می‌بینند. در تیم معمولی فقط مدیران آن‌ها را می‌بینند."
+ ],
+ "Does this panel decide who can connect?": [
+  "Est-ce ce panneau qui décide qui peut se connecter?",
+  "آیا این پنل تعیین می‌کند چه کسی می‌تواند وصل شود؟"
+ ],
+ "No. It organises computers and people. A computer lets someone in when they have its ID and password, and in the Support app also when the customer clicks Accept.": [
+  "Non. Il organise les ordinateurs et les personnes. Un ordinateur laisse entrer quelqu’un qui a son ID et son mot de passe, et avec l’application Support, le client doit aussi cliquer sur Accepter.",
+  "نه. پنل رایانه‌ها و افراد را سامان می‌دهد. رایانه کسی را راه می‌دهد که شناسه و رمز آن را داشته باشد، و در برنامهٔ Support مشتری هم باید روی پذیرش کلیک کند."
+ ],
+ "Two-factor sign-in": [
+  "Connexion à deux facteurs",
+  "ورود دومرحله‌ای"
+ ],
+ "How is it set up?": [
+  "Comment la configurer?",
+  "چگونه راه‌اندازی می‌شود؟"
+ ],
+ "At the first sign-in, scan the QR code with an authenticator app and save the recovery codes. Technicians do this once here in the panel before they sign in to the app.": [
+  "À la première connexion, balayez le code QR avec une application d’authentification et conservez les codes de récupération. Les techniciens le font une fois ici, dans le panneau, avant de se connecter à l’application.",
+  "در نخستین ورود، کد QR را با برنامهٔ احراز هویت اسکن کنید و کدهای بازیابی را نگه دارید. کارشناسان پیش از ورود به برنامه، یک بار این کار را در همین پنل انجام می‌دهند."
+ ],
+ "I have a new phone": [
+  "J’ai un nouveau téléphone",
+  "گوشی تازه‌ای دارم"
+ ],
+ "With the old phone at hand, open My details and choose Move to a new phone.": [
+  "Avec l’ancien téléphone à portée de main, ouvrez Mes renseignements et choisissez Passer à un nouveau téléphone.",
+  "وقتی گوشی قبلی در دسترس است، «مشخصات من» را باز کنید و «انتقال به گوشی تازه» را انتخاب کنید."
+ ],
+ "I lost my phone": [
+  "J’ai perdu mon téléphone",
+  "گوشی‌ام را گم کرده‌ام"
+ ],
+ "Sign in with a recovery code, then choose Move to a new phone and use another recovery code.": [
+  "Connectez-vous avec un code de récupération, puis choisissez Passer à un nouveau téléphone et utilisez un autre code de récupération.",
+  "با یک کد بازیابی وارد شوید، سپس «انتقال به گوشی تازه» را انتخاب کنید و کد بازیابی دیگری به کار ببرید."
+ ],
+ "A technician lost their phone and codes": [
+  "Un technicien a perdu son téléphone et ses codes",
+  "کارشناسی گوشی و کدهایش را گم کرده است"
+ ],
+ "Make sure it is really them, then choose Reset 2FA next to their name under Users.": [
+  "Assurez-vous que c’est bien la bonne personne, puis choisissez Réinitialiser la 2FA à côté de son nom dans Utilisateurs.",
+  "مطمئن شوید که خودش است، سپس در بخش کاربران کنار نامش «بازنشانی ورود دومرحله‌ای» را انتخاب کنید."
+ ],
+ "The only admin lost both": [
+  "Le seul administrateur a perdu les deux",
+  "تنها مدیر هر دو را گم کرده است"
+ ],
+ "On the server, run: cd /docker/sarvdesk && docker compose exec api ./apimain reset-2fa admin": [
+  "Sur le serveur, exécutez : cd /docker/sarvdesk && docker compose exec api ./apimain reset-2fa admin",
+  "روی سرور این فرمان را اجرا کنید: cd /docker/sarvdesk && docker compose exec api ./apimain reset-2fa admin"
+ ],
+ "The code is always refused": [
+  "Le code est toujours refusé",
+  "کد همیشه رد می‌شود"
+ ],
+ "Turn on automatic time on the phone, and check the clock of the server. Each code also works only once.": [
+  "Activez l’heure automatique sur le téléphone et vérifiez l’horloge du serveur. De plus, chaque code ne sert qu’une fois.",
+  "ساعت خودکار گوشی را روشن کنید و ساعت سرور را بررسی کنید. هر کد هم فقط یک بار کار می‌کند."
+ ],
+ "When a connection fails": [
+  "Quand une connexion échoue",
+  "وقتی اتصال برقرار نمی‌شود"
+ ],
+ "Sarvdesk does not say Ready": [
+  "Sarvdesk n’indique pas qu’il est prêt",
+  "سرودسک وضعیت آماده را نشان نمی‌دهد"
+ ],
+ "The computer cannot reach {server}. Check its internet connection, then the firewall rules above.": [
+  "L’ordinateur ne peut pas joindre {server}. Vérifiez sa connexion Internet, puis les règles de pare-feu ci-dessus.",
+  "رایانه به {server} نمی‌رسد. اتصال اینترنت آن و سپس قواعد فایروال بالا را بررسی کنید."
+ ],
+ "The ID is offline": [
+  "L’ID est hors ligne",
+  "شناسه آفلاین است"
+ ],
+ "Sarvdesk is closed, the computer is asleep, or it lost its connection.": [
+  "Sarvdesk est fermé, l’ordinateur est en veille ou il a perdu sa connexion.",
+  "سرودسک بسته است، رایانه در خواب است یا اتصالش قطع شده است."
+ ],
+ "Key mismatch": [
+  "La clé ne correspond pas",
+  "کلید هم‌خوانی ندارد"
+ ],
+ "The app was made for another server. Download it again from your own page.": [
+  "L’application a été créée pour un autre serveur. Téléchargez-la de nouveau depuis votre page.",
+  "برنامه برای سرور دیگری ساخته شده است. آن را دوباره از صفحهٔ خودتان دانلود کنید."
+ ],
+ "Wrong password": [
+  "Mot de passe erroné",
+  "رمز عبور نادرست"
+ ],
+ "The one-time password changes. Ask the customer to read the one on their screen now.": [
+  "Le mot de passe à usage unique change. Demandez au client de lire celui qui est affiché en ce moment.",
+  "رمز یک‌بارمصرف عوض می‌شود. از مشتری بخواهید رمزی را که همین حالا روی صفحه است بخواند."
+ ],
+ "The session is slow": [
+  "La session est lente",
+  "ارتباط کند است"
+ ],
+ "Lower the image quality in the session's display menu, and check the upload speed at both ends.": [
+  "Réduisez la qualité de l’image dans le menu d’affichage de la session et vérifiez la vitesse de téléversement des deux côtés.",
+  "کیفیت تصویر را در منوی نمایش ارتباط پایین بیاورید و سرعت آپلود هر دو سو را بررسی کنید."
+ ],
+ "Too many failed attempts": [
+  "Trop de tentatives échouées",
+  "تلاش‌های ناموفق زیاد"
+ ],
+ "The address is blocked for 30 minutes. Wait, or restart the service on the server.": [
+  "L’adresse est bloquée pendant 30 minutes. Attendez ou redémarrez le service sur le serveur.",
+  "نشانی ۳۰ دقیقه مسدود است. صبر کنید یا سرویس را روی سرور دوباره راه‌اندازی کنید."
+ ],
+ "Apps and new versions": [
+  "Applications et nouvelles versions",
+  "برنامه‌ها و نسخه‌های تازه"
+ ],
+ "The Apps page keeps the newest version of each app. Customers always use the same link, which ends in /download, and get the newest Support app there without an account.": [
+  "La page Applications conserve la plus récente version de chaque application. Les clients utilisent toujours le même lien, qui se termine par /download, et y obtiennent la plus récente application Support sans compte.",
+  "صفحهٔ برنامه‌ها تازه‌ترین نسخهٔ هر برنامه را نگه می‌دارد. مشتریان همیشه از یک پیوند استفاده می‌کنند که به ‎/download ختم می‌شود و تازه‌ترین برنامهٔ Support را بدون حساب از آنجا می‌گیرند."
+ ],
+ "Try the new version on a lab computer first.": [
+  "Essayez d’abord la nouvelle version sur un ordinateur de test.",
+  "نخست نسخهٔ تازه را روی یک رایانهٔ آزمایشی امتحان کنید."
+ ],
+ "Open Apps, choose the file, and check the app and the version.": [
+  "Ouvrez Applications, choisissez le fichier et vérifiez l’application et la version.",
+  "برنامه‌ها را باز کنید، فایل را انتخاب کنید و نام برنامه و نسخه را بررسی کنید."
+ ],
+ "Choose Upload and enter your two-factor code. The new version is public right away.": [
+  "Choisissez Téléverser et entrez votre code à deux facteurs. La nouvelle version est aussitôt publique.",
+  "«بارگذاری» را انتخاب کنید و کد دومرحله‌ای خود را وارد کنید. نسخهٔ تازه بی‌درنگ منتشر می‌شود."
+ ],
+ "Open the customer link and download the app once yourself, to be sure.": [
+  "Par précaution, ouvrez le lien des clients et téléchargez vous-même l’application une fois.",
+  "برای اطمینان، پیوند مشتریان را باز کنید و یک بار خودتان برنامه را دانلود کنید."
+ ],
+ "Do installed apps update by themselves?": [
+  "Les applications installées se mettent-elles à jour automatiquement?",
+  "آیا برنامه‌های نصب‌شده خودبه‌خود به‌روز می‌شوند؟"
+ ],
+ "No. They keep their version until someone downloads and opens the new one. The ID stays the same when it is installed over the old version.": [
+  "Non. Elles gardent leur version jusqu’à ce que quelqu’un télécharge et ouvre la nouvelle. L’ID reste le même si elle est installée par-dessus l’ancienne.",
+  "نه. تا وقتی کسی نسخهٔ تازه را دانلود و باز نکند، همان نسخه می‌ماند. اگر روی نسخهٔ قبلی نصب شود، شناسه تغییر نمی‌کند."
+ ],
+ "Can customers ask for a Mac or phone version?": [
+  "Les clients peuvent-ils demander une version pour Mac ou téléphone?",
+  "آیا مشتریان می‌توانند نسخهٔ مک یا گوشی بخواهند؟"
+ ],
+ "Yes. The page says that only Windows is available now, and has a form. What they write arrives under Messages, and by email when email alerts are on.": [
+  "Oui. La page indique que seul Windows est offert pour l’instant et contient un formulaire. Ce qu’ils écrivent arrive dans Messages, et par courriel si les alertes par courriel sont activées.",
+  "بله. صفحه می‌گوید که فعلاً فقط نسخهٔ ویندوز آماده است و یک فرم دارد. نوشتهٔ آن‌ها به بخش پیام‌ها می‌رسد، و اگر هشدارهای ایمیلی روشن باشد با ایمیل هم فرستاده می‌شود."
+ ],
+ "Where do technicians get their app?": [
+  "Où les techniciens obtiennent-ils leur application?",
+  "کارشناسان برنامهٔ خود را از کجا می‌گیرند؟"
+ ],
+ "They sign in to this panel and open Apps. The Technician app is never on the public page.": [
+  "Ils se connectent à ce panneau et ouvrent Applications. L’application Technician n’est jamais sur la page publique.",
+  "وارد همین پنل می‌شوند و برنامه‌ها را باز می‌کنند. برنامهٔ Technician هرگز در صفحهٔ همگانی نیست."
+ ],
+ "Windows shows a warning about an unknown publisher": [
+  "Windows affiche un avertissement sur un éditeur inconnu",
+  "ویندوز هشدار ناشر ناشناس می‌دهد"
+ ],
+ "It appears until the apps are signed with your company's certificate.": [
+  "Il apparaît tant que les applications ne sont pas signées avec le certificat de votre entreprise.",
+  "تا وقتی برنامه‌ها با گواهی شرکت شما امضا نشده باشند این هشدار دیده می‌شود."
+ ],
+ "The new version has a problem": [
+  "La nouvelle version a un problème",
+  "نسخهٔ تازه مشکل دارد"
+ ],
+ "Upload the previous file again. Keep a copy of every version you publish.": [
+  "Téléversez de nouveau le fichier précédent. Gardez une copie de chaque version publiée.",
+  "فایل پیشین را دوباره بارگذاری کنید. از هر نسخه‌ای که منتشر می‌کنید یک کپی نگه دارید."
+ ],
+ "Admins see alerts in the top corner of this panel, and the bell keeps the latest ones. The server can also email them. Set that up under Email alerts.": [
+  "Les administrateurs voient les alertes dans le coin supérieur de ce panneau, et la cloche conserve les plus récentes. Le serveur peut aussi les envoyer par courriel. Configurez cela dans Alertes par courriel.",
+  "مدیران هشدارها را در گوشهٔ بالای این پنل می‌بینند و زنگوله تازه‌ترین‌ها را نگه می‌دارد. سرور می‌تواند آن‌ها را ایمیل هم بکند. این را در بخش هشدارهای ایمیلی تنظیم کنید."
+ ],
+ "Enter your mail provider's SMTP server, port and encryption. Port 587 uses STARTTLS and port 465 uses TLS.": [
+  "Entrez le serveur SMTP, le port et le chiffrement de votre fournisseur de courriel. Le port 587 utilise STARTTLS et le port 465 utilise TLS.",
+  "سرور SMTP، درگاه و رمزنگاری ارائه‌دهندهٔ ایمیل خود را وارد کنید. درگاه 587 از STARTTLS و درگاه 465 از TLS استفاده می‌کند."
+ ],
+ "Enter the mailbox's username and password. If the mailbox has two-factor sign-in, make an app password for Sarvdesk at your provider.": [
+  "Entrez le nom d’utilisateur et le mot de passe de la boîte de courriel. Si elle utilise la connexion à deux facteurs, créez un mot de passe d’application pour Sarvdesk chez votre fournisseur.",
+  "نام کاربری و رمز صندوق ایمیل را وارد کنید. اگر صندوق ورود دومرحله‌ای دارد، نزد ارائه‌دهندهٔ خود یک رمز برنامه برای سرودسک بسازید."
+ ],
+ "Enter who gets the alerts, then choose Send a test.": [
+  "Entrez les destinataires des alertes, puis choisissez Envoyer un test.",
+  "گیرندگان هشدارها را وارد کنید، سپس «فرستادن ایمیل آزمایشی» را انتخاب کنید."
+ ],
+ "When the test arrives, turn alerts on and save.": [
+  "Quand le test arrive, activez les alertes et enregistrez.",
+  "وقتی ایمیل آزمایشی رسید، هشدارها را روشن و ذخیره کنید."
+ ],
+ "When do I get one?": [
+  "Quand est-ce que j’en reçois une?",
+  "چه وقت هشدار می‌گیرم؟"
+ ],
+ "A panel sign-in from a new address, a blocked address, wrong two-factor codes after the right password, a recovery code used, two-factor set up or reset, a new admin, a help request or message from a customer, a new app uploaded, changed alert settings, a new backup key, and a failed backup.": [
+  "Pour une connexion au panneau depuis une nouvelle adresse, une adresse bloquée, des codes à deux facteurs erronés après le bon mot de passe, un code de récupération utilisé, une configuration ou réinitialisation à deux facteurs, un nouvel administrateur, une demande d’aide ou un message d’un client, une nouvelle application téléversée, des réglages d’alerte modifiés, une nouvelle clé de sauvegarde et une sauvegarde échouée.",
+  "ورود به پنل از نشانی تازه، نشانی مسدودشده، کدهای دومرحله‌ای نادرست پس از رمز درست، استفاده از کد بازیابی، راه‌اندازی یا بازنشانی ورود دومرحله‌ای، مدیر تازه، درخواست کمک یا پیام مشتری، بارگذاری برنامهٔ تازه، تغییر تنظیمات هشدار، کلید پشتیبان تازه و پشتیبان‌گیری ناموفق."
+ ],
+ "The test says the password was refused": [
+  "Le test indique que le mot de passe a été refusé",
+  "آزمایش می‌گوید رمز پذیرفته نشد"
+ ],
+ "Many providers refuse the normal password here. Use an app password, or ask the provider to allow SMTP for this mailbox.": [
+  "Beaucoup de fournisseurs refusent ici le mot de passe habituel. Utilisez un mot de passe d’application ou demandez au fournisseur d’autoriser SMTP pour cette boîte.",
+  "بسیاری از ارائه‌دهندگان رمز معمولی را در اینجا نمی‌پذیرند. از رمز برنامه استفاده کنید یا از ارائه‌دهنده بخواهید SMTP را برای این صندوق مجاز کند."
+ ],
+ "The test says it could not connect": [
+  "Le test indique que la connexion est impossible",
+  "آزمایش می‌گوید اتصال برقرار نشد"
+ ],
+ "Check the server name and port. Many data centers block outgoing mail ports until you ask, so contact yours if both 587 and 465 fail.": [
+  "Vérifiez le nom du serveur et le port. Beaucoup de centres de données bloquent les ports de courriel sortant jusqu’à ce qu’on en fasse la demande. Communiquez avec le vôtre si les ports 587 et 465 échouent.",
+  "نام سرور و درگاه را بررسی کنید. بسیاری از مراکز داده درگاه‌های ایمیل خروجی را تا درخواست شما بسته نگه می‌دارند؛ اگر هر دو درگاه 587 و 465 کار نکرد با مرکز دادهٔ خود تماس بگیرید."
+ ],
+ "The test is sent but never arrives": [
+  "Le test est envoyé, mais n’arrive jamais",
+  "ایمیل آزمایشی فرستاده می‌شود ولی نمی‌رسد"
+ ],
+ "Look in the junk folder, and use a sender address that belongs to the mailbox.": [
+  "Regardez dans le dossier des indésirables et utilisez une adresse d’expéditeur qui appartient à la boîte.",
+  "پوشهٔ هرزنامه را ببینید و از نشانی فرستنده‌ای استفاده کنید که به همان صندوق تعلق دارد."
+ ],
+ "Will I hear if the whole server is down?": [
+  "Serai-je averti si tout le serveur est en panne?",
+  "اگر کل سرور از کار بیفتد باخبر می‌شوم؟"
+ ],
+ "No. A server that is off cannot send mail. Use a separate monitoring service that checks it from outside.": [
+  "Non. Un serveur éteint ne peut pas envoyer de courriel. Utilisez un service de surveillance distinct qui le vérifie de l’extérieur.",
+  "نه. سرور خاموش نمی‌تواند ایمیل بفرستد. از یک سرویس پایش جداگانه استفاده کنید که آن را از بیرون بررسی کند."
+ ],
+ "Backups": [
+  "Sauvegardes",
+  "پشتیبان‌ها"
+ ],
+ "A backup holds the accounts, two-factor sign-in, address books, devices, history, mail settings and the server key. It is always encrypted, and only your backup key opens it.": [
+  "Une sauvegarde contient les comptes, la connexion à deux facteurs, les carnets d’adresses, les appareils, l’historique, les réglages de courriel et la clé du serveur. Elle est toujours chiffrée, et seule votre clé de sauvegarde l’ouvre.",
+  "پشتیبان حساب‌ها، ورود دومرحله‌ای، دفترچه‌های نشانی، دستگاه‌ها، تاریخچه، تنظیمات ایمیل و کلید سرور را در خود دارد. همیشه رمزنگاری شده است و فقط با کلید پشتیبان شما باز می‌شود."
+ ],
+ "Open Backup and choose Make a backup key. Store the key in a password manager or on paper, away from the server and the mailbox.": [
+  "Ouvrez Sauvegarde et choisissez Créer une clé de sauvegarde. Conservez-la dans un gestionnaire de mots de passe ou sur papier, loin du serveur et de la boîte de courriel.",
+  "پشتیبان را باز کنید و «ساخت کلید پشتیبان» را انتخاب کنید. کلید را در برنامهٔ مدیریت رمز یا روی کاغذ، دور از سرور و صندوق ایمیل نگه دارید."
+ ],
+ "Choose daily or weekly, turn on Email the backup, and save.": [
+  "Choisissez tous les jours ou tous les dimanches, activez Envoyer la sauvegarde par courriel et enregistrez.",
+  "روزانه یا هفتگی را انتخاب کنید، «فرستادن پشتیبان با ایمیل» را روشن و ذخیره کنید."
+ ],
+ "Choose Back up now once, and check that the file arrives.": [
+  "Choisissez une fois Sauvegarder maintenant et vérifiez que le fichier arrive.",
+  "یک بار پشتیبان‌گیری اکنون را انتخاب کنید و مطمئن شوید که فایل می‌رسد."
+ ],
+ "A few times a year, restore a backup on the lab server to be sure it works.": [
+  "Quelques fois par année, restaurez une sauvegarde sur le serveur de test pour vous assurer qu’elle fonctionne.",
+  "سالی چند بار پشتیبانی را روی سرور آزمایشی بازگردانید تا مطمئن شوید کار می‌کند."
+ ],
+ "I lost the backup key": [
+  "J’ai perdu la clé de sauvegarde",
+  "کلید پشتیبان را گم کرده‌ام"
+ ],
+ "Make a new one and back up again right away. Backups made with the old key cannot be opened any more.": [
+  "Créez-en une nouvelle et refaites aussitôt une sauvegarde. Les sauvegardes faites avec l’ancienne clé ne peuvent plus être ouvertes.",
+  "کلید تازه‌ای بسازید و بی‌درنگ دوباره پشتیبان بگیرید. پشتیبان‌هایی که با کلید قبلی ساخته شده‌اند دیگر باز نمی‌شوند."
+ ],
+ "The email has no attachment": [
+  "Le courriel n’a pas de pièce jointe",
+  "ایمیل پیوست ندارد"
+ ],
+ "The backup is over 14 MB, which many mail servers refuse. Download it from the Backup page.": [
+  "La sauvegarde dépasse 14 Mo, ce que beaucoup de serveurs de courriel refusent. Téléchargez-la depuis la page Sauvegarde.",
+  "حجم پشتیبان بیش از ۱۴ مگابایت است و بسیاری از سرورهای ایمیل آن را نمی‌پذیرند. آن را از صفحهٔ پشتیبان دانلود کنید."
+ ],
+ "Are the apps in the backup?": [
+  "Les applications sont-elles dans la sauvegarde?",
+  "آیا برنامه‌ها در پشتیبان هستند؟"
+ ],
+ "No. Upload them again on the new server.": [
+  "Non. Téléversez-les de nouveau sur le nouveau serveur.",
+  "نه. آن‌ها را دوباره روی سرور تازه بارگذاری کنید."
+ ],
+ "How many are kept?": [
+  "Combien sont conservées?",
+  "چند پشتیبان نگه داشته می‌شود؟"
+ ],
+ "The newest 14 stay on the server. Keep copies somewhere else too, because they are lost with the server.": [
+  "Les 14 plus récentes restent sur le serveur. Gardez aussi des copies ailleurs, car elles seraient perdues avec le serveur.",
+  "۱۴ پشتیبان تازه‌تر روی سرور می‌مانند. در جای دیگری هم نسخه نگه دارید، چون با از دست رفتن سرور آن‌ها هم از دست می‌روند."
+ ],
+ "Move to another server": [
+  "Passer à un autre serveur",
+  "جابه‌جایی به سرور دیگر"
+ ],
+ "Installed apps know the server by its name and its key. If they use a name, such as id.example.com, they follow you to the new server by themselves. If they use a number, such as 203.0.113.10, every app has to be replaced after a move.": [
+  "Les applications installées reconnaissent le serveur par son nom et sa clé. Si elles utilisent un nom, comme id.example.com, elles vous suivent automatiquement vers le nouveau serveur. Si elles utilisent un numéro, comme 203.0.113.10, chaque application doit être remplacée après le déplacement.",
+  "برنامه‌های نصب‌شده سرور را با نام و کلید آن می‌شناسند. اگر از نامی مانند id.example.com استفاده کنند، خودبه‌خود با شما به سرور تازه می‌آیند. اگر از عددی مانند 203.0.113.10 استفاده کنند، پس از جابه‌جایی همهٔ برنامه‌ها باید عوض شوند."
+ ],
+ "Prepare the new server with sarvdesk-setup.sh, using the same names as the old one, and then install-server.sh.": [
+  "Préparez le nouveau serveur avec sarvdesk-setup.sh, en utilisant les mêmes noms que l’ancien, puis avec install-server.sh.",
+  "سرور تازه را با sarvdesk-setup.sh و همان نام‌های سرور قبلی آماده کنید و سپس install-server.sh را اجرا کنید."
+ ],
+ "On the old server, choose Back up now and download the file.": [
+  "Sur l’ancien serveur, choisissez Sauvegarder maintenant et téléchargez le fichier.",
+  "در سرور قبلی، پشتیبان‌گیری اکنون را انتخاب و فایل را دانلود کنید."
+ ],
+ "On the new server, open Backup, and upload the file under Restore from another server.": [
+  "Sur le nouveau serveur, ouvrez Sauvegarde et téléversez le fichier sous Restaurer depuis un autre serveur.",
+  "در سرور تازه، پشتیبان را باز کنید و فایل را در بخش بازگردانی از سرور دیگر بارگذاری کنید."
+ ],
+ "On the new server, run: cd /docker/sarvdesk && bash install-server.sh restore": [
+  "Sur le nouveau serveur, exécutez : cd /docker/sarvdesk && bash install-server.sh restore",
+  "روی سرور تازه این فرمان را اجرا کنید: cd /docker/sarvdesk && bash install-server.sh restore"
+ ],
+ "Sign in on the new server with your usual username, password and code, and check Computers and Users.": [
+  "Connectez-vous au nouveau serveur avec votre nom d’utilisateur, votre mot de passe et votre code habituels, puis vérifiez Ordinateurs et Utilisateurs.",
+  "در سرور تازه با نام کاربری، رمز و کد همیشگی خود وارد شوید و رایانه‌ها و کاربران را بررسی کنید."
+ ],
+ "Upload the apps again under Apps.": [
+  "Téléversez de nouveau les applications dans Applications.",
+  "برنامه‌ها را دوباره در بخش برنامه‌ها بارگذاری کنید."
+ ],
+ "Change the DNS record of the server name, and of the panel name, to the new address.": [
+  "Modifiez l’enregistrement DNS du nom du serveur et de celui du panneau pour indiquer la nouvelle adresse.",
+  "رکورد DNS نام سرور و نام پنل را به نشانی تازه تغییر دهید."
+ ],
+ "When the computers are online on the new server, turn the old one off.": [
+  "Quand les ordinateurs sont en ligne sur le nouveau serveur, éteignez l’ancien.",
+  "وقتی رایانه‌ها در سرور تازه آنلاین شدند، سرور قبلی را خاموش کنید."
+ ],
+ "Lower the DNS record's time to live to 5 minutes the day before, so the apps follow quickly. Sessions and changes made on the old server after the backup do not move.": [
+  "La veille, réduisez à 5 minutes la durée de vie (TTL) de l’enregistrement DNS pour que les applications suivent rapidement. Les sessions et les changements faits sur l’ancien serveur après la sauvegarde ne sont pas transférés.",
+  "روز پیش از آن، زمان ماندگاری (TTL) رکورد DNS را به ۵ دقیقه کاهش دهید تا برنامه‌ها زود جابه‌جا شوند. ارتباط‌ها و تغییراتی که پس از پشتیبان‌گیری در سرور قبلی انجام شوند منتقل نمی‌شوند."
+ ],
+ "Looking after the server": [
+  "Entretenir le serveur",
+  "نگه‌داری از سرور"
+ ],
+ "Turn on scheduled backups, and keep a copy away from the server.": [
+  "Activez les sauvegardes planifiées et gardez une copie hors du serveur.",
+  "پشتیبان‌گیری زمان‌بندی‌شده را روشن کنید و نسخه‌ای بیرون از سرور نگه دارید."
+ ],
+ "Never share data/server/id_ed25519. If it is lost, every installed app has to be replaced.": [
+  "Ne partagez jamais data/server/id_ed25519. S’il est perdu, chaque application installée doit être remplacée.",
+  "فایل data/server/id_ed25519 را هرگز به کسی ندهید. اگر از دست برود، همهٔ برنامه‌های نصب‌شده باید عوض شوند."
+ ],
+ "Try updates on the lab server before the live one.": [
+  "Essayez les mises à jour sur le serveur de test avant le serveur réel.",
+  "به‌روزرسانی‌ها را پیش از سرور اصلی روی سرور آزمایشی امتحان کنید."
+ ],
+ "Device key": [
+  "Clé de l’appareil",
+  "کلید دستگاه"
+ ],
+ "Copy the rules for the customer": [
+  "Copier les règles pour le client",
+  "کپی قواعد برای مشتری"
+ ],
+ "your server": [
+  "votre serveur",
+  "سرور شما"
+ ],
+ "Type": [
+  "Type",
+  "نوع"
+ ],
+ "Platform": [
+  "Plateforme",
+  "سیستم"
+ ],
+ "CPU": [
+  "Processeur",
+  "پردازنده"
+ ],
+ "IdP": [
+  "Fournisseur",
+  "ارائه‌دهنده"
+ ],
+ "Issuer": [
+  "Émetteur",
+  "صادرکننده"
+ ],
+ "Scopes": [
+  "Portées",
+  "محدوده‌ها"
+ ],
+ "Client ID": [
+  "ID client",
+  "شناسهٔ کلاینت"
+ ],
+ "Client secret": [
+  "Secret client",
+  "رمز کلاینت"
+ ],
+ "Redirect URL": [
+  "URL de redirection",
+  "نشانی بازگشت"
+ ],
+ "Use PKCE": [
+  "Utiliser PKCE",
+  "استفاده از PKCE"
+ ],
+ "PKCE method": [
+  "Méthode PKCE",
+  "روش PKCE"
+ ],
+ "S256 (Recommended)": [
+  "S256 (recommandé)",
+  "S256 (پیشنهادی)"
+ ],
+ "Plain": [
+  "Simple",
+  "ساده"
+ ],
+ "Columns": [
+  "Colonnes",
+  "ستون‌ها"
+ ],
+ "This is not available yet.": [
+  "Cette fonction n’est pas encore offerte.",
+  "این امکان هنوز آماده نیست."
+ ],
+ "Always use the relay": [
+  "Toujours utiliser le relais",
+  "همیشه از رله استفاده شود"
+ ],
+ "Blacklist": [
+  "Liste noire",
+  "فهرست سیاه"
+ ],
+ "Blocklist": [
+  "Liste de blocage",
+  "فهرست مسدودها"
+ ],
+ "Separate several addresses with |": [
+  "Séparez les adresses par |",
+  "نشانی‌ها را با | از هم جدا کنید"
+ ],
+ "Enter all to remove every address": [
+  "Entrez all pour supprimer toutes les adresses",
+  "برای حذف همهٔ نشانی‌ها all بنویسید"
+ ],
+ "ID": [
+  "ID",
+  "شناسه"
+ ],
+ "ID server": [
+  "Serveur d’ID",
+  "سرور شناسه"
+ ],
+ "Relay server": [
+  "Serveur relais",
+  "سرور رله"
+ ],
+ "Relay servers": [
+  "Serveurs relais",
+  "سرورهای رله"
+ ],
+ "Command": [
+  "Commande",
+  "فرمان"
+ ],
+ "Alias": [
+  "Alias",
+  "نام مستعار"
+ ],
+ "Option": [
+  "Option",
+  "گزینه"
+ ],
+ "Note": [
+  "Note",
+  "یادداشت"
+ ],
+ "Actions": [
+  "Actions",
+  "کارها"
+ ],
+ "Target": [
+  "Cible",
+  "مقصد"
+ ],
+ "Example:": [
+  "Exemple :",
+  "نمونه:"
+ ],
+ "Require sign-in": [
+  "Exiger une connexion",
+  "ورود الزامی"
+ ],
+ "Usage": [
+  "Utilisation",
+  "مصرف"
+ ],
+ "Time": [
+  "Heure",
+  "زمان"
+ ],
+ "Total": [
+  "Total",
+  "مجموع"
+ ],
+ "Highest": [
+  "Maximum",
+  "بیشترین"
+ ],
+ "Average": [
+  "Moyenne",
+  "میانگین"
+ ],
+ "Speed": [
+  "Vitesse",
+  "سرعت"
+ ],
+ "IP address": [
+  "Adresse IP",
+  "نشانی IP"
+ ],
+ "App": [
+  "Application",
+  "برنامه"
+ ],
+ "Choose a color.": [
+  "Choisissez une couleur.",
+  "یک رنگ انتخاب کنید."
+ ],
+ "Get an email when something needs a person, such as a sign-in from a new address, a blocked address, a new admin or a failed backup.": [
+  "Recevez un courriel quand une intervention est nécessaire, par exemple pour une connexion depuis une nouvelle adresse, une adresse bloquée, un nouvel administrateur ou une sauvegarde échouée.",
+  "وقتی چیزی به رسیدگی نیاز دارد ایمیل بگیرید؛ مانند ورود از نشانی تازه، نشانی مسدودشده، مدیر تازه یا پشتیبان‌گیری ناموفق."
+ ],
+ "Mail server (SMTP)": [
+  "Serveur de courriel (SMTP)",
+  "سرور ایمیل (SMTP)"
+ ],
+ "Encryption": [
+  "Chiffrement",
+  "رمزنگاری"
+ ],
+ "STARTTLS (usual)": [
+  "STARTTLS (habituel)",
+  "STARTTLS (معمول)"
+ ],
+ "None, without a password": [
+  "Aucun, sans mot de passe",
+  "هیچ، بدون رمز عبور"
+ ],
+ "Port": [
+  "Port",
+  "درگاه"
+ ],
+ "Username": [
+  "Nom d’utilisateur",
+  "نام کاربری"
+ ],
+ "Password or app password": [
+  "Mot de passe ou mot de passe d’application",
+  "رمز عبور یا رمز برنامه"
+ ],
+ "Saved. Leave empty to keep it.": [
+  "Enregistré. Laissez vide pour le conserver.",
+  "ذخیره شده است. برای نگه داشتن، خالی بگذارید."
+ ],
+ "Send from": [
+  "Expéditeur",
+  "فرستنده"
+ ],
+ "Send alerts to": [
+  "Envoyer les alertes à",
+  "گیرندهٔ هشدارها"
+ ],
+ "Send alerts": [
+  "Envoyer les alertes",
+  "فرستادن هشدارها"
+ ],
+ "Save": [
+  "Enregistrer",
+  "ذخیره"
+ ],
+ "Send a test": [
+  "Envoyer un test",
+  "فرستادن ایمیل آزمایشی"
+ ],
+ "Repeated alerts about the same thing are sent once every 15 minutes.": [
+  "Les alertes répétées sur un même sujet sont envoyées une fois toutes les 15 minutes.",
+  "هشدارهای تکراری دربارهٔ یک موضوع هر ۱۵ دقیقه یک بار فرستاده می‌شوند."
+ ],
+ "Help with mail settings": [
+  "Aide pour les réglages de courriel",
+  "راهنمای تنظیمات ایمیل"
+ ],
+ "Saved": [
+  "Enregistré",
+  "ذخیره شد"
+ ],
+ "Test sent to {0}": [
+  "Test envoyé à {0}",
+  "ایمیل آزمایشی به {0} فرستاده شد"
+ ],
+ "Link for customers": [
+  "Lien pour les clients",
+  "پیوند برای مشتریان"
+ ],
+ "This page always offers the newest Support app, in English and Persian. The link never changes, so you can put it on your website or in a message.": [
+  "Cette page offre toujours la plus récente application Support, en anglais et en persan. Le lien ne change jamais, vous pouvez donc le mettre sur votre site Web ou dans un message.",
+  "این صفحه همیشه تازه‌ترین برنامهٔ Support را به فارسی و انگلیسی ارائه می‌کند. پیوند هیچ‌وقت عوض نمی‌شود، پس می‌توانید آن را در وب‌سایت یا پیام خود بگذارید."
+ ],
+ "Copy the link": [
+  "Copier le lien",
+  "کپی پیوند"
+ ],
+ "Open it": [
+  "Ouvrir",
+  "باز کردن"
+ ],
+ "Current apps": [
+  "Applications actuelles",
+  "برنامه‌های کنونی"
+ ],
+ "Only the Support app is public. The others can be downloaded here after signing in.": [
+  "Seule l’application Support est publique. Les autres se téléchargent ici après connexion.",
+  "فقط برنامهٔ Support همگانی است. بقیه را پس از ورود می‌توان از اینجا دانلود کرد."
+ ],
+ "Nothing has been uploaded yet.": [
+  "Rien n’a encore été téléversé.",
+  "هنوز چیزی بارگذاری نشده است."
+ ],
+ "{0}, version {1}": [
+  "{0}, version {1}",
+  "{0}، نسخهٔ {1}"
+ ],
+ "{0} MB, uploaded {1}, downloads: {2}": [
+  "{0} Mo, téléversé le {1}, téléchargements : {2}",
+  "{0} مگابایت، بارگذاری {1}، تعداد دانلود: {2}"
+ ],
+ "Download": [
+  "Télécharger",
+  "دانلود"
+ ],
+ "Remove": [
+  "Retirer",
+  "برداشتن"
+ ],
+ "Upload a new version": [
+  "Téléverser une nouvelle version",
+  "بارگذاری نسخهٔ تازه"
+ ],
+ "Choose the .exe file, or the .zip file from GitHub with the app in it. It replaces the current version right away. Computers that already have the app keep their version until someone downloads it again.": [
+  "Choisissez le fichier .exe, ou le fichier .zip de GitHub qui contient l’application. Il remplace aussitôt la version actuelle. Les ordinateurs qui ont déjà l’application gardent leur version jusqu’au prochain téléchargement.",
+  "فایل ‎.exe یا فایل ‎.zip گیت‌هاب را که برنامه درون آن است انتخاب کنید. بی‌درنگ جای نسخهٔ کنونی را می‌گیرد. رایانه‌هایی که برنامه را دارند، تا دانلود دوباره نسخهٔ خود را نگه می‌دارند."
+ ],
+ "App file": [
+  "Fichier de l’application",
+  "فایل برنامه"
+ ],
+ "Version": [
+  "Version",
+  "نسخه"
+ ],
+ "Upload": [
+  "Téléverser",
+  "بارگذاری"
+ ],
+ "Uploading {0}%": [
+  "Téléversement {0} %",
+  "در حال بارگذاری {0}٪"
+ ],
+ "Publish {0}": [
+  "Publier {0}",
+  "انتشار {0}"
+ ],
+ "Everyone who downloads the app from now on runs this file: {0}. Enter the 6-digit code from your authenticator app to continue.": [
+  "Toute personne qui téléchargera l’application exécutera désormais ce fichier : {0}. Pour continuer, entrez le code à 6 chiffres de votre application d’authentification.",
+  "از این پس هر کس برنامه را دانلود کند این فایل را اجرا می‌کند: {0}. برای ادامه، کد ۶ رقمی برنامهٔ احراز هویت خود را وارد کنید."
+ ],
+ "{0} is published": [
+  "{0} est publié",
+  "{0} منتشر شد"
+ ],
+ "{0} can no longer be downloaded. Installed apps keep working.": [
+  "{0} ne pourra plus être téléchargé. Les applications installées continuent de fonctionner.",
+  "{0} دیگر قابل دانلود نخواهد بود. برنامه‌های نصب‌شده همچنان کار می‌کنند."
+ ],
+ "Remove this app?": [
+  "Retirer cette application?",
+  "این برنامه برداشته شود؟"
+ ],
+ "Cancel": [
+  "Annuler",
+  "انصراف"
+ ],
+ "A backup holds everything needed to move or rebuild the server: accounts, two-factor sign-in, address books, tags, computers, groups, history, settings and the server key. Uploaded apps are not in it. It is encrypted, and only your backup key opens it.": [
+  "Une sauvegarde contient tout ce qu’il faut pour déplacer ou reconstruire le serveur : comptes, connexion à deux facteurs, carnets d’adresses, étiquettes, ordinateurs, groupes, historique, réglages et clé du serveur. Les applications téléversées n’en font pas partie. Elle est chiffrée, et seule votre clé de sauvegarde l’ouvre.",
+  "پشتیبان همهٔ چیزهای لازم برای جابه‌جایی یا بازسازی سرور را در خود دارد: حساب‌ها، ورود دومرحله‌ای، دفترچه‌های نشانی، برچسب‌ها، رایانه‌ها، گروه‌ها، تاریخچه، تنظیمات و کلید سرور. برنامه‌های بارگذاری‌شده در آن نیستند. پشتیبان رمزنگاری شده است و فقط با کلید پشتیبان شما باز می‌شود."
+ ],
+ "Backup key": [
+  "Clé de sauvegarde",
+  "کلید پشتیبان"
+ ],
+ "Your key from {0} is in use. The panel never shows it again, so if it is lost, make a new one and back up again.": [
+  "Votre clé du {0} est utilisée. Le panneau ne l’affiche plus jamais. Si elle est perdue, créez-en une nouvelle et refaites une sauvegarde.",
+  "کلید شما از تاریخ {0} در حال استفاده است. پنل دیگر آن را نشان نمی‌دهد؛ اگر گم شد، کلید تازه بسازید و دوباره پشتیبان بگیرید."
+ ],
+ "Make a new key": [
+  "Créer une nouvelle clé",
+  "ساخت کلید تازه"
+ ],
+ "Make a backup key": [
+  "Créer une clé de sauvegarde",
+  "ساخت کلید پشتیبان"
+ ],
+ "Start here. You need the key to restore a backup, so store it away from this server.": [
+  "Commencez ici. La clé est nécessaire pour restaurer une sauvegarde, conservez-la donc hors de ce serveur.",
+  "از اینجا آغاز کنید. برای بازگرداندن پشتیبان به این کلید نیاز دارید، پس آن را بیرون از این سرور نگه دارید."
+ ],
+ "Schedule and email": [
+  "Horaire et courriel",
+  "زمان‌بندی و ایمیل"
+ ],
+ "Make a backup key above, then choose here when to back up and whether to email the file.": [
+  "Créez d’abord une clé de sauvegarde ci-dessus, puis choisissez ici l’horaire et l’envoi du fichier par courriel.",
+  "نخست در بالا کلید پشتیبان بسازید، سپس اینجا زمان پشتیبان‌گیری و فرستادن فایل با ایمیل را انتخاب کنید."
+ ],
+ "Make a backup": [
+  "Faire une sauvegarde",
+  "پشتیبان‌گیری"
+ ],
+ "Only when I ask": [
+  "Seulement sur demande",
+  "فقط به درخواست من"
+ ],
+ "Every day": [
+  "Tous les jours",
+  "هر روز"
+ ],
+ "Every Sunday": [
+  "Tous les dimanches",
+  "هر یکشنبه"
+ ],
+ "Email the backup": [
+  "Envoyer la sauvegarde par courriel",
+  "فرستادن پشتیبان با ایمیل"
+ ],
+ "The file goes to the addresses under Email alerts. Turn those on first.": [
+  "Le fichier est envoyé aux adresses des alertes par courriel. Activez-les d’abord.",
+  "فایل به نشانی‌های بخش هشدارهای ایمیلی فرستاده می‌شود. نخست آن را روشن کنید."
+ ],
+ "Open email alerts": [
+  "Ouvrir les alertes par courriel",
+  "باز کردن هشدارهای ایمیلی"
+ ],
+ "Backups on this server": [
+  "Sauvegardes sur ce serveur",
+  "پشتیبان‌های این سرور"
+ ],
+ "The newest 14 are kept. Keep copies somewhere else too.": [
+  "Les 14 plus récentes sont conservées. Gardez aussi des copies ailleurs.",
+  "۱۴ پشتیبان تازه‌تر نگه داشته می‌شوند. در جای دیگری هم نسخه‌ای نگه دارید."
+ ],
+ "There are none yet.": [
+  "Il n’y en a pas encore.",
+  "هنوز پشتیبانی وجود ندارد."
+ ],
+ "Back up now and email it": [
+  "Sauvegarder maintenant et envoyer par courriel",
+  "پشتیبان‌گیری اکنون و فرستادن با ایمیل"
+ ],
+ "Back up now": [
+  "Sauvegarder maintenant",
+  "پشتیبان‌گیری اکنون"
+ ],
+ "Restore from another server": [
+  "Restaurer depuis un autre serveur",
+  "بازگردانی از سرور دیگر"
+ ],
+ "Use this on the new server. Uploading checks the file and changes nothing yet.": [
+  "À utiliser sur le nouveau serveur. Le téléversement vérifie le fichier et ne change encore rien.",
+  "این بخش را در سرور تازه به کار ببرید. بارگذاری فقط فایل را بررسی می‌کند و هنوز چیزی را تغییر نمی‌دهد."
+ ],
+ "See all the steps": [
+  "Voir toutes les étapes",
+  "دیدن همهٔ مرحله‌ها"
+ ],
+ "The backup is complete and the key fits. To replace the data on this server with it, run this on the server:": [
+  "La sauvegarde est complète et la clé est la bonne. Pour remplacer les données de ce serveur, exécutez ceci sur le serveur :",
+  "پشتیبان کامل است و کلید درست است. برای جایگزین کردن داده‌های این سرور، این فرمان را روی سرور اجرا کنید:"
+ ],
+ "Copy": [
+  "Copier",
+  "کپی"
+ ],
+ "Backup file": [
+  "Fichier de sauvegarde",
+  "فایل پشتیبان"
+ ],
+ "Upload and check": [
+  "Téléverser et vérifier",
+  "بارگذاری و بررسی"
+ ],
+ "Save your backup key": [
+  "Conservez votre clé de sauvegarde",
+  "کلید پشتیبان خود را نگه دارید"
+ ],
+ "This is the only time it is shown. Put it in a password manager or on paper, not in the mailbox that gets the backups.": [
+  "Elle n’est affichée que cette fois. Mettez-la dans un gestionnaire de mots de passe ou sur papier, pas dans la boîte de courriel qui reçoit les sauvegardes.",
+  "فقط همین یک بار نشان داده می‌شود. آن را در برنامهٔ مدیریت رمز یا روی کاغذ نگه دارید، نه در صندوق ایمیلی که پشتیبان‌ها به آن می‌رسند."
+ ],
+ "I saved it": [
+  "Je l’ai conservée",
+  "نگه داشتم"
+ ],
+ "{0} KB": [
+  "{0} Ko",
+  "{0} کیلوبایت"
+ ],
+ "{0} MB": [
+  "{0} Mo",
+  "{0} مگابایت"
+ ],
+ "Backups made so far still need the old key, so keep that one too. Enter the 6-digit code from your authenticator app to continue.": [
+  "Les sauvegardes déjà faites exigent toujours l’ancienne clé, conservez-la aussi. Pour continuer, entrez le code à 6 chiffres de votre application d’authentification.",
+  "پشتیبان‌های پیشین همچنان به کلید قبلی نیاز دارند، پس آن را هم نگه دارید. برای ادامه، کد ۶ رقمی برنامهٔ احراز هویت خود را وارد کنید."
+ ],
+ "Enter the 6-digit code from your authenticator app to continue.": [
+  "Pour continuer, entrez le code à 6 chiffres de votre application d’authentification.",
+  "برای ادامه، کد ۶ رقمی برنامهٔ احراز هویت خود را وارد کنید."
+ ],
+ "Backup made and emailed": [
+  "Sauvegarde faite et envoyée par courriel",
+  "پشتیبان ساخته و ایمیل شد"
+ ],
+ "Backup made": [
+  "Sauvegarde faite",
+  "پشتیبان ساخته شد"
+ ],
+ "Help requests from the Sarvdesk app, and messages from your download page. New ones appear here by themselves.": [
+  "Demandes d’aide de l’application Sarvdesk et messages de votre page de téléchargement. Les nouveaux apparaissent ici automatiquement.",
+  "درخواست‌های کمک از برنامهٔ سرودسک و پیام‌های صفحهٔ دانلود شما. موارد تازه خودبه‌خود اینجا نمایان می‌شوند."
+ ],
+ "There are no messages yet.": [
+  "Il n’y a pas encore de messages.",
+  "هنوز پیامی نیست."
+ ],
+ "No name given": [
+  "Aucun nom",
+  "بدون نام"
+ ],
+ "Help request, {0}, from {1}": [
+  "Demande d’aide, {0}, de {1}",
+  "درخواست کمک، {0}، از {1}"
+ ],
+ "Message, {0}, from {1}": [
+  "Message, {0}, de {1}",
+  "پیام، {0}، از {1}"
+ ],
+ "Contact:": [
+  "Coordonnées :",
+  "راه تماس:"
+ ],
+ "Sarvdesk ID:": [
+  "ID Sarvdesk :",
+  "شناسهٔ سرودسک:"
+ ],
+ "{0} is helping since {1}": [
+  "{0} s’en occupe depuis le {1}",
+  "{0} از {1} در حال رسیدگی است"
+ ],
+ "Done by {0}, {1}": [
+  "Terminé par {0}, {1}",
+  "بسته‌شده توسط {0}، {1}"
+ ],
+ "the customer": [
+  "le client",
+  "مشتری"
+ ],
+ "Give it back": [
+  "Remettre en attente",
+  "برگرداندن به صف"
+ ],
+ "I'll take it": [
+  "Je m’en occupe",
+  "رسیدگی می‌کنم"
+ ],
+ "Open it again": [
+  "Rouvrir",
+  "باز کردن دوباره"
+ ],
+ "Mark as done": [
+  "Marquer comme terminé",
+  "انجام شد"
+ ],
+ "Copy the ID": [
+  "Copier l’ID",
+  "کپی شناسه"
+ ],
+ "Copy the contact": [
+  "Copier les coordonnées",
+  "کپی راه تماس"
+ ],
+ "Delete": [
+  "Supprimer",
+  "حذف"
+ ],
+ "It cannot be brought back.": [
+  "Cette action est définitive.",
+  "این کار بازگشت‌پذیر نیست."
+ ],
+ "Delete this message?": [
+  "Supprimer ce message?",
+  "این پیام حذف شود؟"
+ ],
+ "A customer needs help": [
+  "Un client a besoin d’aide",
+  "یک مشتری به کمک نیاز دارد"
+ ],
+ "Open Messages to see the request.": [
+  "Ouvrez Messages pour voir la demande.",
+  "برای دیدن درخواست، بخش پیام‌ها را باز کنید."
+ ],
+ "Alerts": [
+  "Alertes",
+  "هشدارها"
+ ],
+ "No alerts yet.": [
+  "Aucune alerte pour l’instant.",
+  "هنوز هشداری نیست."
+ ],
+ "New alerts: {0}": [
+  "Nouvelles alertes : {0}",
+  "هشدارهای تازه: {0}"
+ ],
+ "The connection took too long. Try again.": [
+  "La connexion a pris trop de temps. Réessayez.",
+  "ارتباط بیش از اندازه طول کشید. دوباره تلاش کنید."
+ ],
+ "The server cannot be reached. Check your connection.": [
+  "Le serveur est injoignable. Vérifiez votre connexion.",
+  "سرور در دسترس نیست. اتصال خود را بررسی کنید."
+ ],
+ "The download did not work. Reload the page and try again.": [
+  "Le téléchargement a échoué. Rechargez la page et réessayez.",
+  "دانلود انجام نشد. صفحه را دوباره بارگیری کنید و باز تلاش کنید."
+ ],
+ "Almost full": [
+  "Presque plein",
+  "تقریباً پر"
+ ],
+ "Getting full": [
+  "Bientôt plein",
+  "در حال پر شدن"
+ ],
+ "One hour ago": [
+  "Il y a une heure",
+  "یک ساعت پیش"
+ ],
+ "Now": [
+  "Maintenant",
+  "اکنون"
+ ],
+ "Services": [
+  "Services",
+  "سرویس‌ها"
+ ],
+ "Running": [
+  "En marche",
+  "در حال کار"
+ ],
+ "Does not answer": [
+  "Ne répond pas",
+  "پاسخ نمی‌دهد"
+ ],
+ "Admin panel": [
+  "Panneau d’administration",
+  "پنل مدیریت"
+ ],
+ "Server details": [
+  "Renseignements du serveur",
+  "مشخصات سرور"
+ ],
+ "Updated every 10 seconds. Admins get an alert when the disk is 90% full, the memory stays above 95%, or a service stops answering for 5 minutes.": [
+  "Mis à jour toutes les 10 secondes. Les administrateurs reçoivent une alerte quand le disque est plein à 90 %, que la mémoire reste au-dessus de 95 % ou qu’un service ne répond plus pendant 5 minutes.",
+  "هر ۱۰ ثانیه تازه می‌شود. وقتی دیسک ۹۰٪ پر شود، حافظه بالای ۹۵٪ بماند یا سرویسی ۵ دقیقه پاسخ ندهد، مدیران هشدار می‌گیرند."
+ ],
+ "{0} of {1} GB used": [
+  "{0} Go utilisés sur {1}",
+  "{0} از {1} گیگابایت استفاده شده"
+ ],
+ "Processor": [
+  "Processeur",
+  "پردازنده"
+ ],
+ "Memory": [
+  "Mémoire",
+  "حافظه"
+ ],
+ "Disk": [
+  "Disque",
+  "دیسک"
+ ],
+ "Cores: {0}": [
+  "Cœurs : {0}",
+  "هسته‌ها: {0}"
+ ],
+ "Processor, last hour": [
+  "Processeur, dernière heure",
+  "پردازنده، یک ساعت گذشته"
+ ],
+ "Memory, last hour": [
+  "Mémoire, dernière heure",
+  "حافظه، یک ساعت گذشته"
+ ],
+ "System": [
+  "Système",
+  "سیستم‌عامل"
+ ],
+ "Kernel": [
+  "Noyau",
+  "هسته"
+ ],
+ "Running for": [
+  "En marche depuis",
+  "مدت روشن بودن"
+ ],
+ "{0} days, {1} hours, {2} minutes": [
+  "{0} jours, {1} heures, {2} minutes",
+  "{0} روز، {1} ساعت، {2} دقیقه"
+ ],
+ "Load over 1, 5 and 15 minutes": [
+  "Charge sur 1, 5 et 15 minutes",
+  "بار در ۱، ۵ و ۱۵ دقیقه"
+ ],
+ "Swap": [
+  "Mémoire d’échange",
+  "حافظهٔ جابه‌جایی"
+ ],
+ "None": [
+  "Aucune",
+  "ندارد"
+ ],
+ "the disk is almost full": [
+  "Le disque est presque plein",
+  "دیسک تقریباً پر است"
+ ],
+ "the memory is almost full": [
+  "La mémoire est presque pleine",
+  "حافظه تقریباً پر است"
+ ],
+ "The server's disk is {0}% full. Make room or enlarge it before it fills up.": [
+  "Le disque du serveur est plein à {0} %. Libérez de l’espace ou agrandissez-le avant qu’il soit plein.",
+  "دیسک سرور {0}٪ پر است. پیش از پر شدن، جا باز کنید یا آن را بزرگ‌تر کنید."
+ ],
+ "The server has used {0}% of its memory for 5 minutes.": [
+  "Le serveur utilise {0} % de sa mémoire depuis 5 minutes.",
+  "سرور ۵ دقیقه است که {0}٪ حافظهٔ خود را به کار برده است."
+ ],
+ "{0} does not answer": [
+  "{0} ne répond pas",
+  "{0} پاسخ نمی‌دهد"
+ ],
+ "The {0} has not answered for 5 minutes. Remote sessions may not work.": [
+  "{0} ne répond pas depuis 5 minutes. Les sessions à distance pourraient ne pas fonctionner.",
+  "{0} پنج دقیقه است که پاسخ نمی‌دهد. ممکن است ارتباط‌های راه دور کار نکنند."
+ ],
+ "How the server is doing": [
+  "L’état du serveur",
+  "وضعیت سرور"
+ ],
+ "Server status shows the processor, memory and disk of the server, and whether its services answer.": [
+  "État du serveur affiche le processeur, la mémoire et le disque du serveur, et indique si ses services répondent.",
+  "وضعیت سرور، پردازنده، حافظه و دیسک سرور را نشان می‌دهد و اینکه سرویس‌ها پاسخ می‌دهند یا نه."
+ ],
+ "The disk is almost full": [
+  "Le disque est presque plein",
+  "دیسک تقریباً پر است"
+ ],
+ "Download old backups and uploaded files you want to keep, then enlarge the disk at your provider. A full disk stops new sign-ins, history and backups.": [
+  "Téléchargez les anciennes sauvegardes et les fichiers à conserver, puis agrandissez le disque chez votre fournisseur. Un disque plein arrête les nouvelles connexions, l’historique et les sauvegardes.",
+  "پشتیبان‌های قدیمی و فایل‌هایی را که لازم دارید دانلود کنید، سپس دیسک را نزد ارائه‌دهندهٔ خود بزرگ‌تر کنید. دیسک پر، ورودهای تازه، تاریخچه و پشتیبان‌گیری را از کار می‌اندازد."
+ ],
+ "The processor is busy for a long time": [
+  "Le processeur est occupé longtemps",
+  "پردازنده مدت زیادی مشغول است"
+ ],
+ "Sessions through the relay use it most. If it stays above 80% on normal days, choose a server with more cores.": [
+  "Ce sont surtout les sessions relayées qui l’utilisent. S’il reste au-dessus de 80 % les jours ordinaires, choisissez un serveur avec plus de cœurs.",
+  "بیشترین مصرف از ارتباط‌های رله است. اگر در روزهای عادی بالای ۸۰٪ می‌ماند، سروری با هسته‌های بیشتر انتخاب کنید."
+ ],
+ "A service does not answer": [
+  "Un service ne répond pas",
+  "سرویسی پاسخ نمی‌دهد"
+ ],
+ "On the server, run: cd /docker/sarvdesk && docker compose up -d": [
+  "Sur le serveur, exécutez : cd /docker/sarvdesk && docker compose up -d",
+  "روی سرور این فرمان را اجرا کنید: cd /docker/sarvdesk && docker compose up -d"
+ ],
+ "See how the server is doing, and set up email alerts and backups": [
+  "Voir l’état du serveur et configurer les alertes par courriel et les sauvegardes",
+  "دیدن وضعیت سرور و تنظیم هشدارهای ایمیلی و پشتیبان‌ها"
+ ],
+ "two-factor sign-in set up for {0}": [
+  "Connexion à deux facteurs configurée pour {0}",
+  "ورود دومرحله‌ای برای {0} راه‌اندازی شد"
+ ],
+ "recovery code used by {0}": [
+  "Code de récupération utilisé par {0}",
+  "{0} از کد بازیابی استفاده کرد"
+ ],
+ "wrong codes for {0}": [
+  "Codes erronés pour {0}",
+  "کدهای نادرست برای {0}"
+ ],
+ "two-factor sign-in reset for {0}": [
+  "Connexion à deux facteurs réinitialisée pour {0}",
+  "ورود دومرحله‌ای {0} بازنشانی شد"
+ ],
+ "{0} is now an admin": [
+  "{0} est maintenant administrateur",
+  "{0} اکنون مدیر است"
+ ],
+ "sign-ins from {0} blocked": [
+  "Connexions bloquées depuis {0}",
+  "ورود از {0} مسدود شد"
+ ],
+ "new sign-in by {0}": [
+  "Nouvelle connexion de {0}",
+  "ورود تازهٔ {0}"
+ ],
+ "new backup key": [
+  "Nouvelle clé de sauvegarde",
+  "کلید پشتیبان تازه"
+ ],
+ "backup problem": [
+  "Problème de sauvegarde",
+  "مشکل در پشتیبان‌گیری"
+ ],
+ "new app uploaded, {0}": [
+  "Nouvelle application téléversée, {0}",
+  "برنامهٔ تازه بارگذاری شد، {0}"
+ ],
+ "email alert settings changed": [
+  "Réglages des alertes par courriel modifiés",
+  "تنظیمات هشدار ایمیلی تغییر کرد"
+ ],
+ "{0} added an authenticator app.": [
+  "{0} a ajouté une application d’authentification.",
+  "{0} یک برنامهٔ احراز هویت افزود."
+ ],
+ "{0} used a recovery code instead of the authenticator app. {1} codes are left.": [
+  "{0} a utilisé un code de récupération au lieu de l’application d’authentification. Codes restants : {1}.",
+  "{0} به‌جای برنامهٔ احراز هویت از کد بازیابی استفاده کرد. کدهای باقی‌مانده: {1}."
+ ],
+ "Someone entered the right password for {0} and then five wrong codes. Codes are locked for 15 minutes. If it was not {1}, change that password now.": [
+  "Quelqu’un a entré le bon mot de passe de {0}, puis cinq codes erronés. Les codes sont bloqués pendant 15 minutes. Si ce n’était pas {1}, changez ce mot de passe maintenant.",
+  "کسی رمز عبور درست {0} و سپس پنج کد نادرست وارد کرد. کدها ۱۵ دقیقه قفل شدند. اگر خود {1} نبوده است، همین حالا آن رمز عبور را عوض کنید."
+ ],
+ "The authenticator app of {0} was removed. The next sign-in with the password sets up a new one.": [
+  "L’application d’authentification de {0} a été retirée. La prochaine connexion avec le mot de passe en configure une nouvelle.",
+  "برنامهٔ احراز هویت {0} برداشته شد. در ورود بعدی با رمز عبور، برنامهٔ تازه‌ای راه‌اندازی می‌شود."
+ ],
+ "{0} gave admin rights to {1} from {2}.": [
+  "{0} a donné des droits d’administrateur à {1} depuis {2}.",
+  "{0} از نشانی {2} به {1} دسترسی مدیر داد."
+ ],
+ "Too many wrong passwords or codes came from {0}. It is blocked for 30 minutes.": [
+  "Trop de mots de passe ou de codes erronés sont venus de {0}. Cette adresse est bloquée pendant 30 minutes.",
+  "رمزها یا کدهای نادرست زیادی از {0} رسید. این نشانی ۳۰ دقیقه مسدود است."
+ ],
+ "{0} signed in to the admin panel from a new address: {1}.": [
+  "{0} s’est connecté au panneau d’administration depuis une nouvelle adresse : {1}.",
+  "{0} از نشانی تازه‌ای وارد پنل مدیریت شد: {1}."
+ ],
+ "{0} made a new backup key from {1}. Backups from now on open only with the new key.": [
+  "{0} a créé une nouvelle clé de sauvegarde depuis {1}. Les prochaines sauvegardes s’ouvrent seulement avec la nouvelle clé.",
+  "{0} از نشانی {1} کلید پشتیبان تازه‌ای ساخت. پشتیبان‌های بعدی فقط با کلید تازه باز می‌شوند."
+ ],
+ "The planned backup did not finish: {0}": [
+  "La sauvegarde prévue n’a pas abouti : {0}",
+  "پشتیبان‌گیری زمان‌بندی‌شده کامل نشد: {0}"
+ ],
+ "{0} uploaded {1} from {2}. People who download the app from now on get this file. SHA-256: {3}": [
+  "{0} a téléversé {1} depuis {2}. Les personnes qui téléchargeront l’application recevront désormais ce fichier. SHA-256 : {3}",
+  "{0} از نشانی {2} فایل {1} را بارگذاری کرد. از این پس هر کس برنامه را دانلود کند این فایل را می‌گیرد. SHA-256: {3}"
+ ],
+ "{0} changed the email alert settings from {1}.": [
+  "{0} a modifié les réglages des alertes par courriel depuis {1}.",
+  "{0} تنظیمات هشدار ایمیلی را از نشانی {1} تغییر داد."
+ ],
+ "Params validation failed.": [
+  "Les données entrées ne sont pas valides.",
+  "داده‌های واردشده درست نیستند."
+ ],
+ "the operation failed.": [
+  "L’opération a échoué.",
+  "عملیات انجام نشد."
+ ],
+ "the operation failed.{0}": [
+  "L’opération a échoué. {0}",
+  "عملیات انجام نشد. {0}"
+ ],
+ "Item already exists.": [
+  "Cet élément existe déjà.",
+  "این مورد از پیش وجود دارد."
+ ],
+ "Item not found.": [
+  "Élément introuvable.",
+  "مورد پیدا نشد."
+ ],
+ "No access.": [
+  "Accès refusé.",
+  "دسترسی ندارید."
+ ],
+ "Please log in first.": [
+  "Connectez-vous d’abord.",
+  "نخست وارد شوید."
+ ],
+ "Username or password error.": [
+  "Nom d’utilisateur ou mot de passe incorrect.",
+  "نام کاربری یا رمز عبور نادرست است."
+ ],
+ "System error.": [
+  "Erreur du système.",
+  "خطای سامانه."
+ ],
+ "Config not found.": [
+  "Configuration introuvable.",
+  "پیکربندی پیدا نشد."
+ ],
+ "{0} is empty.": [
+  "{0} est vide.",
+  "{0} خالی است."
+ ],
+ "{0} is a required field": [
+  "{0} est obligatoire.",
+  "{0} لازم است."
+ ],
+ "Old password error.": [
+  "L’ancien mot de passe est incorrect.",
+  "رمز عبور پیشین نادرست است."
+ ],
+ "Register closed.": [
+  "L’inscription est fermée.",
+  "ثبت‌نام بسته است."
+ ],
+ "Captcha required.": [
+  "Entrez les caractères de l’image.",
+  "نویسه‌های تصویر را وارد کنید."
+ ],
+ "Captcha error.": [
+  "Les caractères de l’image sont incorrects.",
+  "نویسه‌های تصویر نادرست‌اند."
+ ],
+ "Password login disabled.": [
+  "La connexion par mot de passe est désactivée.",
+  "ورود با رمز عبور غیرفعال است."
+ ],
+ "Cannot share to self.": [
+  "Vous ne pouvez pas partager avec vous-même.",
+  "نمی‌توانید با خودتان به اشتراک بگذارید."
+ ],
+ "Banned.": [
+  "Cette adresse est bloquée temporairement.",
+  "این نشانی موقتاً مسدود است."
+ ],
+ "Register success, wait admin confirm.": [
+  "Inscription réussie. Un administrateur doit la confirmer.",
+  "ثبت‌نام انجام شد. منتظر تأیید مدیر بمانید."
+ ],
+ "UsernameExists": [
+  "Ce nom d’utilisateur existe déjà.",
+  "این نام کاربری از پیش وجود دارد."
+ ],
+ "The last admin user cannot be deleted": [
+  "Le dernier administrateur ne peut pas être supprimé.",
+  "آخرین مدیر را نمی‌توان حذف کرد."
+ ],
+ "The last admin user cannot be disabled or demoted": [
+  "Le dernier administrateur ne peut pas être désactivé ni rétrogradé.",
+  "آخرین مدیر را نمی‌توان غیرفعال کرد یا دسترسی‌اش را گرفت."
+ ],
+ "The app is larger than 300 MB.": [
+  "L’application dépasse 300 Mo.",
+  "برنامه بزرگ‌تر از ۳۰۰ مگابایت است."
+ ],
+ "This is not a Windows app (.exe).": [
+  "Ce n’est pas une application Windows (.exe).",
+  "این یک برنامهٔ ویندوز (exe) نیست."
+ ],
+ "The zip file has more than one app in it. Upload the right .exe file.": [
+  "Le fichier zip contient plusieurs applications. Téléversez le bon fichier .exe.",
+  "در فایل zip بیش از یک برنامه هست. فایل exe درست را بارگذاری کنید."
+ ],
+ "The zip file has no Windows app (.exe) in it.": [
+  "Le fichier zip ne contient aucune application Windows (.exe).",
+  "در فایل zip برنامهٔ ویندوز (exe) نیست."
+ ],
+ "Choose which app this is.": [
+  "Choisissez de quelle application il s’agit.",
+  "مشخص کنید این کدام برنامه است."
+ ],
+ "Enter a version such as 1.5.5.": [
+  "Entrez une version comme 1.5.5.",
+  "نسخه‌ای مانند 1.5.5 وارد کنید."
+ ],
+ "Choose an app file of at most 300 MB.": [
+  "Choisissez un fichier d’application de 300 Mo au plus.",
+  "فایل برنامه‌ای تا ۳۰۰ مگابایت انتخاب کنید."
+ ],
+ "The backup is not complete: {0} is missing.": [
+  "La sauvegarde est incomplète : {0} manque.",
+  "پشتیبان کامل نیست: {0} وجود ندارد."
+ ],
+ "Backups work only with the built-in database.": [
+  "Les sauvegardes fonctionnent seulement avec la base de données intégrée.",
+  "پشتیبان‌گیری فقط با پایگاه دادهٔ داخلی کار می‌کند."
+ ],
+ "Make a backup key first.": [
+  "Créez d’abord une clé de sauvegarde.",
+  "نخست کلید پشتیبان بسازید."
+ ],
+ "Choose when to make backups.": [
+  "Choisissez quand faire les sauvegardes.",
+  "زمان پشتیبان‌گیری را انتخاب کنید."
+ ],
+ "Turn on email alerts first. Backups go to the same addresses.": [
+  "Activez d’abord les alertes par courriel. Les sauvegardes vont aux mêmes adresses.",
+  "نخست هشدارهای ایمیلی را روشن کنید. پشتیبان‌ها به همان نشانی‌ها فرستاده می‌شوند."
+ ],
+ "The backup key is wrong, or the file is damaged.": [
+  "La clé de sauvegarde est erronée ou le fichier est endommagé.",
+  "کلید پشتیبان نادرست است یا فایل آسیب دیده است."
+ ],
+ "This is not a Sarvdesk backup.": [
+  "Ce n’est pas une sauvegarde Sarvdesk.",
+  "این فایل پشتیبان سرودسک نیست."
+ ],
+ "Choose a backup file.": [
+  "Choisissez un fichier de sauvegarde.",
+  "یک فایل پشتیبان انتخاب کنید."
+ ],
+ "The backup was made but not emailed, because email alerts are off.": [
+  "La sauvegarde a été faite, mais pas envoyée, car les alertes par courriel sont désactivées.",
+  "پشتیبان ساخته شد ولی ایمیل نشد، چون هشدارهای ایمیلی خاموش است."
+ ],
+ "The backup was made but not emailed: {0}": [
+  "La sauvegarde a été faite, mais pas envoyée : {0}",
+  "پشتیبان ساخته شد ولی ایمیل نشد: {0}"
+ ],
+ "the server key could not be read: {0}": [
+  "La clé du serveur n’a pas pu être lue : {0}",
+  "کلید سرور خوانده نشد: {0}"
+ ],
+ "the device list could not be copied: {0}": [
+  "La liste des appareils n’a pas pu être copiée : {0}",
+  "فهرست دستگاه‌ها کپی نشد: {0}"
+ ],
+ "That code is wrong or was already used. Wait for the next one and try again.": [
+  "Ce code est erroné ou a déjà servi. Attendez le prochain et réessayez.",
+  "این کد نادرست است یا پیش‌تر استفاده شده است. منتظر کد بعدی بمانید و دوباره تلاش کنید."
+ ],
+ "Too many wrong codes. Try again in 15 minutes.": [
+  "Trop de codes erronés. Réessayez dans 15 minutes.",
+  "کدهای نادرست زیادی وارد شد. ۱۵ دقیقهٔ دیگر دوباره تلاش کنید."
+ ],
+ "This sign-in took too long. Enter your password again.": [
+  "Cette connexion a pris trop de temps. Entrez de nouveau votre mot de passe.",
+  "این ورود بیش از اندازه طول کشید. رمز عبور را دوباره وارد کنید."
+ ],
+ "Set up two-factor sign-in first: open the admin panel and sign in there once.": [
+  "Configurez d’abord la connexion à deux facteurs : ouvrez le panneau d’administration et connectez-vous-y une fois.",
+  "نخست ورود دومرحله‌ای را راه‌اندازی کنید: پنل مدیریت را باز کنید و یک بار آنجا وارد شوید."
+ ],
+ "Someone else already took this request, or it is closed.": [
+  "Quelqu’un d’autre s’occupe déjà de cette demande, ou elle est fermée.",
+  "شخص دیگری این درخواست را برداشته یا درخواست بسته شده است."
+ ],
+ "Enter the mail server's name only, such as smtp.example.com.": [
+  "Entrez seulement le nom du serveur de courriel, comme smtp.example.com.",
+  "فقط نام سرور ایمیل را وارد کنید، مانند smtp.example.com."
+ ],
+ "Enter a port between 1 and 65535.": [
+  "Entrez un port entre 1 et 65535.",
+  "درگاهی میان 1 و 65535 وارد کنید."
+ ],
+ "The mail server or account changed, so enter its password again.": [
+  "Le serveur ou le compte de courriel a changé, entrez donc de nouveau son mot de passe.",
+  "سرور یا حساب ایمیل تغییر کرده است، پس رمز آن را دوباره وارد کنید."
+ ],
+ "A password is never sent without encryption. Choose STARTTLS or TLS.": [
+  "Un mot de passe n’est jamais envoyé sans chiffrement. Choisissez STARTTLS ou TLS.",
+  "رمز عبور هرگز بدون رمزنگاری فرستاده نمی‌شود. STARTTLS یا TLS را انتخاب کنید."
+ ],
+ "Choose how the connection is encrypted.": [
+  "Choisissez le chiffrement de la connexion.",
+  "نوع رمزنگاری اتصال را انتخاب کنید."
+ ],
+ "Enter a valid sender address.": [
+  "Entrez une adresse d’expéditeur valide.",
+  "نشانی فرستندهٔ معتبری وارد کنید."
+ ],
+ "Enter at least one address to alert.": [
+  "Entrez au moins une adresse à alerter.",
+  "دست‌کم یک نشانی برای هشدارها وارد کنید."
+ ],
+ "{0} is not an email address": [
+  "{0} n’est pas une adresse de courriel.",
+  "{0} نشانی ایمیل نیست."
+ ],
+ "The test was not sent: {0}": [
+  "Le test n’a pas été envoyé : {0}",
+  "ایمیل آزمایشی فرستاده نشد: {0}"
+ ],
+ "could not connect: {0}": [
+  "connexion impossible : {0}",
+  "اتصال برقرار نشد: {0}"
+ ],
+ "no mail server answered: {0}": [
+  "aucun serveur de courriel n’a répondu : {0}",
+  "هیچ سرور ایمیلی پاسخ نداد: {0}"
+ ],
+ "encryption failed: {0}": [
+  "le chiffrement a échoué : {0}",
+  "رمزنگاری ناموفق بود: {0}"
+ ],
+ "the mail server does not offer STARTTLS on this port": [
+  "le serveur de courriel n’offre pas STARTTLS sur ce port",
+  "سرور ایمیل در این درگاه STARTTLS ندارد"
+ ],
+ "the mail server refused the username or password: {0}": [
+  "le serveur de courriel a refusé le nom d’utilisateur ou le mot de passe : {0}",
+  "سرور ایمیل نام کاربری یا رمز عبور را نپذیرفت: {0}"
+ ],
+ "the sender address was refused: {0}": [
+  "l’adresse de l’expéditeur a été refusée : {0}",
+  "نشانی فرستنده پذیرفته نشد: {0}"
+ ],
+ "the message was refused: {0}": [
+  "le message a été refusé : {0}",
+  "پیام پذیرفته نشد: {0}"
+ ],
+ "{0} was refused: {1}": [
+  "{0} a été refusé : {1}",
+  "{0} پذیرفته نشد: {1}"
+ ]
+}

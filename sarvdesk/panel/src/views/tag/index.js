@@ -3,7 +3,7 @@ import { create as admin_create, list as admin_list, remove as admin_remove, upd
 import { create as my_create, list as my_list, remove as my_remove, update as my_update } from '@/api/my/tag'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { useRoute } from 'vue-router'
-import { T } from '@/utils/i18n'
+import { L, T } from '@/utils/i18n'
 import { useRepositories as useCollectionRepositories } from '@/views/address_book/collection'
 
 const apis = {
@@ -138,7 +138,7 @@ export function useRepositories (api_type = 'my') {
   const submit = async () => {
     console.log(formData)
     if (!formData.color) {
-      ElMessage.error('请选择颜色')
+      ElMessage.error(L('Choose a color.'))
       return
     }
     const api = formData.id ? apis[api_type].update : apis[api_type].create

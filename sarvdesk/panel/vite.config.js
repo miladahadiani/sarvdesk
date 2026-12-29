@@ -3,6 +3,7 @@ import * as path from 'path'
 import * as dotenv from 'dotenv'
 import * as fs from 'fs'
 import vue from '@vitejs/plugin-vue'
+import postcssRtl from 'postcss-rtlcss'
 
 const NODE_ENV = process.env.NODE_ENV || 'development'
 const envFile = `.env.${NODE_ENV}`
@@ -64,6 +65,8 @@ const conf = {
     },
   },
   css: {
+    // Mirrors left and right for Persian.
+    postcss: { plugins: [postcssRtl({ mode: 'override' })] },
     preprocessorOptions: {
       scss: {
         javascriptEnabled: true,

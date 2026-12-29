@@ -18,9 +18,8 @@
 </template>
 
 <script setup>
-  import { computed, onUnmounted, watch } from 'vue'
-  import { useRoute, useRouter } from 'vue-router'
-  import { checkWaiting, waiting } from '@/utils/waiting'
+  import { computed } from 'vue'
+  import { waiting } from '@/utils/waiting'
   import { useRouteStore } from '@/store/router'
   import { useAppStore } from '@/store/app'
   import { T } from '@/utils/i18n'
@@ -31,16 +30,10 @@
     { title: 'NavComputers', names: ['Peer', 'DeviceGroup', 'UserAddressBook', 'UserAddressBookName', 'UserTag'] },
     { title: 'NavPeople', names: ['UserList', 'UserGroup', 'UserToken', 'Oauth'] },
     { title: 'NavActivity', names: ['AuditConn', 'AuditFile', 'LoginLog', 'ShareRecord'] },
-    { title: 'NavServer', names: ['EmailAlerts', 'Backup', 'ServerCmd'] },
+    { title: 'NavServer', names: ['ServerStatus', 'EmailAlerts', 'Backup', 'ServerCmd'] },
     { title: 'NavMine', names: ['MyInfo', 'MyPeer', 'MyAddressBookList', 'MyAddressBookCollection', 'MyTagList', 'MyShareRecordList', 'MyLoginLog'] },
   ]
   const appStore = useAppStore()
-  const route = useRoute()
-  const router = useRouter()
-  const check = () => checkWaiting(() => router.push({ name: 'Messages' }))
-  watch(() => route.path, check, { immediate: true })
-  const timer = setInterval(check, 15000)
-  onUnmounted(() => clearInterval(timer))
   const groups = computed(() => {
     const all = useRouteStore().routes.flatMap(r => r.children || [])
     const webClient = appStore.setting.appConfig.web_client

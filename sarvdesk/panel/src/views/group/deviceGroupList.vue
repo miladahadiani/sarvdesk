@@ -13,7 +13,7 @@
     </el-card>
     <el-card class="list-body" shadow="hover">
       <el-table :data="listRes.list" v-loading="listRes.loading" border>
-        <el-table-column prop="id" label="ID" align="center"></el-table-column>
+        <el-table-column prop="id" :label="L('ID')" align="center"></el-table-column>
         <el-table-column prop="name" :label="T('Name')" align="center"/>
         <el-table-column prop="created_at" :label="T('CreatedAt')" align="center" min-width="190"/>
         <el-table-column prop="updated_at" :label="T('UpdatedAt')" align="center" min-width="190"/>
@@ -52,7 +52,7 @@
   import { onMounted, reactive, watch, ref, onActivated } from 'vue'
   import { list, create, update, detail, remove } from '@/api/device_group'
   import { ElMessage, ElMessageBox } from 'element-plus'
-  import { T } from '@/utils/i18n'
+  import { L, T } from '@/utils/i18n'
 
   const listRes = reactive({
     list: [], total: 0, loading: false,

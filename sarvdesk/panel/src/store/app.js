@@ -1,27 +1,21 @@
 import { defineStore, acceptHMRUpdate } from 'pinia'
 import logo from '@/assets/logo.png'
-import zhCn from 'element-plus/es/locale/lang/zh-cn'
 import en from 'element-plus/es/locale/lang/en'
-import ko from 'element-plus/es/locale/lang/ko'
-import ru from 'element-plus/es/locale/lang/ru'
 import fr from 'element-plus/es/locale/lang/fr'
-import es from 'element-plus/es/locale/lang/es'
-import zhTw from 'element-plus/es/locale/lang/zh-tw'
+import fa from 'element-plus/es/locale/lang/fa'
 import { admin, app, server } from '@/api/config'
 
 const langs = {
-  'zh-CN': { name: '中文', value: zhCn, sideBarWidth: '210px' },
-  'en': { name: 'English', value: en, sideBarWidth: '230px' },
-  'fr': { name: 'Français', value: fr, sideBarWidth: '280px' },
-  'ko': { name: '한국어', value: ko, sideBarWidth: '230px' },
-  'ru': { name: 'Русский', value: ru, sideBarWidth: '250px' },
-  'es': { name: 'Español', value: es, sideBarWidth: '280px' },
-  'zh-TW': { name: '中文繁体', value: zhTw, sideBarWidth: '210px' },
+  'en': { name: 'English', value: en, region: 'en-CA' },
+  'fr': { name: 'Français (Canada)', value: fr, region: 'fr-CA' },
+  'fa': { name: 'فارسی', value: fa, region: 'fa', rtl: true },
 }
 // Browsers report regions such as en-CA; match those to the language they belong to.
 const matchLang = code => Object.keys(langs).find(k => k === code)
   || Object.keys(langs).find(k => k === (code || '').split('-')[0]) || 'en'
 const defaultLang = matchLang(localStorage.getItem('lang') || navigator.language)
+document.documentElement.lang = langs[defaultLang].region
+document.documentElement.dir = langs[defaultLang].rtl ? 'rtl' : 'ltr'
 export const useAppStore = defineStore({
   id: 'App',
   state: () => ({
@@ -33,7 +27,7 @@ export const useAppStore = defineStore({
       logo,
       langs: langs,
       lang: defaultLang,
-      locale: langs[defaultLang] ? langs[defaultLang] : langs['en'],
+      locale: langs[defaultLang],
       appConfig: {
         web_client: 1,
       },
@@ -54,14 +48,10 @@ export const useAppStore = defineStore({
         this.setting.sideIsCollapse = !this.setting.sideIsCollapse
       }
     },
-    setLang (lang) {
-      console.log('setLang', lang)
-      this.setting.lang = lang
-      this.setting.locale = langs[lang]
+    changeLang (lang) {
       localStorage.setItem('lang', lang)
-    },
-    changeLang (v) {
-      this.setLang(v)
+      // Dates, tables and the direction of the page are all set up again.
+      location.reload()
     },
     loadConfig () {
       this.getAppConfig()

@@ -21,7 +21,7 @@
     "One": "Signed in"
   },
   "ForgotPassword": {
-    "One": "Forgot Password"
+    "One": "Forgot password"
   },
   "ResetPassword": {
     "One": "Reset password"
@@ -48,7 +48,7 @@
     "One": "Link"
   },
   "Confirm?": {
-    "One": "{param} Confirm?"
+    "One": "{param}: are you sure?"
   },
   "Cancel": {
     "One": "Cancel"
@@ -135,16 +135,16 @@
     "One": "Group"
   },
   "CommonGroup": {
-    "One": "Common Group"
+    "One": "Standard team"
   },
   "CommonGroupNote": {
-    "One": "Only admins can see group members and their devices"
+    "One": "Only admins can see team members and their devices"
   },
   "SharedGroup": {
-    "One": "Shared Group"
+    "One": "Shared team"
   },
   "SharedGroupNote": {
-    "One": "All users can see group members and their devices"
+    "One": "All users can see team members and their devices"
   },
   "Nickname": {
     "One": "Nickname"
@@ -156,19 +156,19 @@
     "One": "Address book"
   },
   "IsAdmin": {
-    "One": "Is Admin"
+    "One": "Admin"
   },
   "PleaseInputNewPassword": {
-    "One": "Please input new password"
+    "One": "Enter a new password"
   },
   "AutoRegister": {
-    "One": "Auto Register"
+    "One": "Automatic registration"
   },
   "AutoRegisterNote": {
-    "One": "If Enable,An account will be automatically registered when a user logs in with OAuth without binding an existing account"
+    "One": "If this is on, an account is created automatically when someone signs in with OAuth and has no linked account"
   },
   "ThirdName": {
-    "One": "Third Name"
+    "One": "External name"
   },
   "Close": {
     "One": "Close"
@@ -180,19 +180,19 @@
     "One": "You are authorizing the login"
   },
   "OauthCloseNote": {
-    "One": "If it is not authorized by you, please close the page directly"
+    "One": "If you did not ask for this, close this page"
   },
   "OperationSuccessAndCloseAfter3Seconds": {
-    "One": "Operation Success,Close after 3 seconds"
+    "One": "Done. This page closes in 3 seconds"
   },
   "ConfirmOauth": {
-    "One": "Confirm Oauth"
+    "One": "Confirm"
   },
   "Device": {
     "One": "Device"
   },
   "ChangeLang": {
-    "One": "切换中文"
+    "One": "Change language"
   },
   "My": {
     "One": "My"
@@ -219,10 +219,10 @@
     "One": "Users"
   },
   "UserAdd": {
-    "One": "User Add"
+    "One": "Add a user"
   },
   "UserEdit": {
-    "One": "User Edit"
+    "One": "Edit a user"
   },
   "TagsManage": {
     "One": "Tags"
@@ -281,25 +281,25 @@
     "One": "Delete selected"
   },
   "PleaseSelectData": {
-    "One": "Please select data"
+    "One": "Select something first"
   },
   "PasswordType": {
-    "One": "Password Type"
+    "One": "Password type"
   },
   "OncePassword": {
-    "One": "One-time Password"
+    "One": "One-time password"
   },
   "FixedPassword": {
-    "One": "Fixed Password"
+    "One": "Fixed password"
   },
   "FixedPasswordWarning": {
-    "One": "Fixed passwords may be leaked, so please use them with caution and use one-time passwords is recommended"
+    "One": "A fixed password can leak. A one-time password is safer."
   },
   "ExpireTime": {
-    "One": "Expire Time"
+    "One": "Expires"
   },
   "ShareByWebClient": {
-    "One": "Share By Web Client"
+    "One": "Share by web client"
   },
   "Minutes": {
     "One": "{param} Minute",
@@ -337,7 +337,7 @@
     "One": "Key mismatch"
   },
   "KeyOveruse": {
-    "One": "Key overuse"
+    "One": "The key is used too much"
   },
   "Link": {
     "One": "Connect"
@@ -346,10 +346,10 @@
     "One": "Copied"
   },
   "CopyFailed": {
-    "One": "Copy Failed"
+    "One": "Copy failed"
   },
   "Timeout": {
-    "One": "Timeout"
+    "One": "Timed out"
   },
   "AuditConnLog": {
     "One": "Connections"
@@ -376,37 +376,37 @@
     "One": "File transfer"
   },
   "Num": {
-    "One": "Num"
+    "One": "Count"
   },
   "Ip": {
     "One": "IP address"
   },
   "FileName": {
-    "One": "File Name"
+    "One": "File name"
   },
   "FileInfo": {
-    "One": "File Info"
+    "One": "File details"
   },
   "Path": {
     "One": "Path"
   },
   "IndexNum": {
-    "One": "Index Num"
+    "One": "Number"
   },
   "ToRemote": {
-    "One": "To Remote"
+    "One": "To the remote computer"
   },
   "ToLocal": {
-    "One": "To Local"
+    "One": "To this computer"
   },
   "AddressBookName": {
     "One": "My address books"
   },
   "AddRule": {
-    "One": "Add Rule"
+    "One": "Add a rule"
   },
   "ShareRules": {
-    "One": "Share Rules"
+    "One": "Sharing rules"
   },
   "Rule": {
     "One": "Rule"
@@ -415,46 +415,46 @@
     "One": "Read"
   },
   "ReadWrite": {
-    "One": "Read And Write"
+    "One": "Read and write"
   },
   "FullControl": {
-    "One": "Full Control"
+    "One": "Full control"
   },
   "ShareTo": {
-    "One": "Share To"
+    "One": "Share with"
   },
   "MyAddressBook": {
-    "One": "My Address Book"
+    "One": "My address book"
   },
   "AddressBook": {
-    "One": "Address Book"
+    "One": "Address book"
   },
   "AddressBookNameManage": {
     "One": "Address books"
   },
   "MyAddressBookTips": {
-    "One": "\"My Address Book\" is the default of the system, cannot be modified or deleted"
+    "One": "\"My address book\" is the default. It cannot be changed or deleted."
   },
   "LastOnlineIp": {
     "One": "Last IP address"
   },
   "OldPassword": {
-    "One": "Old Password"
+    "One": "Old password"
   },
   "NewPasswordEqualOldPassword": {
-    "One": "New Password cannot be the same as Old Password"
+    "One": "The new password must differ from the old one"
   },
   "NewPassword": {
-    "One": "New Password"
+    "One": "New password"
   },
   "ConfirmPassword": {
-    "One": "Confirm Password"
+    "One": "Confirm password"
   },
   "PasswordNotMatchConfirmPassword": {
-    "One": "Password not match Confirm Password"
+    "One": "The two passwords do not match"
   },
   "ToLogin": {
-    "One": "To Login"
+    "One": "Go to sign-in"
   },
   "UserToken": {
     "One": "Active sign-ins"
@@ -463,7 +463,7 @@
     "One": "Add selected to address book"
   },
   "BatchEditTags": {
-    "One": "Batch Edit Tags"
+    "One": "Edit tags"
   },
   "User": {
     "One": "User"
@@ -475,7 +475,7 @@
     "One": "Second"
   },
   "Captcha": {
-    "One": "Captcha"
+    "One": "Characters in the image"
   },
   "ServerCmd": {
     "One": "Server tools"
@@ -490,10 +490,10 @@
     "One": "Available"
   },
   "NotAvailable": {
-    "One": "Not Available"
+    "One": "Not available"
   },
   "ServerCmdTips": {
-    "One": "This feature is experimental. Please ensure that the API and hbbs and hbbr are on the same loopback address. For more information, please refer to the {wiki}"
+    "One": "This feature is experimental. The API, hbbs and hbbr must be on the same loopback address. For more, see the {wiki}"
   },
   "Refresh": {
     "One": "Refresh"
@@ -502,13 +502,13 @@
     "One": "Save"
   },
   "SendCustom": {
-    "One": "Send Custom"
+    "One": "Send a custom command"
   },
   "Send": {
     "One": "Send"
   },
   "SendCmd": {
-    "One": "Send Cmd"
+    "One": "Send a command"
   },
   "Result": {
     "One": "Result"
@@ -517,16 +517,16 @@
     "One": "Computer groups"
   },
   "Drop file here or click to upload": {
-    "One": "Drop file here or click to upload"
+    "One": "Drop a file here or click to upload"
   },
   "Please upload csv file": {
-    "One": "Please upload csv file"
+    "One": "Upload a CSV file"
   },
   "Columns": {
     "One": "Columns"
   },
   "You can reference export file": {
-    "One": "You can reference export file"
+    "One": "You can use an exported file as an example"
   },
   "Remark": {
     "One": "Remark"
@@ -704,5 +704,74 @@
   },
   "Backup": {
     "One": "Backup"
+  },
+  "ID": {
+    "One": "ID"
+  },
+  "Id": {
+    "One": "ID"
+  },
+  "Success": {
+    "One": "Success"
+  },
+  "Size": {
+    "One": "Size"
+  },
+  "More": {
+    "One": "More"
+  },
+  "View": {
+    "One": "View"
+  },
+  "Information": {
+    "One": "Information"
+  },
+  "Import": {
+    "One": "Import"
+  },
+  "Token": {
+    "One": "Token"
+  },
+  "Op": {
+    "One": "Provider"
+  },
+  "Bind": {
+    "One": "Bind"
+  },
+  "PkceEnable": {
+    "One": "Use PKCE"
+  },
+  "PkceMethod": {
+    "One": "PKCE method"
+  },
+  "InvalidParam": {
+    "One": "Invalid value"
+  },
+  "Cpu": {
+    "One": "CPU"
+  },
+  "or login in with": {
+    "One": "or login in with"
+  },
+  "Your IdP Name": {
+    "One": "Your IdP Name"
+  },
+  "Check your IdP docs, without": {
+    "One": "Check your IdP docs, without"
+  },
+  "Optional, default is": {
+    "One": "Optional, default is"
+  },
+  "For OIDC login without a password, enter any 4-20 letters": {
+    "One": "For OIDC login without a password, enter any 4-20 letters"
+  },
+  "OauthLogin": {
+    "One": "Sign in with a provider"
+  },
+  "OauthBind": {
+    "One": "Link an account"
+  },
+  "ServerStatus": {
+    "One": "Server status"
   }
 }

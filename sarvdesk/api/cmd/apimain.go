@@ -24,7 +24,7 @@ import (
 	"github.com/spf13/cobra"
 )
 
-const DatabaseVersion = 271
+const DatabaseVersion = 272
 
 // @title 管理系统API
 // @version 1.0
@@ -46,6 +46,7 @@ var rootCmd = &cobra.Command{
 	Run: func(cmd *cobra.Command, args []string) {
 		global.Logger.Info("API SERVER START")
 		go service.AllService.BackupService.RunBackups()
+		go service.AllService.SystemService.WatchSystem()
 		http.ApiInit()
 	},
 }
@@ -364,6 +365,7 @@ func Migrate(version uint) {
 		&model.BackupSetting{},
 		&model.AppFile{},
 		&model.HelpRequest{},
+		&model.AlertLog{},
 	)
 	if err != nil {
 		global.Logger.Error("migrate err :=>", err)

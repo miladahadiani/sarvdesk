@@ -2,18 +2,18 @@
   <el-card class="simple-card" shadow="hover" v-loading="form.loading">
     <template #header>
       <div class="card-header">
-        <span>USAGE</span>
+        <span>{{ L('Usage') }}</span>
       </div>
     </template>
     <el-form :disabled="!canSend">
       <el-form-item>
         <el-table :data="form.list" size="small">
-          <el-table-column prop="0" label="IP"></el-table-column>
-          <el-table-column prop="1" label="TIME"></el-table-column>
-          <el-table-column prop="2" label="TOTAL"></el-table-column>
-          <el-table-column prop="3" label="HIGHEST"></el-table-column>
-          <el-table-column prop="4" label="AVG"></el-table-column>
-          <el-table-column prop="5" label="SPEED"></el-table-column>
+          <el-table-column prop="0" :label="L('IP address')"></el-table-column>
+          <el-table-column prop="1" :label="L('Time')"></el-table-column>
+          <el-table-column prop="2" :label="L('Total')"></el-table-column>
+          <el-table-column prop="3" :label="L('Highest')"></el-table-column>
+          <el-table-column prop="4" :label="L('Average')"></el-table-column>
+          <el-table-column prop="5" :label="L('Speed')"></el-table-column>
         </el-table>
       </el-form-item>
       <el-form-item>
@@ -24,7 +24,7 @@
 </template>
 <script setup>
 
-  import { T } from '@/utils/i18n'
+  import { L, T } from '@/utils/i18n'
   import { reactive, watch } from 'vue'
   import { sendCmd } from '@/api/rustdesk'
   import { RELAY_TARGET } from '@/views/rustdesk/options'
