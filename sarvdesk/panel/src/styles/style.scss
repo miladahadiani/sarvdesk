@@ -175,7 +175,7 @@ html.dark .el-button--primary {
 .table-actions .el-button { margin: 3px; }
 
 /* A row repeats its buttons, so none of them is solid. */
-.el-table .el-button--primary, .list-query .el-button--primary ~ .el-button--primary {
+html .el-table .el-button--primary, html .list-query .el-button--primary ~ .el-button--primary {
   --el-button-text-color: var(--action);
   --el-button-bg-color: var(--action-soft);
   --el-button-border-color: transparent;
