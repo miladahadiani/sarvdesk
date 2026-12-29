@@ -9,12 +9,22 @@ set -Eeuo pipefail
 BASE="${BASE:-/docker/sarvdesk}"
 RELEASE="server-25"
 SHA256="4f881852fb289fcf0f9a8e3ad0f8c94174a55134de44f526a1d82973d0724db3"
-SOURCE="${SOURCE:-https://github.com/miladahadiani/sarvdesk/releases/download/$RELEASE}"
+ID_RELEASE="idserver-0"
+ID_SHA256="0"
+SOURCE="${SOURCE:-https://github.com/miladahadiani/sarvdesk/releases/download}"
 HEALTH="${HEALTH:-http://127.0.0.1:21114/api/version}"
 cd "$BASE"
 [[ -f docker-compose.yml && -d data/api ]] || { echo "ERROR: $BASE has no Sarvdesk server." >&2; exit 1; }
 
 restart() { docker compose up -d --force-recreate api; }
+# The ID server's ports, after the API, which it asks about each sign-in.
+connected() {
+  for _ in $(seq 1 20); do
+    if (: < /dev/tcp/127.0.0.1/21116) 2>/dev/null && (: < /dev/tcp/127.0.0.1/21117) 2>/dev/null; then return 0; fi
+    sleep 1
+  done
+  return 1
+}
 healthy() {
   for _ in $(seq 1 30); do
     if curl -fsS -o /dev/null "$HEALTH" 2>/dev/null; then return 0; fi
@@ -26,8 +36,9 @@ healthy() {
 if [[ "${1:-}" == "remove" ]]; then
   rm -f docker-compose.override.yml
   systemctl disable --quiet --now sarvdesk-host.path sarvdesk-host.timer 2>/dev/null || true
-  restart
-  echo "The original panel is back. Sign-in needs only a password again."
+  docker compose up -d --force-recreate
+  echo "The original panel and ID server are back. Sign-in needs only a password again,"
+  echo "and anyone with the technician app can connect without signing in."
   exit 0
 fi
 
@@ -90,10 +101,14 @@ fi
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 echo "Downloading $RELEASE"
-curl -fsSL "$SOURCE/sarvdesk-server.tar.gz" -o "$tmp/server.tar.gz"
+curl -fsSL "$SOURCE/$RELEASE/sarvdesk-server.tar.gz" -o "$tmp/server.tar.gz"
 echo "$SHA256  $tmp/server.tar.gz" | sha256sum -c --quiet - \
   || { echo "ERROR: the download does not match. Nothing was changed." >&2; exit 1; }
+curl -fsSL "$SOURCE/$ID_RELEASE/sarvdesk-idserver.tar.gz" -o "$tmp/idserver.tar.gz"
+echo "$ID_SHA256  $tmp/idserver.tar.gz" | sha256sum -c --quiet - \
+  || { echo "ERROR: the ID server's download does not match. Nothing was changed." >&2; exit 1; }
 tar -xzf "$tmp/server.tar.gz" -C "$tmp" --no-same-owner
+tar -xzf "$tmp/idserver.tar.gz" -C "$tmp" --no-same-owner
 
 echo "Saving a copy of the accounts and data"
 docker compose stop api
@@ -104,8 +119,13 @@ cp -a data/api "$backup"
 
 rm -rf app.new
 cp -R "$tmp/sarvdesk-server" app.new
+cp -R "$tmp/sarvdesk-idserver" app.new/idserver
 chmod -R a+rX app.new
-chmod 0755 app.new/apimain
+chmod 0755 app.new/apimain app.new/idserver/hbbs app.new/idserver/hbbr
+# Sessions end when the ID server or the relay restarts, so that happens only for a new version.
+same_id_server=no
+if cmp -s app/idserver/hbbs app.new/idserver/hbbs && cmp -s app/idserver/hbbr app.new/idserver/hbbr \
+  && grep -qs SARVDESK_SIGN_IN_URL docker-compose.override.yml; then same_id_server=yes; fi
 rm -rf app.old
 [[ ! -d app ]] || mv app app.old
 mv app.new app
@@ -157,10 +177,24 @@ services:
       - /etc/os-release:/app/host-release:ro
       - ./data/host/ask:/app/host/ask
       - ./data/host/state:/app/host/state:ro
+  # Only technicians who are signed in can start a session, and every session goes through this server.
+  hbbs:
+    environment:
+      SARVDESK_SIGN_IN_URL: http://127.0.0.1:21114/api/user/info
+      ALWAYS_USE_RELAY: "Y"
+    volumes:
+      - ./app/idserver/hbbs:/usr/bin/hbbs:ro
+  hbbr:
+    volumes:
+      - ./app/idserver/hbbr:/usr/bin/hbbr:ro
 EOF
-restart
-if ! healthy; then
-  docker compose logs --tail 30 api
+start_all() {
+  restart
+  if [[ "$same_id_server" == no ]]; then docker compose up -d --force-recreate hbbr hbbs; fi
+}
+start_all
+if ! { healthy && connected; }; then
+  docker compose logs --tail 30 api hbbs hbbr
   echo "The new server did not start, so the previous one is being put back." >&2
   docker compose stop api
   rm -rf data/api
@@ -171,10 +205,11 @@ if ! healthy; then
   fi
   rm -rf app
   [[ ! -d app.old ]] || mv app.old app
-  restart
+  start_all
   exit 1
 fi
 rm -rf app.old panel hello.html
 echo
 echo "Done. A copy of the data from before is in $BASE/$backup"
+echo "Technicians now have to sign in to Sarvdesk Technician before they can connect."
 echo "Open the panel and sign in. It asks you to set up two-factor sign-in the first time."
