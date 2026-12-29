@@ -1,6 +1,7 @@
 package service
 
 import (
+	"archive/zip"
 	"crypto/sha256"
 	"debug/pe"
 	"encoding/hex"
@@ -9,6 +10,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"strings"
 	"sync"
 	"time"
 
@@ -17,7 +19,8 @@ import (
 )
 
 const (
-	appDir = "./data/apps"
+	appDir     = "./data/apps"
+	maxAppSize = 300 << 20
 	// AppSupport is the only app that people can download without signing in.
 	AppSupport = "support"
 )
@@ -50,14 +53,40 @@ func (s *AppFileService) CountAppDownload(a *model.AppFile) {
 	DB.Model(&model.AppFile{}).Where("id = ?", a.Id).UpdateColumn("downloads", gorm.Expr("downloads + 1"))
 }
 
+// openApp returns the app itself, also from the zip file that GitHub puts around it.
+func openApp(f io.ReaderAt, size int64) (io.ReadCloser, error) {
+	z, err := zip.NewReader(f, size)
+	if err != nil {
+		return io.NopCloser(io.NewSectionReader(f, 0, size)), nil
+	}
+	var found *zip.File
+	for _, e := range z.File {
+		if strings.HasSuffix(strings.ToLower(e.Name), ".exe") {
+			if found != nil {
+				return nil, errors.New("The zip file has more than one app in it. Upload the right .exe file.")
+			}
+			found = e
+		}
+	}
+	if found == nil {
+		return nil, errors.New("The zip file has no Windows app (.exe) in it.")
+	}
+	return found.Open()
+}
+
 // SaveAppFile replaces the app that everybody downloads from now on.
-func (s *AppFileService) SaveAppFile(edition, version, by, ip string, content io.Reader) (*model.AppFile, error) {
+func (s *AppFileService) SaveAppFile(edition, version, by, ip string, upload io.ReaderAt, uploadSize int64) (*model.AppFile, error) {
 	if appNames[edition] == "" {
 		return nil, errors.New("Choose which app this is.")
 	}
 	if !appVersion.MatchString(version) {
 		return nil, errors.New("Enter a version such as 1.5.5.")
 	}
+	content, err := openApp(upload, uploadSize)
+	if err != nil {
+		return nil, err
+	}
+	defer content.Close()
 	appLock.Lock()
 	defer appLock.Unlock()
 	if err := os.MkdirAll(appDir, 0700); err != nil {
@@ -70,9 +99,12 @@ func (s *AppFileService) SaveAppFile(edition, version, by, ip string, content io
 	defer os.Remove(tmp.Name())
 	defer tmp.Close()
 	hash := sha256.New()
-	size, err := io.Copy(io.MultiWriter(tmp, hash), content)
+	size, err := io.Copy(io.MultiWriter(tmp, hash), io.LimitReader(content, maxAppSize+1))
 	if err != nil {
 		return nil, err
+	}
+	if size > maxAppSize {
+		return nil, errors.New("The app is larger than 300 MB.")
 	}
 	if _, err = pe.NewFile(tmp); err != nil {
 		return nil, errors.New("This is not a Windows app (.exe).")

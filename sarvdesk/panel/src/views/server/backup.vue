@@ -1,6 +1,6 @@
 <template>
   <div v-if="state" class="page">
-    <p class="lead">A backup holds everything needed to move or rebuild the server: accounts, two-factor sign-in, devices, history and the server key. It is encrypted, and only your backup key opens it.</p>
+    <p class="lead">A backup holds everything needed to move or rebuild the server: accounts, two-factor sign-in, address books, tags, computers, groups, history, settings and the server key. Uploaded apps are not in it. It is encrypted, and only your backup key opens it.</p>
 
     <el-card>
       <h2>Backup key</h2>
@@ -14,9 +14,10 @@
       </template>
     </el-card>
 
-    <el-card v-if="state.has_key">
-      <h2>Schedule</h2>
-      <el-form label-position="top" @submit.prevent>
+    <el-card>
+      <h2>Schedule and email</h2>
+      <p v-if="!state.has_key">Make a backup key above, then choose here when to back up and whether to email the file.</p>
+      <el-form label-position="top" :disabled="!state.has_key" @submit.prevent>
         <div class="pair even">
           <el-form-item label="Make a backup">
             <el-select v-model="form.schedule">
@@ -34,7 +35,7 @@
         <el-form-item>
           <el-switch v-model="form.email" :disabled="!state.mail_on && !form.email" active-text="Email the backup"/>
         </el-form-item>
-        <p v-if="!state.mail_on">To email backups, first turn on <router-link to="/emailAlerts">email alerts</router-link>.</p>
+        <p v-if="!state.mail_on">The file goes to the addresses under Email alerts. First turn on <router-link to="/emailAlerts">email alerts</router-link>.</p>
         <el-button type="primary" :disabled="!!busy" :loading="busy === 'save'" @click="save">Save</el-button>
       </el-form>
     </el-card>
@@ -115,8 +116,8 @@
 
   const makeKey = async () => {
     const code = await askCode('Backup key', state.value.has_key
-      ? 'Backups made so far still need the old key, so keep that one too. Enter your code to continue.'
-      : 'Enter your code to continue.')
+      ? 'Backups made so far still need the old key, so keep that one too. Enter the 6-digit code from your authenticator app to continue.'
+      : 'Enter the 6-digit code from your authenticator app to continue.')
     const res = code && await newBackupKey(code).catch(_ => null)
     if (res) {
       newKey.value = res.data.key
