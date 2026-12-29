@@ -169,6 +169,7 @@ class _AskForHelpState extends State<AskForHelp> {
       _token = await widget.desk.ask(contact, message);
       await widget.desk.saveToken(_token);
       await widget.desk.saveContact(contact);
+      _contact.text = contact.contact;
       _message.clear();
       if (mounted) _watch();
       _change(() {
@@ -298,6 +299,7 @@ class _AskForHelpState extends State<AskForHelp> {
       child: Padding(
         padding: const EdgeInsets.fromLTRB(20, 4, 16, 14),
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: _content(context),
         ),
