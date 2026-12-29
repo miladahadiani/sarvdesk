@@ -430,7 +430,7 @@ class _AskForHelpState extends State<AskForHelp> {
                       contentPadding: const EdgeInsets.symmetric(horizontal: 4),
                       onTap: () => _show(ticket),
                       title: Text(
-                          '${_title(ticket)}, ${_t('state-${ticket.state}')}',
+                          '${_title(ticket)}${widget.persian ? '،' : ','} ${_t('state-${ticket.state}')}',
                           style: const TextStyle(
                               fontSize: 13, fontWeight: FontWeight.w500)),
                       subtitle: Text(

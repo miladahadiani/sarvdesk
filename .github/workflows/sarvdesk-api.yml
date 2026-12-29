@@ -95,7 +95,7 @@ jobs:
           name: sarvdesk-server
       - run: |
           gh release create "server-${{ github.run_number }}" sarvdesk-server.tar.gz \
-            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --repo "$GITHUB_REPOSITORY" --prerelease \
             --title "Sarvdesk server ${{ github.run_number }} (test)" \
             --notes "Tested build of sarvdesk/api and sarvdesk/panel from $GITHUB_SHA."
         env:

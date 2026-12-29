@@ -61,7 +61,7 @@ jobs:
           name: sarvdesk-idserver
       - run: |
           gh release create "idserver-${{ github.run_number }}" sarvdesk-idserver.tar.gz \
-            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --repo "$GITHUB_REPOSITORY" --prerelease \
             --title "Sarvdesk ID server ${{ github.run_number }} (test)" \
             --notes "Tested build of sarvdesk/idserver from $GITHUB_SHA."
         env:
