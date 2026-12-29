@@ -1,0 +1,18 @@
+{
+  "app-name": "SarvdeskUnattended",
+  "conn-type": "incoming",
+  "disable-settings": "Y",
+  "disable-account": "Y",
+  "disable-ab": "Y",
+  "override-settings": {
+    "approve-mode": "password",
+    "verification-method": "use-permanent-password",
+    "direct-server": "N",
+    "enable-lan-discovery": "N",
+    "allow-remote-config-modification": "N",
+    "allow-hide-cm": "N",
+    "allow-auto-update": "N",
+    "hide-powered-by-me": "Y",
+    "hide-server-settings": "Y"
+  }
+}

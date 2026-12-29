@@ -5,6 +5,7 @@
     "direct-server": "N",
     "enable-lan-discovery": "N",
     "allow-auto-update": "N",
+    "hide-toolbar-switch-sides": "Y",
     "hide-powered-by-me": "Y",
     "hide-server-settings": "Y"
   }

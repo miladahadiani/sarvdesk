@@ -397,7 +397,7 @@ class _AskForHelpState extends State<AskForHelp> {
         ),
         _text(_t(ticket.open ? ticket.state : 'closed'), strong: true),
         ConstrainedBox(
-          constraints: const BoxConstraints(maxHeight: 210),
+          constraints: const BoxConstraints(maxHeight: 180),
           child: ListView(
             reverse: true,
             shrinkWrap: true,

@@ -45,6 +45,7 @@ jobs:
       matrix:
         app:
           - { edition: support, exe: Sarvdesk }
+          - { edition: unattended, exe: SarvdeskUnattended }
           - { edition: technician, exe: SarvdeskTechnician }
     env:
       SARVDESK_EDITION: ${{ matrix.app.edition }}

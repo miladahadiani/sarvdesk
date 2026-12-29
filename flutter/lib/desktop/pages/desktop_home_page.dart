@@ -13,6 +13,7 @@ import 'package:flutter_hbb/desktop/pages/connection_page.dart';
 import 'package:flutter_hbb/desktop/pages/desktop_setting_page.dart';
 import 'package:flutter_hbb/desktop/pages/desktop_tab_page.dart';
 import 'package:flutter_hbb/desktop/widgets/ask_for_help.dart';
+import 'package:flutter_hbb/desktop/widgets/own_password.dart';
 import 'package:flutter_hbb/desktop/widgets/company_footer.dart';
 import 'package:flutter_hbb/desktop/widgets/update_progress.dart';
 import 'package:flutter_hbb/models/help_desk_model.dart';
@@ -59,6 +60,11 @@ class _DesktopHomePageState extends State<DesktopHomePage>
   final GlobalKey _childKey = GlobalKey();
   final _helpDesk = ServerHelpDesk();
 
+  bool get _isUnattended =>
+      bind.isCustomClient() &&
+      bind.isIncomingOnly() &&
+      gFFI.serverModel.verificationMethod == kUsePermanentPassword;
+
   @override
   Widget build(BuildContext context) {
     super.build(context);
@@ -95,7 +101,23 @@ class _DesktopHomePageState extends State<DesktopHomePage>
       ),
       buildTip(context),
       if (!isOutgoingOnly) buildIDBoard(context),
-      if (!isOutgoingOnly) buildPasswordBoard(context),
+      if (!isOutgoingOnly && !_isUnattended) buildPasswordBoard(context),
+      if (_isUnattended)
+        OwnPassword(
+          persian: isPersianUi(),
+          isSet: () async =>
+              await bind.mainGetCommon(key: 'permanent-password-set') == 'true',
+          change: (changed) async {
+            // Once installed, only an administrator of this computer may change it.
+            if (!bind.mainIsInstalled() ||
+                await callMainCheckSuperUserPermission()) {
+              setPasswordDialog(notEmptyCallback: changed);
+            }
+          },
+          onResized: () {
+            if (isInHomePage()) _updateWindowSize();
+          },
+        ),
       if (isIncomingOnly && bind.isCustomClient())
         AskForHelp(
           desk: _helpDesk,

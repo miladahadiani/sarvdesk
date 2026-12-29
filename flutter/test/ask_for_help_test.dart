@@ -7,6 +7,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hbb/desktop/widgets/ask_for_help.dart';
 import 'package:flutter_hbb/desktop/widgets/company_footer.dart';
+import 'package:flutter_hbb/desktop/widgets/own_password.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class _FakeDesk implements HelpDesk {
@@ -71,8 +72,7 @@ void main() {
         debugShowCheckedModeBanner: false,
         theme: ThemeData(useMaterial3: false, fontFamily: 'Vazirmatn'),
         home: Scaffold(
-          body: Align(
-            alignment: Alignment.topLeft,
+          body: SingleChildScrollView(
             child: RepaintBoundary(
               key: key,
               child: Container(
@@ -235,6 +235,30 @@ void main() {
     await tester.pump(const Duration(seconds: 10));
     await tester.pumpAndSettle();
     expect(find.textContaining('#1042'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('an unattended computer asks for its password', (tester) async {
+    var set = false;
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: OwnPassword(
+          persian: false,
+          isSet: () async => set,
+          change: (changed) async {
+            set = true;
+            changed();
+          },
+          onResized: () => resized++,
+        ),
+      ),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('nobody can connect'), findsOneWidget);
+    await tester.tap(find.text('Set a password'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('A password is set'), findsOneWidget);
+    expect(find.text('Change the password'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
 

@@ -11,6 +11,7 @@ const PASSWORD_AND_CLICK: &str = "password-and-click";
 fn edition_json(name: &str) -> Option<&'static str> {
     match name {
         "support" => Some(include_str!("../sarvdesk/editions/support.json")),
+        "unattended" => Some(include_str!("../sarvdesk/editions/unattended.json")),
         "technician" => Some(include_str!("../sarvdesk/editions/technician.json")),
         _ => None,
     }
@@ -64,7 +65,7 @@ mod tests {
 
     #[test]
     fn every_edition_is_locked_to_its_server() {
-        for edition in ["support", "technician"] {
+        for edition in ["support", "unattended", "technician"] {
             let data = build_config(edition, "lab").unwrap();
             let settings = data["override-settings"].as_object().unwrap();
             for key in [
@@ -84,6 +85,14 @@ mod tests {
         assert_eq!(
             build_config("support", "lab").unwrap()["conn-type"],
             "incoming"
+        );
+        let unattended = build_config("unattended", "lab").unwrap();
+        assert_eq!(unattended["conn-type"], "incoming");
+        assert!(!unattended.contains_key("disable-installation"));
+        assert!(!unattended.contains_key("password"));
+        assert_eq!(
+            unattended["override-settings"]["verification-method"],
+            "use-permanent-password"
         );
         assert_eq!(
             build_config("technician", "lab").unwrap()["conn-type"],
