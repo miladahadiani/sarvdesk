@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [sarvdesk, sarvdesk-api]
-    paths: ["sarvdesk/api/**", "sarvdesk/panel/**", ".github/workflows/sarvdesk-api.yml"]
+    paths: ["sarvdesk/api/**", "sarvdesk/panel/**", "sarvdesk/server/*.py", ".github/workflows/sarvdesk-api.yml"]
 
 permissions:
   contents: read
@@ -59,7 +59,7 @@ jobs:
           sha256sum apimain
 
       - name: Run it against the original image
-        run: python3 test_e2e.py ./apimain
+        run: python3 ../server/test_host.py && python3 test_e2e.py ./apimain
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
@@ -67,12 +67,12 @@ jobs:
 
       - name: Build the panel
         working-directory: sarvdesk/panel
-        run: npm ci --no-audit --no-fund && npm run build
+        run: npm ci --no-audit --no-fund && npm run check-texts && npm run build
 
       - name: Pack
         run: |
           mkdir -p pack/sarvdesk-server
-          cp apimain LICENSE go.mod go.sum pack/sarvdesk-server/
+          cp apimain LICENSE go.mod go.sum ../server/sarvdesk-host.py pack/sarvdesk-server/
           cp -R ../panel/dist pack/sarvdesk-server/panel
           cp ../panel/LICENSE pack/sarvdesk-server/panel/LICENSE.txt
           tar -C pack --sort=name --owner=0 --group=0 -czf sarvdesk-server.tar.gz sarvdesk-server

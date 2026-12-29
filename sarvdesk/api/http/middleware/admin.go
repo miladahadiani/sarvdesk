@@ -37,7 +37,7 @@ func BackendUserAuth() gin.HandlerFunc {
 		//如果时间小于1天,token自动续期
 		// The panel asks for news by itself, which must not keep a forgotten tab signed in.
 		switch c.FullPath() {
-		case "/api/admin/messages/open", "/api/admin/alert/recent", "/api/admin/system":
+		case "/api/admin/messages/open", "/api/admin/alert/recent", "/api/admin/system", "/api/admin/system/updates":
 		default:
 			service.AllService.UserService.AutoRefreshAccessToken(ut)
 		}

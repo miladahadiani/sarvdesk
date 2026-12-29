@@ -1,5 +1,5 @@
 <template>
-  <div v-if="state" class="page">
+  <div v-if="state" class="stack">
     <p class="lead">{{ L('A backup holds everything needed to move or rebuild the server: accounts, two-factor sign-in, address books, tags, computers, groups, history, settings and the server key. Uploaded apps are not in it. It is encrypted, and only your backup key opens it.') }}</p>
 
     <el-card>

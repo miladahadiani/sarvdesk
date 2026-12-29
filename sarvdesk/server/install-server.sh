@@ -25,6 +25,7 @@ healthy() {
 
 if [[ "${1:-}" == "remove" ]]; then
   rm -f docker-compose.override.yml
+  systemctl disable --quiet --now sarvdesk-host.path sarvdesk-host.timer 2>/dev/null || true
   restart
   echo "The original panel is back. Sign-in needs only a password again."
   exit 0
@@ -109,6 +110,40 @@ rm -rf app.old
 [[ ! -d app ]] || mv app app.old
 mv app.new app
 
+# A small root service carries out the Ubuntu updates that the panel asks for.
+UNITS="${UNITS:-/etc/systemd/system}"
+HOST_PROGRAM="${HOST_PROGRAM:-/usr/local/sbin/sarvdesk-host}"
+install -d -m 0755 data/host data/host/ask data/host/state
+install -m 0755 "$tmp/sarvdesk-server/sarvdesk-host.py" "$HOST_PROGRAM"
+cat > "$UNITS/sarvdesk-host.service" <<EOF
+[Unit]
+Description=Ubuntu updates for the Sarvdesk panel
+[Service]
+Type=oneshot
+Environment=SARVDESK_FOLDER=$BASE
+ExecStart=$HOST_PROGRAM
+EOF
+cat > "$UNITS/sarvdesk-host.path" <<EOF
+[Unit]
+Description=Requests from the Sarvdesk panel
+[Path]
+PathExists=$BASE/data/host/ask/request
+[Install]
+WantedBy=multi-user.target
+EOF
+cat > "$UNITS/sarvdesk-host.timer" <<'EOF'
+[Unit]
+Description=Keeps the list of Ubuntu updates fresh
+[Timer]
+OnBootSec=1min
+OnUnitInactiveSec=15min
+[Install]
+WantedBy=timers.target
+EOF
+systemctl daemon-reload
+systemctl enable --quiet --now sarvdesk-host.path sarvdesk-host.timer
+systemctl start --no-block sarvdesk-host.service
+
 cat > docker-compose.override.yml <<'EOF'
 services:
   api:
@@ -120,6 +155,8 @@ services:
       - ./app/panel:/app/resources/admin:ro
       - ./data/server:/app/server-data:ro
       - /etc/os-release:/app/host-release:ro
+      - ./data/host/ask:/app/host/ask
+      - ./data/host/state:/app/host/state:ro
 EOF
 restart
 if ! healthy; then

@@ -158,6 +158,22 @@ export const helpTopics = [
     ],
   },
   {
+    id: 'updates', title: 'Ubuntu updates', body: [
+      { p: 'Ubuntu updates shows what is waiting for the server and installs it. Leave automatic updates on, and use the buttons when you do not want to wait.' },
+      { steps: [
+        'Make a backup, and choose a quiet hour. Remote sessions may stop for a minute.',
+        'Open Ubuntu updates and choose Update now. Enter your two-factor code.',
+        'If a restart is needed, choose Restart the server. The panel comes back after about two minutes.',
+      ] },
+      { qa: [
+        ['What happens automatically?', 'Ubuntu installs updates every day. If one needs a restart, the server restarts at the hour you choose.'],
+        ['Some updates stay in the list', 'Ubuntu gives out some updates in stages, so they arrive a few days later by themselves.'],
+        ['Does this update Sarvdesk too?', 'No. Sarvdesk itself is updated with install-server.sh.'],
+        ['An update failed', 'Read the log on the page, and try again after a few minutes. If it fails again, run on the server: sudo apt update && sudo apt upgrade'],
+      ] },
+    ],
+  },
+  {
     id: 'backup', title: 'Backups', body: [
       { p: 'A backup holds the accounts, two-factor sign-in, address books, devices, history, mail settings and the server key. It is always encrypted, and only your backup key opens it.' },
       { steps: [

@@ -773,5 +773,8 @@
   },
   "ServerStatus": {
     "One": "وضعیت سرور"
+  },
+  "UbuntuUpdates": {
+    "One": "به‌روزرسانی اوبونتو"
   }
 }

@@ -27,11 +27,11 @@ var downloadHtml string
 var downloadPage = template.Must(template.New("download").Parse(downloadHtml))
 
 type downloadText struct {
-	Lang, Dir, Other, OtherLang                         string
-	Title, Lead, Button, Empty, Version, Warning, About string
-	Steps                                               []string
-	Only, Ask, Name, Contact, Message, Send             string
-	Sent, Wrong, Many                                   string
+	Lang, Dir, Other, OtherLang                                  string
+	Title, Lead, Button, Empty, Version, Warning, About, Company string
+	Steps                                                        []string
+	Only, Ask, Name, Contact, Message, Send                      string
+	Sent, Wrong, Many                                            string
 }
 
 var downloadTexts = map[string]downloadText{
@@ -41,10 +41,10 @@ var downloadTexts = map[string]downloadText{
 		Button: "Download for Windows", Empty: "The app is not available yet. Please call us.", Version: "Version",
 		Steps:   []string{"Open the file you downloaded.", "Tell our technician the ID and the password you see.", "Click Accept when the technician connects."},
 		Warning: "Share the password only if you contacted us yourself. To end the session at any time, close Sarvdesk.",
-		About:   "Sarvdesk is based on RustDesk. Source code",
-		Only:    "Sarvdesk is available only for Windows at the moment.",
-		Ask:     "Do you need it for Mac, a phone or another system, or do you have a comment? Tell us.",
-		Name:    "Your name (optional)", Contact: "Your phone number or email", Message: "Your message", Send: "Send",
+		About:   "Sarvdesk is a product of Sarvsepid Company and is based on RustDesk. Source code", Company: "Sarvsepid Company",
+		Only: "Sarvdesk is available only for Windows at the moment.",
+		Ask:  "Do you need it for Mac, a phone or another system, or do you have a comment? Tell us.",
+		Name: "Your name (optional)", Contact: "Your phone number or email", Message: "Your message", Send: "Send",
 		Sent:  "Thank you. We have your message and will contact you.",
 		Wrong: "Please enter your phone number or email, and a message of up to 2000 characters.",
 		Many:  "Too many messages were sent. Please try again in an hour, or call us.",
@@ -55,10 +55,10 @@ var downloadTexts = map[string]downloadText{
 		Button: "دانلود برای ویندوز", Empty: "برنامه هنوز آماده نیست. لطفاً با ما تماس بگیرید.", Version: "نسخهٔ",
 		Steps:   []string{"فایل دانلودشده را باز کنید.", "شناسه و رمز عبوری را که می‌بینید به کارشناس ما بگویید.", "وقتی کارشناس وصل شد، روی «پذیرش» کلیک کنید."},
 		Warning: "رمز عبور را فقط وقتی بدهید که خودتان با ما تماس گرفته‌اید. برای پایان دادن به ارتباط، هر زمان سرودسک را ببندید.",
-		About:   "سرودسک بر پایهٔ RustDesk ساخته شده است. کد منبع",
-		Only:    "سرودسک فعلاً فقط برای ویندوز آماده است.",
-		Ask:     "برای مک، گوشی یا سیستم دیگری به آن نیاز دارید، یا نظری دارید؟ برای ما بنویسید.",
-		Name:    "نام شما (اختیاری)", Contact: "شمارهٔ تلفن یا ایمیل شما", Message: "پیام شما", Send: "ارسال",
+		About:   "سرودسک محصول شرکت سروسپید و بر پایهٔ RustDesk است. کد منبع", Company: "شرکت سروسپید",
+		Only: "سرودسک فعلاً فقط برای ویندوز آماده است.",
+		Ask:  "برای مک، گوشی یا سیستم دیگری به آن نیاز دارید، یا نظری دارید؟ برای ما بنویسید.",
+		Name: "نام شما (اختیاری)", Contact: "شمارهٔ تلفن یا ایمیل شما", Message: "پیام شما", Send: "ارسال",
 		Sent:  "سپاسگزاریم. پیام شما به ما رسید و با شما تماس می‌گیریم.",
 		Wrong: "لطفاً شمارهٔ تلفن یا ایمیل خود و پیامی تا ۲۰۰۰ نویسه بنویسید.",
 		Many:  "پیام‌های زیادی فرستاده شده است. لطفاً یک ساعت دیگر دوباره تلاش کنید یا با ما تماس بگیرید.",
@@ -114,7 +114,7 @@ func showDownload(c *gin.Context, status int, form *model.HelpRequest, problem s
 	c.Header("Cache-Control", "no-cache")
 	c.Header("Content-Type", "text/html; charset=utf-8")
 	c.Status(status)
-	_ = downloadPage.Execute(c.Writer, gin.H{"T": text, "Form": form, "Notice": notice, "Sent": c.Query("sent") == "1", "Ready": a.Id != 0, "Version": a.Version, "Size": fmt.Sprintf("%.0f MB", float64(a.Size)/1e6)})
+	_ = downloadPage.Execute(c.Writer, gin.H{"T": text, "Year": time.Now().Year(), "Form": form, "Notice": notice, "Sent": c.Query("sent") == "1", "Ready": a.Id != 0, "Version": a.Version, "Size": fmt.Sprintf("%.0f MB", float64(a.Size)/1e6)})
 }
 
 func (d *Download) Font(c *gin.Context) {

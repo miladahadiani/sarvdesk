@@ -52,7 +52,7 @@ def start(data, ours, *env):
     for e in env:
         args += ["-e", e]
     if ours:
-        args += ["-v", f"{server_data}:/app/server-data:ro"]
+        args += ["-v", f"{server_data}:/app/server-data:ro", "-v", f"{host}/ask:/app/host/ask", "-v", f"{host}/state:/app/host/state:ro"]
         args += ["-v", f"{BINARY}:/app/apimain:ro"]
     docker(*args, IMAGE)
     for _ in range(60):
@@ -140,6 +140,9 @@ def make_due():
 
 data = tempfile.mkdtemp()
 server_data = tempfile.mkdtemp()
+host = tempfile.mkdtemp()
+os.makedirs(f"{host}/ask")
+os.makedirs(f"{host}/state")
 try:
     # The original server creates the database, with an admin, a technician and open sessions.
     start(data, False)
@@ -464,6 +467,41 @@ try:
     check("a service that is off is shown as off", [p["up"] for p in r["parts"]] == [False, False], r)
     check("the state is only for admins", call("/api/admin/system")[1]["code"] == 403 and call("/api/admin/system", token=tech_token)[1]["code"] == 403)
 
+    # Ubuntu updates: the panel only leaves a request.
+    updates = lambda t=None: call("/api/admin/system/updates", token=t or token)[1]
+    ask_host = lambda t=None, **k: call("/api/admin/system/updates", k, t or token)[1]
+    check("no updates page without the host program", updates()["data"] is None and "not set up" in ask_host(action="check")["message"])
+    status = {"at": 1, "waiting": [{"name": "zlib", "from": "1", "to": "2", "security": True}], "auto": True, "restart_at": "04:00", "restart_needed": True, "checked": 1, "auto_ran": 1, "task": None}
+
+    def host_says(**k):
+        with open(f"{host}/state/status.json", "w") as f:
+            json.dump({**status, **k}, f)
+
+    def request():
+        return subprocess.run(["sudo", "sh", "-c", f"cat {host}/ask/request && rm {host}/ask/request"], capture_output=True, text=True).stdout.strip()
+    host_says()
+    check("waiting updates are shown", updates()["data"]["waiting"][0]["name"] == "zlib" and updates()["data"]["restart_needed"])
+    check("looking for updates needs no code", ask_host(action="check")["code"] == 0 and updates()["data"]["queued"])
+    check("one request at a time", "still busy" in ask_host(action="check")["message"])
+    r = request()
+    check("the request is a plain word and a number", r.startswith("check ") and len(r) == 22, r)
+    check("updating needs a right code", all(ask_host(action=a, code="000000", auto=False, restart_at="04:00")["code"] == 101 for a in ("update", "restart")) and request() == "")
+    check("it is only for admins", all(call("/api/admin/system/updates", b, t)[1]["code"] == 403 for t in (tech_token, None) for b in (None, {"action": "update"})))
+    docker("exec", "api", "./apimain", "reset-2fa", "admin")
+    d = login("admin", PASSWORD, ip="10.6.0.1")["data"]
+    r = second(d["challenge"], totp(d["secret"]), ip="10.6.0.1")["data"]
+    token, recovery = r["token"], r["recovery_codes"]
+    check("updating with a code", ask_host(action="update", code=recovery[0])["code"] == 0 and request().startswith("update "))
+    check("alert: updates started", mail("Ubuntu updates started"))
+    check("settings are checked", ask_host(action="settings", code=recovery[1], auto=True, restart_at="4:00; reboot")["code"] == 101 and request() == "")
+    r = (ask_host(action="settings", code=recovery[2], auto=False, restart_at="02:30"), request())
+    check("settings are passed on", r[1].startswith("settings ") and r[1].endswith(" off 02:30"), r)
+    check("unknown actions are refused", ask_host(action="shell", code=recovery[3])["code"] == 101 and request() == "")
+    host_says(task={"id": "a" * 16, "action": "update", "phase": "running", "started": 1, "finished": 0})
+    check("nothing starts while it is busy", "still busy" in ask_host(action="check")["message"])
+    host_says(task={"id": "a" * 16, "action": "update", "phase": "failed", "started": 1, "finished": int(time.time())})
+    check("alert: an update failed", mail("Ubuntu update problem", 15))
+
     # Help requests from the app.
     ask = lambda ip="10.5.0.1", **k: call("/api/help", {"id": "147726904", "name": "Sara", "contact": "0912", "message": "Printer", **k}, ip=ip)[1]
     state = lambda t: call("/api/help/state", {"token": t})[1]["data"]["state"]
@@ -515,3 +553,4 @@ finally:
     subprocess.run(["docker", "run", "--rm", "-v", f"{data}:/d", "alpine", "sh", "-c", "rm -rf /d/*"], capture_output=True)
     shutil.rmtree(data, ignore_errors=True)
     shutil.rmtree(server_data, ignore_errors=True)
+    subprocess.run(["sudo", "rm", "-rf", "--", host])

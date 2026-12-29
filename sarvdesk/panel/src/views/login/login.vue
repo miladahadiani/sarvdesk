@@ -192,7 +192,7 @@
 .login-container {
   display: grid;
   grid-template-columns: 5fr 7fr;
-  min-height: 100vh;
+  min-height: calc(100vh - 56px);
   background: var(--surface);
 }
 

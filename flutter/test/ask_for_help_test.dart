@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hbb/desktop/widgets/ask_for_help.dart';
+import 'package:flutter_hbb/desktop/widgets/company_footer.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class _FakeDesk implements HelpDesk {
@@ -55,8 +56,16 @@ void main() {
               child: Container(
                 color: Colors.white,
                 width: 280,
-                child: AskForHelp(
-                    desk: desk, persian: persian, onResized: () => resized++),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    AskForHelp(
+                        desk: desk,
+                        persian: persian,
+                        onResized: () => resized++),
+                    CompanyFooter(persian: persian),
+                  ],
+                ),
               ),
             ),
           ),

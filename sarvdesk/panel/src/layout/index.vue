@@ -12,6 +12,7 @@
             </keep-alive>
           </router-view>
         </main>
+        <site-footer/>
       </div>
     </div>
   </el-config-provider>
@@ -22,6 +23,7 @@
   import { useTagsStore } from '@/store/tags'
   import { onMounted, onUnmounted, ref, watch } from 'vue'
   import { useRoute } from 'vue-router'
+  import SiteFooter from '@/components/siteFooter.vue'
   import GAside from '@/layout/components/aside.vue'
   import GHeader from '@/layout/components/header.vue'
 
@@ -43,11 +45,12 @@
   &.slim { grid-template-columns: 68px minmax(0, 1fr); }
 }
 
-.page { min-width: 0; padding: 0 32px 40px; }
+.page { display: flex; flex-direction: column; box-sizing: border-box; min-width: 0; min-height: 100vh; padding: 0 32px 24px; }
+.app-main { flex: 1; }
 
 @media (max-width: 820px) {
   .shell, .shell.slim { grid-template-columns: minmax(0, 1fr); }
-  .page { padding: 0 16px 32px; }
+  .page { padding: 0 16px 20px; }
   .shade { position: fixed; inset: 0; z-index: 29; background: rgba(6, 18, 15, .5); }
 }
 </style>

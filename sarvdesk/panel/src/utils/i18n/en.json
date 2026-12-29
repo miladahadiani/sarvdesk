@@ -773,5 +773,8 @@
   },
   "ServerStatus": {
     "One": "Server status"
+  },
+  "UbuntuUpdates": {
+    "One": "Ubuntu updates"
   }
 }

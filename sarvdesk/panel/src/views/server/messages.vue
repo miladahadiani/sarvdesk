@@ -1,5 +1,5 @@
 <template>
-  <div v-if="state" class="page">
+  <div v-if="state" class="stack">
     <p class="lead">{{ L('Help requests from the Sarvdesk app, and messages from your download page. New ones appear here by themselves.') }}</p>
     <el-card v-if="!state.list.length"><p style="margin: 0">{{ L('There are no messages yet.') }}</p></el-card>
     <el-card v-for="m in state.list" :key="m.id" :class="{ done: m.done_at }">

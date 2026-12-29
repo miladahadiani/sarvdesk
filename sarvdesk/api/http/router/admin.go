@@ -54,7 +54,7 @@ func Init(g *gin.Engine) {
 	BackupBind(adg)
 	AppsBind(adg)
 	HelpRequestBind(adg)
-	adg.GET("/system", middleware.AdminPrivilege(), (&admin.System{}).State)
+	SystemBind(adg)
 	//访问静态文件
 	//g.StaticFS("/upload", http.Dir(global.Config.Gin.ResourcesPath+"/upload"))
 }
@@ -96,6 +96,14 @@ func HelpRequestBind(rg *gin.RouterGroup) {
 	aR.POST("/done", cont.Done)
 	aR.POST("/take", cont.Take)
 	aR.POST("/delete", middleware.AdminPrivilege(), cont.Delete)
+}
+
+func SystemBind(rg *gin.RouterGroup) {
+	cont := &admin.System{}
+	aR := rg.Group("/system").Use(middleware.AdminPrivilege())
+	aR.GET("", cont.State)
+	aR.GET("/updates", cont.Updates)
+	aR.POST("/updates", cont.Ask)
 }
 
 func RustdeskCmdBind(adg *gin.RouterGroup) {

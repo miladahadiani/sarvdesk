@@ -1,5 +1,5 @@
 <template>
-  <div class="page">
+  <div class="stack">
     <p class="lead">{{ L('Get an email when something needs a person, such as a sign-in from a new address, a blocked address, a new admin or a failed backup.') }}</p>
     <el-card v-if="form">
       <el-form label-position="top" @submit.prevent>

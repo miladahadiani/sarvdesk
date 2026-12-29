@@ -107,6 +107,7 @@ func (s *SystemService) WatchSystem() {
 		}
 	}
 	var parts []SystemPart
+	hostTask := ""
 	for tick := 0; ; tick++ {
 		if tick > 0 {
 			time.Sleep(systemEvery)
@@ -133,6 +134,7 @@ func (s *SystemService) WatchSystem() {
 			report(p[0], !up, p[0]+" does not answer", "The "+p[0]+" has not answered for 5 minutes. Remote sessions may not work.")
 		}
 		n.Parts = parts
+		hostTask = watchHost(hostTask, tick == 0)
 		disk, memory := share(n.DiskUsed, n.DiskTotal), share(n.Memory.Used, n.Memory.Total)
 		report("disk", disk >= diskAlert, "the disk is almost full", fmt.Sprintf("The server's disk is %.0f%% full. Make room or enlarge it before it fills up.", disk))
 		report("memory", memory >= memoryAlert, "the memory is almost full", fmt.Sprintf("The server has used %.0f%% of its memory for 5 minutes.", memory))

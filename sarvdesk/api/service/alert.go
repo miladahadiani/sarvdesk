@@ -118,8 +118,8 @@ func (s *AlertService) SendTestMail(m *model.MailSetting) error {
 }
 
 func alertText(what string) string {
-	return fmt.Sprintf("%s\n\nTime: %s\nServer: %s\n\nIf you did not expect this, open the admin panel and check Activity and Users.\n",
-		what, time.Now().Format("2 January 2006, 15:04 MST"), Config.Rustdesk.ApiServer)
+	return fmt.Sprintf("%s\n\nTime: %s\nServer: %s\n\nIf you did not expect this, open the admin panel and check Activity and Users.\n\n--\n© %d Sarvsepid Company. Sarvdesk is a product of Sarvsepid Company and is based on RustDesk.\nSource code: https://github.com/miladahadiani/sarvdesk\n",
+		what, time.Now().Format("2 January 2006, 15:04 MST"), Config.Rustdesk.ApiServer, time.Now().Year())
 }
 
 // SendAlert queues a message for the panel and for email. Alerts with the same key are sent once every 15 minutes.

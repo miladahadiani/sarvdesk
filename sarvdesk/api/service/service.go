@@ -30,6 +30,7 @@ type Service struct {
 	*AppFileService
 	*HelpRequestService
 	*SystemService
+	*HostService
 }
 
 type Dependencies struct {

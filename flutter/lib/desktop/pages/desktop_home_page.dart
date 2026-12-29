@@ -13,6 +13,7 @@ import 'package:flutter_hbb/desktop/pages/connection_page.dart';
 import 'package:flutter_hbb/desktop/pages/desktop_setting_page.dart';
 import 'package:flutter_hbb/desktop/pages/desktop_tab_page.dart';
 import 'package:flutter_hbb/desktop/widgets/ask_for_help.dart';
+import 'package:flutter_hbb/desktop/widgets/company_footer.dart';
 import 'package:flutter_hbb/desktop/widgets/update_progress.dart';
 import 'package:flutter_hbb/models/help_desk_model.dart';
 import 'package:flutter_hbb/models/platform_model.dart';
@@ -133,7 +134,8 @@ class _DesktopHomePageState extends State<DesktopHomePage>
               });
             }
           },
-        ).marginOnly(bottom: 6, right: 6)
+        ).marginOnly(bottom: 6, right: 6),
+        if (bind.isCustomClient()) CompanyFooter(persian: isPersianUi()),
       ]);
     }
     final textColor = Theme.of(context).textTheme.titleLarge?.color;
@@ -192,7 +194,14 @@ class _DesktopHomePageState extends State<DesktopHomePage>
   buildRightPane(BuildContext context) {
     return Container(
       color: Theme.of(context).scaffoldBackgroundColor,
-      child: ConnectionPage(),
+      child: bind.isCustomClient()
+          ? Column(
+              children: [
+                Expanded(child: ConnectionPage()),
+                CompanyFooter(persian: isPersianUi()),
+              ],
+            )
+          : ConnectionPage(),
     );
   }
 

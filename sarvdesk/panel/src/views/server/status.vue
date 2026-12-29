@@ -1,5 +1,5 @@
 <template>
-  <div v-if="s" class="page">
+  <div v-if="s" class="stack">
     <div class="tiles">
       <el-card v-for="m in meters" :key="m.name">
         <h2>{{ m.name }}</h2>
@@ -14,7 +14,7 @@
       <el-card v-for="c in charts" :key="c.field">
         <h2>{{ c.name }}</h2>
         <usage-line :points="s.history" :field="c.field" :label="c.name"/>
-        <p class="ends"><span>{{ L('One hour ago') }}</span><span>{{ L('Now') }}</span></p>
+        <p class="ends" dir="ltr"><span>{{ L('One hour ago') }}</span><span>{{ L('Now') }}</span></p>
       </el-card>
     </div>
 
@@ -108,7 +108,7 @@
 .el-card .tiles p, .tiles .el-card p { margin: 0; }
 .charts { gap: 20px !important; }
 .charts h2 { margin-bottom: 26px; }
-.el-card p.ends { display: flex; justify-content: space-between; max-width: none; margin: 6px 0 0; direction: ltr; font-size: 12px; }
+.el-card p.ends { display: flex; justify-content: space-between; max-width: none; margin: 6px 0 0; font-size: 12px; }
 .state { display: inline-flex; align-items: center; gap: 6px; font-weight: 550; }
 .tiles .el-card p.state { margin-top: 8px; }
 .state.good { color: var(--action); }

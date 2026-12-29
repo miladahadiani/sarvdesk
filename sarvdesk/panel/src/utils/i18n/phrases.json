@@ -1407,6 +1407,226 @@
   "Voir l’état du serveur et configurer les alertes par courriel et les sauvegardes",
   "دیدن وضعیت سرور و تنظیم هشدارهای ایمیلی و پشتیبان‌ها"
  ],
+ "Not set up yet": [
+  "Pas encore configuré",
+  "هنوز راه‌اندازی نشده است"
+ ],
+ "Ubuntu updates are not set up on this server. Run install-server.sh again.": [
+  "Les mises à jour d’Ubuntu ne sont pas configurées sur ce serveur. Exécutez de nouveau install-server.sh.",
+  "به‌روزرسانی اوبونتو در این سرور راه‌اندازی نشده است. install-server.sh را دوباره اجرا کنید."
+ ],
+ "The server is still busy with the last request.": [
+  "Le serveur traite encore la dernière demande.",
+  "سرور هنوز درگیر درخواست پیشین است."
+ ],
+ "Choose a time for the restart.": [
+  "Choisissez une heure pour le redémarrage.",
+  "ساعتی برای راه‌اندازی دوباره انتخاب کنید."
+ ],
+ "Last checked: {0}": [
+  "Dernière vérification : {0}",
+  "آخرین بررسی: {0}"
+ ],
+ "never": [
+  "jamais",
+  "هرگز"
+ ],
+ "The last task did not finish. See the log below.": [
+  "La dernière tâche n’a pas abouti. Consultez le journal ci-dessous.",
+  "کار پیشین کامل نشد. گزارش پایین را ببینید."
+ ],
+ "Update now": [
+  "Mettre à jour maintenant",
+  "به‌روزرسانی اکنون"
+ ],
+ "Look for updates": [
+  "Rechercher des mises à jour",
+  "جست‌وجوی به‌روزرسانی"
+ ],
+ "Security": [
+  "Sécurité",
+  "امنیتی"
+ ],
+ "Show all {0}": [
+  "Afficher les {0}",
+  "نمایش همهٔ {0} مورد"
+ ],
+ "The server needs a restart": [
+  "Le serveur doit être redémarré",
+  "سرور باید دوباره راه‌اندازی شود"
+ ],
+ "Restart": [
+  "Redémarrage",
+  "راه‌اندازی دوباره"
+ ],
+ "It restarts by itself at {0}. You can also do it now.": [
+  "Il redémarrera automatiquement à {0}. Vous pouvez aussi le faire maintenant.",
+  "خودش در ساعت {0} دوباره راه‌اندازی می‌شود. می‌توانید همین حالا هم انجام دهید."
+ ],
+ "A restart ends all remote sessions. The panel comes back after about two minutes.": [
+  "Un redémarrage met fin à toutes les sessions à distance. Le panneau revient après environ deux minutes.",
+  "راه‌اندازی دوباره همهٔ ارتباط‌های راه دور را قطع می‌کند. پنل پس از حدود دو دقیقه برمی‌گردد."
+ ],
+ "Restart the server": [
+  "Redémarrer le serveur",
+  "راه‌اندازی دوبارهٔ سرور"
+ ],
+ "Automatic updates": [
+  "Mises à jour automatiques",
+  "به‌روزرسانی خودکار"
+ ],
+ "Ubuntu installs updates every day by itself. The server restarts only when an update needs it, at this hour.": [
+  "Ubuntu installe automatiquement les mises à jour chaque jour. Le serveur redémarre seulement si une mise à jour l’exige, à cette heure.",
+  "اوبونتو هر روز خودش به‌روزرسانی‌ها را نصب می‌کند. سرور فقط وقتی لازم باشد، در این ساعت دوباره راه‌اندازی می‌شود."
+ ],
+ "Install updates automatically": [
+  "Installer automatiquement les mises à jour",
+  "نصب خودکار به‌روزرسانی‌ها"
+ ],
+ "Restart at": [
+  "Redémarrer à",
+  "ساعت راه‌اندازی دوباره"
+ ],
+ "Security problems stay open until you update by hand.": [
+  "Les failles de sécurité restent ouvertes tant que vous ne faites pas la mise à jour vous-même.",
+  "تا وقتی دستی به‌روزرسانی نکنید، مشکلات امنیتی باز می‌مانند."
+ ],
+ "Log of the last task": [
+  "Journal de la dernière tâche",
+  "گزارش آخرین کار"
+ ],
+ "Waiting for the server": [
+  "En attente du serveur",
+  "در انتظار سرور"
+ ],
+ "Looking for updates": [
+  "Recherche de mises à jour",
+  "در حال جست‌وجوی به‌روزرسانی"
+ ],
+ "Installing updates. This can take several minutes.": [
+  "Installation des mises à jour. Cela peut prendre plusieurs minutes.",
+  "در حال نصب به‌روزرسانی‌ها. ممکن است چند دقیقه طول بکشد."
+ ],
+ "Restarting. This page comes back by itself.": [
+  "Redémarrage en cours. Cette page reviendra automatiquement.",
+  "در حال راه‌اندازی دوباره. این صفحه خودش برمی‌گردد."
+ ],
+ "Saving the settings": [
+  "Enregistrement des réglages",
+  "در حال ذخیرهٔ تنظیمات"
+ ],
+ "{0} updates are waiting, {1} for security": [
+  "Mises à jour en attente : {0}, dont {1} de sécurité",
+  "به‌روزرسانی‌های در انتظار: {0}، امنیتی: {1}"
+ ],
+ "Ubuntu is up to date": [
+  "Ubuntu est à jour",
+  "اوبونتو به‌روز است"
+ ],
+ "Remote sessions may stop for a minute.": [
+  "Les sessions à distance peuvent s’interrompre une minute.",
+  "ممکن است ارتباط‌های راه دور یک دقیقه قطع شوند."
+ ],
+ "All remote sessions end.": [
+  "Toutes les sessions à distance prendront fin.",
+  "همهٔ ارتباط‌های راه دور قطع می‌شوند."
+ ],
+ "Ubuntu updates started": [
+  "Mises à jour d’Ubuntu lancées",
+  "به‌روزرسانی اوبونتو آغاز شد"
+ ],
+ "server restart": [
+  "Redémarrage du serveur",
+  "راه‌اندازی دوبارهٔ سرور"
+ ],
+ "Ubuntu update settings changed": [
+  "Réglages des mises à jour d’Ubuntu modifiés",
+  "تنظیمات به‌روزرسانی اوبونتو تغییر کرد"
+ ],
+ "Ubuntu update problem": [
+  "Problème de mise à jour d’Ubuntu",
+  "مشکل در به‌روزرسانی اوبونتو"
+ ],
+ "{0} started the Ubuntu updates from {1}.": [
+  "{0} a lancé les mises à jour d’Ubuntu depuis {1}.",
+  "{0} از نشانی {1} به‌روزرسانی اوبونتو را آغاز کرد."
+ ],
+ "{0} restarted the server from {1}.": [
+  "{0} a redémarré le serveur depuis {1}.",
+  "{0} از نشانی {1} سرور را دوباره راه‌اندازی کرد."
+ ],
+ "{0} changed the Ubuntu update settings from {1}.": [
+  "{0} a modifié les réglages des mises à jour d’Ubuntu depuis {1}.",
+  "{0} از نشانی {1} تنظیمات به‌روزرسانی اوبونتو را تغییر داد."
+ ],
+ "An Ubuntu update task did not finish. Open Ubuntu updates to see the log.": [
+  "Une tâche de mise à jour d’Ubuntu n’a pas abouti. Ouvrez Mises à jour d’Ubuntu pour voir le journal.",
+  "یک کار به‌روزرسانی اوبونتو کامل نشد. برای دیدن گزارش، «به‌روزرسانی اوبونتو» را باز کنید."
+ ],
+ "Ubuntu updates": [
+  "Mises à jour d’Ubuntu",
+  "به‌روزرسانی اوبونتو"
+ ],
+ "Ubuntu updates shows what is waiting for the server and installs it. Leave automatic updates on, and use the buttons when you do not want to wait.": [
+  "Mises à jour d’Ubuntu affiche ce qui est en attente pour le serveur et l’installe. Laissez les mises à jour automatiques activées et utilisez les boutons quand vous ne voulez pas attendre.",
+  "این صفحه به‌روزرسانی‌های در انتظار سرور را نشان می‌دهد و نصب می‌کند. به‌روزرسانی خودکار را روشن بگذارید و وقتی نمی‌خواهید صبر کنید از دکمه‌ها استفاده کنید."
+ ],
+ "Make a backup, and choose a quiet hour. Remote sessions may stop for a minute.": [
+  "Faites une sauvegarde et choisissez une heure calme. Les sessions à distance peuvent s’interrompre une minute.",
+  "پشتیبان بگیرید و ساعت خلوتی را انتخاب کنید. ممکن است ارتباط‌های راه دور یک دقیقه قطع شوند."
+ ],
+ "Open Ubuntu updates and choose Update now. Enter your two-factor code.": [
+  "Ouvrez Mises à jour d’Ubuntu et choisissez Mettre à jour maintenant. Entrez votre code à deux facteurs.",
+  "«به‌روزرسانی اوبونتو» را باز کنید، «به‌روزرسانی اکنون» را انتخاب کنید و کد دومرحله‌ای خود را وارد کنید."
+ ],
+ "If a restart is needed, choose Restart the server. The panel comes back after about two minutes.": [
+  "Si un redémarrage est nécessaire, choisissez Redémarrer le serveur. Le panneau revient après environ deux minutes.",
+  "اگر راه‌اندازی دوباره لازم بود، «راه‌اندازی دوبارهٔ سرور» را انتخاب کنید. پنل پس از حدود دو دقیقه برمی‌گردد."
+ ],
+ "What happens automatically?": [
+  "Que se passe-t-il automatiquement?",
+  "چه چیزی خودکار انجام می‌شود؟"
+ ],
+ "Ubuntu installs updates every day. If one needs a restart, the server restarts at the hour you choose.": [
+  "Ubuntu installe les mises à jour chaque jour. Si l’une d’elles exige un redémarrage, le serveur redémarre à l’heure que vous choisissez.",
+  "اوبونتو هر روز به‌روزرسانی‌ها را نصب می‌کند. اگر یکی به راه‌اندازی دوباره نیاز داشته باشد، سرور در ساعتی که انتخاب می‌کنید دوباره راه‌اندازی می‌شود."
+ ],
+ "Some updates stay in the list": [
+  "Certaines mises à jour restent dans la liste",
+  "بعضی به‌روزرسانی‌ها در فهرست می‌مانند"
+ ],
+ "Ubuntu gives out some updates in stages, so they arrive a few days later by themselves.": [
+  "Ubuntu distribue certaines mises à jour par étapes. Elles arrivent donc automatiquement quelques jours plus tard.",
+  "اوبونتو بعضی به‌روزرسانی‌ها را مرحله‌به‌مرحله عرضه می‌کند، پس چند روز بعد خودشان می‌رسند."
+ ],
+ "Does this update Sarvdesk too?": [
+  "Est-ce que cela met aussi Sarvdesk à jour?",
+  "آیا سرودسک هم به‌روز می‌شود؟"
+ ],
+ "No. Sarvdesk itself is updated with install-server.sh.": [
+  "Non. Sarvdesk se met à jour avec install-server.sh.",
+  "نه. خود سرودسک با install-server.sh به‌روز می‌شود."
+ ],
+ "An update failed": [
+  "Une mise à jour a échoué",
+  "یک به‌روزرسانی ناموفق بود"
+ ],
+ "Read the log on the page, and try again after a few minutes. If it fails again, run on the server: sudo apt update && sudo apt upgrade": [
+  "Lisez le journal sur la page et réessayez après quelques minutes. Si l’échec se répète, exécutez sur le serveur : sudo apt update && sudo apt upgrade",
+  "گزارش صفحه را بخوانید و چند دقیقه بعد دوباره تلاش کنید. اگر باز ناموفق بود، روی سرور اجرا کنید: sudo apt update && sudo apt upgrade"
+ ],
+ "Sarvsepid Company": [
+  "Société Sarvsepid",
+  "شرکت سروسپید"
+ ],
+ "Sarvdesk is a product of Sarvsepid Company and is based on RustDesk.": [
+  "Sarvdesk est un produit de la société Sarvsepid, basé sur RustDesk.",
+  "سرودسک محصول شرکت سروسپید و بر پایهٔ RustDesk است."
+ ],
+ "Source code:": [
+  "Code source :",
+  "کد منبع:"
+ ],
  "two-factor sign-in set up for {0}": [
   "Connexion à deux facteurs configurée pour {0}",
   "ورود دومرحله‌ای برای {0} راه‌اندازی شد"

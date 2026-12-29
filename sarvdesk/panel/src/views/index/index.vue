@@ -126,7 +126,7 @@ h2 { margin: 0; font-size: 16px; font-weight: 600; }
   background: var(--cypress);
   color: #fff;
 
-  dl { position: absolute; inset: 48px 36px 48px 250px; margin: 0; }
+  dl { position: absolute; inset-block: 48px; inset-inline: 250px 36px; margin: 0; }
   dl > div {
     position: absolute;
     inset-inline: 0;
@@ -183,7 +183,7 @@ h2 { margin: 0; font-size: 16px; font-weight: 600; }
 }
 @media (max-width: 560px) {
   .crown { height: 290px; padding: 32px 0 32px 24px; }
-  .crown dl { inset: 32px 20px 32px 156px; }
+  .crown dl { inset-block: 32px; inset-inline: 156px 20px; }
   .crown dt { white-space: nowrap; }
   .crown dd { font-size: 28px; }
   .recent { padding: 24px 20px; }

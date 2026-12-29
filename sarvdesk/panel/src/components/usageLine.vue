@@ -1,5 +1,5 @@
 <template>
-  <figure ref="box" class="line" @pointermove="move" @pointerleave="at = null">
+  <figure ref="box" class="line" dir="ltr" @pointermove="move" @pointerleave="at = null">
     <svg :viewBox="`0 0 ${W} ${H}`" :aria-label="label" role="img" preserveAspectRatio="none">
       <line v-for="v in [0, 50, 100]" :key="v" :x1="0" :x2="W" :y1="y(v)" :y2="y(v)" class="grid"/>
       <path v-if="points.length > 1" :d="area" class="area"/>
@@ -40,14 +40,15 @@
 </script>
 
 <style scoped lang="scss">
+/*rtl:begin:ignore*/
 /* Time runs from left to right in every language. */
-.line { position: relative; direction: ltr; height: 120px; margin: 0; touch-action: pan-y; }
+.line { position: relative; height: 120px; margin: 0; touch-action: pan-y; }
 svg { display: block; width: 100%; height: 100%; }
 .grid { stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .mark { fill: none; stroke: var(--action); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .area { fill: var(--action); opacity: .1; }
 .cross { stroke: var(--ink-2); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.axis { position: absolute; left: 0; padding: 1px 4px 0 0; background: var(--surface); color: var(--ink-2); font-size: 11px; line-height: 1.2; }
+.axis { position: absolute; inset-inline-start: 0; padding-block: 1px 0; padding-inline-end: 4px; background: var(--surface); color: var(--ink-2); font-size: 11px; line-height: 1.2; }
 .dot { position: absolute; width: 9px; height: 9px; margin: -6.5px 0 0 -6.5px; border: 2px solid var(--surface); border-radius: 50%; background: var(--action); }
 figcaption {
   position: absolute;
@@ -63,4 +64,5 @@ figcaption {
   pointer-events: none;
 }
 figcaption b { color: var(--ink); }
+/*rtl:end:ignore*/
 </style>

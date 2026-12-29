@@ -17,25 +17,27 @@ export const markAlertsSeen = () => {
   count()
 }
 
-const popup = (type, title, message, onClick) => {
+// Each one needs a moment to get its height, or the next would cover it.
+const popup = async (type, title, message, onClick) => {
   const note = ElNotification({
     title,
     message,
     type,
-    // The end of the line is on the left in Persian, and so is the bell.
-    position: document.documentElement.dir === 'rtl' ? 'top-left' : 'top-right',
+    // Mirrored to the other side for Persian, where the bell is too.
+    position: 'top-right',
     offset: 72,
     duration: 0,
     customClass: 'clickable',
     onClick: () => { note.close(); onClick() },
   })
+  await new Promise(done => setTimeout(done, 120))
 }
 
 export const checkWaiting = async (openInbox, openAlerts) => {
   const d = (await openMessages().catch(_ => null))?.data
   if (!d) return
   if (waiting.newest !== null && d.newest > waiting.newest) {
-    popup('info', L('A customer needs help'), L('Open Messages to see the request.'), openInbox)
+    await popup('info', L('A customer needs help'), L('Open Messages to see the request.'), openInbox)
   }
   if (d.alert && d.alert !== waiting.alert) {
     const known = waiting.alert
@@ -43,8 +45,9 @@ export const checkWaiting = async (openInbox, openAlerts) => {
     waiting.alert = d.alert
     count()
     if (known !== null) {
-      waiting.alerts.filter(a => a.id > known).slice(0, POPUPS).reverse()
-        .forEach(a => popup('warning', P(a.subject), P(a.text), openAlerts))
+      for (const a of waiting.alerts.filter(a => a.id > known).slice(0, POPUPS).reverse()) {
+        await popup('warning', P(a.subject), P(a.text), openAlerts)
+      }
     }
   }
   waiting.alert ??= 0

@@ -773,5 +773,8 @@
   },
   "ServerStatus": {
     "One": "État du serveur"
+  },
+  "UbuntuUpdates": {
+    "One": "Mises à jour d’Ubuntu"
   }
 }

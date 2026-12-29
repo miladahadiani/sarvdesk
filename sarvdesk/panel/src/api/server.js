@@ -4,6 +4,9 @@ const post = (url, data, more) => request({ url, method: 'post', data, ...more }
 
 export const systemState = () => request({ url: '/system' })
 
+export const ubuntuUpdates = () => request({ url: '/system/updates' })
+export const askUbuntu = data => post('/system/updates', data)
+
 export const alerts = () => request({ url: '/alert' })
 export const recentAlerts = () => request({ url: '/alert/recent' })
 export const saveAlerts = data => post('/alert', data)

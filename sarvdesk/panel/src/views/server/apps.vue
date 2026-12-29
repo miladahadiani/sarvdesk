@@ -1,5 +1,5 @@
 <template>
-  <div v-if="state" class="page">
+  <div v-if="state" class="stack">
     <el-card>
       <h2>{{ L('Link for customers') }}</h2>
       <p>{{ L('This page always offers the newest Support app, in English and Persian. The link never changes, so you can put it on your website or in a message.') }}</p>
