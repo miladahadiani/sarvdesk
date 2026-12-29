@@ -2166,5 +2166,145 @@
  "Connect once from Sarvdesk Technician to try it.": [
   "Connectez-vous une fois depuis Sarvdesk Technician pour l’essayer.",
   "برای امتحان، یک بار از Sarvdesk Technician وصل شوید."
+ ],
+ "Put the selected in a group": [
+  "Mettre la sélection dans un groupe",
+  "گذاشتن انتخاب‌شده‌ها در گروه"
+ ],
+ "Select the computers first.": [
+  "Sélectionnez d’abord les ordinateurs.",
+  "اول رایانه‌ها را انتخاب کنید."
+ ],
+ "Can connect to": [
+  "Peut se connecter à",
+  "می‌تواند وصل شود به"
+ ],
+ "Only these groups": [
+  "Seulement ces groupes",
+  "فقط این گروه‌ها"
+ ],
+ "Choose computer groups": [
+  "Choisir des groupes d’ordinateurs",
+  "گروه‌های رایانه را انتخاب کنید"
+ ],
+ "Limit a technician to a group of computers": [
+  "Limiter un technicien à un groupe d’ordinateurs",
+  "محدود کردن کارشناس به یک گروه رایانه"
+ ],
+ "Under Computers > Computer groups, add a group, for example one for each customer.": [
+  "Sous Ordinateurs > Groupes d’ordinateurs, ajoutez un groupe, par exemple un par client.",
+  "در رایانه‌ها > گروه‌های رایانه، یک گروه بسازید، مثلاً برای هر مشتری یکی."
+ ],
+ "Under All computers, select its computers and choose Put the selected in a group.": [
+  "Sous Tous les ordinateurs, sélectionnez ses ordinateurs et choisissez Mettre la sélection dans un groupe.",
+  "در همهٔ رایانه‌ها، رایانه‌های آن را انتخاب کنید و «گذاشتن انتخاب‌شده‌ها در گروه» را بزنید."
+ ],
+ "Under People > Users, edit the technician, choose Only these groups and select one or more groups.": [
+  "Sous Personnes > Utilisateurs, modifiez le technicien, choisissez Seulement ces groupes et sélectionnez un ou plusieurs groupes.",
+  "در افراد > کاربران، کارشناس را ویرایش کنید، «فقط این گروه‌ها» را بزنید و یک یا چند گروه را انتخاب کنید."
+ ],
+ "The computer is in": [
+  "L’ordinateur est dans",
+  "رایانه در"
+ ],
+ "Who can connect": [
+  "Qui peut se connecter",
+  "چه کسی می‌تواند وصل شود"
+ ],
+ "A group": [
+  "Un groupe",
+  "یک گروه"
+ ],
+ "Admins, technicians with that group, and technicians with access to all computers": [
+  "Les administrateurs, les techniciens de ce groupe et ceux qui ont accès à tous les ordinateurs",
+  "مدیران، کارشناس‌های آن گروه و کارشناس‌هایی که به همهٔ رایانه‌ها دسترسی دارند"
+ ],
+ "Does it help if they know the password?": [
+  "Le mot de passe leur suffit-il ?",
+  "اگر رمز را بدانند، می‌توانند وصل شوند؟"
+ ],
+ "No. The server refuses the session before the computer hears of it, and admins get an alert.": [
+  "Non. Le serveur refuse la session avant même que l’ordinateur soit contacté, et les administrateurs reçoivent une alerte.",
+  "خیر. سرور پیش از خبر دادن به رایانه، ارتباط را رد می‌کند و مدیران هشدار می‌گیرند."
+ ],
+ "When does a change apply?": [
+  "Quand un changement s’applique-t-il ?",
+  "تغییر از کی اعمال می‌شود؟"
+ ],
+ "From the next session. A session that is already open continues.": [
+  "Dès la prochaine session. Une session déjà ouverte continue.",
+  "از ارتباط بعدی. ارتباطی که باز است ادامه پیدا می‌کند."
+ ],
+ "I cannot delete a group": [
+  "Je ne peux pas supprimer un groupe",
+  "نمی‌توانم گروهی را حذف کنم"
+ ],
+ "Is this the same as sharing an address book?": [
+  "Est-ce la même chose que partager un carnet d’adresses ?",
+  "این همان اشتراک دفترچهٔ نشانی است؟"
+ ],
+ "No. An address book decides what a technician sees in the list. This decides where they can connect.": [
+  "Non. Un carnet d’adresses décide de ce qu’un technicien voit dans la liste. Ce réglage décide où il peut se connecter.",
+  "خیر. دفترچه مشخص می‌کند کارشناس چه چیزی را در فهرست ببیند. این تنظیم مشخص می‌کند به کجا بتواند وصل شود."
+ ],
+ "You do not have access to this computer": [
+  "Vous n’avez pas accès à cet ordinateur",
+  "شما به این رایانه دسترسی ندارید"
+ ],
+ "The technician tried a computer outside their groups. Add the group under Users if they should have it.": [
+  "Le technicien a essayé un ordinateur hors de ses groupes. Ajoutez le groupe sous Utilisateurs s’il doit y avoir accès.",
+  "کارشناس خواسته به رایانه‌ای بیرون از گروه‌های خود وصل شود. اگر باید دسترسی داشته باشد، گروه را در بخش کاربران اضافه کنید."
+ ],
+ "There are still computers in this group. Move them to another group first.": [
+  "Il y a encore des ordinateurs dans ce groupe. Déplacez-les d’abord dans un autre groupe.",
+  "هنوز رایانه‌هایی در این گروه هست. اول آن‌ها را به گروه دیگری ببرید."
+ ],
+ "refused connection by {0}": [
+  "connexion refusée pour {0}",
+  "ارتباط {0} رد شد"
+ ],
+ "{0} tried to open the computer {1} ({2}), which is not in their groups.": [
+  "{0} a essayé d’ouvrir l’ordinateur {1} ({2}), qui n’est pas dans ses groupes.",
+  "{0} خواست به رایانهٔ {1} ({2}) وصل شود که در گروه‌های او نیست."
+ ],
+ "No group assigned": [
+  "Aucun groupe attribué",
+  "بدون گروه"
+ ],
+ "Only admins, and technicians with access to that group, can connect to these computers.": [
+  "Seuls les administrateurs et les techniciens qui ont accès à ce groupe peuvent se connecter à ces ordinateurs.",
+  "فقط مدیران و کارشناس‌هایی که به آن گروه دسترسی دارند می‌توانند به این رایانه‌ها وصل شوند."
+ ],
+ "New computers have no group assigned, so choose that too if this technician helps new customers. The server checks this before every session.": [
+  "Les nouveaux ordinateurs n’ont aucun groupe attribué. Choisissez aussi cette option si ce technicien aide les nouveaux clients. Le serveur vérifie l’accès avant chaque session.",
+  "رایانه‌های تازه بدون گروه هستند. اگر این کارشناس به مشتری‌های تازه کمک می‌کند، «بدون گروه» را هم انتخاب کنید. سرور دسترسی را پیش از هر ارتباط بررسی می‌کند."
+ ],
+ "All computers, new ones too": [
+  "Tous les ordinateurs, y compris les nouveaux",
+  "همهٔ رایانه‌ها، حتی رایانه‌های تازه"
+ ],
+ "No computers yet": [
+  "Aucun ordinateur pour l’instant",
+  "هنوز هیچ رایانه‌ای"
+ ],
+ "Admins, and technicians you give this access. Every new computer starts here.": [
+  "Les administrateurs et les techniciens à qui vous donnez cet accès. Chaque nouvel ordinateur commence ici.",
+  "مدیران و کارشناس‌هایی که این دسترسی را به آن‌ها می‌دهید. هر رایانهٔ تازه اینجا قرار می‌گیرد."
+ ],
+ "A new technician cannot connect to any computer until an admin gives access.": [
+  "Un nouveau technicien ne peut se connecter à aucun ordinateur tant qu’un administrateur ne lui donne pas accès.",
+  "کارشناس تازه تا وقتی مدیر به او دسترسی ندهد، نمی‌تواند به هیچ رایانه‌ای وصل شود."
+ ],
+ "Who helps a new customer?": [
+  "Qui aide un nouveau client ?",
+  "چه کسی به مشتری تازه کمک می‌کند؟"
+ ],
+ "An admin. To let a technician do it, give that technician No group assigned as well.": [
+  "Un administrateur. Pour qu’un technicien puisse le faire, donnez-lui aussi Aucun groupe attribué.",
+  "مدیر. برای اینکه کارشناسی هم بتواند، دسترسی «بدون گروه» را هم به او بدهید."
+ ],
+ "There are still computers in it. Move them to another group first.": [
+  "Il contient encore des ordinateurs. Déplacez-les d’abord dans un autre groupe.",
+  "هنوز رایانه‌ای در آن هست. اول آن‌ها را به گروه دیگری ببرید."
  ]
 }

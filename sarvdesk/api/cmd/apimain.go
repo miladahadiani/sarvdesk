@@ -24,7 +24,7 @@ import (
 	"github.com/spf13/cobra"
 )
 
-const DatabaseVersion = 273
+const DatabaseVersion = 274
 
 // @title 管理系统API
 // @version 1.0

@@ -21,7 +21,7 @@ index d422c3c..080579c 100644
          bind_addr,
          port,
 diff --git a/src/rendezvous_server.rs b/src/rendezvous_server.rs
-index 9555bed..1b56520 100644
+index 9555bed..3a15a7d 100644
 --- a/src/rendezvous_server.rs
 +++ b/src/rendezvous_server.rs
 @@ -16,7 +16,7 @@ use hbb_common::{
@@ -54,7 +54,7 @@ index 9555bed..1b56520 100644
                          );
                          return false;
                      }
-+                    if let Some(reason) = crate::sarvdesk::refusal(&rf.token).await {
++                    if let Some(reason) = crate::sarvdesk::refusal(&rf.token, &rf.id).await {
 +                        let mut msg_out = RendezvousMessage::new();
 +                        msg_out.set_relay_response(RelayResponse {
 +                            refuse_reason: reason.to_owned(),
@@ -70,7 +70,7 @@ index 9555bed..1b56520 100644
              });
              return Ok((msg_out, None));
          }
-+        if let Some(reason) = crate::sarvdesk::refusal(&ph.token).await {
++        if let Some(reason) = crate::sarvdesk::refusal(&ph.token, &ph.id).await {
 +            log::warn!("Refused a session from {} to {}: {}", addr, ph.id, reason);
 +            let mut msg_out = RendezvousMessage::new();
 +            msg_out.set_punch_hole_response(PunchHoleResponse {
@@ -144,10 +144,10 @@ index 9555bed..1b56520 100644
                  }
 diff --git a/src/sarvdesk.rs b/src/sarvdesk.rs
 new file mode 100644
-index 0000000..3f664fe
+index 0000000..7cd8ef3
 --- /dev/null
 +++ b/src/sarvdesk.rs
-@@ -0,0 +1,223 @@
+@@ -0,0 +1,228 @@
 +//! What Sarvdesk adds to the ID server: the encrypted handshake that signed-in apps expect, and
 +//! the rule that only signed-in technicians can start a session.
 +use hbb_common::{
@@ -161,7 +161,7 @@ index 0000000..3f664fe
 +use once_cell::sync::Lazy;
 +use std::time::Duration;
 +
-+/// Asked with the technician's token before every session. Empty: no sign-in is needed.
++/// Asked with the technician's token and the computer's ID before every session. Empty: no sign-in is needed.
 +static SIGN_IN_URL: Lazy<String> =
 +    Lazy::new(|| std::env::var("SARVDESK_SIGN_IN_URL").unwrap_or_default());
 +static HTTP: Lazy<Option<reqwest::Client>> = Lazy::new(|| {
@@ -178,15 +178,16 @@ index 0000000..3f664fe
 +}
 +
 +/// Why this token may not start a session, or None when it may.
-+pub async fn refusal(token: &str) -> Option<&'static str> {
++pub async fn refusal(token: &str, id: &str) -> Option<&'static str> {
 +    if !sign_in_needed() {
 +        return None;
 +    }
-+    refusal_from(&SIGN_IN_URL, token).await
++    refusal_from(&SIGN_IN_URL, token, id).await
 +}
 +
-+async fn refusal_from(url: &str, token: &str) -> Option<&'static str> {
++async fn refusal_from(url: &str, token: &str, id: &str) -> Option<&'static str> {
 +    const SIGN_IN: &str = "Sign in first, then connect.";
++    const NO_ACCESS: &str = "You do not have access to this computer.";
 +    const NO_ANSWER: &str = "The server could not check your sign-in. Please try again.";
 +    if token.is_empty() || token.len() > 1024 || !token.bytes().all(|b| b.is_ascii_graphic()) {
 +        return Some(SIGN_IN);
@@ -194,9 +195,10 @@ index 0000000..3f664fe
 +    let Some(http) = HTTP.as_ref() else {
 +        return Some(NO_ANSWER);
 +    };
-+    match http.get(url).bearer_auth(token).send().await {
++    match http.get(url).query(&[("id", id)]).bearer_auth(token).send().await {
 +        Ok(r) if r.status() == 200 => None,
 +        Ok(r) if r.status() == 401 => Some(SIGN_IN),
++        Ok(r) if r.status() == 403 => Some(NO_ACCESS),
 +        Ok(r) => {
 +            hbb_common::log::error!("Sign-in check answered {}", r.status());
 +            Some(NO_ANSWER)
@@ -349,6 +351,7 @@ index 0000000..3f664fe
 +        for (status, allowed) in [
 +            ("200 OK", true),
 +            ("401 Unauthorized", false),
++            ("403 Forbidden", false),
 +            ("204 No Content", false),
 +            ("302 Found\r\nLocation: http://127.0.0.1:1/", false),
 +            ("500 Oops", false),
@@ -362,12 +365,14 @@ index 0000000..3f664fe
 +                write!(s, "HTTP/1.1 {status}\r\nContent-Length: 0\r\nConnection: close\r\n\r\n").unwrap();
 +                String::from_utf8_lossy(&b[..n]).to_lowercase()
 +            });
-+            assert_eq!(refusal_from(&url, "abc").await.is_none(), allowed, "{status}");
-+            assert!(t.join().unwrap().contains("authorization: bearer abc"));
++            assert_eq!(refusal_from(&url, "abc", "12 3&x=1").await.is_none(), allowed, "{status}");
++            let asked = t.join().unwrap();
++            assert!(asked.contains("authorization: bearer abc"));
++            assert!(asked.starts_with("get /x?id=12+3%26x%3d1 "), "{asked}");
 +        }
 +        for token in ["", "a b", "a\r\nb", &"a".repeat(2000)] {
-+            assert!(refusal_from("http://127.0.0.1:1/", token).await.is_some());
++            assert!(refusal_from("http://127.0.0.1:1/", token, "1").await.is_some());
 +        }
-+        assert!(refusal_from("http://127.0.0.1:1/", "abc").await.is_some());
++        assert!(refusal_from("http://127.0.0.1:1/", "abc", "1").await.is_some());
 +    }
 +}

@@ -45,6 +45,8 @@ export function batchRemove (data) {
   })
 }
 
+export const setGroup = data => request({ url: '/peer/setGroup', method: 'post', data })
+
 export function simpleData (data) {
   return request({
     url: '/peer/simpleData',

@@ -20,6 +20,11 @@ type PeerBatchDeleteForm struct {
 	RowIds []uint `json:"row_ids" validate:"required"`
 }
 
+type PeerGroupForm struct {
+	RowIds  []uint `json:"row_ids"`
+	GroupId uint   `json:"group_id"`
+}
+
 // ToPeer
 func (f *PeerForm) ToPeer() *model.Peer {
 	return &model.Peer{

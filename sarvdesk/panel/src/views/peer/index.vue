@@ -57,6 +57,7 @@
             </template>
           </el-popover>
           <el-button type="danger" @click="toBatchDelete">{{ T('BatchDelete') }}</el-button>
+          <el-button @click="toSetGroup">{{ L('Put the selected in a group') }}</el-button>
           <el-button type="primary" @click="toBatchAddToAB">{{ T('BatchAddToAB') }}</el-button>
         </el-form-item>
       </el-form>
@@ -90,7 +91,7 @@
           <el-table-column v-if="c.name==='group_id'" prop="group_id" :label="T('Group')" align="center" width="120">
             <template #default="{row}">
               <span v-if="row.group_id"> <el-tag>{{ groupListRes.list?.find(g => g.id === row.group_id)?.name }} </el-tag> </span>
-              <span v-else> - </span>
+              <span v-else>{{ L('No group assigned') }}</span>
             </template>
           </el-table-column>
           <el-table-column v-if="c.name==='uuid'" prop="uuid" :label="T('Uuid')" align="center" width="120" show-overflow-tooltip/>
@@ -127,6 +128,7 @@
         </el-form-item>
         <el-form-item :label="T('Group')" prop="group_id">
           <el-select v-model="formData.group_id">
+            <el-option :value="0" :label="L('No group assigned')"/>
             <el-option
                 v-for="item in groupListRes.list"
                 :key="item.id"
@@ -164,6 +166,18 @@
           <el-button @click="submit" type="primary">{{ T('Submit') }}</el-button>
         </el-form-item>
       </el-form>
+    </el-dialog>
+
+    <el-dialog v-model="groupVisible" width="min(440px, 92vw)" :title="L('Put the selected in a group')">
+      <p class="hint">{{ L('Only admins, and technicians with access to that group, can connect to these computers.') }}</p>
+      <el-select v-model="newGroup" :aria-label="T('Group')" style="width: 100%">
+        <el-option :value="0" :label="L('No group assigned')"/>
+        <el-option v-for="g in groupListRes.list" :key="g.id" :label="g.name" :value="g.id"/>
+      </el-select>
+      <template #footer>
+        <el-button @click="groupVisible = false">{{ T('Cancel') }}</el-button>
+        <el-button type="primary" :disabled="newGroup === null" @click="saveGroup">{{ T('Save') }}</el-button>
+      </template>
     </el-dialog>
 
     <el-dialog v-model="ABFormVisible" width="800" :title="T('Create')" destroy-on-close>
@@ -231,7 +245,7 @@
 
 <script setup>
   import { computed, onActivated, onMounted, reactive, ref, watch } from 'vue'
-  import { batchRemove, create, list, remove, update } from '@/api/peer'
+  import { batchRemove, create, list, remove, setGroup, update } from '@/api/peer'
   import { list as groupList } from '@/api/device_group'
   import { ElMessage, ElMessageBox } from 'element-plus'
   import { toWebClientLink } from '@/utils/webclient'
@@ -399,6 +413,25 @@
       })
       const csv = jsonToCsv(data)
       downBlob(csv, 'peers.csv')
+    }
+  }
+
+  const groupVisible = ref(false)
+  const newGroup = ref(null)
+  const toSetGroup = () => {
+    if (!multipleSelection.value.length) {
+      ElMessage.warning(L('Select the computers first.'))
+      return
+    }
+    newGroup.value = null
+    groupVisible.value = true
+  }
+  const saveGroup = async () => {
+    const res = await setGroup({ row_ids: multipleSelection.value.map(r => r.row_id), group_id: newGroup.value }).catch(_ => false)
+    if (res) {
+      ElMessage.success(T('OperationSuccess'))
+      groupVisible.value = false
+      getList()
     }
   }
 

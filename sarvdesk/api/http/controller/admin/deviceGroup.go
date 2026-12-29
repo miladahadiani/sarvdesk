@@ -1,6 +1,7 @@
 package admin
 
 import (
+	"errors"
 	"github.com/gin-gonic/gin"
 	"github.com/lejianwen/rustdesk-api/v2/global"
 	"github.com/lejianwen/rustdesk-api/v2/http/request/admin"
@@ -151,6 +152,10 @@ func (ct *DeviceGroup) Delete(c *gin.Context) {
 		err := service.AllService.GroupService.DeviceGroupDelete(u)
 		if err == nil {
 			response.Success(c, nil)
+			return
+		}
+		if errors.Is(err, service.ErrGroupInUse) {
+			response.Fail(c, 101, err.Error())
 			return
 		}
 		response.Fail(c, 101, response.TranslateMsg(c, "OperationFailed")+err.Error())

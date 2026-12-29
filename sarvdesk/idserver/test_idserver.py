@@ -9,12 +9,13 @@ assert protoc.main(["", "-I" + os.path.dirname(PROTO), "--python_out=" + work, P
 sys.path.insert(0, work)
 import rendezvous_pb2 as r
 
-GOOD, SEEN, ANSWER = "good-token", [], [None]
+GOOD, SEEN, ANSWER, ASKED = "good-token", [], [None], []
 
 
 class Api(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
         SEEN.append(self.headers.get("Authorization"))
+        ASKED.append(self.path)
         self.send_response(ANSWER[0] or (200 if SEEN[-1] == "Bearer " + GOOD else 401))
         self.send_header("Content-Length", "0")
         self.end_headers()
@@ -222,6 +223,9 @@ try:
     GOOD = "nobody"
     check("a blocked technician is refused at once", refused(punch("good-token", 1)) == "Sign in first, then connect.")
     GOOD = "good-token"
+    check("the API is asked about this computer", set(ASKED) == {"/check?id=" + ID}, set(ASKED))
+    ANSWER[0] = 403
+    check("a technician without access to the computer is refused", refused(punch(GOOD, 1)) == relay(GOOD, 1).answer().relay_response.refuse_reason == "You do not have access to this computer." and silent(pc))
     ANSWER[0] = 500
     check("a failing API lets nobody in", "could not check" in refused(punch(GOOD, 1)))
     api.shutdown()

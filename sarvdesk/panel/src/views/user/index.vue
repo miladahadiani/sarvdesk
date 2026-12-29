@@ -24,6 +24,15 @@
             <span v-else> - </span>
           </template>
         </el-table-column>
+        <el-table-column :label="L('Can connect to')" align="center" min-width="150">
+          <template #default="{row}">
+            <span v-if="row.is_admin || !row.limited">{{ L('All computers, new ones too') }}</span>
+            <template v-else>
+              <el-tag v-for="g in row.access_groups || []" :key="g" style="margin: 2px">{{ g ? deviceGroups.find(d => d.id === g)?.name : L('No group assigned') }}</el-tag>
+              <span v-if="!row.access_groups?.length">{{ L('No computers yet') }}</span>
+            </template>
+          </template>
+        </el-table-column>
         <el-table-column :label="T('Status')" align="center">
           <template #default="{row}">
             <el-switch v-model="row.status"
@@ -68,6 +77,7 @@
   import { L, T } from '@/utils/i18n'
   import { DISABLE_STATUS, ENABLE_STATUS } from '@/utils/common_options'
   import { update } from '@/api/user'
+  import { list as computerGroups } from '@/api/device_group'
   import { ElMessageBox, ElMessage } from 'element-plus'
   import { onMounted, ref, watch } from 'vue'
   //列表
@@ -126,6 +136,9 @@
       loadSecured()
     }
   }
+
+  const deviceGroups = ref([])
+  onMounted(async () => { deviceGroups.value = (await computerGroups({ page_size: 9999 }).catch(_ => null))?.data.list || [] })
 </script>
 
 <style scoped>

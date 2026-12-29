@@ -535,6 +535,40 @@ try:
     call("/api/help/cancel", {"token": t})
     check("the customer can cancel", state(t) == "done" and any(x["done_by"] == "the customer" for x in inbox()["data"]["list"]))
 
+    # Which computers a technician can open. The ID server asks this before every session.
+    may = lambda t, i: call(f"/api/connect?id={i}", token=t, app=True)[0]
+    admin = lambda path, **k: call("/api/admin/" + path, k, token)[1]
+    def group(name):
+        admin("device_group/create", name=name)
+        return next(g["id"] for g in call("/api/admin/device_group/list?page=1&page_size=99", token=token)[1]["data"]["list"] if g["name"] == name)
+    def computer(i, g=0):
+        admin("peer/create", id=i, uuid="u" + i, hostname="PC" + i, group_id=g)
+        return next(p for p in call("/api/admin/peer/list?page=1&page_size=99", token=token)[1]["data"]["list"] if p["id"] == i)["row_id"]
+    def access(**k):
+        return admin("user/update", id=tech_id, username="tech", group_id=1, is_admin=False, status=1, **k)["code"] == 0
+    g1, g2 = group("Bank"), group("Shop")
+    rows = {i: computer(i, g) for i, g in (("800000001", g1), ("800000002", g2), ("800000003", 0))}
+    opens = lambda t: [i for i in ("800000001", "800000002", "800000003", "899999999") if may(t, i) == 200]
+    check("connecting needs a sign-in", may(None, "800000001") == 401 and may("wrong", "800000001") == 401)
+    check("a technician starts with no computer, new ones included", opens(tech_token) == [] and may(tech_token, "800000003") == 403, opens(tech_token))
+    check("a technician can be limited to a group", access(limited=True, access_groups=[g1]) and opens(tech_token) == ["800000001"], opens(tech_token))
+    m = mail("refused connection by tech")
+    check("alert: refused connection", m and "is not in their groups" in m[2] and "80000000" in m[2], m)
+    check("an admin has every computer", len(opens(token)) == 4)
+    check("other changes keep the limit", access() and opens(tech_token) == ["800000001"])
+    check("the computers in no group can be given too", access(limited=True, access_groups=[0]) and opens(tech_token) == ["800000003", "899999999"], opens(tech_token))
+    check("several groups work", access(limited=True, access_groups=[0, g1, g2]) and len(opens(tech_token)) == 4)
+    access(limited=True, access_groups=[0, g1])
+    check("a computer moves to a group", admin("peer/setGroup", row_ids=[rows["800000003"]], group_id=g2)["code"] == 0 and may(tech_token, "800000003") == 403)
+    call("/api/sysinfo", {"id": "800000003", "uuid": "other", "hostname": "x", "os": "y", "cpu": "", "memory": "", "version": "1", "username": "", "group_id": 0})
+    check("a computer cannot leave its group by itself", may(tech_token, "800000003") == 403)
+    check("a computer leaves its group", admin("peer/update", row_id=rows["800000003"], id="800000003", group_id=0)["code"] == 0 and may(tech_token, "800000003") == 200)
+    check("only admins change this", call("/api/admin/peer/setGroup", {"row_ids": [rows["800000001"]], "group_id": 0}, tech_token)[1]["code"] == 403 and admin("peer/setGroup", row_ids=[1], group_id=9999)["code"] == 101)
+    check("a group with computers stays", "still computers" in admin("device_group/delete", id=g1)["message"])
+    admin("peer/setGroup", row_ids=[rows["800000001"]], group_id=g2)
+    check("an empty group can go, also from the technicians", admin("device_group/delete", id=g1)["code"] == 0 and next(u for u in call("/api/admin/user/list?page=1&page_size=99", token=token)[1]["data"]["list"] if u["id"] == tech_id)["access_groups"] == [0])
+    check("the limit can be taken away", access(limited=False, access_groups=[]) and len(opens(tech_token)) == 4)
+
     # Tickets: both sides write, and a closed one can be opened again.
     ticket = lambda t: call("/api/help/state", {"token": t})[1]["data"]
     say = lambda text, who=None: call("/api/admin/messages/reply", {"id": h, "text": text}, who or tech_token)[1]

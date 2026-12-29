@@ -12,6 +12,10 @@ type User struct {
 	IsAdmin  *bool      `json:"is_admin" gorm:"default:0;not null;"`
 	Status   StatusCode `json:"status" gorm:"default:1;not null;"`
 	Remark   string     `json:"remark" gorm:"default:'';not null;"`
+	// A limited technician reaches only the computers in these groups. 0 stands for those in no group,
+	// where new computers are. Technicians start limited, with no groups.
+	Limited      *bool  `json:"limited" gorm:"default:1;not null;"`
+	AccessGroups []uint `json:"access_groups" gorm:"type:text;serializer:json"`
 	TimeModel
 }
 

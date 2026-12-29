@@ -127,6 +127,28 @@ export const helpTopics = [
     ],
   },
   {
+    id: 'access', title: 'Limit a technician to a group of computers', body: [
+      { p: 'A new technician cannot connect to any computer until an admin gives access.' },
+      { steps: [
+        'Under Computers > Computer groups, add a group, for example one for each customer.',
+        'Under All computers, select its computers and choose Put the selected in a group.',
+        'Under People > Users, edit the technician, choose Only these groups and select one or more groups.',
+      ] },
+      { head: ['The computer is in', 'Who can connect'], rows: [
+        ['No group assigned', 'Admins, and technicians you give this access. Every new computer starts here.'],
+        ['A group', 'Admins, technicians with that group, and technicians with access to all computers'],
+      ] },
+      { qa: [
+        ['Does it help if they know the password?', 'No. The server refuses the session before the computer hears of it, and admins get an alert.'],
+        ['Who helps a new customer?', 'An admin. To let a technician do it, give that technician No group assigned as well.'],
+        ['When does a change apply?', 'From the next session. A session that is already open continues.'],
+        ['I cannot delete a group', 'There are still computers in it. Move them to another group first.'],
+        ['Is this the same as sharing an address book?', 'No. An address book decides what a technician sees in the list. This decides where they can connect.'],
+        ['You do not have access to this computer', 'The technician tried a computer outside their groups. Add the group under Users if they should have it.'],
+      ] },
+    ],
+  },
+  {
     id: 'two-factor', title: 'Two-factor sign-in', body: [
       { qa: [
         ['How is it set up?', 'At the first sign-in, scan the QR code with an authenticator app and save the recovery codes. Technicians do this once here in the panel before they sign in to the app.'],

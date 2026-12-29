@@ -836,5 +836,6 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
         ("Remote terminal access requires an active desktop session", "L’accès à distance au terminal nécessite une session de bureau active"),
         ("Sign in first, then connect.", "Connectez-vous d’abord, puis ouvrez la session."),
         ("The server could not check your sign-in. Please try again.", "Le serveur n’a pas pu vérifier votre connexion. Veuillez réessayer."),
+        ("You do not have access to this computer.", "Vous n’avez pas accès à cet ordinateur."),
     ].iter().cloned().collect();
 }

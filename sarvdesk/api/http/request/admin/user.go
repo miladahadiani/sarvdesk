@@ -15,6 +15,9 @@ type UserForm struct {
 	IsAdmin  *bool            `json:"is_admin" `
 	Status   model.StatusCode `json:"status" validate:"required,gte=0"`
 	Remark   string           `json:"remark"`
+	// Without these, an update leaves the access as it is.
+	Limited      *bool  `json:"limited"`
+	AccessGroups []uint `json:"access_groups"`
 }
 
 func (uf *UserForm) FromUser(user *model.User) *UserForm {
@@ -27,6 +30,8 @@ func (uf *UserForm) FromUser(user *model.User) *UserForm {
 	uf.IsAdmin = user.IsAdmin
 	uf.Status = user.Status
 	uf.Remark = user.Remark
+	uf.Limited = user.Limited
+	uf.AccessGroups = user.AccessGroups
 	return uf
 }
 func (uf *UserForm) ToUser() *model.User {
@@ -40,6 +45,8 @@ func (uf *UserForm) ToUser() *model.User {
 	user.IsAdmin = uf.IsAdmin
 	user.Status = uf.Status
 	user.Remark = uf.Remark
+	user.Limited = uf.Limited
+	user.AccessGroups = uf.AccessGroups
 	return user
 }
 

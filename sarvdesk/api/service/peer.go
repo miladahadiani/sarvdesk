@@ -1,6 +1,8 @@
 package service
 
 import (
+	"slices"
+
 	"github.com/lejianwen/rustdesk-api/v2/model"
 	"gorm.io/gorm"
 )
@@ -145,6 +147,32 @@ func (ps *PeerService) BatchDelete(ids []uint) error {
 	}
 	// 删除token
 	return AllService.UserService.FlushTokenByUuids(uuids)
+}
+
+// SetGroup moves computers to a group, or out of every group with 0.
+func (ps *PeerService) SetGroup(rowIds []uint, groupId uint) error {
+	return DB.Model(&model.Peer{}).Where("row_id in (?)", rowIds).Update("group_id", groupId).Error
+}
+
+// MayConnect tells whether this technician may open the computer with this ID.
+func (ps *PeerService) MayConnect(u *model.User, id string) bool {
+	if AllService.UserService.IsAdmin(u) || u.Limited != nil && !*u.Limited {
+		return true
+	}
+	var groups []uint
+	if err := DB.Model(&model.Peer{}).Where("id = ? and group_id > 0", id).Pluck("group_id", &groups).Error; err != nil {
+		Logger.Error("Access check: ", err)
+		return false
+	}
+	if len(groups) == 0 {
+		groups = []uint{0}
+	}
+	for _, g := range groups {
+		if !slices.Contains(u.AccessGroups, g) {
+			return false
+		}
+	}
+	return true
 }
 
 // Update 更新

@@ -149,6 +149,10 @@ func (ct *Peer) Update(c *gin.Context) {
 	}
 	u := f.ToPeer()
 	err := service.AllService.PeerService.Update(u)
+	if err == nil {
+		// Update skips a 0, which here means: in no group.
+		err = service.AllService.PeerService.SetGroup([]uint{f.RowId}, f.GroupId)
+	}
 	if err != nil {
 		response.Fail(c, 101, response.TranslateMsg(c, "OperationFailed")+err.Error())
 		return
@@ -216,6 +220,19 @@ func (ct *Peer) BatchDelete(c *gin.Context) {
 	err := service.AllService.PeerService.BatchDelete(f.RowIds)
 	if err != nil {
 		response.Fail(c, 101, response.TranslateMsg(c, "OperationFailed")+err.Error())
+		return
+	}
+	response.Success(c, nil)
+}
+
+func (ct *Peer) SetGroup(c *gin.Context) {
+	f := &admin.PeerGroupForm{}
+	if err := c.ShouldBindJSON(f); err != nil || len(f.RowIds) == 0 || f.GroupId > 0 && service.AllService.GroupService.DeviceGroupInfoById(f.GroupId).Id == 0 {
+		response.Fail(c, 101, response.TranslateMsg(c, "ParamsError"))
+		return
+	}
+	if err := service.AllService.PeerService.SetGroup(f.RowIds, f.GroupId); err != nil {
+		response.Fail(c, 101, response.TranslateMsg(c, "OperationFailed"))
 		return
 	}
 	response.Success(c, nil)

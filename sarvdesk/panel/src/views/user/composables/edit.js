@@ -3,16 +3,18 @@ import { create, detail, update, remove } from '@/api/user'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { useRouter } from 'vue-router'
 import { list as groups } from '@/api/group'
+import { list as computerGroups } from '@/api/device_group'
 import { T } from '@/utils/i18n'
 
 export function useGetDetail (id) {
   let item = ref({})  //保留原始值
-  let form = ref({})
+  let form = ref({ limited: true, access_groups: [] })
   const groupsList = ref([])
+  const deviceGroups = ref([])
   const getDetail = async (id) => {
     const res = await detail(id)
     item.value = { ...res.data }
-    form.value = { ...res.data }
+    form.value = { ...res.data, limited: res.data.limited !== false, access_groups: res.data.access_groups || [] }
   }
   if (id > 0) {
     onMounted(_ => {getDetail(id)})
@@ -23,6 +25,7 @@ export function useGetDetail (id) {
     if (res) {
       groupsList.value = res.data.list
     }
+    deviceGroups.value = (await computerGroups({ page_size: 9999 }).catch(_ => null))?.data.list || []
   }
   onMounted(getGroups)
   return {
@@ -30,6 +33,7 @@ export function useGetDetail (id) {
     item,
     getDetail,
     groupsList,
+    deviceGroups,
   }
 }
 

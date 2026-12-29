@@ -26,6 +26,19 @@
                    :inactive-value="false"
         ></el-switch>
       </el-form-item>
+      <el-form-item v-if="!form.is_admin" :label="L('Can connect to')">
+        <el-radio-group v-model="form.limited">
+          <el-radio :value="false">{{ L('All computers, new ones too') }}</el-radio>
+          <el-radio :value="true">{{ L('Only these groups') }}</el-radio>
+        </el-radio-group>
+        <template v-if="form.limited">
+          <el-select v-model="form.access_groups" multiple :placeholder="L('Choose computer groups')" :aria-label="L('Choose computer groups')">
+            <el-option :value="0" :label="L('No group assigned')"/>
+            <el-option v-for="g in deviceGroups" :key="g.id" :label="g.name" :value="g.id"/>
+          </el-select>
+          <p class="hint">{{ L('New computers have no group assigned, so choose that too if this technician helps new customers. The server checks this before every session.') }}</p>
+        </template>
+      </el-form-item>
       <el-form-item :label="T('Status')" prop="status">
         <el-switch v-model="form.status"
                    :active-value="ENABLE_STATUS"
@@ -47,16 +60,16 @@
   import { useRoute } from 'vue-router'
   import { useGetDetail, useSubmit } from '@/views/user/composables/edit'
   import { ENABLE_STATUS, DISABLE_STATUS } from '@/utils/common_options'
-  import { T } from '@/utils/i18n'
+  import { L, T } from '@/utils/i18n'
 
   const route = useRoute()
-  const { form, item, getDetail, groupsList } = useGetDetail(route.params.id)
+  const { form, item, getDetail, groupsList, deviceGroups } = useGetDetail(route.params.id)
 
   const { root, rules, validate, submit, cancel } = useSubmit(form, route.params.id)
 
 </script>
 
 <style lang="scss" scoped>
-.form-card {
-}
+.hint { margin: 6px 0 0; color: var(--ink-2); line-height: 1.5; }
+.el-form-item :deep(.el-select) { width: 100%; }
 </style>

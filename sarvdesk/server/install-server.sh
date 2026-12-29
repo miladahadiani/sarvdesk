@@ -180,7 +180,7 @@ services:
   # Only technicians who are signed in can start a session, and every session goes through this server.
   hbbs:
     environment:
-      SARVDESK_SIGN_IN_URL: http://127.0.0.1:21114/api/user/info
+      SARVDESK_SIGN_IN_URL: http://127.0.0.1:21114/api/connect
       ALWAYS_USE_RELAY: "Y"
     volumes:
       - ./app/idserver/hbbs:/usr/bin/hbbs:ro

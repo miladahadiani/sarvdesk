@@ -1,6 +1,7 @@
 package api
 
 import (
+	"fmt"
 	"github.com/gin-gonic/gin"
 	apiResp "github.com/lejianwen/rustdesk-api/v2/http/response/api"
 	"github.com/lejianwen/rustdesk-api/v2/service"
@@ -40,4 +41,18 @@ func (u *User) Info(c *gin.Context) {
 	user := service.AllService.UserService.CurUser(c)
 	up := (&apiResp.UserPayload{}).FromUser(user)
 	c.JSON(http.StatusOK, up)
+}
+
+// Connect answers the ID server, which asks this with the technician's token before every session.
+func (u *User) Connect(c *gin.Context) {
+	user := service.AllService.UserService.CurUser(c)
+	id := c.Query("id")
+	if !service.AllService.PeerService.MayConnect(user, id) {
+		name := service.AllService.PeerService.FindById(id).Hostname
+		service.AllService.AlertService.SendAlert("access:"+user.Username, "refused connection by "+user.Username,
+			fmt.Sprintf("%s tried to open the computer %s (%s), which is not in their groups.", user.Username, id, name))
+		c.JSON(http.StatusForbidden, gin.H{"error": "No access to this computer"})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{})
 }
