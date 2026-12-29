@@ -1,0 +1,18 @@
+diff --git a/protos/rendezvous.proto b/protos/rendezvous.proto
+index b2e5c01..9d2d1c6 100644
+--- a/protos/rendezvous.proto
++++ b/protos/rendezvous.proto
+@@ -215,6 +215,13 @@ message OnlineResponse {
+ 
+ message KeyExchange {
+   repeated bytes keys = 1; 
++  uint32 version = 2;
++  bytes signed_params = 3;
++}
++
++message KxParams {
++  bytes pk = 1;
++  uint32 version = 2;
+ }
+ 
+ message HealthCheck {

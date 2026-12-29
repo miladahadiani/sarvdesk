@@ -1,0 +1,246 @@
+"""Runs the ID server and relay with a stand-in for the API: test_idserver.py HBBS HBBR RENDEZVOUS_PROTO"""
+import hashlib, http.server, os, socket, struct, subprocess, sys, tempfile, threading, time
+import nacl.bindings as sodium
+from grpc_tools import protoc
+
+HBBS, HBBR, PROTO = map(os.path.abspath, sys.argv[1:])
+work = tempfile.mkdtemp()
+assert protoc.main(["", "-I" + os.path.dirname(PROTO), "--python_out=" + work, PROTO]) == 0
+sys.path.insert(0, work)
+import rendezvous_pb2 as r
+
+GOOD, SEEN, ANSWER = "good-token", [], [None]
+
+
+class Api(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+        SEEN.append(self.headers.get("Authorization"))
+        self.send_response(ANSWER[0] or (200 if SEEN[-1] == "Bearer " + GOOD else 401))
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+
+    def log_message(self, *a):
+        pass
+
+
+api = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Api)
+threading.Thread(target=api.serve_forever, daemon=True).start()
+PORT = 31116
+# The relay takes connections from 127.0.0.1 as commands, so the test comes from outside.
+with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as probe:
+    probe.connect(("192.0.2.1", 9))
+    ADDRESS = probe.getsockname()[0]
+
+
+class Conn:
+    def __init__(self, port=PORT, secure=None):
+        self.s = socket.create_connection((ADDRESS, port), timeout=8)
+        self.out = self.inn = None
+        self.n = [0, 0]
+        if secure is not None:
+            self.handshake(secure)
+
+    def handshake(self, version):
+        offer = self.get().key_exchange
+        pk = sodium.crypto_sign_open(offer.keys[0], server_pk)
+        signed = sodium.crypto_sign_open(offer.signed_params, server_pk)
+        params = r.KxParams.FromString(signed.removeprefix(b"rdkx-params"))
+        assert signed.startswith(b"rdkx-params") and params.pk == pk and pk[31] & 0x80 and params.version == offer.version == 1
+        mine, secret = sodium.crypto_box_keypair()
+        key = os.urandom(32)
+        m = r.RendezvousMessage()
+        m.key_exchange.keys.extend([mine, sodium.crypto_box(key, bytes(24), pk, secret)])
+        m.key_exchange.version = version
+        self.send(m)
+        sub = lambda d: hashlib.blake2b(b"rdkx-spl" + bytes([d]) + struct.pack("<II", 1, 1) + mine + pk, digest_size=32, key=key).digest()
+        self.out, self.inn = (sub(1), sub(2)) if version else (key, key)
+
+    def nonce(self, i):
+        self.n[i] += 1
+        return struct.pack("<Q", self.n[i]) + bytes(16)
+
+    def send(self, m):
+        b = m.SerializeToString()
+        if self.out:
+            b = sodium.crypto_secretbox(b, self.nonce(0), self.out)
+        n = len(b)
+        head = bytes([n << 2]) if n <= 0x3F else struct.pack("<H", n << 2 | 1) if n <= 0x3FFF else struct.pack("<I", n << 2 | 3)
+        self.s.sendall(head + b)
+
+    def read(self, n):
+        b = b""
+        while len(b) < n:
+            part = self.s.recv(n - len(b))
+            if not part:
+                raise EOFError
+            b += part
+        return b
+
+    def get(self):
+        first = self.read(1)
+        size = (first[0] & 3) + 1
+        n = int.from_bytes(first + self.read(size - 1), "little") >> 2
+        b = self.read(n)
+        if self.inn:
+            b = sodium.crypto_secretbox_open(b, self.nonce(1), self.inn)
+        return r.RendezvousMessage.FromString(b)
+
+    def answer(self):
+        while True:
+            m = self.get()
+            if m.WhichOneof("union") != "key_exchange":
+                return m
+
+
+def check(name, ok, more=""):
+    print(("ok    " if ok else "WRONG ") + name, "" if ok else more, flush=True)
+    if not ok:
+        raise SystemExit(1)
+
+
+def start(program, port, **env):
+    log = open(work + "/" + os.path.basename(program) + ".log", "a")
+    p = subprocess.Popen([program, "-p", str(port)], cwd=work, env={**os.environ, "RUST_LOG": "info", **env}, stdout=log, stderr=log)
+    for _ in range(100):
+        try:
+            return socket.create_connection(("127.0.0.1", port), timeout=1).close() or p
+        except OSError:
+            time.sleep(0.1)
+    raise SystemExit(open(log.name).read())
+
+
+hbbr = start(HBBR, PORT + 1)
+hbbs = start(HBBS, PORT, SARVDESK_SIGN_IN_URL=f"http://127.0.0.1:{api.server_address[1]}/check", ALWAYS_USE_RELAY="Y")
+try:
+    import base64
+    KEY = open(work + "/id_ed25519.pub").read().strip()
+    server_pk = base64.b64decode(KEY)
+
+    # A customer's computer needs no sign-in to be reachable.
+    pc = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    pc.connect((ADDRESS, PORT))
+    pc.settimeout(5)
+
+    def tell(m):
+        pc.send(m.SerializeToString())
+        return r.RendezvousMessage.FromString(pc.recv(2000))
+
+    def silent(sock, seconds=1):
+        sock.settimeout(seconds)
+        try:
+            return sock.recv(2000) and False
+        except socket.timeout:
+            return True
+        finally:
+            sock.settimeout(5)
+
+    ID = "123456789"
+    m = r.RendezvousMessage()
+    m.register_pk.id, m.register_pk.uuid, m.register_pk.pk = ID, b"uuid", os.urandom(32)
+    check("a customer's computer registers", tell(m).register_pk_response.result == r.RegisterPkResponse.OK)
+
+    def online():
+        m = r.RendezvousMessage()
+        m.register_peer.id = ID
+        return tell(m).WhichOneof("union") == "register_peer_response"
+
+    check("it is online", online() and not SEEN)
+
+    def punch(token, secure=None, key=None):
+        c = Conn(secure=secure)
+        m = r.RendezvousMessage()
+        m.punch_hole_request.id, m.punch_hole_request.licence_key, m.punch_hole_request.token = ID, key or KEY, token
+        c.send(m)
+        return c
+
+    refused = lambda c: c.answer().punch_hole_response.other_failure
+    for name, token, secure in (("without a sign-in", "", None), ("with a made-up token", "x", None), ("with an old token", "old", 1), ("with a strange token", "a\r\nb", 1)):
+        check(name + " a session is refused", refused(punch(token, secure)) == "Sign in first, then connect.")
+    check("the customer's computer hears nothing of it", silent(pc))
+    check("a wrong server key is refused before the sign-in is checked", punch(GOOD, 1, "x" * 44).answer().punch_hole_response.failure == r.PunchHoleResponse.LICENSE_MISMATCH and "Bearer " + GOOD not in SEEN)
+
+    for name, secure in (("new", 1), ("older", 0)):
+        c = punch(GOOD, secure)
+        heard = r.RendezvousMessage.FromString(pc.recv(2000))
+        # Both are on one machine here, so without the relay rule this would be fetch_local_addr.
+        check(f"a signed-in technician gets through ({name} encryption), over the relay", heard.WhichOneof("union") == "punch_hole" and heard.punch_hole.nat_type == r.SYMMETRIC, heard)
+        # The customer's computer answers with a relay session.
+        b = Conn()
+        m = r.RendezvousMessage()
+        m.relay_response.socket_addr, m.relay_response.uuid, m.relay_response.relay_server = heard.punch_hole.socket_addr, "abc-" + name, "relay.example"
+        m.relay_response.id, m.relay_response.version = ID, "1.5.5"
+        b.send(m)
+        got = c.answer().relay_response
+        check("the technician hears the answer", got.uuid == "abc-" + name and got.relay_server == "relay.example" and sodium.crypto_sign_open(got.pk, server_pk), got)
+        ends = []
+        for _ in range(2):
+            e = Conn(PORT + 1)
+            m = r.RendezvousMessage()
+            m.request_relay.uuid, m.request_relay.licence_key = got.uuid, KEY
+            e.send(m)
+            ends.append(e.s)
+            time.sleep(0.3)
+        ends[0].sendall(b"picture")
+        check("the relay carries the session", ends[1].recv(100) == b"picture")
+
+    def relay(token, secure):
+        c = Conn(secure=secure)
+        m = r.RendezvousMessage()
+        m.request_relay.id, m.request_relay.uuid, m.request_relay.token, m.request_relay.relay_server = ID, "def", token, "relay.example"
+        c.send(m)
+        return c
+
+    check("it is still online", online())
+    check("asking for the relay directly needs the sign-in too", relay("", None).answer().relay_response.refuse_reason == relay("x", 1).answer().relay_response.refuse_reason == "Sign in first, then connect." and silent(pc))
+    relay(GOOD, 1)
+    heard = r.RendezvousMessage.FromString(pc.recv(2000))
+    check("a signed-in technician can ask for the relay, and the token stays here", heard.request_relay.uuid == "def" and not heard.request_relay.token, heard)
+
+    m = r.RendezvousMessage()
+    m.punch_hole_request.id, m.punch_hole_request.licence_key, m.punch_hole_request.token = ID, KEY, ""
+    pc.send(m.SerializeToString())
+    check("there is no way around it by UDP", silent(pc))
+
+    c = Conn(secure=1)
+    c.s.sendall(bytes([20 << 2]) + os.urandom(20))
+    try:
+        c.get()
+        check("a broken encrypted message ends the connection", False)
+    except (EOFError, OSError):
+        check("a broken encrypted message ends the connection", True)
+    c = Conn()
+    c.get()
+    m = r.RendezvousMessage()
+    m.key_exchange.keys.extend([b"short", b"x"])
+    c.send(m)
+    try:
+        c.get()
+        check("a broken handshake ends the connection", False)
+    except (EOFError, OSError):
+        check("a broken handshake ends the connection", True)
+
+    GOOD = "nobody"
+    check("a blocked technician is refused at once", refused(punch("good-token", 1)) == "Sign in first, then connect.")
+    GOOD = "good-token"
+    ANSWER[0] = 500
+    check("a failing API lets nobody in", "could not check" in refused(punch(GOOD, 1)))
+    api.shutdown()
+    api.server_close()
+    check("a missing API lets nobody in", "could not check" in refused(punch(GOOD, 1)))
+    check("customers' computers stay online without it", online())
+    check("both programs still run", hbbs.poll() is None and hbbr.poll() is None)
+    text = open(work + "/hbbs.log").read()
+    check("no token is in the log", "good-token" not in text and "Technicians have to sign in: true" in text, text)
+
+    hbbs.terminate()
+    hbbs.wait()
+    hbbs = start(HBBS, PORT)
+    m = r.RendezvousMessage()
+    m.register_pk.id, m.register_pk.uuid, m.register_pk.pk = ID, b"uuid", os.urandom(32)
+    tell(m), online()
+    punch("")
+    check("without the setting it works like the original", r.RendezvousMessage.FromString(pc.recv(2000)).WhichOneof("union") == "fetch_local_addr")
+finally:
+    hbbs.kill()
+    hbbr.kill()
+print("The ID server works.")

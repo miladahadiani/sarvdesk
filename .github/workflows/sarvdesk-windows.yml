@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [sarvdesk]
-    paths-ignore: ["**.md", "sarvdesk/panel/**", "sarvdesk/server/**", "sarvdesk/api/**", ".github/workflows/sarvdesk-api.yml"]
+    paths-ignore: ["**.md", "sarvdesk/panel/**", "sarvdesk/server/**", "sarvdesk/api/**", "sarvdesk/idserver/**", ".github/workflows/sarvdesk-api.yml", ".github/workflows/sarvdesk-idserver.yml"]
 
 permissions:
   contents: read

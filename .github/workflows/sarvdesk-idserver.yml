@@ -1,0 +1,69 @@
+name: Sarvdesk ID server
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [sarvdesk, sarvdesk-api]
+    paths: ["sarvdesk/idserver/**", ".github/workflows/sarvdesk-idserver.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sarvdesk-idserver
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          persist-credentials: false
+
+      - name: Get the tools
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q musl-tools
+          rustup toolchain install stable --profile minimal --target x86_64-unknown-linux-musl
+          rustup default stable && rustc --version
+          pip install --break-system-packages pynacl==1.6.2 grpcio-tools==1.86.1
+
+      - name: Build and test
+        run: sarvdesk/idserver/build.sh "$RUNNER_TEMP/server"
+
+      - name: Known vulnerabilities
+        continue-on-error: true
+        run: |
+          cargo install -q cargo-audit --locked
+          cd "$RUNNER_TEMP/server" && cargo audit
+
+      - name: Pack
+        run: |
+          mkdir -p pack/sarvdesk-idserver
+          cp "$RUNNER_TEMP"/server/target/x86_64-unknown-linux-musl/release/hbb[sr] "$RUNNER_TEMP/server/LICENSE" pack/sarvdesk-idserver/
+          file pack/sarvdesk-idserver/hbbs | grep -E "static(ally|-pie) linked"
+          tar -C pack --sort=name --owner=0 --group=0 -czf sarvdesk-idserver.tar.gz sarvdesk-idserver
+          sha256sum sarvdesk-idserver.tar.gz
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: sarvdesk-idserver
+          path: sarvdesk-idserver.tar.gz
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: sarvdesk-idserver
+      - run: |
+          gh release create "idserver-${{ github.run_number }}" sarvdesk-idserver.tar.gz \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "Sarvdesk ID server ${{ github.run_number }} (test)" \
+            --notes "Tested build of sarvdesk/idserver from $GITHUB_SHA."
+        env:
+          GH_TOKEN: ${{ github.token }}

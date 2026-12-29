@@ -1,0 +1,12 @@
+# Sarvdesk ID server and relay
+
+The official [rustdesk-server](https://github.com/rustdesk/rustdesk-server) (AGPL-3.0) at the commit in
+`build.sh`, with two small patches:
+
+- `idserver.patch`: with `SARVDESK_SIGN_IN_URL` set, a session starts only when the API confirms the
+  technician's sign-in, asked anew for each session. If the API does not answer, nobody gets in. It also adds
+  the encrypted handshake that signed-in apps use, sends sessions within one network over the relay when
+  `ALWAYS_USE_RELAY=Y`, and no longer calls RustDesk's update server.
+- `protocol.patch`: the message fields that this handshake needs.
+
+`test_idserver.py` runs both programs and checks this.

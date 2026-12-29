@@ -1,0 +1,373 @@
+diff --git a/src/lib.rs b/src/lib.rs
+index 8da29a2..01f0cb7 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -3,4 +3,5 @@ pub use rendezvous_server::*;
+ pub mod common;
+ mod database;
+ mod peer;
++mod sarvdesk;
+ mod version;
+diff --git a/src/main.rs b/src/main.rs
+index d422c3c..080579c 100644
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -33,7 +33,6 @@ fn main() -> ResultType<()> {
+     let bind_addr = parse_bind_address(&get_arg("bind"))?;
+     let rmem = get_arg("rmem").parse::<usize>().unwrap_or(RMEM);
+     let serial: i32 = get_arg("serial").parse().unwrap_or(0);
+-    crate::common::check_software_update();
+     RendezvousServer::start_with_bind(
+         bind_addr,
+         port,
+diff --git a/src/rendezvous_server.rs b/src/rendezvous_server.rs
+index 9555bed..1b56520 100644
+--- a/src/rendezvous_server.rs
++++ b/src/rendezvous_server.rs
+@@ -16,7 +16,7 @@ use hbb_common::{
+         register_pk_response::Result::{TOO_FREQUENT, UUID_MISMATCH},
+         *,
+     },
+-    tcp::FramedStream,
++    tcp::{Encrypt, FramedStream},
+     timeout,
+     tokio::{
+         self,
+@@ -51,7 +51,7 @@ const REG_TIMEOUT: i64 = 30_000;
+ type TcpStreamSink = SplitSink<Framed<TcpStream, BytesCodec>, Bytes>;
+ type WsSink = SplitSink<tokio_tungstenite::WebSocketStream<TcpStream>, tungstenite::Message>;
+ enum Sink {
+-    TcpStream(TcpStreamSink),
++    TcpStream(TcpStreamSink, Option<Encrypt>),
+     Ws(WsSink),
+ }
+ type Sender = mpsc::UnboundedSender<Data>;
+@@ -251,6 +251,7 @@ impl RendezvousServer {
+                 "N"
+             }
+         );
++        log::info!("Technicians have to sign in: {}", crate::sarvdesk::sign_in_needed());
+         if test_addr.to_lowercase() != "no" {
+             let test_addr = if test_addr.is_empty() {
+                 listener.local_addr()?
+@@ -601,6 +602,15 @@ impl RendezvousServer {
+                         );
+                         return false;
+                     }
++                    if let Some(reason) = crate::sarvdesk::refusal(&rf.token).await {
++                        let mut msg_out = RendezvousMessage::new();
++                        msg_out.set_relay_response(RelayResponse {
++                            refuse_reason: reason.to_owned(),
++                            ..Default::default()
++                        });
++                        Self::send_to_sink(sink, msg_out).await;
++                        return false;
++                    }
+                     // there maybe several attempt, so sink can be none
+                     if let Some(sink) = sink.take() {
+                         self.tcp_punch.lock().await.insert(try_into_v4(addr), sink);
+@@ -804,6 +814,15 @@ impl RendezvousServer {
+             });
+             return Ok((msg_out, None));
+         }
++        if let Some(reason) = crate::sarvdesk::refusal(&ph.token).await {
++            log::warn!("Refused a session from {} to {}: {}", addr, ph.id, reason);
++            let mut msg_out = RendezvousMessage::new();
++            msg_out.set_punch_hole_response(PunchHoleResponse {
++                other_failure: reason.to_owned(),
++                ..Default::default()
++            });
++            return Ok((msg_out, None));
++        }
+         let id = ph.id;
+         // punch hole request from A, relay to B,
+         // check if in same intranet first,
+@@ -843,7 +862,9 @@ impl RendezvousServer {
+                 }
+                 ph.nat_type = NatType::SYMMETRIC.into(); // will force relay
+             }
++            // Two computers in one network would otherwise connect without the relay.
+             let same_intranet: bool = !ws
++                && !ALWAYS_USE_RELAY.load(Ordering::SeqCst)
+                 && (peer_is_lan && is_lan || {
+                     match (peer_addr, addr) {
+                         (SocketAddr::V4(a), SocketAddr::V4(b)) => a.ip() == b.ip(),
+@@ -931,7 +952,11 @@ impl RendezvousServer {
+         if let Some(sink) = sink.as_mut() {
+             if let Ok(bytes) = msg.write_to_bytes() {
+                 match sink {
+-                    Sink::TcpStream(s) => {
++                    Sink::TcpStream(s, cipher) => {
++                        let bytes = match cipher {
++                            Some(c) => c.enc(&bytes),
++                            None => bytes,
++                        };
+                         allow_err!(s.send(Bytes::from(bytes)).await);
+                     }
+                     Sink::Ws(ws) => {
+@@ -1294,8 +1319,34 @@ impl RendezvousServer {
+             let mut framed = Framed::new(stream, BytesCodec::new());
+             framed.codec_mut().set_max_packet_length(*MAX_MESSAGE);
+             let (a, mut b) = framed.split();
+-            sink = Some(Sink::TcpStream(a));
+-            while let Ok(Some(Ok(bytes))) = timeout(30_000, b.next()).await {
++            sink = Some(Sink::TcpStream(a, None));
++            let mut receive: Option<Encrypt> = None;
++            let mut handshake = None;
++            if let Some(sk) = self.inner.sk.as_ref() {
++                let ours = crate::sarvdesk::Handshake::new();
++                let mut msg_out = RendezvousMessage::new();
++                msg_out.set_key_exchange(ours.offer(sk)?);
++                Self::send_to_sink(&mut sink, msg_out).await;
++                handshake = Some(ours);
++            }
++            while let Ok(Some(Ok(mut bytes))) = timeout(30_000, b.next()).await {
++                if let Some(cipher) = receive.as_mut() {
++                    cipher.dec(&mut bytes)?;
++                } else if let Some(ours) = handshake.take() {
++                    // Only the first message can answer the offer. Older apps skip it.
++                    if let Ok(RendezvousMessage {
++                        union: Some(rendezvous_message::Union::KeyExchange(answer)),
++                        ..
++                    }) = RendezvousMessage::parse_from_bytes(&bytes)
++                    {
++                        let (send, other) = ours.accept(&answer)?;
++                        if let Some(Sink::TcpStream(_, cipher)) = sink.as_mut() {
++                            *cipher = Some(send);
++                        }
++                        receive = Some(other);
++                        continue;
++                    }
++                }
+                 if !self.handle_tcp(&bytes, &mut sink, addr, key, ws).await {
+                     break;
+                 }
+diff --git a/src/sarvdesk.rs b/src/sarvdesk.rs
+new file mode 100644
+index 0000000..3f664fe
+--- /dev/null
++++ b/src/sarvdesk.rs
+@@ -0,0 +1,223 @@
++//! What Sarvdesk adds to the ID server: the encrypted handshake that signed-in apps expect, and
++//! the rule that only signed-in technicians can start a session.
++use hbb_common::{
++    bail,
++    protobuf::Message as _,
++    rendezvous_proto::{KeyExchange, KxParams},
++    sodiumoxide::crypto::{box_, generichash, secretbox, sign},
++    tcp::Encrypt,
++    ResultType,
++};
++use once_cell::sync::Lazy;
++use std::time::Duration;
++
++/// Asked with the technician's token before every session. Empty: no sign-in is needed.
++static SIGN_IN_URL: Lazy<String> =
++    Lazy::new(|| std::env::var("SARVDESK_SIGN_IN_URL").unwrap_or_default());
++static HTTP: Lazy<Option<reqwest::Client>> = Lazy::new(|| {
++    reqwest::Client::builder()
++        .no_proxy()
++        .redirect(reqwest::redirect::Policy::none())
++        .timeout(Duration::from_secs(4))
++        .build()
++        .ok()
++});
++
++pub fn sign_in_needed() -> bool {
++    !SIGN_IN_URL.is_empty()
++}
++
++/// Why this token may not start a session, or None when it may.
++pub async fn refusal(token: &str) -> Option<&'static str> {
++    if !sign_in_needed() {
++        return None;
++    }
++    refusal_from(&SIGN_IN_URL, token).await
++}
++
++async fn refusal_from(url: &str, token: &str) -> Option<&'static str> {
++    const SIGN_IN: &str = "Sign in first, then connect.";
++    const NO_ANSWER: &str = "The server could not check your sign-in. Please try again.";
++    if token.is_empty() || token.len() > 1024 || !token.bytes().all(|b| b.is_ascii_graphic()) {
++        return Some(SIGN_IN);
++    }
++    let Some(http) = HTTP.as_ref() else {
++        return Some(NO_ANSWER);
++    };
++    match http.get(url).bearer_auth(token).send().await {
++        Ok(r) if r.status() == 200 => None,
++        Ok(r) if r.status() == 401 => Some(SIGN_IN),
++        Ok(r) => {
++            hbb_common::log::error!("Sign-in check answered {}", r.status());
++            Some(NO_ANSWER)
++        }
++        Err(err) => {
++            hbb_common::log::error!("Sign-in check failed: {}", err);
++            Some(NO_ANSWER)
++        }
++    }
++}
++
++const KX_VERSION: u32 = 1;
++const KX_PARAMS_DOMAIN: &[u8] = b"rdkx-params";
++
++/// The server's half of one connection's key exchange.
++pub struct Handshake {
++    pk: box_::PublicKey,
++    sk: box_::SecretKey,
++}
++
++impl Handshake {
++    pub fn new() -> Self {
++        let (mut pk, sk) = box_::gen_keypair();
++        // Marks a server that signs its parameters. X25519 ignores this bit.
++        pk.0[31] |= 0x80;
++        Self { pk, sk }
++    }
++
++    pub fn offer(&self, server_sk: &sign::SecretKey) -> ResultType<KeyExchange> {
++        let params = KxParams {
++            pk: self.pk.0.to_vec().into(),
++            version: KX_VERSION,
++            ..Default::default()
++        };
++        let signed = [KX_PARAMS_DOMAIN, &params.write_to_bytes()?[..]].concat();
++        Ok(KeyExchange {
++            keys: vec![sign::sign(&self.pk.0, server_sk).into()],
++            version: KX_VERSION,
++            signed_params: sign::sign(&signed, server_sk).into(),
++            ..Default::default()
++        })
++    }
++
++    /// Returns the ciphers for sending and for receiving.
++    pub fn accept(self, answer: &KeyExchange) -> ResultType<(Encrypt, Encrypt)> {
++        let [their_pk, sealed] = &answer.keys[..] else {
++            bail!("the key exchange answer has {} parts", answer.keys.len());
++        };
++        let key = Encrypt::decode(sealed, their_pk, &self.sk)?;
++        match answer.version {
++            0 => Ok((Encrypt::new(key.clone()), Encrypt::new(key))),
++            KX_VERSION => Ok((
++                Encrypt::new(subkey(&key, 2, their_pk, &self.pk.0)?),
++                Encrypt::new(subkey(&key, 1, their_pk, &self.pk.0)?),
++            )),
++            v => bail!("unknown key exchange version {}", v),
++        }
++    }
++}
++
++/// One key per direction: 1 for what the app sends, 2 for what the server sends. The same
++/// derivation as `Encrypt::new_split` in the app's hbb_common.
++fn subkey(
++    key: &secretbox::Key,
++    direction: u8,
++    app_pk: &[u8],
++    server_pk: &[u8],
++) -> ResultType<secretbox::Key> {
++    let failed = |_| hbb_common::anyhow::anyhow!("key derivation failed");
++    let mut h = generichash::State::new(Some(secretbox::KEYBYTES), Some(&key.0)).map_err(failed)?;
++    for part in [
++        &b"rdkx-spl"[..],
++        &[direction],
++        &KX_VERSION.to_le_bytes(),
++        &KX_VERSION.to_le_bytes(),
++        app_pk,
++        server_pk,
++    ] {
++        h.update(part).map_err(failed)?;
++    }
++    let mut out = [0u8; secretbox::KEYBYTES];
++    out.copy_from_slice(h.finalize().map_err(failed)?.as_ref());
++    Ok(secretbox::Key(out))
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use hbb_common::{bytes::BytesMut, tokio};
++    use std::io::{Read, Write};
++
++    // The bytes that the app's hbb_common pins in test_wire_vectors.
++    #[test]
++    fn subkeys_match_the_app() {
++        let hex = |k: secretbox::Key| k.0.iter().map(|b| format!("{b:02x}")).collect::<String>();
++        let key = secretbox::Key([0x11; 32]);
++        assert_eq!(
++            hex(subkey(&key, 1, &[0x22; 32], &[0x33; 32]).unwrap()),
++            "c189ec6e1935c0751cfc85a0f075405cae507d7925bb19687caf56cbb54e0ecf"
++        );
++        assert_eq!(
++            hex(subkey(&key, 2, &[0x22; 32], &[0x33; 32]).unwrap()),
++            "8a62648e9195cb10ea900c0a24d2a166c1e982347a2dc6833c3e756bf5715d36"
++        );
++    }
++
++    #[test]
++    fn handshake() {
++        let (server_pk, server_sk) = sign::gen_keypair();
++        for version in [0, 1] {
++            let ours = Handshake::new();
++            let offer = ours.offer(&server_sk).unwrap();
++            let pk = sign::verify(&offer.keys[0], &server_pk).unwrap();
++            let params = sign::verify(&offer.signed_params, &server_pk).unwrap();
++            let params =
++                KxParams::parse_from_bytes(params.strip_prefix(KX_PARAMS_DOMAIN).unwrap()).unwrap();
++            assert!(params.pk[..] == pk[..] && params.version == offer.version);
++            let (app_pk, app_sk) = box_::gen_keypair();
++            let key = secretbox::gen_key();
++            let to = box_::PublicKey(pk.try_into().unwrap());
++            let nonce = box_::Nonce([0; box_::NONCEBYTES]);
++            let sealed = box_::seal(&key.0, &nonce, &to, &app_sk);
++            let answer = KeyExchange {
++                keys: vec![app_pk.0.to_vec().into(), sealed.into()],
++                version,
++                ..Default::default()
++            };
++            let (mut send, mut receive) = ours.accept(&answer).unwrap();
++            let (from_app, to_app) = if version == 0 {
++                (key.clone(), key)
++            } else {
++                (
++                    subkey(&key, 1, &app_pk.0, &to.0).unwrap(),
++                    subkey(&key, 2, &app_pk.0, &to.0).unwrap(),
++                )
++            };
++            let mut got = BytesMut::from(&Encrypt::new(from_app).enc(b"question")[..]);
++            receive.dec(&mut got).unwrap();
++            assert_eq!(&got[..], b"question");
++            let mut got = BytesMut::from(&send.enc(b"answer")[..]);
++            Encrypt::new(to_app).dec(&mut got).unwrap();
++            assert_eq!(&got[..], b"answer");
++        }
++        let bad = KeyExchange::new();
++        assert!(Handshake::new().accept(&bad).is_err());
++    }
++
++    #[tokio::test]
++    async fn only_a_clear_yes_lets_in() {
++        for (status, allowed) in [
++            ("200 OK", true),
++            ("401 Unauthorized", false),
++            ("204 No Content", false),
++            ("302 Found\r\nLocation: http://127.0.0.1:1/", false),
++            ("500 Oops", false),
++        ] {
++            let l = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
++            let url = format!("http://{}/x", l.local_addr().unwrap());
++            let t = std::thread::spawn(move || {
++                let (mut s, _) = l.accept().unwrap();
++                let mut b = [0; 1000];
++                let n = s.read(&mut b).unwrap();
++                write!(s, "HTTP/1.1 {status}\r\nContent-Length: 0\r\nConnection: close\r\n\r\n").unwrap();
++                String::from_utf8_lossy(&b[..n]).to_lowercase()
++            });
++            assert_eq!(refusal_from(&url, "abc").await.is_none(), allowed, "{status}");
++            assert!(t.join().unwrap().contains("authorization: bearer abc"));
++        }
++        for token in ["", "a b", "a\r\nb", &"a".repeat(2000)] {
++            assert!(refusal_from("http://127.0.0.1:1/", token).await.is_some());
++        }
++        assert!(refusal_from("http://127.0.0.1:1/", "abc").await.is_some());
++    }
++}
