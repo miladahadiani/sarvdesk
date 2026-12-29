@@ -45,7 +45,7 @@ func (ct *Apps) Upload(c *gin.Context) {
 		return
 	}
 	defer f.Close()
-	a, err := service.AllService.AppFileService.SaveAppFile(c.PostForm("edition"), strings.TrimSpace(c.PostForm("version")), u.Username, c.ClientIP(), f)
+	a, err := service.AllService.AppFileService.SaveAppFile(c.PostForm("edition"), strings.TrimSpace(c.PostForm("version")), u.Username, c.ClientIP(), f, h.Size)
 	if err != nil {
 		response.Fail(c, 101, err.Error())
 		return

@@ -248,6 +248,12 @@ func (s *BackupService) MakeBackup(email bool) (name string, err error) {
 	}
 	file := "sarvdesk-" + now.Format("20060102-150405") + ".sarvdesk"
 	path := filepath.Join(backupDir, file)
+	for _, e := os.Stat(path); e == nil; _, e = os.Stat(path) {
+		// Two backups in one second must not replace each other.
+		time.Sleep(time.Second)
+		file = "sarvdesk-" + time.Now().Format("20060102-150405") + ".sarvdesk"
+		path = filepath.Join(backupDir, file)
+	}
 	if err = os.WriteFile(path+".new", data, 0600); err != nil {
 		return "", err
 	}

@@ -2,7 +2,7 @@
 
     python3 test_e2e.py ./apimain
 """
-import base64, concurrent.futures, hashlib, hmac, json, os, shutil, socketserver, sqlite3, struct, subprocess, sys, tempfile, threading, time
+import base64, concurrent.futures, hashlib, hmac, io, json, os, shutil, socketserver, sqlite3, struct, subprocess, sys, tempfile, threading, time, zipfile
 import email, email.header
 import urllib.error, urllib.request
 
@@ -393,6 +393,15 @@ try:
     r = upload_app(token, recovery[4], exe)
     check("an app is uploaded", r["code"] == 0 and r["data"]["sha256"] == hashlib.sha256(exe).hexdigest(), r)
     check("alert: new app", mail("new app uploaded"))
+    def zipped(*names):
+        b = io.BytesIO()
+        with zipfile.ZipFile(b, "w", zipfile.ZIP_DEFLATED) as z:
+            for n in names:
+                z.writestr(n, exe)
+        return b.getvalue()
+    r = upload_app(token, recovery[6], zipped("Sarvdesk-1.5.5-lab.exe"))
+    check("a zip file from GitHub works too", r["code"] == 0 and r["data"]["sha256"] == hashlib.sha256(exe).hexdigest(), r)
+    check("a zip file without exactly one app is refused", "more than one" in upload_app(token, recovery[7], zipped("a.exe", "b.exe"))["message"])
     got = raw("/download/sarvdesk")
     check("anyone gets the newest support app", got[2] == exe and "Sarvdesk-1.5.5.exe" in got[1]["Content-Disposition"], got[1])
     check("the page shows the version", b"1.5.5" in raw("/download")[2] and 'dir="rtl"' in raw("/download", **{"accept-language": "fa-IR,fa"})[2].decode() and 'dir="rtl"' in raw("/download?lang=fa")[2].decode())

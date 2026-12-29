@@ -26,9 +26,9 @@
 
     <el-card v-if="state.can_change">
       <h2>Upload a new version</h2>
-      <p>It replaces the current version right away. Computers that already have the app keep their version until someone downloads it again.</p>
+      <p>Choose the .exe file, or the .zip file from GitHub with the app in it. It replaces the current version right away. Computers that already have the app keep their version until someone downloads it again.</p>
       <el-form label-position="top" @submit.prevent>
-        <input :key="round" class="file" type="file" accept=".exe" aria-label="App file" @change="pick">
+        <input :key="round" class="file" type="file" accept=".exe,.zip" aria-label="App file" @change="pick">
         <div class="pair even">
           <el-form-item label="App">
             <el-select v-model="form.edition">
@@ -75,7 +75,7 @@
   }
   const upload = async () => {
     const { edition, version, file } = form.value
-    const code = await askCode(`Publish ${NAMES[edition]} ${version}`, `Everyone who downloads the app from now on runs this file: ${file.name}. Enter your code to continue.`)
+    const code = await askCode(`Publish ${NAMES[edition]} ${version}`, `Everyone who downloads the app from now on runs this file: ${file.name}. Enter the 6-digit code from your authenticator app to continue.`)
     if (!code) return
     busy.value = true
     percent.value = 0

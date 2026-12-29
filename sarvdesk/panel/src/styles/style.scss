@@ -191,7 +191,7 @@ html.dark .el-pagination.is-background .el-pager li.is-active { color: #06231b; 
 
 .el-dialog { max-width: calc(100vw - 32px); border-radius: 16px; padding: 24px; }
 .el-dialog__title { font-weight: 600; }
-.el-message-box { --el-messagebox-border-radius: 16px; max-width: calc(100vw - 32px); padding: 20px; }
+.el-message-box { --el-messagebox-border-radius: 16px; max-width: min(440px, calc(100vw - 32px)); padding: 20px; }
 .el-message-box__title { font-weight: 600; }
 .el-message-box__message { line-height: 1.5; }
 .dialog-form { max-width: 600px; margin: 16px auto; }

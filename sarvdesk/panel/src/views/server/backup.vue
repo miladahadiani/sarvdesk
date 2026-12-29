@@ -116,8 +116,8 @@
 
   const makeKey = async () => {
     const code = await askCode('Backup key', state.value.has_key
-      ? 'Backups made so far still need the old key, so keep that one too. Enter your code to continue.'
-      : 'Enter your code to continue.')
+      ? 'Backups made so far still need the old key, so keep that one too. Enter the 6-digit code from your authenticator app to continue.'
+      : 'Enter the 6-digit code from your authenticator app to continue.')
     const res = code && await newBackupKey(code).catch(_ => null)
     if (res) {
       newKey.value = res.data.key
