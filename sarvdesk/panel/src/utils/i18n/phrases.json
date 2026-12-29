@@ -175,10 +175,6 @@
   "Obtenez l’autorisation écrite du client.",
   "اجازهٔ کتبی مشتری را بگیرید."
  ],
- "Set a different long, random password on each computer, and keep it in a password manager.": [
-  "Sur chaque ordinateur, définissez un mot de passe différent, long et aléatoire, et conservez-le dans un gestionnaire de mots de passe.",
-  "برای هر رایانه رمز عبور بلند، تصادفی و متفاوتی بگذارید و آن را در برنامهٔ مدیریت رمز نگه دارید."
- ],
  "Add the computer to that customer's address book here, without the password.": [
   "Ajoutez l’ordinateur au carnet d’adresses de ce client, sans le mot de passe.",
   "رایانه را بدون رمز عبور به دفترچهٔ نشانی همان مشتری در اینجا بیفزایید."
@@ -2154,5 +2150,21 @@
  "Write an answer of at most 2000 characters.": [
   "Écrivez une réponse d’au plus 2000 caractères.",
   "جوابی با حداکثر ۲۰۰۰ نویسه بنویسید."
+ ],
+ "Download Sarvdesk Unattended on the Apps page, and copy it to that computer.": [
+  "Téléchargez Sarvdesk Unattended sur la page Applications, et copiez-le sur cet ordinateur.",
+  "Sarvdesk Unattended را از صفحهٔ برنامه‌ها دانلود و روی آن رایانه کپی کنید."
+ ],
+ "Open it there and choose Install, so that it also runs before anyone signs in to Windows.": [
+  "Ouvrez-le là-bas et choisissez Installer, pour qu’il fonctionne aussi avant que quelqu’un ouvre une session Windows.",
+  "آن را همان‌جا باز و «نصب» را انتخاب کنید تا پیش از ورود کاربر به ویندوز هم کار کند."
+ ],
+ "Choose Set a password. Use a different long, random one on each computer, and keep it in a password manager. Until then nobody can connect.": [
+  "Choisissez de définir un mot de passe. Utilisez-en un différent, long et aléatoire, sur chaque ordinateur, et gardez-le dans un gestionnaire de mots de passe. Jusque-là, personne ne peut se connecter.",
+  "«تعیین رمز» را بزنید. برای هر رایانه رمزی متفاوت، بلند و تصادفی بگذارید و آن را در برنامهٔ مدیریت رمز نگه دارید. تا آن زمان هیچ‌کس نمی‌تواند وصل شود."
+ ],
+ "Connect once from Sarvdesk Technician to try it.": [
+  "Connectez-vous une fois depuis Sarvdesk Technician pour l’essayer.",
+  "برای امتحان، یک بار از Sarvdesk Technician وصل شوید."
  ]
 }

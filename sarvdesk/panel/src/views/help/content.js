@@ -67,7 +67,10 @@ export const helpTopics = [
     id: 'unattended', title: 'Computers with nobody there', body: [
       { steps: [
         'Get the customer\'s written permission.',
-        'Set a different long, random password on each computer, and keep it in a password manager.',
+        'Download Sarvdesk Unattended on the Apps page, and copy it to that computer.',
+        'Open it there and choose Install, so that it also runs before anyone signs in to Windows.',
+        'Choose Set a password. Use a different long, random one on each computer, and keep it in a password manager. Until then nobody can connect.',
+        'Connect once from Sarvdesk Technician to try it.',
         'Add the computer to that customer\'s address book here, without the password.',
         'Check Activity > Connections regularly.',
         'Uninstall it when the work with that customer ends.',
