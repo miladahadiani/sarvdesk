@@ -42,6 +42,7 @@
         </div>
       </div>
     </div>
+    <site-footer class="login-footer"/>
   </div>
 </template>
 
@@ -50,6 +51,7 @@
   import { useUserStore } from '@/store/user'
   import { ElMessage } from 'element-plus'
   import { T } from '@/utils/i18n'
+  import SiteFooter from '@/components/siteFooter.vue'
   import Tree from '@/components/brand/tree.vue'
   import TwoFactor from '@/views/login/twoFactor.vue'
   import { useRoute, useRouter } from 'vue-router'
@@ -192,11 +194,16 @@
 .login-container {
   display: grid;
   grid-template-columns: 5fr 7fr;
-  min-height: calc(100vh - 56px);
+  grid-template-rows: 1fr auto;
+  min-height: 100vh;
   background: var(--surface);
 }
 
+/* Beside the form only, so that the green side keeps its full height. */
+.login-footer { grid-column: 2; margin-left: clamp(24px, 9vw, 140px); padding: 24px 24px 28px 0; }
+
 .login-tree {
+  grid-row: 1 / -1;
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -230,7 +237,9 @@ h1 { margin: 0 0 32px; font-size: 32px; font-weight: 620; letter-spacing: -.03em
 .oidc-icon { width: 20px; height: 20px; margin-right: 10px; }
 
 @media (max-width: 760px) {
-  .login-container { grid-template-columns: 1fr; grid-template-rows: 34vh 1fr; }
+  .login-container { grid-template-columns: 1fr; grid-template-rows: 34vh 1fr auto; }
+  .login-tree { grid-row: 1; }
+  .login-footer { grid-column: 1; margin: 0; padding: 0 24px 24px; justify-content: center; }
   .login-tree .tree { height: 24vh; }
   .login-card { align-self: start; margin: 40px auto; }
 }

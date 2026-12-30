@@ -1,7 +1,7 @@
 <template>
   <router-view/>
-  <!-- Pages inside the panel have their own footer beside the menu. -->
-  <site-footer v-if="route.name && !route.matched.some(r => r.components?.default === Layout)" class="outside"/>
+  <!-- Pages inside the panel and the sign-in page have their own footer. -->
+  <site-footer v-if="route.name && route.name !== 'Login' && !route.matched.some(r => r.components?.default === Layout)" class="outside"/>
 </template>
 
 <script setup>

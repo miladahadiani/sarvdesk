@@ -1599,14 +1599,6 @@
   "Société Sarvsepid",
   "شرکت سروسپید"
  ],
- "Sarvdesk is a product of Sarvsepid Company and is based on RustDesk.": [
-  "Sarvdesk est un produit de la société Sarvsepid, basé sur RustDesk.",
-  "سرودسک محصول شرکت سروسپید و بر پایهٔ RustDesk است."
- ],
- "Source code:": [
-  "Code source :",
-  "کد منبع:"
- ],
  "two-factor sign-in set up for {0}": [
   "Connexion à deux facteurs configurée pour {0}",
   "ورود دومرحله‌ای برای {0} راه‌اندازی شد"
@@ -2306,5 +2298,13 @@
  "There are still computers in it. Move them to another group first.": [
   "Il contient encore des ordinateurs. Déplacez-les d’abord dans un autre groupe.",
   "هنوز رایانه‌ای در آن هست. اول آن‌ها را به گروه دیگری ببرید."
+ ],
+ "Based on RustDesk": [
+  "Basé sur RustDesk",
+  "بر پایهٔ RustDesk"
+ ],
+ "Source code": [
+  "Code source",
+  "کد منبع"
  ]
 }
