@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 #
-# Turns a fresh Ubuntu 24.04 server into a Sarvdesk server. Keep install-server.sh in the same folder.
+# Turns a fresh Ubuntu 24.04 server into a Sarvdesk server. Keep install-server.sh and
+# runtime.tar.gz in the same folder.
 # Safe to run again: it keeps keys, data and passwords, and remembers the names.
 # It downloads only from Ubuntu's package servers and from our GitHub.
 #
@@ -23,12 +24,8 @@ trap 'echo; echo "FAILED at line $LINENO. Copy everything above and send it over
 INSTALLER="$(cd "$(dirname "$0")" && pwd)/install-server.sh"
 BASE="${BASE:-/docker/sarvdesk}"
 UPDATE="${UPDATE:-0}"
-TIMEZONE="${TIMEZONE:-America/Toronto}"
 REBOOT_TIME="${REBOOT_TIME:-04:00}"   # used only when an Ubuntu update needs a restart
 APT_CONF="${APT_CONF:-/etc/apt/apt.conf.d/52sarvdesk-auto-updates}"
-IMAGES="images-0"
-IMAGES_SHA256="0"
-SOURCE="${SOURCE:-https://github.com/miladahadiani/sarvdesk/releases/download}"
 TLS_INTERNAL="${TLS_INTERNAL:-0}"      # 1: a certificate browsers do not trust, for tests
 
 step() { printf '\n==> %s\n' "$*"; }
@@ -37,7 +34,8 @@ die()  { printf '\nERROR: %s\n' "$*" >&2; exit 1; }
 
 # ---------------------------------------------------------------- checks
 [[ $EUID -eq 0 ]] || die "Run this with sudo."
-[[ -f "$INSTALLER" ]] || die "Put install-server.sh in the same folder first."
+RUNTIME="$(dirname "$INSTALLER")/runtime.tar.gz"
+[[ -f "$INSTALLER" && -f "$RUNTIME" ]] || die "Put install-server.sh and runtime.tar.gz in the same folder first."
 [[ "$(uname -m)" == "x86_64" ]] || die "Sarvdesk needs an Intel or AMD (x86_64) server."
 . /etc/os-release
 [[ "${ID:-}" == "ubuntu" ]] || die "This script expects Ubuntu, found ${ID:-unknown}."
@@ -66,6 +64,7 @@ ask() {  # ask VARIABLE PATTERN QUESTION [DEFAULT]
     echo "  That does not look right. Please try again."
   done
 }
+is_zone() { [[ "$1" =~ ^[A-Za-z_]+(/[A-Za-z_+0-9-]+)*$ && -f "/usr/share/zoneinfo/$1" ]]; }
 points_to() {  # points_to NAME ADDRESS
   local found
   found="$(getent ahostsv4 "$1" | awk '{print $1}' | sort -u | paste -sd ' ' || true)"
@@ -94,9 +93,16 @@ if [[ -z "${SERVER_HOST:-}${ADMIN_HOST:-}$(saved SERVER_HOST)" && "${LAB:-0}" !=
       echo "points straight to this server. It can be the same name only if both have the same IP."
       ask SERVER_HOST "$FULL_NAME" "Name for the remote sessions" "id.${ADMIN_HOST#*.}"
     fi
+    # Automatic restarts happen at night there.
+    TIMEZONE=""
+    until is_zone "$TIMEZONE"; do
+      ask TIMEZONE '^[A-Za-z]' "Time zone of your customers" "$([[ "$ADMIN_HOST" == *.ir ]] && echo Asia/Tehran || echo America/Toronto)"
+      is_zone "$TIMEZONE" || echo "  Write it like Asia/Tehran or America/Toronto."
+    done
     echo
     echo "  Panel and downloads:  https://$ADMIN_HOST"
     echo "  Remote sessions:      $SERVER_HOST ($PUBLIC_IP)"
+    echo "  Automatic restarts:   only when needed, at $REBOOT_TIME $TIMEZONE"
     echo "  HTTPS:                $([[ "$WAY" == 1 ]] && echo "this server" || echo "your proxy at $PROXY_IP")"
     ask RIGHT '^(y|n|yes|no)$' "Is this right? (y/n)" y
     [[ "$RIGHT" == n* ]] || break
@@ -105,6 +111,8 @@ if [[ -z "${SERVER_HOST:-}${ADMIN_HOST:-}$(saved SERVER_HOST)" && "${LAB:-0}" !=
   points_to "$SERVER_HOST" "$PUBLIC_IP"
 fi
 
+TIMEZONE="${TIMEZONE:-$(saved TIMEZONE)}"
+TIMEZONE="${TIMEZONE:-America/Toronto}"
 SERVER_HOST="${SERVER_HOST:-$(saved SERVER_HOST)}"
 SERVER_HOST="${SERVER_HOST:-$VM_IP}"
 ADMIN_HOST="${ADMIN_HOST:-$(saved ADMIN_HOST)}"
@@ -116,9 +124,9 @@ PROXY_IP="${PROXY_IP:-$(saved PROXY_IP)}"
 CADDY=0; [[ -z "$ADMIN_HOST" || -n "$PROXY_IP" ]] || CADDY=1
 # A public server's private network can have strangers on it too.
 [[ -z "$ADMIN_HOST" ]] || LAN=""
-if [[ $CADDY == 1 ]]; then API_URL="https://$ADMIN_HOST"; PROFILE=https
-elif [[ -n "$ADMIN_HOST" ]]; then API_URL="https://$ADMIN_HOST"; PROFILE=""
-else API_URL="http://$SERVER_HOST:21114"; PROFILE=""; fi
+if [[ $CADDY == 1 ]]; then API_URL="https://$ADMIN_HOST"
+elif [[ -n "$ADMIN_HOST" ]]; then API_URL="https://$ADMIN_HOST"
+else API_URL="http://$SERVER_HOST:21114"; fi
 echo "VM IP: $VM_IP   Admin port allowed from: ${PROXY_IP:-${LAN:-nowhere}}   Server address: $SERVER_HOST"
 
 # ---------------------------------------------------------------- docker
@@ -133,7 +141,7 @@ apt_get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold
 step "Turning on automatic Ubuntu updates"
 timedatectl set-timezone "$TIMEZONE"
 cat > "$APT_CONF" <<EOF
-// Written by sarvdesk-setup.sh
+// Written by setup.sh
 APT::Periodic::Update-Package-Lists "1";
 APT::Periodic::Unattended-Upgrade "1";
 APT::Periodic::AutocleanInterval "7";
@@ -159,18 +167,36 @@ step "Preparing $BASE"
 install -d -m 0750 "$BASE" "$BASE/data"
 install -d -m 0700 "$BASE/data/server" "$BASE/data/api"
 
-# Pinned programs, from our own release. A server keeps the ones it has until UPDATE=1 is used.
+# The containers hold only our own programs, made here from the files that install-server.sh names,
+# so nothing comes from Docker Hub. A server that has its programs already keeps them.
 SERVER_REF="$(saved SERVER_REF)"
 API_REF="$(saved API_REF)"
-CADDY_REF="$(saved CADDY_REF)"
-if [[ "$UPDATE" == "1" || -z "$SERVER_REF" || -z "$API_REF" ]] || [[ $CADDY == 1 && -z "$CADDY_REF" ]]; then
-  step "Downloading the programs ($IMAGES, about 100 MB)"
-  images="$(mktemp)"
-  curl -fL --retry 5 --retry-all-errors -C - --progress-bar "$SOURCE/$IMAGES/sarvdesk-images.tar.gz" -o "$images"
-  echo "$IMAGES_SHA256  $images" | sha256sum -c --quiet - || { rm -f "$images"; die "The download does not match."; }
-  docker load -q -i "$images"
-  rm -f "$images"
-  SERVER_REF="sarvdesk/server:$IMAGES"; API_REF="sarvdesk/api:$IMAGES"; CADDY_REF="sarvdesk/caddy:$IMAGES"
+if [[ "$UPDATE" == "1" || -z "$SERVER_REF" || -z "$API_REF" ]]; then
+  step "Downloading Sarvdesk"
+  value() { sed -n "s/^$1=\"\(.*\)\"$/\1/p" "$INSTALLER"; }
+  FILES="$(mktemp -d)"
+  trap 'rm -rf "$FILES"' EXIT
+  fetch() {  # fetch RELEASE FILE SHA256
+    mkdir -p "$FILES/$1"
+    curl -fL --retry 8 --retry-all-errors --retry-delay 3 -C - --progress-bar \
+      "https://github.com/miladahadiani/sarvdesk/releases/download/$1/$2" -o "$FILES/$1/$2"
+    echo "$3  $FILES/$1/$2" | sha256sum -c --quiet - || die "The download of $2 does not match."
+  }
+  RELEASE="$(value RELEASE)"; ID_RELEASE="$(value ID_RELEASE)"
+  fetch "$RELEASE" sarvdesk-server.tar.gz "$(value SHA256)"
+  fetch "$ID_RELEASE" sarvdesk-idserver.tar.gz "$(value ID_SHA256)"
+  export SOURCE="file://$FILES"   # install-server.sh uses the same files
+
+  one="$FILES/one"; two="$FILES/two"
+  mkdir -p "$one"/{root,tmp,usr/bin} "$two"/{app/data,app/runtime,tmp,etc/ssl/certs,usr/share/zoneinfo}
+  chmod 1777 "$one/tmp" "$two/tmp"
+  tar -xzf "$FILES/$ID_RELEASE/sarvdesk-idserver.tar.gz" -C "$one/usr/bin" --strip-components 1 --no-same-owner
+  tar -xzf "$RUNTIME" -C "$two/app" --no-same-owner
+  tar -xzf "$FILES/$RELEASE/sarvdesk-server.tar.gz" -C "$two/app" --strip-components 1 --no-same-owner
+  mv "$two/app/panel" "$two/app/resources/admin"
+  SERVER_REF="sarvdesk/server:$ID_RELEASE"; API_REF="sarvdesk/api:$RELEASE"
+  tar -C "$one" -c . | docker import -c 'WORKDIR /root' -c 'ENV PATH=/usr/bin' - "$SERVER_REF" >/dev/null
+  tar -C "$two" -c . | docker import -c 'WORKDIR /app' -c 'CMD ["./apimain"]' - "$API_REF" >/dev/null
 fi
 
 write_env() {
@@ -179,11 +205,9 @@ write_env() {
 SERVER_HOST=$SERVER_HOST
 SERVER_REF=$SERVER_REF
 API_REF=$API_REF
-CADDY_REF=$CADDY_REF
 ADMIN_HOST=$ADMIN_HOST
 PROXY_IP=$PROXY_IP
 API_URL=$API_URL
-COMPOSE_PROFILES=$PROFILE
 PUBLIC_KEY=$1
 TIMEZONE=$TIMEZONE
 EOF
@@ -236,31 +260,12 @@ services:
       RUSTDESK_API_RUSTDESK_API_SERVER: ${API_URL}
       RUSTDESK_API_GIN_TRUST_PROXY: ${PROXY_IP:-127.0.0.1}
       RUSTDESK_API_RUSTDESK_KEY: ${PUBLIC_KEY}
-    volumes: ["./data/api:/app/data"]
-
-  # HTTPS for the admin panel, with automatic certificates
-  caddy:
-    <<: *common
-    container_name: sarvdesk-caddy
-    image: ${CADDY_REF:-sarvdesk/caddy}
-    profiles: [https]
     volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - ./data/caddy:/data
-EOF
+      - ./data/api:/app/data
+      - /etc/ssl/certs/ca-certificates.crt:/etc/ssl/certs/ca-certificates.crt:ro
+      - /usr/share/zoneinfo:/usr/share/zoneinfo:ro
 
-if [[ $CADDY == 1 ]]; then
-  TLS=""; [[ "$TLS_INTERNAL" != 1 ]] || TLS=$'\n\ttls internal'
-  cat > "$BASE/Caddyfile" <<EOF
-{
-	admin off
-}
-$ADMIN_HOST {$TLS
-	redir / /download
-	reverse_proxy 127.0.0.1:21114
-}
 EOF
-fi
 
 # ---------------------------------------------------------------- firewall
 step "Firewall: opening only what a public Sarvdesk server needs"
@@ -280,7 +285,7 @@ if [[ $CADDY == 1 ]]; then
   ufw allow 80,443/tcp comment 'Admin panel, HTTPS' >/dev/null
 else
   ufw delete allow 80,443/tcp >/dev/null 2>&1 || true
-  docker rm -f sarvdesk-caddy >/dev/null 2>&1 || true
+  systemctl disable --now caddy >/dev/null 2>&1 || true
 fi
 ufw --force enable >/dev/null
 
@@ -297,7 +302,6 @@ write_env "$PUBLIC_KEY"
 
 step "Starting the admin panel"
 docker compose up -d --remove-orphans
-if [[ $CADDY == 1 ]]; then docker compose restart caddy; fi
 ready=0
 for _ in $(seq 1 60); do
   if curl -fsS -o /dev/null "http://127.0.0.1:21114/_admin/" 2>/dev/null; then ready=1; break; fi
@@ -315,6 +319,24 @@ fi
 
 step "Installing Sarvdesk"
 BASE="$BASE" bash "$INSTALLER"
+
+if [[ $CADDY == 1 ]]; then
+  step "HTTPS, with Ubuntu's own Caddy"
+  apt_get install -y caddy
+  TLS=""; [[ "$TLS_INTERNAL" != 1 ]] || TLS=$'\n\ttls internal'
+  cat > /etc/caddy/Caddyfile <<EOF
+# Written by Sarvdesk's setup.sh
+{
+	admin off
+}
+$ADMIN_HOST {$TLS
+	redir / /download
+	reverse_proxy 127.0.0.1:21114
+}
+EOF
+  systemctl enable caddy >/dev/null 2>&1
+  systemctl restart caddy
+fi
 
 # ---------------------------------------------------------------- report
 step "Checking"
@@ -334,13 +356,13 @@ if [[ $CADDY == 1 ]]; then
   trust=(); [[ "$TLS_INTERNAL" != 1 ]] || trust=(-k)
   secure=0
   for _ in $(seq 1 30); do
-    if curl -fsS -m 5 "${trust[@]}" --resolve "$ADMIN_HOST:443:127.0.0.1" -o /dev/null "https://$ADMIN_HOST/api/version" 2>/dev/null; then secure=1; break; fi
+    if curl -fsS -m 5 "${trust[@]}" --noproxy "$ADMIN_HOST" --resolve "$ADMIN_HOST:443:127.0.0.1" -o /dev/null "https://$ADMIN_HOST/api/version" 2>/dev/null; then secure=1; break; fi
     sleep 3
   done
   if [[ $secure == 1 ]]; then echo "  OK       HTTPS certificate"
   else
     echo "  MISSING  HTTPS certificate. Caddy keeps trying. Its last messages:"
-    docker compose logs --no-log-prefix --tail 200 caddy | grep -E '"level":"(error|warn)"' | tail -6 | cut -c1-700 || true
+    journalctl -u caddy --no-pager -o cat -n 200 | grep -E '"level":"(error|warn)"' | tail -6 | cut -c1-700 || true
     problems=1
   fi
 fi

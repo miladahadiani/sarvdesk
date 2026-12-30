@@ -26,7 +26,7 @@ def run(answers, env={}, timeout=1200):
 
 
 # A name without a DNS record stops before anything is changed.
-start = [("Name of your server", "not a name"), ("does not look right", NAME), ("Public IP", IP), ("Choose 1 or 2", "")]
+start = [("Name of your server", "not a name"), ("does not look right", NAME), ("Public IP", IP), ("Choose 1 or 2", ""), ("Time zone", "Mars/Base"), ("Write it like", "Asia/Tehran")]
 code, text = run(start + [("Is this right", ""), ("Continue anyway", "")])
 check("a missing DNS record stops it", code == 1 and "Nothing was changed" in text and not os.path.exists("/docker/sarvdesk"), text)
 
@@ -34,9 +34,10 @@ with open("/etc/hosts", "a") as f:
     f.write(f"{IP} {NAME}\n")
 # The second answer about HTTPS is wrong first, and corrected.
 code, text = run([("Name of your server", "https://" + NAME + "/"), ("Public IP", IP), ("Choose 1 or 2", "2"), ("Private IP", "10.0.0.5"),
-                  ("Name for the remote", ""), ("Is this right", "n")] + [("Name of your server", NAME)] + start[2:] + [("Is this right", "y")])
+                  ("Name for the remote", ""), ("Time zone", "Asia/Tehran"), ("Is this right", "n")] + [("Name of your server", NAME)] + start[2:] + [("Is this right", "y")])
 check("the setup finishes", code == 0 and "All done." in text and "MISSING" not in text)
-check("nothing came from Docker Hub", "docker.io/" not in open("/docker/sarvdesk/.env").read())
+check("the containers hold only our programs", sorted(sh("docker images --format '{{.Repository}}'").split()) == ["sarvdesk/api", "sarvdesk/server"], sh("docker images"))
+check("the time zone is kept", "TIMEZONE=Asia/Tehran" in open("/docker/sarvdesk/.env").read())
 firewall = sh("ufw status")
 check("the panel's own port is closed", "21114" not in firewall and "443" in firewall and "21116/udp" in firewall, firewall)
 
@@ -47,7 +48,7 @@ class ToMe(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *a):
         return None
 sh(f"sed -i 's/^{IP} /127.0.0.1 /' /etc/hosts")
-opener = urllib.request.build_opener(urllib.request.HTTPSHandler(context=ctx), ToMe)
+opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), urllib.request.HTTPSHandler(context=ctx), ToMe)
 def page(path, data=None):
     q = urllib.request.Request(f"https://{NAME}{path}", data and json.dumps(data).encode(), {"content-type": "application/json"})
     try:
@@ -70,6 +71,6 @@ check("a second run asks nothing and keeps the key", code == 0 and "questions" n
 check("and keeps our version", "Technicians have to sign in: true" in sh("docker logs sarvdesk-hbbs 2>&1"))
 code, text = run([], {"PROXY_IP": "10.0.0.5"})
 firewall = sh("ufw status")
-check("it can move behind a proxy", code == 0 and "21114/tcp                  ALLOW       10.0.0.5" in firewall and "443" not in firewall and "caddy" not in sh("docker ps"), firewall)
+check("it can move behind a proxy", code == 0 and "21114/tcp                  ALLOW       10.0.0.5" in firewall and "443" not in firewall and "inactive" in sh("systemctl is-active caddy"), firewall)
 check("and only that proxy is trusted", "10.0.0.5" in sh("docker inspect sarvdesk-api"))
 print("The setup works.")
