@@ -2710,5 +2710,13 @@
  "No. It passes the session on, and the two computers encrypt it between themselves.": [
   "Non. Il transmet la session, et les deux ordinateurs la chiffrent entre eux.",
   "نه. رله نشست را عبور می‌دهد و دو رایانه آن را میان خود رمزنگاری می‌کنند."
+ ],
+ "What do people who get an app have to know about the license?": [
+  "Que doivent savoir sur la licence les personnes qui reçoivent une application ?",
+  "کسانی که برنامه را می‌گیرند دربارهٔ مجوز چه باید بدانند؟"
+ ],
+ "Sarvdesk is based on RustDesk and has the same license, AGPL-3.0. They may ask for the source, and the page {server}/license says where it is. Tell customers that address, for example in your contract.": [
+  "Sarvdesk est basé sur RustDesk et porte la même licence, AGPL-3.0. Ces personnes peuvent demander le code source, et la page {server}/license indique où il se trouve. Donnez cette adresse aux clients, par exemple dans votre contrat.",
+  "سرودسک بر پایهٔ RustDesk است و همان مجوز، یعنی AGPL-3.0، را دارد. آن‌ها می‌توانند کد منبع را بخواهند و صفحهٔ {server}/license جای آن را می‌گوید. این نشانی را به مشتریان بدهید، مثلاً در قرارداد."
  ]
 }

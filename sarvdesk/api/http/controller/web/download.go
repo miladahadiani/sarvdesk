@@ -32,13 +32,13 @@ var licensePage = template.Must(template.New("license").Parse(licenseHtml))
 var downloadPage = template.Must(template.New("download").Parse(downloadHtml))
 
 type downloadText struct {
-	Lang, Dir, Other, OtherLang                                  string
-	Title, Lead, Button, Empty, Version, Warning, About, Company string
-	Steps                                                        []string
-	Only, Ask, Name, Contact, Message, Send                      string
-	Sent, Wrong, Many                                            string
-	Based, LicenseTitle                                          string
-	LicenseText                                                  []string
+	Lang, Dir, Other, OtherLang                           string
+	Title, Lead, Button, Empty, Version, Warning, Company string
+	Steps                                                 []string
+	Only, Ask, Name, Contact, Message, Send               string
+	Sent, Wrong, Many                                     string
+	Based, LicenseTitle                                   string
+	LicenseText                                           []string
 }
 
 var downloadTexts = map[string]downloadText{
@@ -48,8 +48,8 @@ var downloadTexts = map[string]downloadText{
 		Button: "Download for Windows", Empty: "The app is not available yet. Please call us.", Version: "Version",
 		Steps:   []string{"Open the file you downloaded.", "Tell our technician the ID and the password you see.", "Click Accept when the technician connects."},
 		Warning: "Share the password only if you contacted us yourself. To end the session at any time, close Sarvdesk.",
-		About:   "Sarvdesk is a product of Sarvsepid Company.", Company: "Sarvsepid Company",
-		Based: "Based on RustDesk", LicenseTitle: "License",
+		Company: "Sarvsepid Company",
+		Based:   "Based on RustDesk", LicenseTitle: "License",
 		LicenseText: []string{"Sarvdesk is a product of Sarvsepid Company. It is a modified version of RustDesk, which is copyright of Purslane Tech Pte. Ltd. Its server also uses rustdesk-api by lejianwen.", "The apps and the server are free software under the GNU Affero General Public License, version 3 (AGPL-3.0). They come without any warranty.", "You can read, change and share the source under that license. It is here:"},
 		Only:        "Sarvdesk is available only for Windows at the moment.",
 		Ask:         "Do you need it for Mac, a phone or another system, or do you have a comment? Tell us.",
@@ -64,8 +64,8 @@ var downloadTexts = map[string]downloadText{
 		Button: "دانلود برای ویندوز", Empty: "برنامه هنوز آماده نیست. لطفاً با ما تماس بگیرید.", Version: "نسخهٔ",
 		Steps:   []string{"فایل دانلودشده را باز کنید.", "شناسه و رمز عبوری را که می‌بینید به کارشناس ما بگویید.", "وقتی کارشناس وصل شد، روی «پذیرش» کلیک کنید."},
 		Warning: "رمز عبور را فقط وقتی بدهید که خودتان با ما تماس گرفته‌اید. برای پایان دادن به ارتباط، هر زمان سرودسک را ببندید.",
-		About:   "سرودسک محصول شرکت سروسپید است.", Company: "شرکت سروسپید",
-		Based: "بر پایهٔ RustDesk", LicenseTitle: "مجوز",
+		Company: "شرکت سروسپید",
+		Based:   "بر پایهٔ RustDesk", LicenseTitle: "مجوز",
 		LicenseText: []string{"سرودسک محصول شرکت سروسپید است. این نرم‌افزار نسخهٔ تغییریافتهٔ RustDesk است که حق نشر آن از Purslane Tech Pte. Ltd. است. سرور آن از rustdesk-api اثر lejianwen نیز استفاده می‌کند.", "برنامه‌ها و سرور، نرم‌افزار آزاد با مجوز GNU Affero General Public License نسخهٔ ۳ (AGPL-3.0) هستند و بدون هیچ ضمانتی ارائه می‌شوند.", "با همین مجوز می‌توانید کد منبع را بخوانید، تغییر دهید و منتشر کنید. کد منبع اینجاست:"},
 		Only:        "سرودسک فعلاً فقط برای ویندوز آماده است.",
 		Ask:         "برای مک، گوشی یا سیستم دیگری به آن نیاز دارید، یا نظری دارید؟ برای ما بنویسید.",

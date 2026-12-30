@@ -122,7 +122,7 @@ func (s *AlertService) SendTestMail(m *model.MailSetting) error {
 }
 
 func alertText(what string) string {
-	return fmt.Sprintf("%s\n\nTime: %s\nServer: %s\n\nIf you did not expect this, open the admin panel and check Activity and Users.\n\n--\n© %d Sarvsepid Company. Sarvdesk is a product of Sarvsepid Company and is based on RustDesk.\n",
+	return fmt.Sprintf("%s\n\nTime: %s\nServer: %s\n\nIf you did not expect this, open the admin panel and check Activity and Users.\n\n--\n© %d Sarvsepid Company. Based on RustDesk.\n",
 		what, time.Now().Format("2 January 2006, 15:04 MST"), Config.Rustdesk.ApiServer, time.Now().Year())
 }
 

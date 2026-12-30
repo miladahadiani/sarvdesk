@@ -5,7 +5,7 @@ import phrases from '@/utils/i18n/phrases.json'
 import { useAppStore } from '@/store/app'
 
 const trans = { en, fr, fa }
-export const lang = () => useAppStore().setting.lang
+const lang = () => useAppStore().setting.lang
 
 // Short texts with a name, such as T('Save').
 export function T (key, params, num = 0) {

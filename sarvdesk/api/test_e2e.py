@@ -399,7 +399,7 @@ try:
     page = raw("/download")
     check("the page opens before there is an app", b"not available yet" in page[2] and raw("/download/sarvdesk")[3].endswith("/download"))
     lic = raw("/license")[2]
-    check("the footer has no source link, the license page does", b"github.com" not in page[2] and b'href="/license' in page[2] and b"github.com/miladahadiani/sarvdesk" in lic and b"AGPL-3.0" in lic and 'dir="rtl"' in raw("/license?lang=fa")[2].decode())
+    check("the footer has no link, the license page says where the source is", b"<a" not in page[2].split(b"<footer>")[1] and b"github.com" not in page[2] and b"github.com/miladahadiani/sarvdesk" in lic and b"AGPL-3.0" in lic and 'dir="rtl"' in raw("/license?lang=fa")[2].decode())
     check("the Persian font is served, and nothing else", raw("/download/fonts/vazirmatn-arabic.woff2")[2][:4] == b"wOF2" and call("/download/fonts/download.html")[0] == 404 and call("/download/fonts/..%2Fdownload.go")[0] == 404)
     check("technicians cannot upload", upload_app(tech_token, "000000", exe)["code"] == 403)
     check("an upload needs a right code", upload_app(token, "000000", exe)["code"] == 101)
