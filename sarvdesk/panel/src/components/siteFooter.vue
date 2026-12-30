@@ -1,13 +1,12 @@
 <template>
   <footer>
     <span>© <bdi>{{ new Date().getFullYear() }}</bdi> {{ L('Sarvsepid Company') }}</span>
-    <span>{{ L('Based on RustDesk') }}</span>
-    <a href="https://github.com/miladahadiani/sarvdesk" target="_blank" rel="noopener">{{ L('Source code') }}</a>
+    <a :href="`/license?lang=${lang() === 'fa' ? 'fa' : 'en'}`" target="_blank" rel="noopener">{{ L('Based on RustDesk') }}</a>
   </footer>
 </template>
 
 <script setup>
-  import { L } from '@/utils/i18n'
+  import { L, lang } from '@/utils/i18n'
 </script>
 
 <style scoped lang="scss">

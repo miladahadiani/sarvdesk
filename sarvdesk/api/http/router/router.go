@@ -14,6 +14,7 @@ func WebInit(g *gin.Engine) {
 	g.GET("/download", d.Page)
 	g.POST("/download", d.Message)
 	g.GET("/download/icon.svg", d.Icon)
+	g.GET("/license", d.License)
 	g.GET("/download/fonts/:name", d.Font)
 	g.GET("/download/sarvdesk", d.Support)
 	g.HEAD("/download/sarvdesk", d.Support)

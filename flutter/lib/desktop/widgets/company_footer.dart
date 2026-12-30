@@ -1,11 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_hbb/models/platform_model.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class CompanyFooter extends StatelessWidget {
-  static const _source = 'github.com/miladahadiani/sarvdesk';
-
   final bool persian;
   const CompanyFooter({Key? key, required this.persian}) : super(key: key);
+
+  /// Our server says there what Sarvdesk is made of and where its source is.
+  Future<void> _openLicense() async {
+    final server = await bind.mainGetApiServer();
+    await launchUrl(
+        Uri.parse('$server/license?lang=${persian ? 'fa' : 'en'}'));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -22,16 +28,15 @@ class CompanyFooter extends StatelessWidget {
           children: [
             Text(
               persian
-                  ? '© $year شرکت سروسپید. سرودسک محصول شرکت سروسپید و بر پایهٔ RustDesk است. کد منبع:'
-                  : '© $year Sarvsepid Company. Sarvdesk is a product of Sarvsepid Company and is based on RustDesk. Source code:',
+                  ? '© $year شرکت سروسپید. سرودسک محصول شرکت سروسپید است.'
+                  : '© $year Sarvsepid Company. Sarvdesk is a product of Sarvsepid Company.',
               style: style,
             ),
             InkWell(
-              onTap: () => launchUrl(Uri.parse('https://$_source')),
+              onTap: () => _openLicense(),
               child: Text(
-                _source,
-                textDirection: TextDirection.ltr,
-                style: style.copyWith(decoration: TextDecoration.underline),
+                persian ? 'بر پایهٔ RustDesk' : 'Based on RustDesk',
+                style: style,
               ),
             ),
           ],
