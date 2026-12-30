@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 #
-# Prepares an Ubuntu 24.04 server for Sarvdesk. Afterwards run install-server.sh.
+# Turns a fresh Ubuntu 24.04 server into a Sarvdesk server. Keep install-server.sh in the same folder.
 # Safe to run again: it keeps keys, data and passwords, and remembers the names.
 # It downloads only from Ubuntu's package servers and from our GitHub.
 #
-# Lab, on a private network:
+# It asks for the name and address:
 #   bash setup.sh
-# Public server, with HTTPS by itself:
+# Or without questions. A public server, with HTTPS by itself:
 #   SERVER_HOST=desk.example.com ADMIN_HOST=desk.example.com bash setup.sh
 # Public server behind your own HTTPS proxy:
 #   SERVER_HOST=id.example.com ADMIN_HOST=desk.example.com PROXY_IP=10.0.0.5 bash setup.sh
@@ -14,11 +14,13 @@
 #   SERVER_HOST  name the apps connect to
 #   ADMIN_HOST   name of the admin panel, served over HTTPS
 #   PROXY_IP     private address of the proxy. Only it can reach the panel's port.
+# For a lab on a private network: LAB=1 bash setup.sh
 # Without ADMIN_HOST the admin panel is never public.
 #
 set -Eeuo pipefail
 trap 'echo; echo "FAILED at line $LINENO. Copy everything above and send it over." >&2' ERR
 
+INSTALLER="$(cd "$(dirname "$0")" && pwd)/install-server.sh"
 BASE="${BASE:-/docker/sarvdesk}"
 UPDATE="${UPDATE:-0}"
 TIMEZONE="${TIMEZONE:-America/Toronto}"
@@ -35,6 +37,8 @@ die()  { printf '\nERROR: %s\n' "$*" >&2; exit 1; }
 
 # ---------------------------------------------------------------- checks
 [[ $EUID -eq 0 ]] || die "Run this with sudo."
+[[ -f "$INSTALLER" ]] || die "Put install-server.sh in the same folder first."
+[[ "$(uname -m)" == "x86_64" ]] || die "Sarvdesk needs an Intel or AMD (x86_64) server."
 . /etc/os-release
 [[ "${ID:-}" == "ubuntu" ]] || die "This script expects Ubuntu, found ${ID:-unknown}."
 
@@ -50,14 +54,64 @@ fi
 ENV_FILE="$BASE/.env"
 saved() { [[ -f "$ENV_FILE" ]] && sed -n "s/^$1=//p" "$ENV_FILE" | head -n1 || true; }
 
+NAME='^[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?$'
+IPV4='^[0-9]{1,3}(\.[0-9]{1,3}){3}$'
+ask() {  # ask VARIABLE PATTERN QUESTION [DEFAULT]
+  local answer
+  while true; do
+    read -r -p "$3${4:+ [$4]}: " answer
+    answer="$(tr -d '[:space:]' <<< "${answer:-${4:-}}")"
+    answer="${answer#http://}"; answer="${answer#https://}"; answer="${answer%/}"
+    if [[ "$answer" =~ $2 ]]; then printf -v "$1" '%s' "$answer"; return; fi
+    echo "  That does not look right. Please try again."
+  done
+}
+points_to() {  # points_to NAME ADDRESS
+  local found
+  found="$(getent ahostsv4 "$1" | awk '{print $1}' | sort -u | paste -sd ' ' || true)"
+  if [[ " $found " == *" $2 "* ]]; then echo "  OK       $1 points to $2"; return; fi
+  echo "  WARNING  $1 points to ${found:-nothing}, not to $2."
+  echo "           Set an A record in your DNS first. The certificate cannot work without it."
+  local go; read -r -p "  Continue anyway? (yes/no) [no]: " go
+  [[ "$go" == yes ]] || die "Nothing was changed. Run this again when the DNS record works."
+}
+if [[ -z "${SERVER_HOST:-}${ADMIN_HOST:-}$(saved SERVER_HOST)" && "${LAB:-0}" != 1 && -t 0 ]]; then
+  FULL_NAME='^[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$'
+  while true; do
+    echo
+    echo "A few questions before anything is changed."
+    ask ADMIN_HOST "$FULL_NAME" "Name of your server, for example desk.example.com"
+    ask PUBLIC_IP "$IPV4" "Public IP address of this server" \
+      "$([[ -n "$LAN" || "$VM_IP" =~ ^100\. ]] || echo "$VM_IP")"
+    echo "Who takes care of HTTPS?"
+    echo "  1) This server, by itself, with a free certificate"
+    echo "  2) My own reverse proxy, over the private network"
+    ask WAY '^[12]$' "Choose 1 or 2" 1
+    SERVER_HOST="$ADMIN_HOST"
+    if [[ "$WAY" == 2 ]]; then
+      ask PROXY_IP "$IPV4" "Private IP address of your proxy"
+      echo "The remote sessions cannot go through a web proxy, so they need a name that"
+      echo "points straight to this server. It can be the same name only if both have the same IP."
+      ask SERVER_HOST "$FULL_NAME" "Name for the remote sessions" "id.${ADMIN_HOST#*.}"
+    fi
+    echo
+    echo "  Panel and downloads:  https://$ADMIN_HOST"
+    echo "  Remote sessions:      $SERVER_HOST ($PUBLIC_IP)"
+    echo "  HTTPS:                $([[ "$WAY" == 1 ]] && echo "this server" || echo "your proxy at $PROXY_IP")"
+    ask RIGHT '^(y|n|yes|no)$' "Is this right? (y/n)" y
+    [[ "$RIGHT" == n* ]] || break
+    PROXY_IP=""
+  done
+  points_to "$SERVER_HOST" "$PUBLIC_IP"
+fi
+
 SERVER_HOST="${SERVER_HOST:-$(saved SERVER_HOST)}"
 SERVER_HOST="${SERVER_HOST:-$VM_IP}"
 ADMIN_HOST="${ADMIN_HOST:-$(saved ADMIN_HOST)}"
 PROXY_IP="${PROXY_IP:-$(saved PROXY_IP)}"
-NAME='^[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?$'
 [[ "$SERVER_HOST" =~ $NAME ]] || die "SERVER_HOST must be a plain name, without https:// or a port."
 [[ -z "$ADMIN_HOST" || "$ADMIN_HOST" =~ $NAME ]] || die "ADMIN_HOST must be a plain name, without https:// or a port."
-[[ -z "$PROXY_IP" || "$PROXY_IP" =~ ^[0-9]+(\.[0-9]+){3}$ ]] || die "PROXY_IP must be one IPv4 address."
+[[ -z "$PROXY_IP" || "$PROXY_IP" =~ $IPV4 ]] || die "PROXY_IP must be one IPv4 address."
 [[ -z "$PROXY_IP" || -n "$ADMIN_HOST" ]] || die "PROXY_IP needs ADMIN_HOST too."
 CADDY=0; [[ -z "$ADMIN_HOST" || -n "$PROXY_IP" ]] || CADDY=1
 # A public server's private network can have strangers on it too.
@@ -224,6 +278,9 @@ if [[ -n "$PROXY_IP" ]]; then
 fi
 if [[ $CADDY == 1 ]]; then
   ufw allow 80,443/tcp comment 'Admin panel, HTTPS' >/dev/null
+else
+  ufw delete allow 80,443/tcp >/dev/null 2>&1 || true
+  docker rm -f sarvdesk-caddy >/dev/null 2>&1 || true
 fi
 ufw --force enable >/dev/null
 
@@ -255,6 +312,9 @@ if [[ ! -s "$PASS_FILE" ]]; then
   docker compose exec -T api ./apimain reset-admin-pwd "$NEW_PASS" >/dev/null
   ( umask 077; printf '%s\n' "$NEW_PASS" > "$PASS_FILE" )
 fi
+
+step "Installing Sarvdesk"
+BASE="$BASE" bash "$INSTALLER"
 
 # ---------------------------------------------------------------- report
 step "Checking"

@@ -1,0 +1,32 @@
+name: Sarvdesk setup test
+
+# Installs a complete server on a clean Ubuntu, the way the instructions say.
+on:
+  workflow_dispatch:
+  push:
+    branches: [sarvdesk-api]
+    paths: ["sarvdesk/server/*.sh", "sarvdesk/server/test_setup.py", ".github/workflows/sarvdesk-setup-test.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          persist-credentials: false
+      - name: Take Docker away, like on a new server
+        run: |
+          sudo systemctl stop docker.socket docker containerd || true
+          sudo apt-get purge -y -q docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin moby-engine moby-cli moby-containerd moby-buildx moby-compose 2>/dev/null || sudo apt-get purge -y -q 'docker-*' 'containerd*' 'moby-*'
+          sudo rm -rf /var/lib/docker /usr/libexec/docker /usr/local/lib/docker /root/.docker "$HOME/.docker" /etc/apt/sources.list.d/docker.list
+          sudo rm -f /usr/local/bin/docker-compose
+          ! command -v docker
+          # Only Ubuntu and GitHub, like in a country that Docker does not serve
+          printf '0.0.0.0 %s\n' docker.io registry-1.docker.io auth.docker.io index.docker.io download.docker.com production.cloudflare.docker.com | sudo tee -a /etc/hosts
+          pip install --break-system-packages pexpect
+      - name: Install
+        run: sudo python3 sarvdesk/server/test_setup.py
