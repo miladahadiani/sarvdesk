@@ -19,6 +19,7 @@ fn edition_json(name: &str) -> Option<&'static str> {
 
 fn server_json(name: &str) -> Option<&'static str> {
     match name {
+        "production" => Some(include_str!("../sarvdesk/servers/production.json")),
         "lab" => Some(include_str!("../sarvdesk/servers/lab.json")),
         _ => None,
     }
@@ -65,8 +66,11 @@ mod tests {
 
     #[test]
     fn every_edition_is_locked_to_its_server() {
-        for edition in ["support", "unattended", "technician"] {
-            let data = build_config(edition, "lab").unwrap();
+        for (edition, server) in ["support", "unattended", "technician"]
+            .iter()
+            .flat_map(|e| ["production", "lab"].map(|s| (*e, s)))
+        {
+            let data = build_config(edition, server).unwrap();
             let settings = data["override-settings"].as_object().unwrap();
             for key in [
                 "custom-rendezvous-server",
@@ -82,6 +86,8 @@ mod tests {
             assert_eq!(settings["direct-server"], "N");
             assert_eq!(settings["hide-server-settings"], "Y");
         }
+        let production = &build_config("support", "production").unwrap()["override-settings"];
+        assert_eq!(production["api-server"], "https://desk.sarvsepid.ir");
         assert_eq!(
             build_config("support", "lab").unwrap()["conn-type"],
             "incoming"
