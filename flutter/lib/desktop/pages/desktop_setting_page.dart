@@ -2662,11 +2662,12 @@ class _AboutState extends State<_About> {
                   child: Text('${translate('ID')}: $myId')
                       .marginSymmetric(vertical: 4.0)),
               InkWell(
-                  onTap: () {
-                    launchUrlString('https://github.com/miladahadiani/sarvdesk');
+                  onTap: () async {
+                    launchUrlString(
+                        '${await bind.mainGetApiServer()}/license');
                   },
                   child: Text(
-                    'Source code (AGPL-3.0)',
+                    'License (AGPL-3.0)',
                     style: linkStyle,
                   ).marginSymmetric(vertical: 4.0)),
               Container(

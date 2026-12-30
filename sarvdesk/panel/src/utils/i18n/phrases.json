@@ -2718,5 +2718,149 @@
  "Sarvdesk is based on RustDesk and has the same license, AGPL-3.0. They may ask for the source, and the page {server}/license says where it is. Tell customers that address, for example in your contract.": [
   "Sarvdesk est basé sur RustDesk et porte la même licence, AGPL-3.0. Ces personnes peuvent demander le code source, et la page {server}/license indique où il se trouve. Donnez cette adresse aux clients, par exemple dans votre contrat.",
   "سرودسک بر پایهٔ RustDesk است و همان مجوز، یعنی AGPL-3.0، را دارد. آن‌ها می‌توانند کد منبع را بخواهند و صفحهٔ {server}/license جای آن را می‌گوید. این نشانی را به مشتریان بدهید، مثلاً در قرارداد."
+ ],
+ "Sign in, set up your authenticator app, and store the recovery codes in a safe place.": [
+  "Connectez-vous, configurez votre application d’authentification et rangez les codes de récupération en lieu sûr.",
+  "وارد شوید، برنامهٔ کد دومرحله‌ای را تنظیم کنید و کدهای بازیابی را جای امنی نگه دارید."
+ ],
+ "Open the menu with your name in the top corner and choose Change password.": [
+  "Ouvrez le menu à votre nom dans le coin supérieur et choisissez de changer le mot de passe.",
+  "منوی نام خود را در گوشهٔ بالا باز کنید و تغییر رمز عبور را انتخاب کنید."
+ ],
+ "Set up Email alerts and send a test.": [
+  "Configurez les alertes par courriel et envoyez un test.",
+  "هشدارهای ایمیلی را تنظیم کنید و یک ایمیل آزمایشی بفرستید."
+ ],
+ "Make a backup key under Backup, and turn on scheduled backups.": [
+  "Créez une clé de sauvegarde sous Sauvegarde et activez les sauvegardes planifiées.",
+  "در بخش پشتیبان یک کلید بسازید و پشتیبان‌گیری زمان‌بندی‌شده را روشن کنید."
+ ],
+ "Add a computer group for each customer, then a user for each technician with the groups they need.": [
+  "Ajoutez un groupe d’ordinateurs par client, puis un utilisateur par technicien avec les groupes nécessaires.",
+  "برای هر مشتری یک گروه رایانه بسازید و سپس برای هر تکنسین یک کاربر با گروه‌های لازم."
+ ],
+ "Upload the three apps under Apps, and open the download link once yourself.": [
+  "Publiez les trois applications sous Applications et ouvrez une fois vous-même le lien de téléchargement.",
+  "سه برنامه را در بخش برنامه‌ها بارگذاری کنید و یک بار خودتان پیوند دانلود را باز کنید."
+ ],
+ "Help one test computer from start to finish before you give the link to customers.": [
+  "Dépannez un ordinateur de test du début à la fin avant de donner le lien aux clients.",
+  "پیش از دادن پیوند به مشتریان، یک رایانهٔ آزمایشی را از آغاز تا پایان کمک کنید."
+ ],
+ "Decide under Customer access whether to use the list of networks or only approved computers.": [
+  "Décidez sous Accès des clients si vous utilisez la liste de réseaux ou seulement les ordinateurs approuvés.",
+  "در دسترسی مشتریان تصمیم بگیرید که فهرست شبکه‌ها یا فقط رایانه‌های تأییدشده به کار برود."
+ ],
+ "Set up a new server, in order": [
+  "Configurer un nouveau serveur, dans l’ordre",
+  "راه‌اندازی سرور تازه، به‌ترتیب"
+ ],
+ "How do I change my password?": [
+  "Comment changer mon mot de passe ?",
+  "چطور رمز عبورم را عوض کنم؟"
+ ],
+ "Open the menu with your name in the top corner and choose Change password. After that you are signed out everywhere, also in Sarvdesk Technician, so sign in again with the new one.": [
+  "Ouvrez le menu à votre nom dans le coin supérieur et choisissez de changer le mot de passe. Vous êtes ensuite déconnecté partout, y compris dans Sarvdesk Technician : reconnectez-vous avec le nouveau.",
+  "منوی نام خود را در گوشهٔ بالا باز کنید و تغییر رمز عبور را انتخاب کنید. پس از آن همه‌جا، از جمله در سرودسک کارشناس، از حساب خارج می‌شوید و باید با رمز تازه دوباره وارد شوید."
+ ],
+ "I forgot my password": [
+  "J’ai oublié mon mot de passe",
+  "رمز عبورم را فراموش کرده‌ام"
+ ],
+ "Another admin sets a new one next to your name under Users. If you are the only admin, run on the server: cd /docker/sarvdesk && docker compose exec api ./apimain reset-admin-pwd NEW-PASSWORD": [
+  "Un autre administrateur en définit un nouveau à côté de votre nom sous Utilisateurs. Si vous êtes le seul administrateur, exécutez sur le serveur : cd /docker/sarvdesk && docker compose exec api ./apimain reset-admin-pwd NEW-PASSWORD",
+  "مدیر دیگری در بخش کاربران کنار نام شما رمز تازه می‌گذارد. اگر تنها مدیر هستید، روی سرور اجرا کنید: cd /docker/sarvdesk && docker compose exec api ./apimain reset-admin-pwd NEW-PASSWORD"
+ ],
+ "How do I change the language or the dark mode?": [
+  "Comment changer la langue ou le mode sombre ?",
+  "چطور زبان یا حالت تیره را عوض کنم؟"
+ ],
+ "Use the two buttons in the top corner. Each browser remembers its own choice.": [
+  "Utilisez les deux boutons du coin supérieur. Chaque navigateur garde son propre choix.",
+  "از دو دکمهٔ گوشهٔ بالا استفاده کنید. هر مرورگر انتخاب خودش را به یاد می‌سپارد."
+ ],
+ "I see a sign-in that was not me": [
+  "Je vois une connexion qui n’est pas la mienne",
+  "ورودی می‌بینم که کار من نبوده است"
+ ],
+ "Change your password right away. That also ends the other sign-in. Then look at Sign-ins for the address it came from.": [
+  "Changez votre mot de passe tout de suite, ce qui met aussi fin à l’autre connexion. Regardez ensuite dans les connexions de quelle adresse elle venait.",
+  "بی‌درنگ رمز خود را عوض کنید. این کار ورود دیگر را هم می‌بندد. سپس در ورودها ببینید از چه نشانی‌ای بوده است."
+ ],
+ "Your own account and this panel": [
+  "Votre compte et ce panneau",
+  "حساب خودتان و این پنل"
+ ],
+ "An address book is a technician's list of computers, with a name, a contact and a note for each. It appears in this panel and in Sarvdesk Technician.": [
+  "Un carnet d’adresses est la liste d’ordinateurs d’un technicien, avec un nom, un contact et une note pour chacun. Il apparaît dans ce panneau et dans Sarvdesk Technician.",
+  "دفترچهٔ نشانی فهرست رایانه‌های یک تکنسین است و برای هر رایانه نام، تماس و یادداشت دارد. این فهرست در همین پنل و در سرودسک کارشناس دیده می‌شود."
+ ],
+ "How do I share a book with my team?": [
+  "Comment partager un carnet avec mon équipe ?",
+  "چطور دفترچه‌ای را با تیمم به اشتراک بگذارم؟"
+ ],
+ "Under Address books, create a book, open its sharing rules, and choose a person or a team and whether they can only read or also change it.": [
+  "Sous Carnets d’adresses, créez un carnet, ouvrez ses règles de partage, puis choisissez une personne ou une équipe et si elle peut seulement lire ou aussi modifier.",
+  "در دفترچه‌های نشانی یک دفترچه بسازید، قانون‌های اشتراک آن را باز کنید و شخص یا تیم و اجازهٔ فقط خواندن یا تغییر را انتخاب کنید."
+ ],
+ "Should I save passwords in it?": [
+  "Faut-il y enregistrer des mots de passe ?",
+  "آیا رمزها را در آن ذخیره کنم؟"
+ ],
+ "No. Keep them in a password manager.": [
+  "Non. Gardez-les dans un gestionnaire de mots de passe.",
+  "نه. آن‌ها را در برنامهٔ مدیریت رمز نگه دارید."
+ ],
+ "What are tags for?": [
+  "À quoi servent les étiquettes ?",
+  "برچسب‌ها برای چه هستند؟"
+ ],
+ "They mark computers with a word and a color, for example a customer or a city, so a long list is easier to filter.": [
+  "Elles marquent les ordinateurs d’un mot et d’une couleur, par exemple un client ou une ville, pour filtrer plus facilement une longue liste.",
+  "رایانه‌ها را با یک واژه و رنگ، مثلاً نام مشتری یا شهر، نشانه‌گذاری می‌کنند تا فهرست بلند راحت‌تر محدود شود."
+ ],
+ "Address books, contacts and tags": [
+  "Carnets d’adresses, contacts et étiquettes",
+  "دفترچه‌های نشانی، تماس‌ها و برچسب‌ها"
+ ],
+ "Where do I see who connected to a customer?": [
+  "Où voir qui s’est connecté à un client ?",
+  "کجا ببینم چه کسی به مشتری وصل شده است؟"
+ ],
+ "Under Activity > Connections, with the technician, the computer, the start and the end.": [
+  "Sous Activité > Connexions, avec le technicien, l’ordinateur, le début et la fin.",
+  "در فعالیت‌ها > ارتباط‌ها، همراه با تکنسین، رایانه، آغاز و پایان."
+ ],
+ "Where do I see copied files?": [
+  "Où voir les fichiers copiés ?",
+  "کجا فایل‌های جابه‌جاشده را ببینم؟"
+ ],
+ "Under Activity > File transfers. It shows the names and the direction, not the contents.": [
+  "Sous Activité > Transferts de fichiers. On y voit les noms et le sens, pas le contenu.",
+  "در فعالیت‌ها > انتقال فایل‌ها. نام و جهت انتقال دیده می‌شود، نه محتوای فایل."
+ ],
+ "How do I sign somebody out?": [
+  "Comment déconnecter quelqu’un ?",
+  "چطور کسی را از حسابش خارج کنم؟"
+ ],
+ "Delete the entry under Active sign-ins. To keep the person out, disable the account under Users.": [
+  "Supprimez l’entrée sous Connexions actives. Pour bloquer la personne, désactivez le compte sous Utilisateurs.",
+  "مورد آن را در ورودهای فعال حذف کنید. برای بستن راه ورود، حساب را در کاربران غیرفعال کنید."
+ ],
+ "Who did what, and when": [
+  "Qui a fait quoi, et quand",
+  "چه کسی، چه کاری، چه زمانی"
+ ],
+ "In which language does the download page open?": [
+  "Dans quelle langue la page de téléchargement s’ouvre-t-elle ?",
+  "صفحهٔ دانلود به چه زبانی باز می‌شود؟"
+ ],
+ "In Persian. Customers can change to English at the top, and you can send the English page with ?lang=en at the end of the link.": [
+  "En persan. Les clients peuvent passer à l’anglais en haut de la page, et vous pouvez envoyer la page anglaise en ajoutant ?lang=en à la fin du lien.",
+  "به فارسی. مشتری می‌تواند بالای صفحه انگلیسی را انتخاب کند و شما می‌توانید با افزودن ?lang=en به پایان پیوند، صفحهٔ انگلیسی را بفرستید."
+ ],
+ "Find and group computers, decide which can be reached, and keep address books": [
+  "Trouver et regrouper les ordinateurs, décider lesquels sont joignables et tenir les carnets d’adresses",
+  "یافتن و گروه‌بندی رایانه‌ها، تعیین رایانه‌های قابل دسترسی و نگهداری دفترچه‌های نشانی"
  ]
 }

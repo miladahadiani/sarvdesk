@@ -396,10 +396,10 @@ try:
         with urllib.request.urlopen(urllib.request.Request(BASE + "/api/admin/apps", form, {"api-token": t, "content-type": "multipart/form-data; boundary=x"})) as f:
             return json.load(f)
     exe = b"MZ" + bytes(58) + struct.pack("<I", 64) + b"PE\0\0" + struct.pack("<HHIIIHH", 0x8664, 0, 0, 0, 0, 0, 2) + bytes(200)
-    page = raw("/download")
+    page = raw("/download?lang=en")
     check("the page opens before there is an app", b"not available yet" in page[2] and raw("/download/sarvdesk")[3].endswith("/download"))
-    lic = raw("/license")[2]
-    check("the footer has no link, the license page says where the source is", b"<a" not in page[2].split(b"<footer>")[1] and b"github.com" not in page[2] and b"github.com/miladahadiani/sarvdesk" in lic and b"AGPL-3.0" in lic and 'dir="rtl"' in raw("/license?lang=fa")[2].decode())
+    lic = raw("/license?lang=en")[2]
+    check("the footer has no link, the license page says where the source is", b"<a" not in page[2].split(b"<footer>")[1] and b"github.com" not in page[2] and b"github.com" not in lic and b"sarvdesk-source.tar.gz" in lic and b"AGPL-3.0" in lic and 'dir="rtl"' in raw("/license?lang=fa")[2].decode())
     check("the Persian font is served, and nothing else", raw("/download/fonts/vazirmatn-arabic.woff2")[2][:4] == b"wOF2" and call("/download/fonts/download.html")[0] == 404 and call("/download/fonts/..%2Fdownload.go")[0] == 404)
     check("technicians cannot upload", upload_app(tech_token, "000000", exe)["code"] == 403)
     check("an upload needs a right code", upload_app(token, "000000", exe)["code"] == 101)
@@ -419,14 +419,14 @@ try:
     check("a zip file without exactly one app is refused", "more than one" in upload_app(token, recovery[7], zipped("a.exe", "b.exe"))["message"])
     got = raw("/download/sarvdesk")
     check("anyone gets the newest support app", got[2] == exe and "Sarvdesk-1.5.5.exe" in got[1]["Content-Disposition"], got[1])
-    check("the page shows the version", b"1.5.5" in raw("/download")[2] and 'dir="rtl"' in raw("/download", **{"accept-language": "fa-IR,fa"})[2].decode() and 'dir="rtl"' in raw("/download?lang=fa")[2].decode())
+    check("the page shows the version", b"1.5.5" in raw("/download")[2] and 'dir="rtl"' in raw("/download", **{"accept-language": "en-US,en"})[2].decode() and 'dir="ltr"' in raw("/download?lang=en")[2].decode())
     check("the technician app is uploaded", upload_app(token, recovery[5], exe + b"t", "technician", "1.5.6")["code"] == 0)
     check("it needs a sign-in", call("/api/admin/apps/file?edition=technician")[1]["code"] == 403 and b"echnician-" not in raw("/download")[2])
     got = raw("/api/admin/apps/file?edition=technician", tech_token)
     check("technicians can download it", got[2] == exe + b"t" and "SarvdeskTechnician-1.5.6.exe" in got[1]["Content-Disposition"], got[1])
     check("downloads are counted", [a["downloads"] for a in call("/api/admin/apps", token=token)[1]["data"]["list"]] == [1, 1])
     check("technicians cannot remove apps", call("/api/admin/apps/delete", {"edition": "support"}, tech_token)[1]["code"] == 403)
-    check("an app is removed", call("/api/admin/apps/delete", {"edition": "support"}, token)[1]["code"] == 0 and b"not available yet" in raw("/download")[2])
+    check("an app is removed", call("/api/admin/apps/delete", {"edition": "support"}, token)[1]["code"] == 0 and b"not available yet" in raw("/download?lang=en")[2])
 
     # Messages from customers.
     def write(ip, follow=True, **fields):

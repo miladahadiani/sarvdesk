@@ -25,11 +25,25 @@ export const helpTopics = [
         ['Messages', 'Answer help requests from the app and messages from the download page'],
         ['Alerts', 'See everything the server warned you about'],
         ['Apps', 'Copy the customers\' download link, and publish new versions'],
-        ['Computers', 'Find computers, group them, and keep address books'],
+        ['Computers', 'Find and group computers, decide which can be reached, and keep address books'],
         ['People', 'Manage technicians, teams and active sign-ins'],
         ['Activity', 'See who connected where, file transfers and sign-ins'],
         ['Server', 'See how the server is doing, and set up email alerts and backups'],
         ['My account', 'Change your own password, phone and address book'],
+      ] },
+    ],
+  },
+  {
+    id: 'start', title: 'Set up a new server, in order', body: [
+      { steps: [
+        'Sign in, set up your authenticator app, and store the recovery codes in a safe place.',
+        'Open the menu with your name in the top corner and choose Change password.',
+        'Set up Email alerts and send a test.',
+        'Make a backup key under Backup, and turn on scheduled backups.',
+        'Add a computer group for each customer, then a user for each technician with the groups they need.',
+        'Upload the three apps under Apps, and open the download link once yourself.',
+        'Help one test computer from start to finish before you give the link to customers.',
+        'Decide under Customer access whether to use the list of networks or only approved computers.',
       ] },
     ],
   },
@@ -61,6 +75,16 @@ export const helpTopics = [
         ['How fast do I see a new one?', 'Within about 15 seconds while the panel is open in a browser tab.'],
         ['What is the number for?', 'Each request is a ticket with its own number, which the customer sees too. Use it when you talk about it.'],
         ['The customer has the same problem again', 'They can write in the closed ticket, under Earlier tickets in the app. That opens it again, with everything written before.'],
+      ] },
+    ],
+  },
+  {
+    id: 'books', title: 'Address books, contacts and tags', body: [
+      { p: 'An address book is a technician\'s list of computers, with a name, a contact and a note for each. It appears in this panel and in Sarvdesk Technician.' },
+      { qa: [
+        ['How do I share a book with my team?', 'Under Address books, create a book, open its sharing rules, and choose a person or a team and whether they can only read or also change it.'],
+        ['Should I save passwords in it?', 'No. Keep them in a password manager.'],
+        ['What are tags for?', 'They mark computers with a word and a color, for example a customer or a city, so a long list is easier to filter.'],
       ] },
     ],
   },
@@ -180,6 +204,16 @@ export const helpTopics = [
     ],
   },
   {
+    id: 'account', title: 'Your own account and this panel', body: [
+      { qa: [
+        ['How do I change my password?', 'Open the menu with your name in the top corner and choose Change password. After that you are signed out everywhere, also in Sarvdesk Technician, so sign in again with the new one.'],
+        ['I forgot my password', 'Another admin sets a new one next to your name under Users. If you are the only admin, run on the server: cd /docker/sarvdesk && docker compose exec api ./apimain reset-admin-pwd NEW-PASSWORD'],
+        ['How do I change the language or the dark mode?', 'Use the two buttons in the top corner. Each browser remembers its own choice.'],
+        ['I see a sign-in that was not me', 'Change your password right away. That also ends the other sign-in. Then look at Sign-ins for the address it came from.'],
+      ] },
+    ],
+  },
+  {
     id: 'two-factor', title: 'Two-factor sign-in', body: [
       { qa: [
         ['How is it set up?', 'At the first sign-in, scan the QR code with an authenticator app and save the recovery codes. Technicians do this once here in the panel before they sign in to the app.'],
@@ -217,12 +251,22 @@ export const helpTopics = [
         'Open the customer link and download the app once yourself, to be sure.',
       ] },
       { qa: [
+        ['In which language does the download page open?', 'In Persian. Customers can change to English at the top, and you can send the English page with ?lang=en at the end of the link.'],
         ['Do installed apps update by themselves?', 'No. They keep their version until someone downloads and opens the new one. The ID stays the same when it is installed over the old version.'],
         ['Can customers ask for a Mac or phone version?', 'Yes. The page says that only Windows is available now, and has a form. What they write arrives under Messages, and by email when email alerts are on.'],
         ['Where do technicians get their app?', 'They sign in to this panel and open Apps. The Technician app is never on the public page.'],
         ['What do people who get an app have to know about the license?', 'Sarvdesk is based on RustDesk and has the same license, AGPL-3.0. They may ask for the source, and the page {server}/license says where it is. Tell customers that address, for example in your contract.'],
         ['Windows shows a warning about an unknown publisher', 'It appears until the apps are signed with your company\'s certificate.'],
         ['The new version has a problem', 'Upload the previous file again. Keep a copy of every version you publish.'],
+      ] },
+    ],
+  },
+  {
+    id: 'history', title: 'Who did what, and when', body: [
+      { qa: [
+        ['Where do I see who connected to a customer?', 'Under Activity > Connections, with the technician, the computer, the start and the end.'],
+        ['Where do I see copied files?', 'Under Activity > File transfers. It shows the names and the direction, not the contents.'],
+        ['How do I sign somebody out?', 'Delete the entry under Active sign-ins. To keep the person out, disable the account under Users.'],
       ] },
     ],
   },

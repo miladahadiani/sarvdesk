@@ -7,7 +7,6 @@ import (
 	"html/template"
 	"net/http"
 	"path"
-	"strings"
 	"time"
 
 	"github.com/gin-gonic/gin"
@@ -37,7 +36,7 @@ type downloadText struct {
 	Steps                                                 []string
 	Only, Ask, Name, Contact, Message, Send               string
 	Sent, Wrong, Many                                     string
-	Based, LicenseTitle                                   string
+	Based, LicenseTitle, SourceFile                       string
 	LicenseText                                           []string
 }
 
@@ -49,8 +48,8 @@ var downloadTexts = map[string]downloadText{
 		Steps:   []string{"Open the file you downloaded.", "Tell our technician the ID and the password you see.", "Click Accept when the technician connects."},
 		Warning: "Share the password only if you contacted us yourself. To end the session at any time, close Sarvdesk.",
 		Company: "Sarvsepid Company",
-		Based:   "Based on RustDesk", LicenseTitle: "License",
-		LicenseText: []string{"Sarvdesk is a product of Sarvsepid Company. It is a modified version of RustDesk, which is copyright of Purslane Tech Pte. Ltd. Its server also uses rustdesk-api by lejianwen.", "The apps and the server are free software under the GNU Affero General Public License, version 3 (AGPL-3.0). They come without any warranty.", "You can read, change and share the source under that license. It is here:"},
+		Based:   "Based on RustDesk", LicenseTitle: "License", SourceFile: "Download the source",
+		LicenseText: []string{"Sarvdesk is a product of Sarvsepid Company. It is a modified version of RustDesk, which is copyright of Purslane Tech Pte. Ltd. Its server also uses rustdesk-api by lejianwen.", "The apps and the server are free software under the GNU Affero General Public License, version 3 (AGPL-3.0). They come without any warranty.", "You can read, change and share the source under that license. You can get it from this server:"},
 		Only:        "Sarvdesk is available only for Windows at the moment.",
 		Ask:         "Do you need it for Mac, a phone or another system, or do you have a comment? Tell us.",
 		Name:        "Your name (optional)", Contact: "Your phone number or email", Message: "Your message", Send: "Send",
@@ -65,8 +64,8 @@ var downloadTexts = map[string]downloadText{
 		Steps:   []string{"فایل دانلودشده را باز کنید.", "شناسه و رمز عبوری را که می‌بینید به کارشناس ما بگویید.", "وقتی کارشناس وصل شد، روی «پذیرش» کلیک کنید."},
 		Warning: "رمز عبور را فقط وقتی بدهید که خودتان با ما تماس گرفته‌اید. برای پایان دادن به ارتباط، هر زمان سرودسک را ببندید.",
 		Company: "شرکت سروسپید",
-		Based:   "بر پایهٔ RustDesk", LicenseTitle: "مجوز",
-		LicenseText: []string{"سرودسک محصول شرکت سروسپید است. این نرم‌افزار نسخهٔ تغییریافتهٔ RustDesk است که حق نشر آن از Purslane Tech Pte. Ltd. است. سرور آن از rustdesk-api اثر lejianwen نیز استفاده می‌کند.", "برنامه‌ها و سرور، نرم‌افزار آزاد با مجوز GNU Affero General Public License نسخهٔ ۳ (AGPL-3.0) هستند و بدون هیچ ضمانتی ارائه می‌شوند.", "با همین مجوز می‌توانید کد منبع را بخوانید، تغییر دهید و منتشر کنید. کد منبع اینجاست:"},
+		Based:   "بر پایهٔ RustDesk", LicenseTitle: "مجوز", SourceFile: "دریافت کد منبع",
+		LicenseText: []string{"سرودسک محصول شرکت سروسپید است. این نرم‌افزار نسخهٔ تغییریافتهٔ RustDesk است که حق نشر آن از Purslane Tech Pte. Ltd. است. سرور آن از rustdesk-api اثر lejianwen نیز استفاده می‌کند.", "برنامه‌ها و سرور، نرم‌افزار آزاد با مجوز GNU Affero General Public License نسخهٔ ۳ (AGPL-3.0) هستند و بدون هیچ ضمانتی ارائه می‌شوند.", "با همین مجوز می‌توانید کد منبع را بخوانید، تغییر دهید و منتشر کنید. آن را از همین سرور بگیرید:"},
 		Only:        "سرودسک فعلاً فقط برای ویندوز آماده است.",
 		Ask:         "برای مک، گوشی یا سیستم دیگری به آن نیاز دارید، یا نظری دارید؟ برای ما بنویسید.",
 		Name:        "نام شما (اختیاری)", Contact: "شمارهٔ تلفن یا ایمیل شما", Message: "پیام شما", Send: "ارسال",
@@ -103,14 +102,11 @@ func (d *Download) Message(c *gin.Context) {
 }
 
 func pageLang(c *gin.Context) string {
-	lang := c.Query("lang")
-	if lang == "" && strings.HasPrefix(strings.ToLower(c.GetHeader("Accept-Language")), "fa") {
-		lang = "fa"
+	// Most customers read Persian, whatever language their browser asks for.
+	if c.Query("lang") == "en" {
+		return "en"
 	}
-	if _, ok := downloadTexts[lang]; !ok {
-		lang = "en"
-	}
-	return lang
+	return "fa"
 }
 
 // License says what Sarvdesk is made of and where its source is, as its license asks.

@@ -493,7 +493,7 @@
     "One": "Non disponible"
   },
   "ServerCmdTips": {
-    "One": "Cette fonction est expérimentale. L’API, hbbs et hbbr doivent utiliser la même adresse de bouclage. Pour en savoir plus, consultez le {wiki}"
+    "One": "Cette fonction est expérimentale. L’API, hbbs et hbbr doivent utiliser la même adresse de bouclage."
   },
   "Refresh": {
     "One": "Actualiser"

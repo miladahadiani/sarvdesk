@@ -1,6 +1,7 @@
 <template>
-  <el-dialog v-model="v" width="50%" :show-close="false">
-    <el-form ref="cpwd" :model="changePwdForm" :rules="chagePwdRules" label-width="150px" label-position="left" style="margin-top: 20px">
+  <!-- The top bar's blur would otherwise keep the dialog inside the bar. -->
+  <el-dialog v-model="v" append-to-body width="min(520px, 92vw)" :title="T('ChangePassword')" destroy-on-close>
+    <el-form ref="cpwd" :model="changePwdForm" :rules="chagePwdRules" label-position="top" @submit.prevent="changePassword">
       <el-form-item :label="T('OldPassword')" prop="old_password">
         <el-input v-model="changePwdForm.old_password" :placeholder="T('For OIDC login without a password, enter any 4-20 letters')" show-password></el-input>
       </el-form-item>
@@ -12,7 +13,7 @@
       </el-form-item>
       <el-form-item>
         <el-button @click="cancelChangePwd">{{ T('Cancel') }}</el-button>
-        <el-button type="primary" @click="changePassword">{{ T('Confirm') }}</el-button>
+        <el-button type="primary" native-type="submit">{{ T('Confirm') }}</el-button>
       </el-form-item>
     </el-form>
   </el-dialog>
@@ -20,7 +21,7 @@
 
 <script setup>
 
-  import { computed, reactive, ref } from 'vue'
+  import { computed, reactive, ref, watch } from 'vue'
   import { ElMessageBox } from 'element-plus'
   import { changeCurPwd } from '@/api/user'
   import { useUserStore } from '@/store/user'
@@ -41,12 +42,6 @@
   // watch(() => props.visible, (newVal) => {
   //   emit('update:visible', newVal);
   // });
-  const showChangePwd = () => {
-    emit('update:visible', true)
-    changePwdForm.old_password = ''
-    changePwdForm.new_password = ''
-    changePwdForm.confirmPwd = ''
-  }
   const changePwdForm = reactive({
     old_password: '',
     new_password: '',
@@ -81,6 +76,8 @@
     ],
   }))
   const cpwd = ref(null)
+  // Passwords do not stay in the form after it closes.
+  watch(v, () => Object.assign(changePwdForm, { old_password: '', new_password: '', confirmPwd: '' }))
   const cancelChangePwd = () => {
     emit('update:visible', false)
   }
@@ -93,21 +90,13 @@
     if (!valid) {
       return
     }
-    console.log('changePassword')
-    const confirm = await ElMessageBox.confirm(T('Confirm?', { param: T('ChangePassword') }), {
-      confirmButtonText: T('Confirm'),
-      cancelButtonText: T('Cancel'),
-    }).catch(_ => false)
-    if (!confirm) {
-      return
-    }
     const res = await changeCurPwd(changePwdForm).catch(_ => false)
     if (!res) {
       return
     }
     ElMessageBox.alert(T('OperationSuccess'), T('ChangePassword'), {
       autofocus: true,
-      confirmButtonText: 'OK',
+      confirmButtonText: T('Confirm'),
       callback: (action) => {
         userStore.logout()
         window.location.reload()

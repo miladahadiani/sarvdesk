@@ -493,7 +493,7 @@
     "One": "Not available"
   },
   "ServerCmdTips": {
-    "One": "This feature is experimental. The API, hbbs and hbbr must be on the same loopback address. For more, see the {wiki}"
+    "One": "This feature is experimental. The API, hbbs and hbbr must be on the same loopback address."
   },
   "Refresh": {
     "One": "Refresh"

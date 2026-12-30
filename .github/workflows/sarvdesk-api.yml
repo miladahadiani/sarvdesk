@@ -75,6 +75,13 @@ jobs:
           cp apimain LICENSE go.mod go.sum ../server/sarvdesk-host.py pack/sarvdesk-server/
           cp -R ../panel/dist pack/sarvdesk-server/panel
           cp ../panel/LICENSE pack/sarvdesk-server/panel/LICENSE.txt
+          # The license page offers the source from the server itself.
+          git -C ../.. submodule update -q --init --depth 1 libs/hbb_common
+          git -C ../.. archive --prefix=sarvdesk/ -o /tmp/source.tar HEAD
+          git -C ../../libs/hbb_common archive --prefix=sarvdesk/libs/hbb_common/ -o /tmp/common.tar HEAD
+          tar -A -f /tmp/source.tar /tmp/common.tar
+          gzip -9 < /tmp/source.tar > pack/sarvdesk-server/panel/sarvdesk-source.tar.gz
+          tar -tzf pack/sarvdesk-server/panel/sarvdesk-source.tar.gz | grep -c hbb_common/src >/dev/null
           tar -C pack --sort=name --owner=0 --group=0 -czf sarvdesk-server.tar.gz sarvdesk-server
           sha256sum sarvdesk-server.tar.gz
 
