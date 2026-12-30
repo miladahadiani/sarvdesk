@@ -8,47 +8,31 @@
 <style>
 @font-face { font-family: Vazirmatn; font-weight: 100 900; font-display: swap; src: url(/download/fonts/vazirmatn-arabic.woff2) format("woff2"); unicode-range: U+0, U+D, U+20, U+A0, U+60C-60D, U+610-612, U+615, U+61B, U+61F, U+621-63A, U+63D, U+640-658, U+65A-65B, U+660-671, U+674, U+679, U+67C, U+67E, U+681, U+685-686, U+688-689, U+691, U+693, U+695-696, U+698, U+69A, U+6A0-6A1, U+6A4, U+6A9-6AD, U+6AF, U+6B5, U+6BA, U+6BC-6BE, U+6C0-6C3, U+6C6-6D0, U+6D2-6D5, U+6DC-6DE, U+6E9, U+6F0-6F9, U+762-763, U+200C-200E, U+2010-2011, U+FB50-FB51, U+FB56-FB59, U+FB66-FB6D, U+FB7A-FB7D, U+FB88-FB95, U+FB9E-FB9F, U+FBA5, U+FBA7-FBB1, U+FBBF-FBC0, U+FBD3-FBDC, U+FBDE-FBDF, U+FBE2-FBE3, U+FBE8-FBE9, U+FBFC-FBFF, U+FD3E-FD3F, U+FDF2, U+FDFC, U+FE70-FE74, U+FE76-FEFC; }
 @font-face { font-family: Vazirmatn; font-weight: 100 900; font-display: swap; src: url(/download/fonts/vazirmatn-latin.woff2) format("woff2"); unicode-range: U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1FA-1FB, U+2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303, U+309, U+323, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215, U+FEFF, U+FFFD; }
-:root { --page: #f2f6f4; --surface: #fff; --ink: #10211e; --soft: #546d67; --line: #dbe5e1; --action: #17705a; --on: #fff; }
-@media (prefers-color-scheme: dark) { :root { --page: #0c1715; --surface: #13221f; --ink: #e6f0ec; --soft: #93aaa3; --line: #243833; --action: #4cbf9b; --on: #06231b; } }
+:root { --ground: #0d2b26; --band: #12382f; --ink: #eaf6f1; --soft: #bddbd0; --line: #2d5a4e; --mint: #a9e6cf; --amber: #ffd27a; }
 * { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--page); color: var(--ink); font: 17px/1.6 "Segoe UI", Tahoma, -apple-system, sans-serif; }
-header, main, footer { width: 100%; max-width: 680px; margin: 0 auto; padding: 24px; }
-header { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 19px; }
-header img { width: 40px; height: 40px; }
-header a { margin-inline-start: auto; font-size: 16px; font-weight: 400; }
-a { color: var(--action); }
-main { flex: 1; padding-top: 40px; }
-h1 { margin: 0 0 12px; font-size: clamp(30px, 6vw, 44px); line-height: 1.2; font-weight: 650; text-wrap: balance; }
-p { margin: 0; color: var(--soft); }
-.get { display: inline-block; margin: 32px 0 10px; padding: 15px 30px; border-radius: 12px; background: var(--action); color: var(--on); font-weight: 600; text-decoration: none; }
-.get:hover { filter: brightness(1.08); }
-a:focus-visible { outline: 3px solid var(--action); outline-offset: 3px; }
-.meta { font-size: 15px; }
-ol { margin: 40px 0 28px; padding-inline-start: 24px; }
-li { padding: 6px 0; padding-inline-start: 6px; }
-.warn { padding: 16px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); }
-section { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
-h2 { margin: 0 0 6px; font-size: 21px; }
-section .warn { margin-top: 18px; }
-.bad { border-color: #b3412f; }
-form { display: grid; gap: 16px; margin-top: 22px; }
-label { display: grid; gap: 6px; }
-input, textarea { width: 100%; padding: 11px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; resize: vertical; }
-input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 2px solid var(--action); outline-offset: 1px; }
-button { justify-self: start; padding: 11px 26px; border: 0; border-radius: 10px; background: var(--action); color: var(--on); font: inherit; font-weight: 600; cursor: pointer; }
-.trap { position: absolute; inset-inline-start: -9999px; }
-[lang=fa], [lang=fa] body { font-family: Vazirmatn, Tahoma, sans-serif; }
-[lang=en] { font-family: "Segoe UI", -apple-system, sans-serif; }
-footer { color: var(--soft); font-size: 14px; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--ground); color: var(--ink); font: 18px/1.75 Vazirmatn, "Segoe UI", Tahoma, sans-serif; overflow-x: hidden; }
+.wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding-inline: 32px; }
+header { position: relative; z-index: 2; display: flex; align-items: center; gap: 14px; padding-block: 26px; font-size: 22px; font-weight: 700; }
+header img { width: 44px; height: 44px; }
+header a { margin-inline-start: auto; padding: 10px 4px; font-size: 16px; font-weight: 400; }
+a { color: var(--mint); text-underline-offset: 6px; }
+a:hover { color: #fff; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+main { flex: 1; overflow-x: clip; }
+h1, h2, p, ol { margin: 0; }
+footer { padding-block: 24px 34px; font-size: 15px; color: #a8c9be; }
+h1 { margin: 48px 0 20px; font-size: 44px; line-height: 1.4; font-weight: 800; }
+main p { max-width: 42em; margin-bottom: 18px; color: var(--soft); }
 </style>
 </head>
 <body>
-<header><img src="/download/icon.svg" alt=""><span>Sarvdesk</span><a href="?lang={{.T.OtherLang}}" lang="{{.T.OtherLang}}">{{.T.Other}}</a></header>
-<main>
+<header class="wrap"><img src="/download/icon.svg" alt=""><span>{{.T.Brand}}</span><a href="?lang={{.T.OtherLang}}" lang="{{.T.OtherLang}}">{{.T.Other}}</a></header>
+<main class="wrap">
 <h1>{{.T.LicenseTitle}}</h1>
-{{range .T.LicenseText}}<p style="margin-bottom:16px">{{.}}</p>
+{{range .T.LicenseText}}<p>{{.}}</p>
 {{end}}<p><a href="/_admin/sarvdesk-source.tar.gz">{{.T.SourceFile}}</a></p>
 </main>
-<footer>© {{.Year}} {{.T.Company}}. {{.T.Based}}</footer>
+<footer class="wrap">© {{.Year}} {{.T.Company}}. {{.T.Based}}</footer>
 </body>
 </html>

@@ -30,22 +30,28 @@ var licensePage = template.Must(template.New("license").Parse(licenseHtml))
 
 var downloadPage = template.Must(template.New("download").Parse(downloadHtml))
 
+type downloadStep struct{ No, Title, Text string }
+
 type downloadText struct {
-	Lang, Dir, Other, OtherLang                           string
-	Title, Lead, Button, Empty, Version, Warning, Company string
-	Steps                                                 []string
-	Only, Ask, Name, Contact, Message, Send               string
-	Sent, Wrong, Many                                     string
-	Based, LicenseTitle, SourceFile                       string
-	LicenseText                                           []string
+	Lang, Dir, Other, OtherLang                                          string
+	Title, Lead, Button, Empty, Version, Warning, Company                string
+	Steps                                                                []downloadStep
+	Brand, NoInstall                                                     string
+	WinReady, WinId, WinPassword, WinAsks, WinAccept, WinRefuse, WinDone string
+	Only, Ask, Name, Contact, Message, Send                              string
+	Sent, Wrong, Many                                                    string
+	Based, LicenseTitle, SourceFile                                      string
+	LicenseText                                                          []string
 }
 
 var downloadTexts = map[string]downloadText{
 	"en": {
 		Lang: "en", Dir: "ltr", Other: "فارسی", OtherLang: "fa",
-		Title: "Get help with your computer", Lead: "Sarvdesk lets our technician see your screen and help you, while you watch.",
+		Title: "Remote help, while you watch", Lead: "Our technician sees your screen and solves the problem while you watch. Nobody connects until you accept.",
 		Button: "Download for Windows", Empty: "The app is not available yet. Please call us.", Version: "Version",
-		Steps:   []string{"Open the file you downloaded.", "Tell our technician the ID and the password you see.", "Click Accept when the technician connects."},
+		Steps: []downloadStep{{"1", "Open the file", "Double-click the file you downloaded."}, {"2", "Read us the ID and password", "Tell them to our technician on the phone."}, {"3", "Click Accept", "The session starts only after your click."}},
+		Brand: "Sarvdesk", NoInstall: "Nothing to install.",
+		WinReady: "Ready", WinId: "Your ID", WinPassword: "One-time password", WinAsks: "Our technician wants to connect", WinAccept: "Accept", WinRefuse: "Dismiss", WinDone: "Connected",
 		Warning: "Share the password only if you contacted us yourself. To end the session at any time, close Sarvdesk.",
 		Company: "Sarvsepid Company",
 		Based:   "Based on RustDesk", LicenseTitle: "License", SourceFile: "Download the source",
@@ -59,9 +65,11 @@ var downloadTexts = map[string]downloadText{
 	},
 	"fa": {
 		Lang: "fa", Dir: "rtl", Other: "English", OtherLang: "en",
-		Title: "دریافت کمک برای رایانهٔ شما", Lead: "با سرودسک، کارشناس ما صفحهٔ شما را می‌بیند و جلوی چشم خودتان کمک می‌کند.",
+		Title: "کمک از راه دور، جلوی چشم خودتان", Lead: "کارشناس ما صفحهٔ رایانهٔ شما را می‌بیند و مشکل را همان‌جا حل می‌کند. تا شما نپذیرید، کسی وصل نمی‌شود.",
 		Button: "دانلود برای ویندوز", Empty: "برنامه هنوز آماده نیست. لطفاً با ما تماس بگیرید.", Version: "نسخهٔ",
-		Steps:   []string{"فایل دانلودشده را باز کنید.", "شناسه و رمز عبوری را که می‌بینید به کارشناس ما بگویید.", "وقتی کارشناس وصل شد، روی «پذیرش» کلیک کنید."},
+		Steps: []downloadStep{{"۱", "فایل را باز کنید", "روی فایلی که دانلود شد دو بار کلیک کنید."}, {"۲", "شناسه و رمز را بخوانید", "آن‌ها را پشت تلفن به کارشناس ما بگویید."}, {"۳", "«پذیرش» را بزنید", "ارتباط فقط پس از کلیک شما آغاز می‌شود."}},
+		Brand: "سرودسک", NoInstall: "نیازی به نصب نیست.",
+		WinReady: "آماده", WinId: "شناسهٔ شما", WinPassword: "رمز یک‌بارمصرف", WinAsks: "کارشناس ما می‌خواهد وصل شود", WinAccept: "پذیرش", WinRefuse: "رد کردن", WinDone: "وصل شد",
 		Warning: "رمز عبور را فقط وقتی بدهید که خودتان با ما تماس گرفته‌اید. برای پایان دادن به ارتباط، هر زمان سرودسک را ببندید.",
 		Company: "شرکت سروسپید",
 		Based:   "بر پایهٔ RustDesk", LicenseTitle: "مجوز", SourceFile: "دریافت کد منبع",
