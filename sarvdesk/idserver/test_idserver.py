@@ -223,9 +223,17 @@ try:
     GOOD = "nobody"
     check("a blocked technician is refused at once", refused(punch("good-token", 1)) == "Sign in first, then connect.")
     GOOD = "good-token"
-    check("the API is asked about this computer", set(ASKED) == {"/check?id=" + ID}, set(ASKED))
+    check("the API is asked about this computer", set(ASKED) == {f"/check?id={ID}&ip={ADDRESS}"}, set(ASKED))
     ANSWER[0] = 403
     check("a technician without access to the computer is refused", refused(punch(GOOD, 1)) == relay(GOOD, 1).answer().relay_response.refuse_reason == "You do not have access to this computer." and silent(pc))
+    for ANSWER[0], why in (423, "This computer is blocked."), (428, "This computer is not approved yet. Ask an administrator."), (451, "This computer is not in an allowed network."):
+        check(why, refused(punch(GOOD, 1)) == relay(GOOD, 1).answer().relay_response.refuse_reason == why and silent(pc))
+    ANSWER[0] = None
+    c = Conn(secure=1)
+    m = r.RendezvousMessage()
+    m.punch_hole_request.id, m.punch_hole_request.licence_key, m.punch_hole_request.token = "555555555", KEY, GOOD
+    c.send(m)
+    check("a computer that is not connected has no address", c.answer().punch_hole_response.failure == r.PunchHoleResponse.ID_NOT_EXIST and ASKED[-1] == "/check?id=555555555&ip=offline", ASKED[-1])
     ANSWER[0] = 500
     check("a failing API lets nobody in", "could not check" in refused(punch(GOOD, 1)))
     api.shutdown()

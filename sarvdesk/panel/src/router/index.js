@@ -235,6 +235,12 @@ export const asyncRoutes = [
         component: () => import('@/views/server/apps.vue'),
       },
       {
+        path: '/customerAccess',
+        name: 'CustomerAccess',
+        meta: { title: 'CustomerAccess', icon: 'Lock' },
+        component: () => import('@/views/server/access.vue'),
+      },
+      {
         path: '/serverStatus',
         name: 'ServerStatus',
         meta: { title: 'ServerStatus', icon: 'Odometer' },

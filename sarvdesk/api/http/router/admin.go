@@ -54,6 +54,7 @@ func Init(g *gin.Engine) {
 	BackupBind(adg)
 	AppsBind(adg)
 	HelpRequestBind(adg)
+	AccessBind(adg)
 	SystemBind(adg)
 	//访问静态文件
 	//g.StaticFS("/upload", http.Dir(global.Config.Gin.ResourcesPath+"/upload"))
@@ -96,7 +97,20 @@ func HelpRequestBind(rg *gin.RouterGroup) {
 	aR.POST("/done", cont.Done)
 	aR.POST("/take", cont.Take)
 	aR.POST("/reply", cont.Reply)
+	aR.GET("/books", cont.Books)
+	aR.POST("/toBook", cont.ToBook)
 	aR.POST("/delete", middleware.AdminPrivilege(), cont.Delete)
+}
+
+func AccessBind(rg *gin.RouterGroup) {
+	cont := &admin.Access{}
+	aR := rg.Group("/access").Use(middleware.AdminPrivilege())
+	aR.GET("", cont.State)
+	aR.POST("/rules", cont.Rules)
+	aR.POST("/open", cont.Open)
+	aR.POST("/address", cont.SaveAddress)
+	aR.POST("/address/delete", cont.DeleteAddress)
+	aR.POST("/computers", cont.Decide)
 }
 
 func SystemBind(rg *gin.RouterGroup) {

@@ -55,6 +55,7 @@ export const helpTopics = [
         'When you are finished, choose Mark as done.',
       ] },
       { qa: [
+        ['How do I keep the phone number of a customer?', 'Choose Add to address book under the message. The name and contact are saved with the computer\'s ID.'],
         ['Can I trust the ID in a request?', 'Treat it as a note, not as proof, because anyone can write a request. The call, the password and the Accept click are what protect the customer.'],
         ['I took it by mistake', 'Choose Give it back. The customer sees that the request is waiting again.'],
         ['How fast do I see a new one?', 'Within about 15 seconds while the panel is open in a browser tab.'],
@@ -149,6 +150,30 @@ export const helpTopics = [
     ],
   },
   {
+    id: 'customer-access', title: 'Decide which customer computers can be reached', body: [
+      { p: 'Computers > Customer access has two rules for customer computers. Both are off at first. Technicians are not limited by them and can work from anywhere.' },
+      { head: ['Rule', 'A computer can be reached when'], rows: [
+        ['Only from my list of networks', 'It is connected from an internet (WAN) address in your list'],
+        ['Only approved computers', 'You approved it, it is in a group, or it is in an admin\'s address book'],
+        ['Block', 'You unblock it. This works with both rules off too.'],
+      ] },
+      { steps: [
+        'Add the WAN address of each customer\'s office. On a computer there, any what is my IP website shows it.',
+        'Look at Computers to check. It shows which computers would be left out.',
+        'Turn on Only from my list of networks.',
+        'For an emergency, choose for how long every network is allowed. After that the list counts again by itself.',
+      ] },
+      { qa: [
+        ['What happens to a computer that is not allowed?', 'It still appears in this panel, so you can approve it, but nobody can connect to it. An open session ends within about 15 seconds.'],
+        ['A customer got a new address from their internet provider', 'Their computer appears under Computers to check. Choose Allow its network, and delete the old address.'],
+        ['A customer is on mobile internet', 'Mobile addresses change often and are shared with strangers. Allow every network for an hour instead.'],
+        ['Can a blocked computer come back?', 'Only with a new ID, for example after Windows is installed again. With Only approved computers on, that new ID has to be approved too.'],
+        ['Is this the firewall of the server?', 'No. The Sarvdesk server checks it before every session. A firewall cannot tell customers from technicians, because both use the same ports.'],
+        ['A new customer needs help right now', 'With Only approved computers on, an admin approves the computer first. That takes one click.'],
+      ] },
+    ],
+  },
+  {
     id: 'two-factor', title: 'Two-factor sign-in', body: [
       { qa: [
         ['How is it set up?', 'At the first sign-in, scan the QR code with an authenticator app and save the recovery codes. Technicians do this once here in the panel before they sign in to the app.'],
@@ -166,6 +191,8 @@ export const helpTopics = [
         ['Sarvdesk does not say Ready', 'The computer cannot reach {server}. Check its internet connection, then the firewall rules above.'],
         ['The ID is offline', 'Sarvdesk is closed, the computer is asleep, or it lost its connection.'],
         ['Key mismatch', 'The app was made for another server. Download it again from your own page.'],
+        ['This computer is not in an allowed network', 'The customer is outside your list of networks. Add the address under Customer access, or allow every network for an hour.'],
+        ['This computer is not approved yet, or is blocked', 'Approve or unblock it under Customer access.'],
         ['Sign in first, then connect', 'Sign in to Sarvdesk Technician under Settings > Account. If you are signed in, sign out and in again, and check under Users that your account is enabled.'],
         ['The server could not check your sign-in', 'The admin panel is not running, so nobody can start a session. Restart the server.'],
         ['Wrong password', 'The one-time password changes. Ask the customer to read the one on their screen now.'],
@@ -202,7 +229,7 @@ export const helpTopics = [
         'When the test arrives, turn alerts on and save.',
       ] },
       { qa: [
-        ['When do I get one?', 'A panel sign-in from a new address, a blocked address, wrong two-factor codes after the right password, a recovery code used, two-factor set up or reset, a new admin, a help request or message from a customer, a new app uploaded, changed alert settings, a new backup key, and a failed backup.'],
+        ['When do I get one?', 'A panel sign-in from a new address, a blocked address, wrong two-factor codes after the right password, a recovery code used, two-factor set up or reset, a new admin, a help request or message from a customer, a new app uploaded, changed alert settings, a new backup key, a failed backup, changed rules for customer access, and a new computer that waits for approval.'],
         ['The test says the password was refused', 'Many providers refuse the normal password here. Use an app password, or ask the provider to allow SMTP for this mailbox.'],
         ['The test says it could not connect', 'Check the server name and port. Many data centers block outgoing mail ports until you ask, so contact yours if both 587 and 465 fail.'],
         ['The test is sent but never arrives', 'Look in the junk folder, and use a sender address that belongs to the mailbox.'],

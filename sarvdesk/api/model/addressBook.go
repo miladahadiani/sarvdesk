@@ -26,6 +26,7 @@ type AddressBook struct {
 	Hostname         string                 `json:"hostname" gorm:"default:'';not null;"`
 	Alias            string                 `json:"alias" gorm:"default:'';not null;"`
 	Platform         string                 `json:"platform" gorm:"default:'';not null;"`
+	Note             string                 `json:"note" gorm:"size:500;default:'';not null;"`
 	Tags             custom_types.AutoJson  `json:"tags" gorm:"not null;" swaggertype:"array,string"`
 	Hash             string                 `json:"hash" gorm:"default:'';not null;"`
 	UserId           uint                   `json:"user_id" gorm:"default:0;not null;index"`

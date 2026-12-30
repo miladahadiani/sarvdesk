@@ -58,6 +58,7 @@
           </el-popover>
           <el-button type="danger" @click="toBatchDelete">{{ T('BatchDelete') }}</el-button>
           <el-button @click="toSetGroup">{{ L('Put the selected in a group') }}</el-button>
+          <el-button @click="multipleSelection.length ? decide(multipleSelection, 'blocked') : ElMessage.warning(L('Select the computers first.'))">{{ L('Block selected') }}</el-button>
           <el-button type="primary" @click="toBatchAddToAB">{{ T('BatchAddToAB') }}</el-button>
         </el-form-item>
       </el-form>
@@ -73,6 +74,7 @@
           <el-table-column v-if="c.name==='id'" prop="id" :label="L('ID')" align="center" width="150">
             <template #default="{row}">
               <span>{{ row.id }} <el-icon @click="handleClipboard(row.id, $event)"><CopyDocument/></el-icon></span>
+              <el-tag v-if="row.access" size="small" :type="row.access === 'blocked' ? 'danger' : 'warning'">{{ ACCESS[row.access] }}</el-tag>
             </template>
           </el-table-column>
           <el-table-column v-if="c.name==='cpu'" prop="cpu" :label="L('CPU')" align="center" width="100" show-overflow-tooltip/>
@@ -107,6 +109,8 @@
             <el-button v-if="appStore.setting.appConfig.web_client" type="success" @click="toWebClientLink(row)">Web Client</el-button>
             <el-button type="primary" @click="toAddressBook(row)">{{ T('AddToAddressBook') }}</el-button>
             <el-button @click="toEdit(row)">{{ T('Edit') }}</el-button>
+            <el-button v-if="row.access === 'unknown'" type="success" @click="decide([row], 'allowed')">{{ L('Approve') }}</el-button>
+            <el-button @click="decide([row], row.access === 'blocked' ? '' : 'blocked')">{{ row.access === 'blocked' ? L('Unblock') : L('Block') }}</el-button>
             <el-button type="danger" @click="del(row)">{{ T('Delete') }}</el-button>
           </template>
         </el-table-column>
@@ -246,6 +250,7 @@
 <script setup>
   import { computed, onActivated, onMounted, reactive, ref, watch } from 'vue'
   import { batchRemove, create, list, remove, setGroup, update } from '@/api/peer'
+  import { decideComputers } from '@/api/server'
   import { list as groupList } from '@/api/device_group'
   import { ElMessage, ElMessageBox } from 'element-plus'
   import { toWebClientLink } from '@/utils/webclient'
@@ -414,6 +419,12 @@
       const csv = jsonToCsv(data)
       downBlob(csv, 'peers.csv')
     }
+  }
+
+  const ACCESS = { blocked: L('Blocked'), unknown: L('Not approved'), network: L('Network not in the list') }
+  const decide = async (rows, state) => {
+    const yes = state !== 'blocked' || await ElMessageBox.confirm(L('Nobody can connect to it until you unblock it. An open session ends.'), L('Block {0}?', [rows.map(r => r.hostname || r.id).join(', ')]), { confirmButtonText: L('Block'), cancelButtonText: L('Cancel') }).catch(_ => false)
+    if (yes && await decideComputers(rows.map(r => r.id), state).catch(_ => false)) getList()
   }
 
   const groupVisible = ref(false)

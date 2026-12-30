@@ -49,9 +49,13 @@ func (i *Index) Heartbeat(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{})
 		return
 	}
+	res := gin.H{}
+	if len(info.Conns) > 0 && service.AllService.AccessService.MustStop(info.Id) {
+		res["disconnect"] = info.Conns
+	}
 	peer := service.AllService.PeerService.FindById(info.Id)
 	if peer == nil || peer.RowId == 0 {
-		c.JSON(http.StatusOK, gin.H{})
+		c.JSON(http.StatusOK, res)
 		return
 	}
 	//如果在40s以内则不更新
@@ -59,7 +63,7 @@ func (i *Index) Heartbeat(c *gin.Context) {
 		upp := &model.Peer{RowId: peer.RowId, LastOnlineTime: time.Now().Unix(), LastOnlineIp: c.ClientIP()}
 		service.AllService.PeerService.Update(upp)
 	}
-	c.JSON(http.StatusOK, gin.H{})
+	c.JSON(http.StatusOK, res)
 }
 
 // Version 版本

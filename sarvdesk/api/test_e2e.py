@@ -571,6 +571,75 @@ try:
     check("an empty group can go, also from the technicians", admin("device_group/delete", id=g1)["code"] == 0 and next(u for u in call("/api/admin/user/list?page=1&page_size=99", token=token)[1]["data"]["list"] if u["id"] == tech_id)["access_groups"] == [0])
     check("the limit can be taken away", access(limited=False, access_groups=[]) and len(opens(tech_token)) == 4)
 
+    # Which computers can be reached at all: blocked ones, unknown ones, and the list of networks.
+    rules = lambda: call("/api/admin/access", token=token)[1]["data"]
+    asks = lambda i, ip=None, t=None: call(f"/api/connect?id={i}" + (f"&ip={ip}" if ip else ""), token=t or token, app=True)[0]
+    beat = lambda i, **k: call("/api/heartbeat", {"id": i, "uuid": "u" + i, "ver": 1, **k}, ip="198.51.100.9")[1]
+    mark = lambda i: next(p for p in call("/api/admin/peer/list?page=1&page_size=99", token=token)[1]["data"]["list"] if p["id"] == i)["access"]
+    A, B = "810000001", "810000002"
+    computer(A, g2), computer(B)
+    check("at first every computer can be reached from anywhere", asks(A, "198.51.100.1") == asks(B, "203.0.113.1") == asks(B, "offline") == asks(B) == 200)
+    check("only admins change access", all(call("/api/admin/access" + p, d, tech_token)[1]["code"] == 403 for p, d in (("", None), ("/rules", {"list_on": False, "known_only": False}), ("/open", {"hours": 1}), ("/address", {"range": "203.0.113.1"}), ("/address/delete", {"id": 1}), ("/computers", {"ids": [A], "state": "allowed"}))))
+    check("blocking one computer", admin("access/computers", ids=[B], state="blocked")["code"] == 0 and asks(B, "203.0.113.1") == 423 and asks(A, "203.0.113.1") == 200 and mark(B) == "blocked" and mark(A) == "")
+    check("an open session with it ends, others stay", beat(B, conns=[7, 8]) == {"disconnect": [7, 8]} and beat(B) == {} and beat(A, conns=[7]) == {})
+    row = next(p for p in call("/api/admin/peer/list?page=1&page_size=99", token=token)[1]["data"]["list"] if p["id"] == B)["row_id"]
+    admin("peer/delete", row_id=row)
+    check("deleting it from the list does not unblock it", asks(B, "203.0.113.1") == 423 and any(d["id"] == B and d["state"] == "blocked" for d in rules()["decided"]))
+    computer(B)
+    check("unblocking", admin("access/computers", ids=[B], state="")["code"] == 0 and asks(B, "203.0.113.1") == 200)
+    check("a wrong decision is refused", admin("access/computers", ids=[B], state="x")["code"] == admin("access/computers", ids=[], state="blocked")["code"] == admin("access/computers", ids=["../x"], state="blocked")["code"] == 101)
+
+    check("only approved computers", admin("access/rules", list_on=False, known_only=True)["code"] == 0 and asks(B, "203.0.113.1") == 428 and asks("899999999", "203.0.113.1") == 428 and mark(B) == "unknown")
+    m = mail("customer access rules changed")
+    check("alert: rules changed", m and "Only approved computers: on" in m[2], m)
+    check("a computer in a group counts as approved", asks(A, "203.0.113.1") == 200)
+    call("/api/sysinfo", {"id": "810000009", "uuid": "n", "hostname": "NEWPC", "os": "windows", "cpu": "", "memory": "", "version": "1", "username": ""})
+    m = mail("new computer waits for approval")
+    check("alert: a new computer waits", m and "NEWPC" in m[2], m)
+    book = lambda who, i, **k: call("/api/admin/messages/toBook", {"book": 0, "computer": i, "name": "", "note": "", **k}, who)[1]["code"]
+    check("a technician's own address book approves nothing", book(tech_token, B) == 0 and asks(B, "203.0.113.1") == 428)
+    check("an admin's address book does", book(token, B) == 0 and asks(B, "203.0.113.1") == 200)
+    check("approving with the button", asks("810000009", "203.0.113.1") == 428 and admin("access/computers", ids=["810000009"], state="allowed")["code"] == 0 and asks("810000009", "203.0.113.1") == 200)
+    check("a technician without the group is still refused", access(limited=True, access_groups=[]) and asks("810000009", "203.0.113.1", tech_token) == 403)
+    access(limited=False, access_groups=[])
+    admin("access/rules", list_on=False, known_only=False)
+
+    check("the list cannot be on and empty", "Add an address first" in admin("access/rules", list_on=True, known_only=False)["message"])
+    wrong = ("", "abc", "203.0.113", "203.0.113.0/33", "0.0.0.0/0", "10.0.0.0/7", "fe80::1%eth0", "203.0.113.1 203.0.113.2")
+    check("wrong addresses are refused", all(admin("access/address", name="x", range=r)["code"] == 101 for r in wrong))
+    check("addresses and ranges are added", admin("access/address", name="Bank", range=" 203.0.113.7 ")["code"] == admin("access/address", name="Shop", range="198.51.100.77/28")["code"] == admin("access/address", name="Six", range="2001:db8::/32")["code"] == 0
+          and [(a["name"], a["range"], a["by"]) for a in rules()["addresses"]] == [("Bank", "203.0.113.7", "admin"), ("Shop", "198.51.100.64/28", "admin"), ("Six", "2001:db8::/32", "admin")], rules()["addresses"])
+    check("the same address twice is refused", "already" in admin("access/address", name="y", range="203.0.113.7/32")["message"])
+    check("the list is not used before it is on", asks(A, "192.0.2.1") == 200)
+    before = {c["id"]: c for c in rules()["computers"]}
+    check("the panel sees beforehand who would be shut out", before[A]["listed"] is False and before[A]["ip"] == "198.51.100.9", before)
+    check("only the list", admin("access/rules", list_on=True, known_only=False)["code"] == 0 and [asks(A, ip) for ip in ("203.0.113.7", "203.0.113.8", "198.51.100.79", "198.51.100.80", "2001:db8::5", "::ffff:203.0.113.7", "x")] == [200, 451, 200, 451, 200, 200, 451])
+    check("without an address nobody gets in, and an offline computer is just offline", asks(A) == 451 and asks(A, "offline") == 200)
+    check("technicians come from anywhere", asks(A, "203.0.113.7", tech_token) == 200 and mark(A) == "network")
+    check("the last allowed address counts for an open session", beat(A, conns=[1]) == {})
+    asks(A, "198.51.100.79")
+    check("every network for some hours", admin("access/open", hours=2)["code"] == 0 and asks(A, "192.0.2.1") == 200 and 7000 < rules()["open_until"] - time.time() <= 7200 and beat(A, conns=[1]) == {})
+    m = mail("every network allowed for a while")
+    check("alert: every network allowed", m and "for 2 hours" in m[2], m)
+    check("back to the list: a session from elsewhere ends", admin("access/open", hours=0)["code"] == 0 and asks(A, "192.0.2.1") == 451 and beat(A, conns=[1]) == {"disconnect": [1]} and admin("access/open", hours=169)["code"] == 101)
+    ids = {a["name"]: a["id"] for a in rules()["addresses"]}
+    check("an address can be changed", admin("access/address", id=ids["Bank"], name="Bank", range="192.0.2.0/24")["code"] == 0 and asks(A, "192.0.2.1") == 200 and asks(A, "203.0.113.7") == 451)
+    admin("access/address/delete", id=ids["Shop"]), admin("access/address/delete", id=ids["Six"])
+    check("the last address stays while the list is on", "last address" in admin("access/address/delete", id=ids["Bank"])["message"] and asks(A, "192.0.2.1") == 200)
+    admin("access/rules", list_on=False, known_only=False)
+    check("off again", asks(A, "203.0.113.99") == 200 and admin("access/address/delete", id=ids["Bank"])["code"] == 0 and rules()["addresses"] == [])
+
+    # A customer's name and contact in an address book.
+    entries = lambda: {(x["user_id"], x["collection_id"]): x for x in call("/api/admin/address_book/list?page=1&page_size=99", token=token)[1]["data"]["list"] if x["id"] == A}
+    check("the contact goes into my address book", book(token, A, name="Sara", note="0912 000 0000") == 0 and (entries()[1, 0]["alias"], entries()[1, 0]["note"], entries()[1, 0]["hostname"]) == ("Sara", "0912 000 0000", "PC" + A), entries())
+    check("a second contact is added, the same one is not", book(token, A, note="sara@example.com") == book(token, A, note="0912 000 0000") == 0 and (entries()[1, 0]["alias"], entries()[1, 0]["note"]) == ("Sara", "0912 000 0000\nsara@example.com"), entries())
+    admin("address_book_collection/create", name="Customers", user_id=1)
+    shared = next(b for b in call("/api/admin/messages/books", token=token)[1]["data"] if b["name"] == "Customers")
+    check("a shared book needs the right to write", call("/api/admin/messages/books", token=tech_token)[1]["data"] == [] and book(tech_token, A, book=shared["id"]) == 101 and (1, shared["id"]) not in entries())
+    admin("address_book_collection_rule/create", user_id=1, collection_id=shared["id"], rule=2, type=1, to_id=tech_id)
+    check("with that right it works", book(tech_token, A, book=shared["id"], name="Ali", note="1") == 0 and entries()[1, shared["id"]]["alias"] == "Ali", entries())
+    check("a wrong ID or a long note is refused", book(token, "x") == book(token, A, note="x" * 301) == book(token, A, name="x" * 101) == 101)
+
     # Tickets: both sides write, and a closed one can be opened again.
     ticket = lambda t: call("/api/help/state", {"token": t})[1]["data"]
     say = lambda text, who=None: call("/api/admin/messages/reply", {"id": h, "text": text}, who or tech_token)[1]

@@ -54,5 +54,20 @@ func (u *User) Connect(c *gin.Context) {
 		c.JSON(http.StatusForbidden, gin.H{"error": "No access to this computer"})
 		return
 	}
-	c.JSON(http.StatusOK, gin.H{})
+	// An ID server that sends no address cannot tell where the computer is, so the list then lets nobody in.
+	why, err := service.AllService.AccessService.Refusal(id, c.Query("ip"))
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Access check failed"})
+		return
+	}
+	switch why {
+	case service.RefusedBlocked:
+		c.JSON(http.StatusLocked, gin.H{"error": why})
+	case service.RefusedUnknown:
+		c.JSON(http.StatusPreconditionRequired, gin.H{"error": why})
+	case service.RefusedNetwork:
+		c.JSON(http.StatusUnavailableForLegalReasons, gin.H{"error": why})
+	default:
+		c.JSON(http.StatusOK, gin.H{})
+	}
 }

@@ -21,7 +21,7 @@ index d422c3c..080579c 100644
          bind_addr,
          port,
 diff --git a/src/rendezvous_server.rs b/src/rendezvous_server.rs
-index 9555bed..3a15a7d 100644
+index 9555bed..ab1168e 100644
 --- a/src/rendezvous_server.rs
 +++ b/src/rendezvous_server.rs
 @@ -16,7 +16,7 @@ use hbb_common::{
@@ -54,7 +54,7 @@ index 9555bed..3a15a7d 100644
                          );
                          return false;
                      }
-+                    if let Some(reason) = crate::sarvdesk::refusal(&rf.token, &rf.id).await {
++                    if let Some(reason) = crate::sarvdesk::refusal(&rf.token, &rf.id, self.computer_ip(&rf.id).await).await {
 +                        let mut msg_out = RendezvousMessage::new();
 +                        msg_out.set_relay_response(RelayResponse {
 +                            refuse_reason: reason.to_owned(),
@@ -70,7 +70,7 @@ index 9555bed..3a15a7d 100644
              });
              return Ok((msg_out, None));
          }
-+        if let Some(reason) = crate::sarvdesk::refusal(&ph.token, &ph.id).await {
++        if let Some(reason) = crate::sarvdesk::refusal(&ph.token, &ph.id, self.computer_ip(&ph.id).await).await {
 +            log::warn!("Refused a session from {} to {}: {}", addr, ph.id, reason);
 +            let mut msg_out = RendezvousMessage::new();
 +            msg_out.set_punch_hole_response(PunchHoleResponse {
@@ -92,7 +92,19 @@ index 9555bed..3a15a7d 100644
                  && (peer_is_lan && is_lan || {
                      match (peer_addr, addr) {
                          (SocketAddr::V4(a), SocketAddr::V4(b)) => a.ip() == b.ip(),
-@@ -931,7 +952,11 @@ impl RendezvousServer {
+@@ -926,12 +947,23 @@ impl RendezvousServer {
+         });
+     }
+ 
++    /// Where a computer is connected from now.
++    async fn computer_ip(&self, id: &str) -> Option<std::net::IpAddr> {
++        let peer = self.pm.get_in_memory(id).await?;
++        let addr = peer.read().await.socket_addr;
++        (addr.port() > 0).then(|| try_into_v4(addr).ip())
++    }
++
+     #[inline]
+     async fn send_to_sink(sink: &mut Option<Sink>, msg: RendezvousMessage) {
          if let Some(sink) = sink.as_mut() {
              if let Ok(bytes) = msg.write_to_bytes() {
                  match sink {
@@ -105,7 +117,7 @@ index 9555bed..3a15a7d 100644
                          allow_err!(s.send(Bytes::from(bytes)).await);
                      }
                      Sink::Ws(ws) => {
-@@ -1294,8 +1319,34 @@ impl RendezvousServer {
+@@ -1294,8 +1326,34 @@ impl RendezvousServer {
              let mut framed = Framed::new(stream, BytesCodec::new());
              framed.codec_mut().set_max_packet_length(*MAX_MESSAGE);
              let (a, mut b) = framed.split();
@@ -144,10 +156,10 @@ index 9555bed..3a15a7d 100644
                  }
 diff --git a/src/sarvdesk.rs b/src/sarvdesk.rs
 new file mode 100644
-index 0000000..7cd8ef3
+index 0000000..3d7ea97
 --- /dev/null
 +++ b/src/sarvdesk.rs
-@@ -0,0 +1,228 @@
+@@ -0,0 +1,244 @@
 +//! What Sarvdesk adds to the ID server: the encrypted handshake that signed-in apps expect, and
 +//! the rule that only signed-in technicians can start a session.
 +use hbb_common::{
@@ -159,7 +171,7 @@ index 0000000..7cd8ef3
 +    ResultType,
 +};
 +use once_cell::sync::Lazy;
-+use std::time::Duration;
++use std::{net::IpAddr, time::Duration};
 +
 +/// Asked with the technician's token and the computer's ID before every session. Empty: no sign-in is needed.
 +static SIGN_IN_URL: Lazy<String> =
@@ -177,17 +189,26 @@ index 0000000..7cd8ef3
 +    !SIGN_IN_URL.is_empty()
 +}
 +
-+/// Why this token may not start a session, or None when it may.
-+pub async fn refusal(token: &str, id: &str) -> Option<&'static str> {
++/// Why this token may not start a session, or None when it may. `computer` is where the computer
++/// with this ID is connected from, or None when it is not.
++pub async fn refusal(token: &str, id: &str, computer: Option<IpAddr>) -> Option<&'static str> {
 +    if !sign_in_needed() {
 +        return None;
 +    }
-+    refusal_from(&SIGN_IN_URL, token, id).await
++    refusal_from(&SIGN_IN_URL, token, id, computer).await
 +}
 +
-+async fn refusal_from(url: &str, token: &str, id: &str) -> Option<&'static str> {
++async fn refusal_from(
++    url: &str,
++    token: &str,
++    id: &str,
++    computer: Option<IpAddr>,
++) -> Option<&'static str> {
 +    const SIGN_IN: &str = "Sign in first, then connect.";
 +    const NO_ACCESS: &str = "You do not have access to this computer.";
++    const BLOCKED: &str = "This computer is blocked.";
++    const NOT_APPROVED: &str = "This computer is not approved yet. Ask an administrator.";
++    const NETWORK: &str = "This computer is not in an allowed network.";
 +    const NO_ANSWER: &str = "The server could not check your sign-in. Please try again.";
 +    if token.is_empty() || token.len() > 1024 || !token.bytes().all(|b| b.is_ascii_graphic()) {
 +        return Some(SIGN_IN);
@@ -195,10 +216,14 @@ index 0000000..7cd8ef3
 +    let Some(http) = HTTP.as_ref() else {
 +        return Some(NO_ANSWER);
 +    };
-+    match http.get(url).query(&[("id", id)]).bearer_auth(token).send().await {
++    let ip = computer.map_or("offline".to_owned(), |ip| ip.to_string());
++    match http.get(url).query(&[("id", id), ("ip", &ip)]).bearer_auth(token).send().await {
 +        Ok(r) if r.status() == 200 => None,
 +        Ok(r) if r.status() == 401 => Some(SIGN_IN),
 +        Ok(r) if r.status() == 403 => Some(NO_ACCESS),
++        Ok(r) if r.status() == 423 => Some(BLOCKED),
++        Ok(r) if r.status() == 428 => Some(NOT_APPROVED),
++        Ok(r) if r.status() == 451 => Some(NETWORK),
 +        Ok(r) => {
 +            hbb_common::log::error!("Sign-in check answered {}", r.status());
 +            Some(NO_ANSWER)
@@ -352,6 +377,9 @@ index 0000000..7cd8ef3
 +            ("200 OK", true),
 +            ("401 Unauthorized", false),
 +            ("403 Forbidden", false),
++            ("423 Locked", false),
++            ("428 Precondition Required", false),
++            ("451 Unavailable", false),
 +            ("204 No Content", false),
 +            ("302 Found\r\nLocation: http://127.0.0.1:1/", false),
 +            ("500 Oops", false),
@@ -365,14 +393,14 @@ index 0000000..7cd8ef3
 +                write!(s, "HTTP/1.1 {status}\r\nContent-Length: 0\r\nConnection: close\r\n\r\n").unwrap();
 +                String::from_utf8_lossy(&b[..n]).to_lowercase()
 +            });
-+            assert_eq!(refusal_from(&url, "abc", "12 3&x=1").await.is_none(), allowed, "{status}");
++            assert_eq!(refusal_from(&url, "abc", "12 3&x=1", Some([192, 0, 2, 7].into())).await.is_none(), allowed, "{status}");
 +            let asked = t.join().unwrap();
 +            assert!(asked.contains("authorization: bearer abc"));
-+            assert!(asked.starts_with("get /x?id=12+3%26x%3d1 "), "{asked}");
++            assert!(asked.starts_with("get /x?id=12+3%26x%3d1&ip=192.0.2.7 "), "{asked}");
 +        }
 +        for token in ["", "a b", "a\r\nb", &"a".repeat(2000)] {
-+            assert!(refusal_from("http://127.0.0.1:1/", token, "1").await.is_some());
++            assert!(refusal_from("http://127.0.0.1:1/", token, "1", None).await.is_some());
 +        }
-+        assert!(refusal_from("http://127.0.0.1:1/", "abc", "1").await.is_some());
++        assert!(refusal_from("http://127.0.0.1:1/", "abc", "1", None).await.is_some());
 +    }
 +}

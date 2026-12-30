@@ -52,6 +52,7 @@ func (pabf *PersonalAddressBookForm) ToAddressBook() *model.AddressBook {
 		Alias:            pabf.Alias,
 		Platform:         pabf.Platform,
 		Tags:             pabf.Tags,
+		Note:             pabf.Note,
 		Hash:             pabf.Hash,
 		UserId:           pabf.UserId,
 		ForceAlwaysRelay: pabf.ForceAlwaysRelay == "true",
@@ -76,4 +77,6 @@ type PeerInfoInHeartbeat struct {
 	Id   string `json:"id"`
 	Uuid string `json:"uuid"`
 	Ver  int    `json:"ver"`
+	// Conns are the sessions that are open on this computer.
+	Conns []int32 `json:"conns"`
 }

@@ -837,5 +837,8 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
         ("Sign in first, then connect.", "Connectez-vous d’abord, puis ouvrez la session."),
         ("The server could not check your sign-in. Please try again.", "Le serveur n’a pas pu vérifier votre connexion. Veuillez réessayer."),
         ("You do not have access to this computer.", "Vous n’avez pas accès à cet ordinateur."),
+        ("This computer is blocked.", "Cet ordinateur est bloqué."),
+        ("This computer is not approved yet. Ask an administrator.", "Cet ordinateur n’est pas encore approuvé. Demandez à un administrateur."),
+        ("This computer is not in an allowed network.", "Cet ordinateur n’est pas dans un réseau autorisé."),
     ].iter().cloned().collect();
 }

@@ -13,6 +13,7 @@ type AddressBookForm struct {
 	Hostname         string   `json:"hostname" `
 	Alias            string   `json:"alias" `
 	Platform         string   `json:"platform" `
+	Note             string   `json:"note"`
 	Tags             []string `json:"tags"`
 	Hash             string   `json:"hash"`
 	UserId           uint     `json:"user_id"`
@@ -38,6 +39,7 @@ func (a AddressBookForm) ToAddressBook() *model.AddressBook {
 		Hostname:         a.Hostname,
 		Alias:            a.Alias,
 		Platform:         a.Platform,
+		Note:             a.Note,
 		Tags:             tags,
 		Hash:             a.Hash,
 		UserId:           a.UserId,
@@ -65,6 +67,7 @@ func (a AddressBookForm) ToAddressBooks() []*model.AddressBook {
 			Hostname:         a.Hostname,
 			Alias:            a.Alias,
 			Platform:         a.Platform,
+			Note:             a.Note,
 			Tags:             tags,
 			Hash:             a.Hash,
 			UserId:           userId,

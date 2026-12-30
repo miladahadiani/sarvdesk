@@ -29,6 +29,7 @@ type Service struct {
 	*BackupService
 	*AppFileService
 	*HelpRequestService
+	*AccessService
 	*SystemService
 	*HostService
 }

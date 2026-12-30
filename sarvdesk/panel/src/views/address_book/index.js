@@ -91,6 +91,7 @@ export function useRepositories (api_type = 'my') {
   const formData = reactive({
     'row_id': 0,
     'alias': '',
+    'note': '',
     'forceAlwaysRelay': false,
     'hash': '',
     'hostname': '',
@@ -138,6 +139,7 @@ export function useRepositories (api_type = 'my') {
     //重置formData
     formData.row_id = 0
     formData.alias = ''
+    formData.note = ''
     formData.forceAlwaysRelay = false
     formData.hash = ''
     formData.hostname = ''

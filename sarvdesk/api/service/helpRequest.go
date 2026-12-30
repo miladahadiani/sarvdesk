@@ -267,3 +267,68 @@ func (s *HelpRequestService) DeleteHelpRequest(id uint) error {
 		return tx.Delete(&model.HelpRequest{}, id).Error
 	})
 }
+
+// Book is an address book that a user can write in.
+type Book struct {
+	Id    uint   `json:"id"`
+	Name  string `json:"name"`
+	Owner string `json:"owner"`
+}
+
+// Books returns the shared books this user can write in. Their own book has the number 0 and is not in the list.
+func (s *HelpRequestService) Books(u *model.User) ([]*Book, error) {
+	var all []*model.AddressBookCollection
+	if err := DB.Order("name, id").Find(&all).Error; err != nil {
+		return nil, err
+	}
+	res := []*Book{}
+	for _, c := range all {
+		if AllService.UserService.IsAdmin(u) || AllService.AddressBookService.CheckUserWritePrivilege(u, c.UserId, c.Id) {
+			res = append(res, &Book{c.Id, c.Name, AllService.UserService.InfoById(c.UserId).Username})
+		}
+	}
+	return res, nil
+}
+
+// ToBook writes a customer's name and contact at their computer in an address book. What is there already stays.
+func (s *HelpRequestService) ToBook(u *model.User, book uint, computer, name, note string) error {
+	name, note = strings.TrimSpace(name), strings.TrimSpace(note)
+	if !requestDevice.MatchString(computer) || utf8.RuneCountInString(name) > 100 || utf8.RuneCountInString(note) > 300 {
+		return ErrRequestText
+	}
+	owner := u.Id
+	if book > 0 {
+		c := AllService.AddressBookService.CollectionInfoById(book)
+		if c.Id == 0 || !AllService.UserService.IsAdmin(u) && !AllService.AddressBookService.CheckUserWritePrivilege(u, c.UserId, c.Id) {
+			return ErrRequestGone
+		}
+		owner = c.UserId
+	}
+	requestLock.Lock()
+	defer requestLock.Unlock()
+	old := AllService.AddressBookService.InfoByUserIdAndIdAndCid(owner, computer, book)
+	if old.RowId == 0 {
+		a := &model.AddressBook{Id: computer, Tags: []byte("[]")}
+		if p := AllService.PeerService.FindById(computer); p.RowId > 0 {
+			a = AllService.AddressBookService.FromPeer(p)
+			a.Tags = []byte("[]")
+		}
+		a.UserId, a.CollectionId, a.Alias, a.Note = owner, book, name, note
+		return AllService.AddressBookService.Create(a)
+	}
+	values := map[string]interface{}{}
+	if name != "" {
+		values["alias"] = name
+	}
+	if note != "" && !strings.Contains(old.Note, note) {
+		joined := strings.TrimSpace(old.Note + "\n" + note)
+		if utf8.RuneCountInString(joined) > 500 {
+			return ErrRequestText
+		}
+		values["note"] = joined
+	}
+	if len(values) == 0 {
+		return nil
+	}
+	return AllService.AddressBookService.UpdateByMap(old, values)
+}

@@ -2310,5 +2310,377 @@
  "Users": [
   "Utilisateurs",
   "کاربران"
+ ],
+ "Contact and note": [
+  "Contact et note",
+  "تماس و یادداشت"
+ ],
+ "Block selected": [
+  "Bloquer la sélection",
+  "مسدود کردن انتخاب‌شده‌ها"
+ ],
+ "Blocked": [
+  "Bloqué",
+  "مسدود"
+ ],
+ "Not approved": [
+  "Non approuvé",
+  "تأییدنشده"
+ ],
+ "Network not in the list": [
+  "Réseau hors de la liste",
+  "شبکه در فهرست نیست"
+ ],
+ "Approve": [
+  "Approuver",
+  "تأیید"
+ ],
+ "Unblock": [
+  "Débloquer",
+  "رفع مسدودی"
+ ],
+ "Nobody can connect to it until you unblock it. An open session ends.": [
+  "Personne ne peut s’y connecter tant que vous ne le débloquez pas. Une session ouverte se termine.",
+  "تا وقتی مسدودی را برندارید، هیچ‌کس نمی‌تواند به آن وصل شود. نشست باز هم پایان می‌یابد."
+ ],
+ "Block {0}?": [
+  "Bloquer {0} ?",
+  "{0} مسدود شود؟"
+ ],
+ "Decide which customer computers can be reached. Technicians can always work from anywhere, but they still have to sign in.": [
+  "Décidez quels ordinateurs de clients sont joignables. Les techniciens peuvent toujours travailler de n’importe où, mais ils doivent se connecter à leur compte.",
+  "تعیین کنید به کدام رایانه‌های مشتریان بتوان وصل شد. تکنسین‌ها همیشه از هر جا می‌توانند کار کنند، اما باید وارد حساب خود شوند."
+ ],
+ "Only from my list of networks": [
+  "Seulement depuis ma liste de réseaux",
+  "فقط از شبکه‌های فهرست من"
+ ],
+ "A customer computer can only be reached while it is connected from an internet (WAN) address below.": [
+  "Un ordinateur de client n’est joignable que s’il est connecté depuis une adresse internet (WAN) ci-dessous.",
+  "فقط وقتی می‌توان به رایانهٔ مشتری وصل شد که از یکی از نشانی‌های اینترنتی (WAN) زیر متصل باشد."
+ ],
+ "Every network is allowed until {0}.": [
+  "Tous les réseaux sont autorisés jusqu’au {0}.",
+  "همهٔ شبکه‌ها تا {0} مجازند."
+ ],
+ "Use the list again now": [
+  "Réutiliser la liste maintenant",
+  "همین حالا دوباره فهرست را اعمال کن"
+ ],
+ "The list is on.": [
+  "La liste est active.",
+  "فهرست روشن است."
+ ],
+ "Allow every network for": [
+  "Autoriser tous les réseaux pendant",
+  "اجازه به همهٔ شبکه‌ها برای"
+ ],
+ "Customer or office": [
+  "Client ou bureau",
+  "مشتری یا دفتر"
+ ],
+ "WAN address": [
+  "Adresse WAN",
+  "نشانی WAN"
+ ],
+ "Add": [
+  "Ajouter",
+  "افزودن"
+ ],
+ "This is an address inside an office. Enter the internet (WAN) address of the network instead.": [
+  "Cette adresse est interne à un bureau. Entrez plutôt l’adresse internet (WAN) du réseau.",
+  "این نشانی داخلی یک دفتر است. به‌جای آن نشانی اینترنتی (WAN) شبکه را وارد کنید."
+ ],
+ "No addresses yet. A range such as 203.0.113.0/24 works too.": [
+  "Aucune adresse pour l’instant. Une plage comme 203.0.113.0/24 convient aussi.",
+  "هنوز نشانی‌ای نیست. بازه‌ای مانند 203.0.113.0/24 هم پذیرفته می‌شود."
+ ],
+ "Change": [
+  "Modifier",
+  "تغییر"
+ ],
+ "Only approved computers": [
+  "Seulement les ordinateurs approuvés",
+  "فقط رایانه‌های تأییدشده"
+ ],
+ "Nobody can connect to a new computer, not even an admin, until you approve it here, put it in a group, or add it to an admin's address book.": [
+  "Personne, pas même un administrateur, ne peut se connecter à un nouvel ordinateur avant que vous l’approuviez ici, le placiez dans un groupe ou l’ajoutiez au carnet d’adresses d’un administrateur.",
+  "هیچ‌کس، حتی مدیر، نمی‌تواند به رایانهٔ جدید وصل شود، مگر آن را اینجا تأیید کنید، در گروهی بگذارید یا به دفترچهٔ نشانی یک مدیر بیفزایید."
+ ],
+ "Computers to check": [
+  "Ordinateurs à vérifier",
+  "رایانه‌های نیازمند بررسی"
+ ],
+ "Computers of the last 30 days that are blocked, not approved, or outside your list of networks.": [
+  "Ordinateurs des 30 derniers jours bloqués, non approuvés ou hors de votre liste de réseaux.",
+  "رایانه‌های ۳۰ روز گذشته که مسدود یا تأییدنشده‌اند یا بیرون از فهرست شبکه‌های شما هستند."
+ ],
+ "There is nothing to check.": [
+  "Il n’y a rien à vérifier.",
+  "چیزی برای بررسی نیست."
+ ],
+ "Allow its network": [
+  "Autoriser son réseau",
+  "اجازه به شبکهٔ آن"
+ ],
+ "Show all": [
+  "Tout afficher",
+  "نمایش همه"
+ ],
+ "A change also ends open sessions that are no longer allowed, within about 15 seconds.": [
+  "Un changement met aussi fin, en 15 secondes environ, aux sessions ouvertes qui ne sont plus autorisées.",
+  "هر تغییر، نشست‌های بازی را هم که دیگر مجاز نیستند ظرف حدود ۱۵ ثانیه پایان می‌دهد."
+ ],
+ "Help": [
+  "Aide",
+  "راهنما"
+ ],
+ "1 hour": [
+  "1 heure",
+  "۱ ساعت"
+ ],
+ "4 hours": [
+  "4 heures",
+  "۴ ساعت"
+ ],
+ "1 day": [
+  "1 jour",
+  "۱ روز"
+ ],
+ "1 week": [
+  "1 semaine",
+  "۱ هفته"
+ ],
+ "{0} computers of the last 30 days cannot be reached after this. They are listed under Computers to check.": [
+  "{0} ordinateurs des 30 derniers jours ne seront plus joignables. Ils figurent sous Ordinateurs à vérifier.",
+  "پس از این نمی‌توان به {0} رایانهٔ ۳۰ روز گذشته وصل شد. فهرست آن‌ها در بخش رایانه‌های نیازمند بررسی است."
+ ],
+ "Turn this on?": [
+  "Activer cette règle ?",
+  "روشن شود؟"
+ ],
+ "Turn on": [
+  "Activer",
+  "روشن کردن"
+ ],
+ "Computers in this network cannot be reached any more while the list is on.": [
+  "Les ordinateurs de ce réseau ne seront plus joignables tant que la liste est active.",
+  "تا وقتی فهرست روشن است، دیگر نمی‌توان به رایانه‌های این شبکه وصل شد."
+ ],
+ "Delete {0}?": [
+  "Supprimer {0} ?",
+  "{0} حذف شود؟"
+ ],
+ "Add to address book": [
+  "Ajouter au carnet d’adresses",
+  "افزودن به دفترچهٔ نشانی"
+ ],
+ "Sarvdesk ID of the customer's computer": [
+  "Identifiant Sarvdesk de l’ordinateur du client",
+  "شناسهٔ سرودسک رایانهٔ مشتری"
+ ],
+ "Type an ID or a computer name": [
+  "Tapez un identifiant ou un nom d’ordinateur",
+  "شناسه یا نام رایانه را بنویسید"
+ ],
+ "This message came from the web page, so it has no ID. Ask the customer to open Sarvdesk and read it to you.": [
+  "Ce message vient de la page web et n’a donc pas d’identifiant. Demandez au client d’ouvrir Sarvdesk et de vous le lire.",
+  "این پیام از صفحهٔ وب آمده و شناسه ندارد. از مشتری بخواهید سرودسک را باز کند و شناسه را برایتان بخواند."
+ ],
+ "Address book": [
+  "Carnet d’adresses",
+  "دفترچهٔ نشانی"
+ ],
+ "My address book": [
+  "Mon carnet d’adresses",
+  "دفترچهٔ نشانی من"
+ ],
+ "Name": [
+  "Nom",
+  "نام"
+ ],
+ "Saved in the address book.": [
+  "Enregistré dans le carnet d’adresses.",
+  "در دفترچهٔ نشانی ذخیره شد."
+ ],
+ "How do I keep the phone number of a customer?": [
+  "Comment conserver le numéro de téléphone d’un client ?",
+  "چطور شمارهٔ تلفن مشتری را نگه دارم؟"
+ ],
+ "Choose Add to address book under the message. The name and contact are saved with the computer's ID.": [
+  "Choisissez Ajouter au carnet d’adresses sous le message. Le nom et le contact sont enregistrés avec l’identifiant de l’ordinateur.",
+  "زیر پیام، افزودن به دفترچهٔ نشانی را انتخاب کنید. نام و تماس همراه شناسهٔ رایانه ذخیره می‌شود."
+ ],
+ "Decide which customer computers can be reached": [
+  "Décider quels ordinateurs de clients sont joignables",
+  "تعیین رایانه‌های قابل دسترسی مشتریان"
+ ],
+ "Computers > Customer access has two rules for customer computers. Both are off at first. Technicians are not limited by them and can work from anywhere.": [
+  "Ordinateurs > Accès des clients propose deux règles pour les ordinateurs des clients. Elles sont désactivées au départ. Elles ne limitent pas les techniciens, qui peuvent travailler de n’importe où.",
+  "در رایانه‌ها > دسترسی مشتریان دو قانون برای رایانه‌های مشتریان هست. هر دو در آغاز خاموش‌اند. این قانون‌ها تکنسین‌ها را محدود نمی‌کنند و آن‌ها از هر جا می‌توانند کار کنند."
+ ],
+ "Rule": [
+  "Règle",
+  "قانون"
+ ],
+ "A computer can be reached when": [
+  "Un ordinateur est joignable quand",
+  "چه وقت می‌توان به رایانه وصل شد"
+ ],
+ "It is connected from an internet (WAN) address in your list": [
+  "Il est connecté depuis une adresse internet (WAN) de votre liste",
+  "از یک نشانی اینترنتی (WAN) فهرست شما متصل باشد"
+ ],
+ "You approved it, it is in a group, or it is in an admin's address book": [
+  "Vous l’avez approuvé, il est dans un groupe ou dans le carnet d’adresses d’un administrateur",
+  "آن را تأیید کرده باشید، در گروهی باشد یا در دفترچهٔ نشانی یک مدیر باشد"
+ ],
+ "You unblock it. This works with both rules off too.": [
+  "Vous le débloquez. Cela fonctionne aussi quand les deux règles sont désactivées.",
+  "مسدودی آن را بردارید. این کار با خاموش بودن هر دو قانون هم عمل می‌کند."
+ ],
+ "Add the WAN address of each customer's office. On a computer there, any what is my IP website shows it.": [
+  "Ajoutez l’adresse WAN du bureau de chaque client. Sur un ordinateur du bureau, tout site du type « quelle est mon adresse IP » l’affiche.",
+  "نشانی WAN دفتر هر مشتری را بیفزایید. هر وب‌سایت نمایش IP روی رایانهٔ همان دفتر آن را نشان می‌دهد."
+ ],
+ "Look at Computers to check. It shows which computers would be left out.": [
+  "Consultez Ordinateurs à vérifier pour voir quels ordinateurs seraient exclus.",
+  "به رایانه‌های نیازمند بررسی نگاه کنید. آنجا می‌بینید کدام رایانه‌ها کنار گذاشته می‌شوند."
+ ],
+ "Turn on Only from my list of networks.": [
+  "Activez Seulement depuis ma liste de réseaux.",
+  "فقط از شبکه‌های فهرست من را روشن کنید."
+ ],
+ "For an emergency, choose for how long every network is allowed. After that the list counts again by itself.": [
+  "En cas d’urgence, choisissez pendant combien de temps tous les réseaux sont autorisés. Ensuite, la liste s’applique de nouveau d’elle-même.",
+  "در شرایط اضطراری، مدت اجازه به همهٔ شبکه‌ها را انتخاب کنید. پس از آن فهرست خودبه‌خود دوباره اعمال می‌شود."
+ ],
+ "What happens to a computer that is not allowed?": [
+  "Que devient un ordinateur non autorisé ?",
+  "برای رایانه‌ای که مجاز نیست چه پیش می‌آید؟"
+ ],
+ "It still appears in this panel, so you can approve it, but nobody can connect to it. An open session ends within about 15 seconds.": [
+  "Il apparaît toujours dans ce panneau pour que vous puissiez l’approuver, mais personne ne peut s’y connecter. Une session ouverte se termine en 15 secondes environ.",
+  "همچنان در این پنل دیده می‌شود تا بتوانید تأییدش کنید، اما هیچ‌کس نمی‌تواند به آن وصل شود. نشست باز هم ظرف حدود ۱۵ ثانیه پایان می‌یابد."
+ ],
+ "A customer got a new address from their internet provider": [
+  "Un client a reçu une nouvelle adresse de son fournisseur internet",
+  "مشتری از شرکت اینترنت خود نشانی تازه گرفته است"
+ ],
+ "Their computer appears under Computers to check. Choose Allow its network, and delete the old address.": [
+  "Son ordinateur apparaît sous Ordinateurs à vérifier. Choisissez Autoriser son réseau, puis supprimez l’ancienne adresse.",
+  "رایانهٔ او در رایانه‌های نیازمند بررسی دیده می‌شود. اجازه به شبکهٔ آن را انتخاب و نشانی قدیمی را حذف کنید."
+ ],
+ "A customer is on mobile internet": [
+  "Un client utilise l’internet mobile",
+  "مشتری از اینترنت همراه استفاده می‌کند"
+ ],
+ "Mobile addresses change often and are shared with strangers. Allow every network for an hour instead.": [
+  "Les adresses mobiles changent souvent et sont partagées avec des inconnus. Autorisez plutôt tous les réseaux pendant une heure.",
+  "نشانی‌های اینترنت همراه زیاد عوض می‌شوند و با افراد ناشناس مشترک‌اند. به‌جای آن یک ساعت به همهٔ شبکه‌ها اجازه دهید."
+ ],
+ "Can a blocked computer come back?": [
+  "Un ordinateur bloqué peut-il revenir ?",
+  "آیا رایانهٔ مسدود می‌تواند برگردد؟"
+ ],
+ "Only with a new ID, for example after Windows is installed again. With Only approved computers on, that new ID has to be approved too.": [
+  "Seulement avec un nouvel identifiant, par exemple après une réinstallation de Windows. Si Seulement les ordinateurs approuvés est activé, ce nouvel identifiant doit aussi être approuvé.",
+  "فقط با شناسهٔ تازه، مثلاً پس از نصب دوبارهٔ ویندوز. اگر فقط رایانه‌های تأییدشده روشن باشد، آن شناسهٔ تازه هم باید تأیید شود."
+ ],
+ "Is this the firewall of the server?": [
+  "Est-ce le pare-feu du serveur ?",
+  "آیا این همان دیوار آتش سرور است؟"
+ ],
+ "No. The Sarvdesk server checks it before every session. A firewall cannot tell customers from technicians, because both use the same ports.": [
+  "Non. Le serveur Sarvdesk le vérifie avant chaque session. Un pare-feu ne distingue pas les clients des techniciens, car ils utilisent les mêmes ports.",
+  "نه. سرور سرودسک پیش از هر نشست آن را بررسی می‌کند. دیوار آتش نمی‌تواند مشتری را از تکنسین تشخیص دهد، چون هر دو از درگاه‌های یکسان استفاده می‌کنند."
+ ],
+ "A new customer needs help right now": [
+  "Un nouveau client a besoin d’aide tout de suite",
+  "مشتری جدید همین حالا کمک می‌خواهد"
+ ],
+ "With Only approved computers on, an admin approves the computer first. That takes one click.": [
+  "Si Seulement les ordinateurs approuvés est activé, un administrateur approuve d’abord l’ordinateur. Un clic suffit.",
+  "اگر فقط رایانه‌های تأییدشده روشن باشد، نخست مدیر رایانه را تأیید می‌کند. این کار یک کلیک است."
+ ],
+ "This computer is not in an allowed network": [
+  "Cet ordinateur n’est pas dans un réseau autorisé",
+  "این رایانه در شبکهٔ مجاز نیست"
+ ],
+ "The customer is outside your list of networks. Add the address under Customer access, or allow every network for an hour.": [
+  "Le client est hors de votre liste de réseaux. Ajoutez l’adresse sous Accès des clients, ou autorisez tous les réseaux pendant une heure.",
+  "مشتری بیرون از فهرست شبکه‌های شماست. نشانی را در دسترسی مشتریان بیفزایید یا یک ساعت به همهٔ شبکه‌ها اجازه دهید."
+ ],
+ "This computer is not approved yet, or is blocked": [
+  "Cet ordinateur n’est pas encore approuvé ou est bloqué",
+  "این رایانه هنوز تأیید نشده یا مسدود است"
+ ],
+ "Approve or unblock it under Customer access.": [
+  "Approuvez-le ou débloquez-le sous Accès des clients.",
+  "آن را در دسترسی مشتریان تأیید یا رفع مسدودی کنید."
+ ],
+ "A panel sign-in from a new address, a blocked address, wrong two-factor codes after the right password, a recovery code used, two-factor set up or reset, a new admin, a help request or message from a customer, a new app uploaded, changed alert settings, a new backup key, a failed backup, changed rules for customer access, and a new computer that waits for approval.": [
+  "Une connexion au panneau depuis une nouvelle adresse, une adresse bloquée, de mauvais codes à deux facteurs après le bon mot de passe, un code de récupération utilisé, la double authentification configurée ou réinitialisée, un nouvel administrateur, une demande d’aide ou un message d’un client, une nouvelle application publiée, des réglages d’alerte modifiés, une nouvelle clé de sauvegarde, une sauvegarde échouée, des règles d’accès des clients modifiées et un nouvel ordinateur en attente d’approbation.",
+  "ورود به پنل از نشانی تازه، نشانی مسدودشده، کد دومرحله‌ای نادرست پس از رمز درست، استفاده از کد بازیابی، تنظیم یا بازنشانی ورود دومرحله‌ای، مدیر تازه، درخواست کمک یا پیام مشتری، بارگذاری برنامهٔ تازه، تغییر تنظیمات هشدار، کلید پشتیبان تازه، پشتیبان‌گیری ناموفق، تغییر قانون‌های دسترسی مشتریان و رایانهٔ تازه‌ای که منتظر تأیید است."
+ ],
+ "on": [
+  "oui",
+  "روشن"
+ ],
+ "off": [
+  "non",
+  "خاموش"
+ ],
+ "customer access rules changed": [
+  "règles d’accès des clients modifiées",
+  "قانون‌های دسترسی مشتریان تغییر کرد"
+ ],
+ "{0} changed the rules from {1}. Only allowed networks: {2}. Only approved computers: {3}.": [
+  "{0} a modifié les règles depuis {1}. Seulement les réseaux autorisés : {2}. Seulement les ordinateurs approuvés : {3}.",
+  "{0} قانون‌ها را از {1} تغییر داد. فقط شبکه‌های مجاز: {2}. فقط رایانه‌های تأییدشده: {3}."
+ ],
+ "every network allowed for a while": [
+  "tous les réseaux autorisés temporairement",
+  "همهٔ شبکه‌ها موقتاً مجاز شدند"
+ ],
+ "{0} allowed customers from every network for {1} hours, from {2}. After that the list counts again.": [
+  "{0} a autorisé les clients de tous les réseaux pendant {1} heures, depuis {2}. Ensuite, la liste s’applique de nouveau.",
+  "{0} از {2} به مشتریان همهٔ شبکه‌ها برای {1} ساعت اجازه داد. پس از آن فهرست دوباره اعمال می‌شود."
+ ],
+ "new computer waits for approval": [
+  "un nouvel ordinateur attend une approbation",
+  "رایانهٔ تازه منتظر تأیید است"
+ ],
+ "The computer {0} ({1}) at {2} is new. Nobody can connect to it until an admin approves it on the Customer access page.": [
+  "L’ordinateur {0} ({1}) à l’adresse {2} est nouveau. Personne ne peut s’y connecter avant qu’un administrateur l’approuve sur la page Accès des clients.",
+  "رایانهٔ {0} ({1}) با نشانی {2} تازه است. تا مدیر آن را در صفحهٔ دسترسی مشتریان تأیید نکند، هیچ‌کس نمی‌تواند به آن وصل شود."
+ ],
+ "Enter an address such as 203.0.113.7, or a range such as 203.0.113.0/24.": [
+  "Entrez une adresse comme 203.0.113.7 ou une plage comme 203.0.113.0/24.",
+  "نشانی‌ای مانند 203.0.113.7 یا بازه‌ای مانند 203.0.113.0/24 وارد کنید."
+ ],
+ "The name is too long.": [
+  "Le nom est trop long.",
+  "نام بیش از حد طولانی است."
+ ],
+ "This address is already in the list.": [
+  "Cette adresse est déjà dans la liste.",
+  "این نشانی از پیش در فهرست است."
+ ],
+ "The list is full.": [
+  "La liste est pleine.",
+  "فهرست پر است."
+ ],
+ "Add an address first. With an empty list nobody could be reached.": [
+  "Ajoutez d’abord une adresse. Avec une liste vide, aucun ordinateur ne serait joignable.",
+  "نخست یک نشانی بیفزایید. با فهرست خالی نمی‌توان به هیچ رایانه‌ای وصل شد."
+ ],
+ "Check the Sarvdesk ID, and shorten the name or the note.": [
+  "Vérifiez l’identifiant Sarvdesk, et raccourcissez le nom ou la note.",
+  "شناسهٔ سرودسک را بررسی کنید و نام یا یادداشت را کوتاه‌تر کنید."
+ ],
+ "This is the last address. Turn off the list first, then delete it.": [
+  "C’est la dernière adresse. Désactivez d’abord la liste, puis supprimez-la.",
+  "این آخرین نشانی است. نخست فهرست را خاموش کنید، سپس آن را حذف کنید."
  ]
 }

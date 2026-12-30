@@ -118,6 +118,7 @@ func (ct *Peer) List(c *gin.Context) {
 			tx.Where("alias like ?", "%"+query.Alias+"%")
 		}
 	})
+	service.AllService.AccessService.Mark(res.Peers)
 	response.Success(c, res)
 }
 

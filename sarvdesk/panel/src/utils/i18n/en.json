@@ -779,5 +779,8 @@
   },
   "UbuntuUpdates": {
     "One": "Ubuntu updates"
+  },
+  "CustomerAccess": {
+    "One": "Customer access"
   }
 }

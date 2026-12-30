@@ -96,3 +96,35 @@ func (ct *HelpRequest) Delete(c *gin.Context) {
 		return service.AllService.HelpRequestService.DeleteHelpRequest(f.Id)
 	})
 }
+
+func (ct *HelpRequest) Books(c *gin.Context) {
+	list, err := service.AllService.HelpRequestService.Books(service.AllService.UserService.CurUser(c))
+	if err != nil {
+		response.Fail(c, 101, response.TranslateMsg(c, "OperationFailed"))
+		return
+	}
+	response.Success(c, list)
+}
+
+func (ct *HelpRequest) ToBook(c *gin.Context) {
+	f := &struct {
+		Book     uint   `json:"book"`
+		Computer string `json:"computer"`
+		Name     string `json:"name"`
+		Note     string `json:"note"`
+	}{}
+	if err := c.ShouldBindJSON(f); err != nil {
+		response.Fail(c, 101, response.TranslateMsg(c, "ParamsError"))
+		return
+	}
+	err := service.AllService.HelpRequestService.ToBook(service.AllService.UserService.CurUser(c), f.Book, f.Computer, f.Name, f.Note)
+	if errors.Is(err, service.ErrRequestText) {
+		response.Fail(c, 101, "Check the Sarvdesk ID, and shorten the name or the note.")
+		return
+	}
+	if err != nil {
+		response.Fail(c, 101, response.TranslateMsg(c, "OperationFailed"))
+		return
+	}
+	response.Success(c, nil)
+}
