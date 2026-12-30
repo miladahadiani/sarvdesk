@@ -6,7 +6,7 @@
         <dl>
           <div style="top: 17%"><dt>{{ T('OnlineNow') }}</dt><dd>{{ show(online) }}</dd></div>
           <div style="top: 47%"><dt>{{ T('NavComputers') }}</dt><dd>{{ show(computers) }}</dd></div>
-          <div v-if="isAdmin" style="top: 73%"><dt>{{ T('NavPeople') }}</dt><dd>{{ show(people) }}</dd></div>
+          <div v-if="isAdmin" style="top: 73%"><dt>{{ L('Users') }}</dt><dd>{{ show(people) }}</dd></div>
         </dl>
       </div>
       <div class="recent">
@@ -52,7 +52,7 @@
   import { list as users } from '@/api/user'
   import { handleClipboard } from '@/utils/clipboard'
   import { timeAgo } from '@/utils/time'
-  import { T } from '@/utils/i18n'
+  import { L, T } from '@/utils/i18n'
 
   const userStore = useUserStore()
   const isAdmin = computed(() => userStore.route_names.includes('*'))
