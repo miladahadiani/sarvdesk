@@ -1,0 +1,34 @@
+name: Sarvdesk programs
+
+# The original server programs, for servers that cannot reach Docker Hub.
+on:
+  workflow_dispatch:
+  push:
+    branches: [sarvdesk-api]
+    paths: [".github/workflows/sarvdesk-images.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Collect, pack and publish
+        run: |
+          tag="images-${{ github.run_number }}"
+          names=()
+          for x in server=rustdesk/rustdesk-server:latest api=lejianwen/rustdesk-api:latest caddy=caddy:2; do
+            docker pull -q "${x#*=}"
+            docker image inspect --format '{{index .RepoDigests 0}}' "${x#*=}" >> notes.txt
+            docker tag "${x#*=}" "sarvdesk/${x%%=*}:$tag"
+            names+=("sarvdesk/${x%%=*}:$tag")
+          done
+          docker save "${names[@]}" | gzip -9 > sarvdesk-images.tar.gz
+          ls -l sarvdesk-images.tar.gz; cat notes.txt; sha256sum sarvdesk-images.tar.gz
+          gh release create "$tag" sarvdesk-images.tar.gz --repo "$GITHUB_REPOSITORY" --prerelease \
+            --title "Sarvdesk programs ${{ github.run_number }}" --notes-file notes.txt
+        env:
+          GH_TOKEN: ${{ github.token }}
