@@ -115,6 +115,12 @@ export const helpTopics = [
         ['TCP {port}', 'Sign-in and this panel', 'Technicians and admins'],
         ['TCP 22', 'Server maintenance (SSH)', 'Only your own address'],
       ] },
+      { qa: [
+        ['Can a stranger use my server with the details inside an app?', 'No. The server name and its public key can be read from any app, and that is normal. A session starts only when a technician signs in, and the relay carries only sessions that the server has allowed.'],
+        ['Does that change anything for customers or technicians?', 'No. They connect as before, and the apps do not have to be replaced.'],
+        ['Can I use the standard RustDesk app with my server?', 'As a technician, only when you sign in to it with your Sarvdesk account. Without a signed-in technician, nothing goes through the relay.'],
+        ['Does the relay see what is on the screen?', 'No. It passes the session on, and the two computers encrypt it between themselves.'],
+      ] },
     ],
   },
   {

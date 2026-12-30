@@ -9,6 +9,7 @@ The official [rustdesk-server](https://github.com/rustdesk/rustdesk-server) (AGP
   the allowed networks. If the API does not answer, nobody gets in. It also adds
   the encrypted handshake that signed-in apps use, sends sessions within one network over the relay when
   `ALWAYS_USE_RELAY=Y`, and no longer calls RustDesk's update server.
+  With `SARVDESK_RELAY_PERMITS` set for both programs, the relay carries only sessions that the ID server allowed.
 - `protocol.patch`: the message fields that this handshake needs.
 
 `test_idserver.py` runs both programs and checks this.

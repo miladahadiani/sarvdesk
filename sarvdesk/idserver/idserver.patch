@@ -1,11 +1,23 @@
+diff --git a/src/hbbr.rs b/src/hbbr.rs
+index e6763fa..9d09948 100644
+--- a/src/hbbr.rs
++++ b/src/hbbr.rs
+@@ -1,5 +1,6 @@
+ use clap::App;
+ mod common;
++mod permits;
+ mod relay_server;
+ use flexi_logger::*;
+ use hbb_common::{config::RELAY_PORT, ResultType};
 diff --git a/src/lib.rs b/src/lib.rs
-index 8da29a2..01f0cb7 100644
+index 8da29a2..4ba195d 100644
 --- a/src/lib.rs
 +++ b/src/lib.rs
-@@ -3,4 +3,5 @@ pub use rendezvous_server::*;
+@@ -3,4 +3,6 @@ pub use rendezvous_server::*;
  pub mod common;
  mod database;
  mod peer;
++mod permits;
 +mod sarvdesk;
  mod version;
 diff --git a/src/main.rs b/src/main.rs
@@ -20,8 +32,131 @@ index d422c3c..080579c 100644
      RendezvousServer::start_with_bind(
          bind_addr,
          port,
+diff --git a/src/permits.rs b/src/permits.rs
+new file mode 100644
+index 0000000..b59c9eb
+--- /dev/null
++++ b/src/permits.rs
+@@ -0,0 +1,94 @@
++//! The ID server tells the relay which sessions it has allowed, so the relay carries nothing else.
++//! Both programs run on one server and get the same `SARVDESK_RELAY_PERMITS`, for example 127.0.0.1:21117.
++use hbb_common::{
++    bail, log,
++    tokio::{net::UdpSocket, time::sleep},
++    ResultType,
++};
++use once_cell::sync::Lazy;
++use std::{
++    collections::HashMap,
++    net::SocketAddr,
++    sync::Mutex,
++    time::{Duration, Instant},
++};
++
++const VALID: Duration = Duration::from_secs(60);
++/// A computer can reach the relay a moment before its permit does.
++const WAIT: Duration = Duration::from_secs(5);
++
++static ADDRESS: Lazy<String> =
++    Lazy::new(|| std::env::var("SARVDESK_RELAY_PERMITS").unwrap_or_default());
++static PERMITS: Lazy<Mutex<HashMap<String, Instant>>> = Lazy::new(Default::default);
++
++pub fn needed() -> bool {
++    !ADDRESS.is_empty()
++}
++
++/// In the ID server: allows one session on the relay.
++#[allow(dead_code)]
++pub async fn give(uuid: &str) {
++    if !needed() || uuid.is_empty() {
++        return;
++    }
++    let sent = async {
++        let socket = UdpSocket::bind("127.0.0.1:0").await?;
++        socket.send_to(uuid.as_bytes(), ADDRESS.as_str()).await
++    };
++    if let Err(err) = sent.await {
++        log::error!("The relay was not told about a session: {}", err);
++    }
++}
++
++/// In the relay: takes permits, only from this server itself.
++#[allow(dead_code)]
++pub async fn listen() -> ResultType<()> {
++    if !needed() {
++        return Ok(());
++    }
++    let address: SocketAddr = ADDRESS.parse()?;
++    if !address.ip().is_loopback() {
++        bail!("SARVDESK_RELAY_PERMITS has to be an address of this server itself");
++    }
++    let socket = UdpSocket::bind(address).await?;
++    log::info!("Only sessions that the ID server allowed: true");
++    hbb_common::tokio::spawn(async move {
++        let mut buf = [0u8; 1024];
++        loop {
++            match socket.recv_from(&mut buf).await {
++                Ok((n, _)) => {
++                    if let Ok(uuid) = std::str::from_utf8(&buf[..n]) {
++                        let mut permits = PERMITS.lock().unwrap();
++                        permits.retain(|_, at| at.elapsed() < VALID);
++                        permits.insert(uuid.to_owned(), Instant::now());
++                    }
++                }
++                Err(err) => {
++                    log::error!("Permits: {}", err);
++                    sleep(Duration::from_secs(1)).await;
++                }
++            }
++        }
++    });
++    Ok(())
++}
++
++/// In the relay: whether the ID server allowed this session.
++#[allow(dead_code)]
++pub async fn given(uuid: &str) -> bool {
++    if !needed() {
++        return true;
++    }
++    let start = Instant::now();
++    loop {
++        if let Some(at) = PERMITS.lock().unwrap().get(uuid) {
++            if at.elapsed() < VALID {
++                return true;
++            }
++        }
++        if start.elapsed() > WAIT {
++            return false;
++        }
++        sleep(Duration::from_millis(50)).await;
++    }
++}
+diff --git a/src/relay_server.rs b/src/relay_server.rs
+index 3773d49..e7e4758 100644
+--- a/src/relay_server.rs
++++ b/src/relay_server.rs
+@@ -93,6 +93,7 @@ pub async fn start_with_bind(
+         BLOCKLIST_FILE,
+         BLOCKLIST.read().await.len()
+     );
++    crate::permits::listen().await?;
+     let port: u16 = port.parse()?;
+     log::info!("Listening on tcp :{}", port);
+     let port2 = port + 2;
+@@ -495,6 +496,10 @@ async fn make_pair_(stream: impl StreamTrait, addr: SocketAddr, key: &str, limit
+                     log::warn!("Relay authentication failed from {} - invalid key", addr);
+                     return;
+                 }
++                if !crate::permits::given(&rf.uuid).await {
++                    log::warn!("Refused {}: the ID server did not allow this session", addr);
++                    return;
++                }
+                 if !rf.uuid.is_empty() {
+                     let mut peers = PEERS.lock().await;
+                     if let Some((_, mut peer)) = peers.remove(&rf.uuid) {
 diff --git a/src/rendezvous_server.rs b/src/rendezvous_server.rs
-index 9555bed..ab1168e 100644
+index 9555bed..f3902ba 100644
 --- a/src/rendezvous_server.rs
 +++ b/src/rendezvous_server.rs
 @@ -16,7 +16,7 @@ use hbb_common::{
@@ -50,7 +185,7 @@ index 9555bed..ab1168e 100644
          if test_addr.to_lowercase() != "no" {
              let test_addr = if test_addr.is_empty() {
                  listener.local_addr()?
-@@ -601,6 +602,15 @@ impl RendezvousServer {
+@@ -601,6 +602,16 @@ impl RendezvousServer {
                          );
                          return false;
                      }
@@ -63,10 +198,23 @@ index 9555bed..ab1168e 100644
 +                        Self::send_to_sink(sink, msg_out).await;
 +                        return false;
 +                    }
++                    crate::permits::give(&rf.uuid).await;
                      // there maybe several attempt, so sink can be none
                      if let Some(sink) = sink.take() {
                          self.tcp_punch.lock().await.insert(try_into_v4(addr), sink);
-@@ -804,6 +814,15 @@ impl RendezvousServer {
+@@ -623,6 +634,11 @@ impl RendezvousServer {
+                     }
+                     let addr_b = AddrMangle::decode(&rr.socket_addr);
+                     rr.socket_addr = Default::default();
++                    // Only an answer to a technician who was let in and still waits.
++                    let waits = self.tcp_punch.lock().await.contains_key(&try_into_v4(addr_b));
++                    if waits {
++                        crate::permits::give(&rr.uuid).await;
++                    }
+                     let id = rr.id();
+                     if !id.is_empty() {
+                         let pk = self.get_pk(&rr.version, id.to_owned()).await;
+@@ -804,6 +820,15 @@ impl RendezvousServer {
              });
              return Ok((msg_out, None));
          }
@@ -82,7 +230,7 @@ index 9555bed..ab1168e 100644
          let id = ph.id;
          // punch hole request from A, relay to B,
          // check if in same intranet first,
-@@ -843,7 +862,9 @@ impl RendezvousServer {
+@@ -843,7 +868,9 @@ impl RendezvousServer {
                  }
                  ph.nat_type = NatType::SYMMETRIC.into(); // will force relay
              }
@@ -92,7 +240,7 @@ index 9555bed..ab1168e 100644
                  && (peer_is_lan && is_lan || {
                      match (peer_addr, addr) {
                          (SocketAddr::V4(a), SocketAddr::V4(b)) => a.ip() == b.ip(),
-@@ -926,12 +947,23 @@ impl RendezvousServer {
+@@ -926,12 +953,23 @@ impl RendezvousServer {
          });
      }
  
@@ -117,7 +265,7 @@ index 9555bed..ab1168e 100644
                          allow_err!(s.send(Bytes::from(bytes)).await);
                      }
                      Sink::Ws(ws) => {
-@@ -1294,8 +1326,34 @@ impl RendezvousServer {
+@@ -1294,8 +1332,34 @@ impl RendezvousServer {
              let mut framed = Framed::new(stream, BytesCodec::new());
              framed.codec_mut().set_max_packet_length(*MAX_MESSAGE);
              let (a, mut b) = framed.split();

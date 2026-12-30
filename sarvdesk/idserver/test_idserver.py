@@ -110,8 +110,9 @@ def start(program, port, **env):
     raise SystemExit(open(log.name).read())
 
 
-hbbr = start(HBBR, PORT + 1)
-hbbs = start(HBBS, PORT, SARVDESK_SIGN_IN_URL=f"http://127.0.0.1:{api.server_address[1]}/check", ALWAYS_USE_RELAY="Y")
+PERMITS = f"127.0.0.1:{PORT + 1}"
+hbbr = start(HBBR, PORT + 1, SARVDESK_RELAY_PERMITS=PERMITS)
+hbbs = start(HBBS, PORT, SARVDESK_SIGN_IN_URL=f"http://127.0.0.1:{api.server_address[1]}/check", ALWAYS_USE_RELAY="Y", SARVDESK_RELAY_PERMITS=PERMITS)
 try:
     import base64
     KEY = open(work + "/id_ed25519.pub").read().strip()
@@ -184,6 +185,33 @@ try:
         ends[0].sendall(b"picture")
         check("the relay carries the session", ends[1].recv(100) == b"picture")
 
+    # The key is in every app, so it must not be enough to use the relay.
+    def leg(uuid):
+        e = Conn(PORT + 1)
+        m = r.RendezvousMessage()
+        m.request_relay.uuid, m.request_relay.licence_key = uuid, KEY
+        e.send(m)
+        return e.s
+
+    def dropped(s):
+        try:
+            return s.recv(1) == b""
+        except ConnectionError:
+            return True
+
+    ends = [leg("strangers"), leg("strangers")]
+    check("two strangers with the key cannot use the relay", all(dropped(e) for e in ends))
+    b = Conn()
+    m = r.RendezvousMessage()
+    m.relay_response.uuid, m.relay_response.relay_server, m.relay_response.id = "forged", "relay.example", ID
+    # An address in the ID server's own format, of somebody who is not waiting.
+    m.relay_response.socket_addr = heard.punch_hole.socket_addr
+    b.send(m)
+    check("a made-up answer to the ID server gives no permit", dropped(leg("forged")))
+    outside = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    outside.sendto(b"outside", (ADDRESS, PORT + 1))
+    check("a permit from outside does not count", dropped(leg("outside")))
+
     def relay(token, secure):
         c = Conn(secure=secure)
         m = r.RendezvousMessage()
@@ -196,6 +224,10 @@ try:
     relay(GOOD, 1)
     heard = r.RendezvousMessage.FromString(pc.recv(2000))
     check("a signed-in technician can ask for the relay, and the token stays here", heard.request_relay.uuid == "def" and not heard.request_relay.token, heard)
+    ends = [leg("def"), leg("def")]
+    time.sleep(0.5)
+    ends[0].sendall(b"direct")
+    check("and the relay carries that session too", ends[1].recv(100) == b"direct")
 
     m = r.RendezvousMessage()
     m.punch_hole_request.id, m.punch_hole_request.licence_key, m.punch_hole_request.token = ID, KEY, ""
@@ -246,7 +278,13 @@ try:
 
     hbbs.terminate()
     hbbs.wait()
-    hbbs = start(HBBS, PORT)
+    hbbr.terminate()
+    hbbr.wait()
+    hbbs, hbbr = start(HBBS, PORT), start(HBBR, PORT + 1)
+    ends = [leg("open"), leg("open")]
+    time.sleep(0.5)
+    ends[0].sendall(b"x")
+    check("without the setting the relay works like the original", ends[1].recv(9) == b"x")
     m = r.RendezvousMessage()
     m.register_pk.id, m.register_pk.uuid, m.register_pk.pk = ID, b"uuid", os.urandom(32)
     tell(m), online()

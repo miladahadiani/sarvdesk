@@ -2682,5 +2682,37 @@
  "This is the last address. Turn off the list first, then delete it.": [
   "C’est la dernière adresse. Désactivez d’abord la liste, puis supprimez-la.",
   "این آخرین نشانی است. نخست فهرست را خاموش کنید، سپس آن را حذف کنید."
+ ],
+ "Can a stranger use my server with the details inside an app?": [
+  "Un inconnu peut-il utiliser mon serveur avec les informations contenues dans une application ?",
+  "آیا فرد ناشناس می‌تواند با اطلاعات درون برنامه از سرور من استفاده کند؟"
+ ],
+ "No. The server name and its public key can be read from any app, and that is normal. A session starts only when a technician signs in, and the relay carries only sessions that the server has allowed.": [
+  "Non. Le nom du serveur et sa clé publique sont lisibles dans toute application, et c’est normal. Une session ne démarre que si un technicien est connecté à son compte, et le relais ne transporte que les sessions que le serveur a autorisées.",
+  "نه. نام سرور و کلید عمومی آن را می‌توان از هر برنامه‌ای خواند و این طبیعی است. نشست فقط وقتی آغاز می‌شود که تکنسین وارد حساب خود شده باشد، و رله فقط نشست‌هایی را عبور می‌دهد که سرور اجازه داده است."
+ ],
+ "Does that change anything for customers or technicians?": [
+  "Cela change-t-il quelque chose pour les clients ou les techniciens ?",
+  "آیا این برای مشتریان یا تکنسین‌ها چیزی را تغییر می‌دهد؟"
+ ],
+ "No. They connect as before, and the apps do not have to be replaced.": [
+  "Non. Ils se connectent comme avant, et il n’est pas nécessaire de remplacer les applications.",
+  "نه. مانند گذشته وصل می‌شوند و نیازی به تعویض برنامه‌ها نیست."
+ ],
+ "Can I use the standard RustDesk app with my server?": [
+  "Puis-je utiliser l’application RustDesk standard avec mon serveur ?",
+  "آیا می‌توانم برنامهٔ معمولی RustDesk را با سرور خودم به کار ببرم؟"
+ ],
+ "As a technician, only when you sign in to it with your Sarvdesk account. Without a signed-in technician, nothing goes through the relay.": [
+  "Comme technicien, seulement en vous y connectant avec votre compte Sarvdesk. Sans technicien connecté à son compte, rien ne passe par le relais.",
+  "به‌عنوان تکنسین، فقط وقتی با حساب سرودسک خود وارد آن شوید. بدون تکنسینی که وارد حساب شده باشد، چیزی از رله نمی‌گذرد."
+ ],
+ "Does the relay see what is on the screen?": [
+  "Le relais voit-il ce qui est à l’écran ?",
+  "آیا رله صفحهٔ نمایش را می‌بیند؟"
+ ],
+ "No. It passes the session on, and the two computers encrypt it between themselves.": [
+  "Non. Il transmet la session, et les deux ordinateurs la chiffrent entre eux.",
+  "نه. رله نشست را عبور می‌دهد و دو رایانه آن را میان خود رمزنگاری می‌کنند."
  ]
 }

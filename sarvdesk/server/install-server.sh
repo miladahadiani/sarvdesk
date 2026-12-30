@@ -125,7 +125,7 @@ chmod 0755 app.new/apimain app.new/idserver/hbbs app.new/idserver/hbbr
 # Sessions end when the ID server or the relay restarts, so that happens only for a new version.
 same_id_server=no
 if cmp -s app/idserver/hbbs app.new/idserver/hbbs && cmp -s app/idserver/hbbr app.new/idserver/hbbr \
-  && grep -qs SARVDESK_SIGN_IN_URL docker-compose.override.yml; then same_id_server=yes; fi
+  && grep -qs SARVDESK_RELAY_PERMITS docker-compose.override.yml; then same_id_server=yes; fi
 rm -rf app.old
 [[ ! -d app ]] || mv app app.old
 mv app.new app
@@ -182,9 +182,13 @@ services:
     environment:
       SARVDESK_SIGN_IN_URL: http://127.0.0.1:21114/api/connect
       ALWAYS_USE_RELAY: "Y"
+      SARVDESK_RELAY_PERMITS: 127.0.0.1:21117
     volumes:
       - ./app/idserver/hbbs:/usr/bin/hbbs:ro
+  # The relay carries only the sessions that the ID server allowed.
   hbbr:
+    environment:
+      SARVDESK_RELAY_PERMITS: 127.0.0.1:21117
     volumes:
       - ./app/idserver/hbbr:/usr/bin/hbbr:ro
 EOF
@@ -197,10 +201,12 @@ start_all
 guarded() {
   [[ "$same_id_server" == no ]] || return 0
   for _ in $(seq 1 10); do
-    if docker compose logs hbbs 2>&1 | grep -c "Technicians have to sign in: true" >/dev/null; then return 0; fi
+    if docker compose logs hbbs 2>&1 | grep -c "Technicians have to sign in: true" >/dev/null \
+      && { ! grep -q SARVDESK_RELAY_PERMITS app/idserver/hbbr \
+        || docker compose logs hbbr 2>&1 | grep -c "Only sessions that the ID server allowed: true" >/dev/null; }; then return 0; fi
     sleep 1
   done
-  echo "The ID server does not ask for a sign-in." >&2
+  echo "The ID server or the relay does not check who may connect." >&2
   return 1
 }
 if ! { healthy && connected && guarded; }; then
