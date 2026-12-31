@@ -178,6 +178,37 @@ else {
   Start-Sleep 12
   Save $screen 'support-4.png'
 }
+
+# The Support app shares its one-time password with an open ticket, until it is closed. The Unattended app never does.
+Get-Process | Where-Object { $_.ProcessName -like 'Sarvdesk*' } | Stop-Process -Force -ErrorAction SilentlyContinue
+Start-Sleep 3
+$api = 'https://desk.sarvsepid.ir/api'
+function Ask($id) {
+  $body = @{ id = $id; name = 'Test'; contact = '0912'; message = "Printer $id" } | ConvertTo-Json
+  (Invoke-RestMethod "$api/help" -Method Post -ContentType 'application/json' -Body $body).data.token
+}
+function Shown($id) {
+  $list = (Invoke-RestMethod "$api/admin/messages" -Headers @{ 'api-token' = $login.access_token }).data.list
+  @($list | Where-Object { $_.device -eq $id })[0].password
+}
+Config 'Sarvdesk' "id = '900000003'`n" "sarvdesk-help-tokens = '$(Ask '900000003')'`n"
+Config 'SarvdeskUnattended' "id = '900000002'`npassword = 'Together-2026'`n" "sarvdesk-help-tokens = '$(Ask '900000002')'`n"
+Start-Process "$env:LOCALAPPDATA\sarvdesk\Sarvdesk.exe"
+Start-Process "$env:LOCALAPPDATA\sarvdeskunattended\SarvdeskUnattended.exe"
+Start-Sleep 40
+$n = 0
+foreach ($w in @(Windows 'Sarvdesk') + @(Windows 'SarvdeskUnattended')) {
+  [Win]::SetWindowPos($w.Handle, [IntPtr]::Zero, 10 + 420 * $n, 10, 0, 0, 1) | Out-Null
+  [Win]::SetForegroundWindow($w.Handle) | Out-Null; $n++; Start-Sleep 1
+}
+Save $screen 'ticket.png'
+"The panel shows '$(Shown '900000003')' for Support and '$(Shown '900000002')' for Unattended."
+if (-not (Shown '900000003')) { $missing += 'Support: the password with the ticket' }
+if (Shown '900000002') { $missing += 'Unattended: its password must stay there' }
+Get-Process | Where-Object { $_.ProcessName -like 'Sarvdesk*' } | Stop-Process -Force -ErrorAction SilentlyContinue
+Start-Sleep 40
+if (Shown '900000003') { $missing += 'Support: the password must go when the app is closed' }
+'The password is gone after closing the app.'
 Logs
 foreach ($app in 'Sarvdesk', 'SarvdeskUnattended', 'SarvdeskTechnician') {
   Get-ChildItem "$env:APPDATA\$app\log" -Recurse -File -Filter *.log | ForEach-Object { "== $app $($_.Directory.Name)"; Get-Content $_.FullName -Tail 60 }
