@@ -1,6 +1,6 @@
 #!/bin/bash
 # Runs a complete Sarvdesk server in a throwaway system, for the test with the real Windows apps.
-#   together.sh FOLDER OUT KEY    FOLDER holds the released programs. OUT gets the certificate, a sign-in and the logs.
+#   together.sh FOLDER OUT    FOLDER holds the released programs. OUT gets the certificate, a sign-in and the logs.
 set -Eeuo pipefail
 export HOME=/root
 work="$1" out="$2" name=desk.sarvsepid.ir
@@ -32,12 +32,9 @@ EOF
 caddy run --adapter caddyfile --config Caddyfile > "$out/caddy.log" 2>&1 &
 
 cd keys
-# The apps hold the public key of the real server, whose private key stays there. So this one only
-# compares it, and signs nothing.
-key="$3"
 export RUST_LOG=info SARVDESK_RELAY_PERMITS=127.0.0.1:21117 IP_HEADER=X-Real-IP TRUSTED_PROXY_CIDRS=127.0.0.1/32
-../hbbr -k "$key" > "$out/hbbr.log" 2>&1 &
-ALWAYS_USE_RELAY=Y SARVDESK_SIGN_IN_URL=http://127.0.0.1:21114/api/connect ../hbbs -k "$key" > "$out/hbbs.log" 2>&1 &
+../hbbr -k _ > "$out/hbbr.log" 2>&1 &
+ALWAYS_USE_RELAY=Y SARVDESK_SIGN_IN_URL=http://127.0.0.1:21114/api/connect ../hbbs -k _ > "$out/hbbs.log" 2>&1 &
 
 root=/root/.local/share/caddy/pki/authorities/local/root.crt
 for _ in $(seq 60); do
@@ -47,5 +44,6 @@ done
 curl -fsS --noproxy "$name" --cacert "$root" -H 'Content-Type: application/json' -o "$out/login.json" "https://$name/api/login" \
   -d "{\"username\":\"admin\",\"password\":\"$password\",\"id\":\"900000001\",\"uuid\":\"dXVpZA==\",\"type\":\"account\",\"deviceInfo\":{\"os\":\"Windows\",\"type\":\"client\",\"name\":\"test\"}}"
 cp "$root" "$out/root.crt"
+cp id_ed25519.pub "$out/key"
 echo ready > "$out/ready"
 wait

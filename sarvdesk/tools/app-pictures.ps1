@@ -7,8 +7,7 @@ New-NetFirewallRule -DisplayName 'No Sarvdesk server' -Direction Outbound -Actio
 $ErrorActionPreference = 'Continue'
 New-Item -ItemType Directory -Force C:\box, C:\out | Out-Null
 wsl --import box C:\box box.tar.gz --version 1
-$key = (Get-Content sarvdesk\servers\production.json -Raw | ConvertFrom-Json).key
-Start-Process wsl -ArgumentList "-d box -u root -- /bin/bash /sarvdesk/together.sh /sarvdesk /mnt/c/out $key" -WindowStyle Hidden `
+Start-Process wsl -ArgumentList "-d box -u root -- /bin/bash /sarvdesk/together.sh /sarvdesk /mnt/c/out" -WindowStyle Hidden `
   -RedirectStandardOutput C:\out\box.log -RedirectStandardError C:\out\box.err
 for ($i = 0; $i -lt 60 -and -not (Test-Path C:\out\ready); $i++) { Start-Sleep 2 }
 function Logs { foreach ($f in Get-ChildItem C:\out\*.log, C:\out\*.err) { "== $($f.Name)"; Get-Content $f.FullName -Tail 40 } }
@@ -98,10 +97,26 @@ $screen = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
 $login = Get-Content C:\out\login.json -Raw | ConvertFrom-Json
 Config 'SarvdeskUnattended' "id = '900000002'`npassword = 'Together-2026'`n" ''
 Config 'SarvdeskTechnician' "id = '900000001'`n" ("access_token = '$($login.access_token)'`nuser_info = '" + ($login.user | ConvertTo-Json -Compress) + "'`n")
-Start-Process (Get-ChildItem 'apps\SarvdeskUnattended-1*.exe').FullName
+# The apps trust only the real server, whose private key stays there. For this test the unpacked copies
+# get the public key of the server beside them, or they would rightly refuse the session.
+$real = (Get-Content sarvdesk\servers\production.json -Raw | ConvertFrom-Json).key
+$key = (Get-Content C:\out\key -Raw).Trim()
+if ($key.Length -ne $real.Length) { throw 'The keys have different lengths.' }
+function Keyed($app) {
+  $folder = "$env:LOCALAPPDATA\$($app.ToLower())"
+  $bytes = [Text.Encoding]::GetEncoding(28591)
+  $changed = 0
+  foreach ($f in Get-ChildItem $folder -Recurse -File -Include *.dll, *.exe) {
+    $text = $bytes.GetString([IO.File]::ReadAllBytes($f.FullName))
+    if ($text.Contains($real)) { [IO.File]::WriteAllBytes($f.FullName, $bytes.GetBytes($text.Replace($real, $key))); $changed++ }
+  }
+  if (-not $changed) { throw "$app holds no server key." }
+  "$folder\$app.exe"
+}
+Start-Process (Keyed 'SarvdeskUnattended')
 Start-Sleep 30
 Save $screen 'session-1.png'
-Start-Process (Get-ChildItem 'apps\SarvdeskTechnician-1*.exe').FullName -ArgumentList '--connect', '900000002', '--password', 'Together-2026'
+Start-Process (Keyed 'SarvdeskTechnician') -ArgumentList '--connect', '900000002', '--password', 'Together-2026'
 foreach ($n in 2..5) { Start-Sleep 10; Save $screen "session-$n.png" }
 Logs
 foreach ($app in 'SarvdeskUnattended', 'SarvdeskTechnician') {
