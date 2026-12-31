@@ -39,7 +39,7 @@
         <el-button :loading="busy === 'test'" :disabled="!!busy" @click="test">{{ L('Send a test') }}</el-button>
       </el-form>
     </el-card>
-    <p class="foot">{{ L('Repeated alerts about the same thing are sent once every 15 minutes.') }} <router-link to="/help">{{ L('Help with mail settings') }}</router-link></p>
+    <p class="foot">{{ L('Repeated alerts about the same thing are sent once every 15 minutes.') }} <router-link :to="{ name: 'Help', query: { topic: 'alerts' } }">{{ L('Help with mail settings') }}</router-link></p>
   </div>
 </template>
 

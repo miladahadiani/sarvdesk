@@ -78,7 +78,7 @@
       </ul>
       <el-button v-if="attention.length > check.length" class="more" @click="all = true">{{ L('Show all') }}</el-button>
     </el-card>
-    <p class="foot">{{ L('A change also ends open sessions that are no longer allowed, within about 15 seconds.') }} <router-link to="/help">{{ L('Help') }}</router-link></p>
+    <p class="foot">{{ L('A change also ends open sessions that are no longer allowed, within about 15 seconds.') }} <router-link :to="{ name: 'Help', query: { topic: 'customer-access' } }">{{ L('Help') }}</router-link></p>
   </div>
 </template>
 

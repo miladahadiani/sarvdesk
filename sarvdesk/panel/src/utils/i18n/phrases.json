@@ -13,7 +13,7 @@
  ],
  "Block": [
   "Bloquer",
-  "مسدود"
+  "مسدود کردن"
  ],
  "Every other address": [
   "Toutes les autres adresses",
@@ -40,7 +40,7 @@
   "کاربرد"
  ],
  "Overview": [
-  "Aperçu",
+  "Vue d’ensemble",
   "نمای کلی"
  ],
  "See what is online and what happened lately": [
@@ -2345,7 +2345,7 @@
  ],
  "Decide which customer computers can be reached. Technicians can always work from anywhere, but they still have to sign in.": [
   "Décidez quels ordinateurs de clients sont joignables. Les techniciens peuvent toujours travailler de n’importe où, mais ils doivent se connecter à leur compte.",
-  "تعیین کنید به کدام رایانه‌های مشتریان بتوان وصل شد. تکنسین‌ها همیشه از هر جا می‌توانند کار کنند، اما باید وارد حساب خود شوند."
+  "تعیین کنید به کدام رایانه‌های مشتریان بتوان وصل شد. کارشناس‌ها همیشه از هر جا می‌توانند کار کنند، اما باید وارد حساب خود شوند."
  ],
  "Only from my list of networks": [
   "Seulement depuis ma liste de réseaux",
@@ -2469,7 +2469,7 @@
  ],
  "Add to address book": [
   "Ajouter au carnet d’adresses",
-  "افزودن به دفترچهٔ نشانی"
+  "افزودن به دفترچه"
  ],
  "Sarvdesk ID of the customer's computer": [
   "Identifiant Sarvdesk de l’ordinateur du client",
@@ -2513,7 +2513,7 @@
  ],
  "Computers > Customer access has two rules for customer computers. Both are off at first. Technicians are not limited by them and can work from anywhere.": [
   "Ordinateurs > Accès des clients propose deux règles pour les ordinateurs des clients. Elles sont désactivées au départ. Elles ne limitent pas les techniciens, qui peuvent travailler de n’importe où.",
-  "در رایانه‌ها > دسترسی مشتریان دو قانون برای رایانه‌های مشتریان هست. هر دو در آغاز خاموش‌اند. این قانون‌ها تکنسین‌ها را محدود نمی‌کنند و آن‌ها از هر جا می‌توانند کار کنند."
+  "در رایانه‌ها > دسترسی مشتریان دو قانون برای رایانه‌های مشتریان هست. هر دو در آغاز خاموش‌اند. این قانون‌ها کارشناس‌ها را محدود نمی‌کنند و آن‌ها از هر جا می‌توانند کار کنند."
  ],
  "Rule": [
   "Règle",
@@ -2589,7 +2589,7 @@
  ],
  "No. The Sarvdesk server checks it before every session. A firewall cannot tell customers from technicians, because both use the same ports.": [
   "Non. Le serveur Sarvdesk le vérifie avant chaque session. Un pare-feu ne distingue pas les clients des techniciens, car ils utilisent les mêmes ports.",
-  "نه. سرور سرودسک پیش از هر نشست آن را بررسی می‌کند. دیوار آتش نمی‌تواند مشتری را از تکنسین تشخیص دهد، چون هر دو از درگاه‌های یکسان استفاده می‌کنند."
+  "نه. سرور سرودسک پیش از هر نشست آن را بررسی می‌کند. دیوار آتش نمی‌تواند مشتری را از کارشناس تشخیص دهد، چون هر دو از درگاه‌های یکسان استفاده می‌کنند."
  ],
  "A new customer needs help right now": [
   "Un nouveau client a besoin d’aide tout de suite",
@@ -2685,11 +2685,11 @@
  ],
  "No. The server name and its public key can be read from any app, and that is normal. A session starts only when a technician signs in, and the relay carries only sessions that the server has allowed.": [
   "Non. Le nom du serveur et sa clé publique sont lisibles dans toute application, et c’est normal. Une session ne démarre que si un technicien est connecté à son compte, et le relais ne transporte que les sessions que le serveur a autorisées.",
-  "نه. نام سرور و کلید عمومی آن را می‌توان از هر برنامه‌ای خواند و این طبیعی است. نشست فقط وقتی آغاز می‌شود که تکنسین وارد حساب خود شده باشد، و رله فقط نشست‌هایی را عبور می‌دهد که سرور اجازه داده است."
+  "نه. نام سرور و کلید عمومی آن را می‌توان از هر برنامه‌ای خواند و این طبیعی است. نشست فقط وقتی آغاز می‌شود که کارشناس وارد حساب خود شده باشد، و رله فقط نشست‌هایی را عبور می‌دهد که سرور اجازه داده است."
  ],
  "Does that change anything for customers or technicians?": [
   "Cela change-t-il quelque chose pour les clients ou les techniciens ?",
-  "آیا این برای مشتریان یا تکنسین‌ها چیزی را تغییر می‌دهد؟"
+  "آیا این برای مشتریان یا کارشناس‌ها چیزی را تغییر می‌دهد؟"
  ],
  "No. They connect as before, and the apps do not have to be replaced.": [
   "Non. Ils se connectent comme avant, et il n’est pas nécessaire de remplacer les applications.",
@@ -2701,7 +2701,7 @@
  ],
  "As a technician, only when you sign in to it with your Sarvdesk account. Without a signed-in technician, nothing goes through the relay.": [
   "Comme technicien, seulement en vous y connectant avec votre compte Sarvdesk. Sans technicien connecté à son compte, rien ne passe par le relais.",
-  "به‌عنوان تکنسین، فقط وقتی با حساب سرودسک خود وارد آن شوید. بدون تکنسینی که وارد حساب شده باشد، چیزی از رله نمی‌گذرد."
+  "به‌عنوان کارشناس، فقط وقتی با حساب سرودسک خود وارد آن شوید. بدون کارشناسی که وارد حساب شده باشد، چیزی از رله نمی‌گذرد."
  ],
  "Does the relay see what is on the screen?": [
   "Le relais voit-il ce qui est à l’écran ?",
@@ -2737,7 +2737,7 @@
  ],
  "Add a computer group for each customer, then a user for each technician with the groups they need.": [
   "Ajoutez un groupe d’ordinateurs par client, puis un utilisateur par technicien avec les groupes nécessaires.",
-  "برای هر مشتری یک گروه رایانه بسازید و سپس برای هر تکنسین یک کاربر با گروه‌های لازم."
+  "برای هر مشتری یک گروه رایانه بسازید و سپس برای هر کارشناس یک کاربر با گروه‌های لازم."
  ],
  "Upload the three apps under Apps, and open the download link once yourself.": [
   "Publiez les trois applications sous Applications et ouvrez une fois vous-même le lien de téléchargement.",
@@ -2793,7 +2793,7 @@
  ],
  "An address book is a technician's list of computers, with a name, a contact and a note for each. It appears in this panel and in Sarvdesk Technician.": [
   "Un carnet d’adresses est la liste d’ordinateurs d’un technicien, avec un nom, un contact et une note pour chacun. Il apparaît dans ce panneau et dans Sarvdesk Technician.",
-  "دفترچهٔ نشانی فهرست رایانه‌های یک تکنسین است و برای هر رایانه نام، تماس و یادداشت دارد. این فهرست در همین پنل و در سرودسک کارشناس دیده می‌شود."
+  "دفترچهٔ نشانی فهرست رایانه‌های یک کارشناس است و برای هر رایانه نام، تماس و یادداشت دارد. این فهرست در همین پنل و در سرودسک کارشناس دیده می‌شود."
  ],
  "How do I share a book with my team?": [
   "Comment partager un carnet avec mon équipe ?",
@@ -2829,7 +2829,7 @@
  ],
  "Under Activity > Connections, with the technician, the computer, the start and the end.": [
   "Sous Activité > Connexions, avec le technicien, l’ordinateur, le début et la fin.",
-  "در فعالیت‌ها > ارتباط‌ها، همراه با تکنسین، رایانه، آغاز و پایان."
+  "در فعالیت‌ها > ارتباط‌ها، همراه با کارشناس، رایانه، آغاز و پایان."
  ],
  "Where do I see copied files?": [
   "Où voir les fichiers copiés ?",
@@ -2862,5 +2862,701 @@
  "Find and group computers, decide which can be reached, and keep address books": [
   "Trouver et regrouper les ordinateurs, décider lesquels sont joignables et tenir les carnets d’adresses",
   "یافتن و گروه‌بندی رایانه‌ها، تعیین رایانه‌های قابل دسترسی و نگهداری دفترچه‌های نشانی"
+ ],
+ "Page": [
+  "Page",
+  "صفحه"
+ ],
+ "What it is for": [
+  "À quoi elle sert",
+  "کاربرد"
+ ],
+ "All computers": [
+  "Tous les ordinateurs",
+  "همهٔ رایانه‌ها"
+ ],
+ "Every computer that has opened Sarvdesk. Search, block, group or save it here.": [
+  "Chaque ordinateur qui a ouvert Sarvdesk. Recherchez-le, bloquez-le, groupez-le ou enregistrez-le ici.",
+  "هر رایانه‌ای که سرودسک را باز کرده است. اینجا آن را جستجو، مسدود، گروه‌بندی یا ذخیره کنید."
+ ],
+ "Computer groups": [
+  "Groupes d’ordinateurs",
+  "گروه‌های رایانه"
+ ],
+ "Decides which technician can connect. Make one group for each customer.": [
+  "Décide quel technicien peut se connecter. Créez un groupe par client.",
+  "تعیین می‌کند کدام کارشناس بتواند وصل شود. برای هر مشتری یک گروه بسازید."
+ ],
+ "Customer access": [
+  "Accès des clients",
+  "دسترسی مشتریان"
+ ],
+ "Decides which customer computers can be reached at all.": [
+  "Décide quels ordinateurs de clients sont joignables.",
+  "تعیین می‌کند اصلاً به کدام رایانه‌های مشتریان بتوان وصل شد."
+ ],
+ "Address books": [
+  "Carnets d’adresses",
+  "دفترچه‌های نشانی"
+ ],
+ "Named contact lists that you can share with a person or a team.": [
+  "Listes de contacts nommées, à partager avec une personne ou une équipe.",
+  "فهرست‌های تماس نام‌دار که می‌توانید با یک شخص یا تیم به اشتراک بگذارید."
+ ],
+ "Address book entries": [
+  "Entrées des carnets",
+  "موارد دفترچه‌ها"
+ ],
+ "The computers saved in those books, with a name, a phone number and a note.": [
+  "Les ordinateurs enregistrés dans ces carnets, avec un nom, un téléphone et une note.",
+  "رایانه‌های ذخیره‌شده در آن دفترچه‌ها، همراه با نام، شمارهٔ تلفن و یادداشت."
+ ],
+ "Tags": [
+  "Étiquettes",
+  "برچسب‌ها"
+ ],
+ "Colored labels that make a long list easier to sort.": [
+  "Marques de couleur qui facilitent le tri d’une longue liste.",
+  "نشانه‌های رنگی که مرتب کردن فهرست بلند را ساده می‌کنند."
+ ],
+ "To add a new customer from start to finish:": [
+  "Pour ajouter un nouveau client du début à la fin :",
+  "افزودن مشتری جدید، از آغاز تا پایان:"
+ ],
+ "Under Computer groups, add a group with the customer's name.": [
+  "Sous Groupes d’ordinateurs, ajoutez un groupe au nom du client.",
+  "در گروه‌های رایانه، گروهی با نام مشتری بسازید."
+ ],
+ "When their computers appear under All computers, select them and choose Put the selected in a group.": [
+  "Quand ses ordinateurs apparaissent sous Tous les ordinateurs, sélectionnez-les et placez la sélection dans un groupe.",
+  "وقتی رایانه‌های مشتری در همهٔ رایانه‌ها پیدا شدند، انتخابشان کنید و در گروه بگذارید."
+ ],
+ "Under Users, edit each technician who helps this customer, and add the group.": [
+  "Sous Utilisateurs, modifiez chaque technicien qui aide ce client et ajoutez le groupe.",
+  "در کاربران، هر کارشناسی را که به این مشتری کمک می‌کند ویرایش کنید و گروه را بیفزایید."
+ ],
+ "Under Customer access, add the WAN address of their office.": [
+  "Sous Accès des clients, ajoutez l’adresse WAN de son bureau.",
+  "در دسترسی مشتریان، نشانی WAN دفتر آن‌ها را بیفزایید."
+ ],
+ "If it helps your team, save the computers in a shared address book with the contact person.": [
+  "Si cela aide votre équipe, enregistrez les ordinateurs dans un carnet partagé avec la personne à contacter.",
+  "اگر به تیم شما کمک می‌کند، رایانه‌ها را با نام شخص رابط در یک دفترچهٔ مشترک ذخیره کنید."
+ ],
+ "What is the difference between a group and an address book?": [
+  "Quelle est la différence entre un groupe et un carnet d’adresses ?",
+  "گروه با دفترچهٔ نشانی چه فرقی دارد؟"
+ ],
+ "A group gives permission to connect. An address book only helps to find a computer, so a technician can see it there and still be refused.": [
+  "Un groupe donne le droit de se connecter. Un carnet aide seulement à trouver un ordinateur : un technicien peut l’y voir et être tout de même refusé.",
+  "گروه اجازهٔ اتصال می‌دهد. دفترچه فقط به پیدا کردن رایانه کمک می‌کند. پس ممکن است کارشناس رایانه را آنجا ببیند و باز هم رد شود."
+ ],
+ "What is the difference between a group and Customer access?": [
+  "Quelle est la différence entre un groupe et l’accès des clients ?",
+  "گروه با دسترسی مشتریان چه فرقی دارد؟"
+ ],
+ "Groups limit your technicians. Customer access limits the customers' computers.": [
+  "Les groupes limitent vos techniciens. L’accès des clients limite les ordinateurs des clients.",
+  "گروه‌ها کارشناس‌های شما را محدود می‌کنند. دسترسی مشتریان رایانه‌های مشتریان را محدود می‌کند."
+ ],
+ "The pages under Computers, and how they work together": [
+  "Les pages sous Ordinateurs et leur fonctionnement ensemble",
+  "صفحه‌های بخش رایانه‌ها و ارتباط آن‌ها با هم"
+ ],
+ "An admin adds the account under Users first, with the groups this technician may open.": [
+  "Un administrateur ajoute d’abord le compte sous Utilisateurs, avec les groupes que ce technicien peut ouvrir.",
+  "نخست مدیر در کاربران حساب را با گروه‌های مجاز این کارشناس می‌سازد."
+ ],
+ "Open this panel, sign in, and scan the QR code with an authenticator app.": [
+  "Ouvrez ce panneau, connectez-vous et scannez le code QR avec une application d’authentification.",
+  "این پنل را باز کنید، وارد شوید و کد QR را با برنامهٔ کد دومرحله‌ای بخوانید."
+ ],
+ "Save the recovery codes, and change the password from the menu with your name.": [
+  "Enregistrez les codes de récupération et changez le mot de passe depuis le menu à votre nom.",
+  "کدهای بازیابی را نگه دارید و از منوی نام خود رمز عبور را عوض کنید."
+ ],
+ "Open Apps and download Sarvdesk Technician.": [
+  "Ouvrez Applications et téléchargez Sarvdesk Technician.",
+  "برنامه‌ها را باز کنید و سرودسک کارشناس را بگیرید."
+ ],
+ "Open it and sign in under Settings > Account.": [
+  "Ouvrez-la et connectez-vous sous Paramètres > Compte.",
+  "آن را باز کنید و در تنظیمات > حساب وارد شوید."
+ ],
+ "Connect to a test computer of your own team before the first customer.": [
+  "Connectez-vous à un ordinateur de test de votre équipe avant le premier client.",
+  "پیش از نخستین مشتری، به یک رایانهٔ آزمایشی تیم خودتان وصل شوید."
+ ],
+ "A technician's first day": [
+  "Le premier jour d’un technicien",
+  "روز اول یک کارشناس"
+ ],
+ "Under Users, disable the account. From then on it cannot start a session.": [
+  "Sous Utilisateurs, désactivez le compte. Il ne peut alors plus démarrer de session.",
+  "در کاربران حساب را غیرفعال کنید. از آن پس نمی‌تواند نشستی را آغاز کند."
+ ],
+ "Under Active sign-ins, delete the entries of that person.": [
+  "Sous Connexions actives, supprimez les entrées de cette personne.",
+  "در ورودهای فعال، موردهای آن شخص را حذف کنید."
+ ],
+ "Change the passwords of the unattended computers they knew.": [
+  "Changez les mots de passe des ordinateurs sans surveillance qu’il connaissait.",
+  "رمز رایانه‌های بدون حضور را که می‌دانست عوض کنید."
+ ],
+ "Look at Activity > Connections for the last days.": [
+  "Regardez les derniers jours dans Activité > Connexions.",
+  "در فعالیت‌ها > ارتباط‌ها روزهای گذشته را بررسی کنید."
+ ],
+ "If only the laptop is lost, reset the password and 2FA, then enable the account again.": [
+  "Si seul le portable est perdu, réinitialisez le mot de passe et la 2FA, puis réactivez le compte.",
+  "اگر فقط لپ‌تاپ گم شده است، رمز و کد دومرحله‌ای را بازنشانی و سپس حساب را دوباره فعال کنید."
+ ],
+ "A technician leaves, or a laptop is lost": [
+  "Un technicien part, ou un portable est perdu",
+  "رفتن یک کارشناس یا گم شدن لپ‌تاپ"
+ ],
+ "The server name and the public key can be read from any app. They are not secret, and they open no computer.": [
+  "Le nom du serveur et la clé publique sont lisibles dans toute application. Ils ne sont pas secrets et n’ouvrent aucun ordinateur.",
+  "نام سرور و کلید عمومی را می‌توان از هر برنامه‌ای خواند. این‌ها محرمانه نیستند و هیچ رایانه‌ای را باز نمی‌کنند."
+ ],
+ "A stranger tries to": [
+  "Un inconnu essaie de",
+  "کار فرد ناشناس"
+ ],
+ "Result": [
+  "Résultat",
+  "نتیجه"
+ ],
+ "Connect to a customer's computer": [
+  "Se connecter à l’ordinateur d’un client",
+  "وصل شدن به رایانهٔ مشتری"
+ ],
+ "Refused. Only a signed-in technician with access can start a session.": [
+  "Refusé. Seul un technicien connecté et autorisé peut démarrer une session.",
+  "رد می‌شود. فقط کارشناسی که وارد حساب شده و دسترسی دارد می‌تواند نشست را آغاز کند."
+ ],
+ "Use the relay for other connections": [
+  "Utiliser le relais pour d’autres connexions",
+  "استفاده از رله برای ارتباط‌های دیگر"
+ ],
+ "Refused. The relay carries only sessions that the server allowed.": [
+  "Refusé. Le relais ne transporte que les sessions autorisées par le serveur.",
+  "رد می‌شود. رله فقط نشست‌هایی را عبور می‌دهد که سرور اجازه داده است."
+ ],
+ "See customers, address books or this panel": [
+  "Voir les clients, les carnets ou ce panneau",
+  "دیدن مشتریان، دفترچه‌ها یا این پنل"
+ ],
+ "Not possible without an account.": [
+  "Impossible sans compte.",
+  "بدون حساب ممکن نیست."
+ ],
+ "Get an ID on this server": [
+  "Obtenir un identifiant sur ce serveur",
+  "گرفتن شناسه از این سرور"
+ ],
+ "Possible. The computer waits in No group assigned.": [
+  "Possible. L’ordinateur attend sans groupe attribué.",
+  "ممکن است. رایانه بدون گروه باقی می‌ماند."
+ ],
+ "What if I leave an unknown computer without a group?": [
+  "Et si je laisse un ordinateur inconnu sans groupe ?",
+  "اگر رایانهٔ ناشناس را بدون گروه رها کنم چه می‌شود؟"
+ ],
+ "Nothing happens by itself. Do not connect to it, and block it under All computers.": [
+  "Rien ne se passe de soi-même. Ne vous y connectez pas et bloquez-le sous Tous les ordinateurs.",
+  "به‌خودی‌خود اتفاقی نمی‌افتد. به آن وصل نشوید و در همهٔ رایانه‌ها مسدودش کنید."
+ ],
+ "Do I see every unknown computer?": [
+  "Est-ce que je vois tous les ordinateurs inconnus ?",
+  "آیا همهٔ رایانه‌های ناشناس را می‌بینم؟"
+ ],
+ "Not always. One that was set up without the API server does not appear here. Only approved computers, under Customer access, covers those too.": [
+  "Pas toujours. Un ordinateur configuré sans le serveur API n’apparaît pas ici. La règle des ordinateurs approuvés, sous Accès des clients, le couvre aussi.",
+  "نه همیشه. رایانه‌ای که بدون سرور API تنظیم شده باشد اینجا دیده نمی‌شود. قانون فقط رایانه‌های تأییدشده در دسترسی مشتریان آن را هم پوشش می‌دهد."
+ ],
+ "What must stay secret?": [
+  "Qu’est-ce qui doit rester secret ?",
+  "چه چیزی باید محرمانه بماند؟"
+ ],
+ "The private key on the server (data/server/id_ed25519), the backup key, and everybody's passwords and codes.": [
+  "La clé privée sur le serveur (data/server/id_ed25519), la clé de sauvegarde, ainsi que les mots de passe et les codes de chacun.",
+  "کلید خصوصی روی سرور (data/server/id_ed25519)، کلید پشتیبان و رمزها و کدهای همه."
+ ],
+ "Somebody else has my server's details": [
+  "Quelqu’un d’autre a les informations de mon serveur",
+  "کسی دیگر مشخصات سرور من را دارد"
+ ],
+ "There is no MSI file, and none is needed. A group policy can install Sarvdesk Unattended with a startup script, and copy Sarvdesk (Support), which runs without installing. Try it on one computer first.": [
+  "Il n’y a pas de fichier MSI, et il n’en faut pas. Une stratégie de groupe peut installer Sarvdesk Unattended avec un script de démarrage et copier Sarvdesk (assistance), qui s’exécute sans installation. Essayez d’abord sur un ordinateur.",
+  "فایل MSI وجود ندارد و لازم هم نیست. با گروپ پالیسی می‌توان سرودسک بدون حضور را با اسکریپت راه‌اندازی نصب کرد و سرودسک پشتیبانی را که بدون نصب اجرا می‌شود کپی کرد. نخست روی یک رایانه امتحان کنید."
+ ],
+ "Sarvdesk Unattended:": [
+  "Sarvdesk Unattended :",
+  "سرودسک بدون حضور:"
+ ],
+ "Put the app in a shared folder. Give Domain Computers read access, and let only administrators change files there.": [
+  "Placez l’application dans un dossier partagé. Donnez l’accès en lecture aux ordinateurs du domaine (Domain Computers) et réservez les modifications aux administrateurs.",
+  "برنامه را در یک پوشهٔ اشتراکی بگذارید. به Domain Computers فقط اجازهٔ خواندن بدهید و تغییر فایل‌ها را به مدیران محدود کنید."
+ ],
+ "Save the script below as install-sarvdesk.bat, with your own server, folder and file name.": [
+  "Enregistrez le script ci-dessous sous install-sarvdesk.bat, avec vos propres noms de serveur, de dossier et de fichier.",
+  "اسکریپت زیر را با نام install-sarvdesk.bat ذخیره کنید و نام سرور، پوشه و فایل خود را در آن بگذارید."
+ ],
+ "In Group Policy Management, create a policy for the OU that holds the computers.": [
+  "Dans la gestion des stratégies de groupe, créez une stratégie pour l’unité d’organisation (OU) qui contient les ordinateurs.",
+  "در Group Policy Management برای OU رایانه‌ها یک سیاست بسازید."
+ ],
+ "Add the script under Computer Configuration > Policies > Windows Settings > Scripts > Startup.": [
+  "Ajoutez le script sous Computer Configuration > Policies > Windows Settings > Scripts > Startup.",
+  "اسکریپت را در Computer Configuration > Policies > Windows Settings > Scripts > Startup بیفزایید."
+ ],
+ "Restart one computer, and check that it appears under All computers.": [
+  "Redémarrez un ordinateur et vérifiez qu’il apparaît sous Tous les ordinateurs.",
+  "یک رایانه را دوباره راه‌اندازی کنید و ببینید در همهٔ رایانه‌ها پیدا می‌شود."
+ ],
+ "Set a different password on each computer. Until then nobody can connect to it.": [
+  "Définissez un mot de passe différent sur chaque ordinateur. D’ici là, personne ne peut s’y connecter.",
+  "روی هر رایانه رمز جداگانه‌ای بگذارید. تا آن زمان هیچ‌کس نمی‌تواند به آن وصل شود."
+ ],
+ "Copy the script": [
+  "Copier le script",
+  "کپی اسکریپت"
+ ],
+ "Sarvdesk (Support), in the same kind of policy under Computer Configuration > Preferences > Windows Settings:": [
+  "Sarvdesk (assistance), dans une stratégie du même type sous Computer Configuration > Preferences > Windows Settings :",
+  "سرودسک پشتیبانی، در همان نوع سیاست و بخش Computer Configuration > Preferences > Windows Settings:"
+ ],
+ "Under Files, copy the app to C:\\Program Files\\Sarvsepid\\Sarvdesk.exe. Do not name the folder Sarvdesk, or the app believes it is installed.": [
+  "Sous Files, copiez l’application vers C:\\Program Files\\Sarvsepid\\Sarvdesk.exe. Ne nommez pas le dossier Sarvdesk, sinon l’application se croit installée.",
+  "در Files برنامه را در C:\\Program Files\\Sarvsepid\\Sarvdesk.exe کپی کنید. نام پوشه را Sarvdesk نگذارید، چون برنامه گمان می‌کند نصب شده است."
+ ],
+ "Under Shortcuts, add a shortcut to it on the desktop of all users.": [
+  "Sous Shortcuts, ajoutez un raccourci sur le bureau de tous les utilisateurs.",
+  "در Shortcuts میان‌بر آن را روی میز کار همهٔ کاربران بگذارید."
+ ],
+ "Can the script set the password too?": [
+  "Le script peut-il aussi définir le mot de passe ?",
+  "آیا اسکریپت می‌تواند رمز را هم تعیین کند؟"
+ ],
+ "No, this is locked on purpose. People in the network could read a password in a script.": [
+  "Non, c’est verrouillé volontairement. Les personnes du réseau pourraient lire un mot de passe dans un script.",
+  "نه، این کار عمداً بسته است. افراد شبکه می‌توانند رمز درون اسکریپت را بخوانند."
+ ],
+ "How do I roll out a new version?": [
+  "Comment déployer une nouvelle version ?",
+  "چطور نسخهٔ تازه را پخش کنم؟"
+ ],
+ "Put the new file in the folder and change its name in the script. The line that starts with if exist skips computers that already have the app, so leave that first one out until every computer is updated.": [
+  "Placez le nouveau fichier dans le dossier et changez son nom dans le script. La ligne qui commence par if exist ignore les ordinateurs déjà équipés : retirez cette première ligne jusqu’à ce que tous soient à jour.",
+  "فایل تازه را در پوشه بگذارید و نام آن را در اسکریپت عوض کنید. خطی که با if exist آغاز می‌شود رایانه‌های دارای برنامه را رد می‌کند. پس تا به‌روز شدن همه، آن خط نخست را بردارید."
+ ],
+ "The computer does not appear": [
+  "L’ordinateur n’apparaît pas",
+  "رایانه پیدا نمی‌شود"
+ ],
+ "Run gpresult /r /scope computer as administrator there to see whether the policy arrived. Then check that the computer can read the shared folder and reach {server}.": [
+  "Exécutez-y gpresult /r /scope computer en administrateur pour voir si la stratégie est arrivée. Vérifiez ensuite que l’ordinateur peut lire le dossier partagé et joindre {server}.",
+  "روی آن رایانه با دسترسی مدیر gpresult /r /scope computer را اجرا کنید تا ببینید سیاست رسیده است. سپس بررسی کنید که رایانه پوشهٔ اشتراکی را می‌خواند و به {server} می‌رسد."
+ ],
+ "Many computers became Not approved": [
+  "De nombreux ordinateurs sont devenus non approuvés",
+  "رایانه‌های زیادی تأییدنشده هستند"
+ ],
+ "Select them under All computers and put them in the customer's group. That approves them all at once.": [
+  "Sélectionnez-les sous Tous les ordinateurs et placez-les dans le groupe du client. Cela les approuve tous d’un coup.",
+  "آن‌ها را در همهٔ رایانه‌ها انتخاب کنید و در گروه مشتری بگذارید. این کار همه را یکجا تأیید می‌کند."
+ ],
+ "Install on many computers with Active Directory": [
+  "Installer sur de nombreux ordinateurs avec Active Directory",
+  "نصب روی رایانه‌های زیاد با Active Directory"
+ ],
+ "Search the help, for example: change password": [
+  "Rechercher dans l’aide, par exemple : mot de passe",
+  "جستجو در راهنما، برای نمونه: رمز عبور"
+ ],
+ "Search the help": [
+  "Rechercher dans l’aide",
+  "جستجو در راهنما"
+ ],
+ "Nothing matches. Try one or two simple words, such as backup or password.": [
+  "Aucun résultat. Essayez un ou deux mots simples, comme sauvegarde ou mot de passe.",
+  "چیزی پیدا نشد. یک یا دو واژهٔ ساده مانند پشتیبان یا رمز را امتحان کنید."
+ ],
+ "Open this topic": [
+  "Ouvrir ce sujet",
+  "باز کردن این موضوع"
+ ],
+ "Topics": [
+  "Sujets",
+  "موضوع‌ها"
+ ],
+ "Start here": [
+  "Pour commencer",
+  "از اینجا آغاز کنید"
+ ],
+ "Helping customers": [
+  "Aider les clients",
+  "کمک به مشتریان"
+ ],
+ "Your team": [
+  "Votre équipe",
+  "تیم شما"
+ ],
+ "The customer's network": [
+  "Le réseau du client",
+  "شبکهٔ مشتری"
+ ],
+ "Your server": [
+  "Votre serveur",
+  "سرور شما"
+ ],
+ "People often look for": [
+  "Recherches fréquentes",
+  "جستجوهای پرتکرار"
+ ],
+ "New customer": [
+  "Nouveau client",
+  "مشتری جدید"
+ ],
+ "Active Directory": [
+  "Active Directory",
+  "Active Directory"
+ ],
+ "Change password": [
+  "Changer le mot de passe",
+  "تغییر رمز عبور"
+ ],
+ "White list": [
+  "Liste blanche",
+  "فهرست مجاز"
+ ],
+ "Lost phone": [
+  "Téléphone perdu",
+  "گم شدن گوشی"
+ ],
+ "Email alerts": [
+  "Alertes par courriel",
+  "هشدار ایمیلی"
+ ],
+ "The first page gives a quick picture and refreshes every 30 seconds.": [
+  "La première page donne un aperçu rapide et s’actualise toutes les 30 secondes.",
+  "صفحهٔ نخست تصویر سریعی می‌دهد و هر ۳۰ ثانیه تازه می‌شود."
+ ],
+ "Part of the page": [
+  "Partie de la page",
+  "بخش صفحه"
+ ],
+ "What it shows": [
+  "Ce qu’elle montre",
+  "چه چیزی نشان می‌دهد"
+ ],
+ "Online now": [
+  "En ligne",
+  "آنلاین"
+ ],
+ "Computers that reported to the server in the last minute": [
+  "Les ordinateurs qui ont contacté le serveur dans la dernière minute",
+  "رایانه‌هایی که در یک دقیقهٔ گذشته به سرور خبر داده‌اند"
+ ],
+ "Recent connections": [
+  "Connexions récentes",
+  "ارتباط‌های تازه"
+ ],
+ "The last six sessions. Show all opens the full list.": [
+  "Les six dernières sessions. Tout afficher ouvre la liste complète.",
+  "شش نشست آخر. نمایش همه فهرست کامل را باز می‌کند."
+ ],
+ "The addresses and public key of your server. The Sarvdesk apps have them built in, so normally nobody has to type them.": [
+  "Les adresses et la clé publique de votre serveur. Les applications Sarvdesk les contiennent déjà : personne n’a normalement à les saisir.",
+  "نشانی‌ها و کلید عمومی سرور شما. برنامه‌های سرودسک آن‌ها را از پیش دارند و معمولاً لازم نیست کسی واردشان کند."
+ ],
+ "A computer appears here by itself, soon after Sarvdesk is opened on it. A green dot means that it is online.": [
+  "Un ordinateur apparaît ici de lui-même, peu après l’ouverture de Sarvdesk. Un point vert signifie qu’il est en ligne.",
+  "هر رایانه کمی پس از باز شدن سرودسک خودش اینجا پیدا می‌شود. نقطهٔ سبز یعنی آنلاین است."
+ ],
+ "Button or column": [
+  "Bouton ou colonne",
+  "دکمه یا ستون"
+ ],
+ "What it does": [
+  "Ce qu’il fait",
+  "کاری که می‌کند"
+ ],
+ "Search": [
+  "Rechercher",
+  "جست‌وجو"
+ ],
+ "Fill in one or more boxes, such as ID, computer name or IP address, and then search.": [
+  "Remplissez une ou plusieurs cases, comme l’ID, le nom ou l’adresse IP, puis lancez la recherche.",
+  "یک یا چند کادر مانند شناسه، نام رایانه یا نشانی IP را پر کنید و سپس جست‌وجو کنید."
+ ],
+ "Connect": [
+  "Se connecter",
+  "اتصال"
+ ],
+ "Opens Sarvdesk Technician with this computer. The app must be installed on the computer you are using.": [
+  "Ouvre Sarvdesk Technician avec cet ordinateur. L’application doit être installée sur l’ordinateur que vous utilisez.",
+  "سرودسک کارشناس را با این رایانه باز می‌کند. برنامه باید روی رایانهٔ خودتان نصب باشد."
+ ],
+ "Saves it in an address book, with a contact and a note.": [
+  "L’enregistre dans un carnet, avec un contact et une note.",
+  "آن را همراه با تماس و یادداشت در یک دفترچه ذخیره می‌کند."
+ ],
+ "Edit": [
+  "Modifier",
+  "ویرایش"
+ ],
+ "Changes its group, or gives it an alias, for example the customer and the room.": [
+  "Change son groupe ou lui donne un alias, par exemple le client et le bureau.",
+  "گروه آن را عوض می‌کند یا نام مستعاری می‌دهد، مانند نام مشتری و اتاق."
+ ],
+ "Marks a new computer as known. The button is there only while the computer is not approved.": [
+  "Marque un nouvel ordinateur comme connu. Le bouton n’apparaît que tant que l’ordinateur n’est pas approuvé.",
+  "رایانهٔ تازه را شناخته‌شده می‌کند. این دکمه فقط تا پیش از تأیید دیده می‌شود."
+ ],
+ "Nobody can connect to it, and an open session ends. Unblock reverses this.": [
+  "Personne ne peut s’y connecter et la session ouverte se termine. Débloquer annule cela.",
+  "هیچ‌کس نمی‌تواند به آن وصل شود و نشست باز پایان می‌یابد. رفع مسدودی آن را برمی‌گرداند."
+ ],
+ "Removes it from the list. If Sarvdesk is still used there, it comes back without a group. To keep a computer out, block it.": [
+  "Le retire de la liste. Si Sarvdesk y est encore utilisé, il revient sans groupe. Pour l’écarter, bloquez-le.",
+  "آن را از فهرست برمی‌دارد. اگر سرودسک هنوز آنجا استفاده شود، بدون گروه برمی‌گردد. برای کنار گذاشتن رایانه آن را مسدود کنید."
+ ],
+ "Export and Import": [
+  "Exporter et Importer",
+  "خروجی گرفتن و وارد کردن"
+ ],
+ "Export saves the list as a CSV file for Excel. Import adds computers from such a file.": [
+  "Exporter enregistre la liste dans un fichier CSV pour Excel. Importer ajoute des ordinateurs depuis un tel fichier.",
+  "خروجی فهرست را در فایل CSV برای اکسل ذخیره می‌کند. وارد کردن رایانه‌ها را از چنین فایلی می‌افزاید."
+ ],
+ "Gear button": [
+  "Bouton engrenage",
+  "دکمهٔ چرخ‌دنده"
+ ],
+ "Chooses the columns and their order.": [
+  "Choisit les colonnes et leur ordre.",
+  "ستون‌ها و ترتیب آن‌ها را تعیین می‌کند."
+ ],
+ "To change many computers at once, tick them in the first column. Then use Put the selected in a group, Block selected, Add selected to address book or Delete selected.": [
+  "Pour modifier plusieurs ordinateurs à la fois, cochez-les dans la première colonne. Utilisez ensuite les boutons pour mettre la sélection dans un groupe, la bloquer, l’ajouter au carnet ou la supprimer.",
+  "برای تغییر چند رایانه با هم، آن‌ها را در ستون نخست علامت بزنید. سپس دکمه‌های گروه، مسدود کردن، افزودن به دفترچه یا حذف انتخاب‌شده‌ها را بزنید."
+ ],
+ "What do the labels next to an ID mean?": [
+  "Que signifient les étiquettes à côté d’un ID ?",
+  "برچسب‌های کنار شناسه یعنی چه؟"
+ ],
+ "Blocked: you blocked it. Not approved: only approved computers is on and this one is new. Network not in the list: the white list is on and its address is not in it.": [
+  "Bloqué : vous l’avez bloqué. Non approuvé : seuls les ordinateurs approuvés sont admis et celui-ci est nouveau. Réseau absent de la liste : la liste blanche est active et son adresse n’y figure pas.",
+  "مسدود: خودتان آن را بسته‌اید. تأییدنشده: فقط رایانه‌های تأییدشده مجازند و این یکی تازه است. شبکه در فهرست نیست: فهرست مجاز روشن است و نشانی رایانه در آن نیست."
+ ],
+ "All computers: every button": [
+  "Tous les ordinateurs : chaque bouton",
+  "همهٔ رایانه‌ها: کار هر دکمه"
+ ],
+ "To add a technician:": [
+  "Pour ajouter un technicien :",
+  "برای افزودن کارشناس:"
+ ],
+ "Open Users, choose Add, and enter a username and a team.": [
+  "Ouvrez Utilisateurs, choisissez Ajouter, puis entrez un nom d’utilisateur et une équipe.",
+  "کاربران را باز کنید، افزودن را بزنید و نام کاربری و تیم را وارد کنید."
+ ],
+ "Leave Admin off. An admin sees and changes everything.": [
+  "Laissez Administrateur désactivé. Un administrateur voit et modifie tout.",
+  "گزینهٔ مدیر را خاموش بگذارید. مدیر همه چیز را می‌بیند و تغییر می‌دهد."
+ ],
+ "Under Can connect to, choose the computer groups, and save.": [
+  "Sous Peut se connecter à, choisissez les groupes d’ordinateurs, puis enregistrez.",
+  "در بخش دسترسی، گروه‌های رایانه را انتخاب و ذخیره کنید."
+ ],
+ "Choose Reset password next to the new name and set a first password.": [
+  "Choisissez Réinitialiser le mot de passe à côté du nouveau nom et définissez un premier mot de passe.",
+  "کنار نام تازه بازنشانی رمز عبور را بزنید و رمز نخست را تعیین کنید."
+ ],
+ "Give the username and password to the technician separately. They set up their phone at the first sign-in.": [
+  "Transmettez séparément le nom d’utilisateur et le mot de passe au technicien. Il configure son téléphone à la première connexion.",
+  "نام کاربری و رمز را جداگانه به کارشناس بدهید. او در نخستین ورود گوشی خود را تنظیم می‌کند."
+ ],
+ "How to use it": [
+  "Comment l’utiliser",
+  "روش استفاده"
+ ],
+ "Edit changes a person. Status turns the account on or off. Reset 2FA is for a lost phone. Delete also deletes the address books of that person, so turning the account off is often better.": [
+  "Modifier change une personne. L’état active ou désactive le compte. Réinitialiser la 2FA sert en cas de téléphone perdu. Supprimer efface aussi ses carnets d’adresses : désactiver le compte est souvent préférable.",
+  "ویرایش مشخصات شخص را تغییر می‌دهد. وضعیت، حساب را روشن یا خاموش می‌کند. بازنشانی ورود دومرحله‌ای برای گوشی گم‌شده است. حذف، دفترچه‌های آن شخص را هم پاک می‌کند. پس خاموش کردن حساب اغلب بهتر است."
+ ],
+ "Teams": [
+  "Équipes",
+  "تیم‌ها"
+ ],
+ "Puts users together, so that you can share an address book with all of them. A team gives no permission to connect. That is the job of computer groups.": [
+  "Réunit des utilisateurs pour partager un carnet avec tous. Une équipe ne donne pas le droit de se connecter : c’est le rôle des groupes d’ordinateurs.",
+  "کاربران را کنار هم می‌گذارد تا بتوانید دفترچه‌ای را با همه به اشتراک بگذارید. تیم اجازهٔ اتصال نمی‌دهد. این کار گروه‌های رایانه است."
+ ],
+ "Active sign-ins": [
+  "Connexions actives",
+  "ورودهای فعال"
+ ],
+ "Every place where somebody is signed in now, and until when. Sign out ends that one.": [
+  "Chaque endroit où quelqu’un est connecté, et jusqu’à quand. Se déconnecter y met fin.",
+  "هر جایی که کسی اکنون وارد شده است و زمان پایان آن. خروج، همان ورود را پایان می‌دهد."
+ ],
+ "Sign-in methods": [
+  "Méthodes de connexion",
+  "روش‌های ورود"
+ ],
+ "Optional. Lets people sign in with a company account such as Google. If you do not use this, leave the page empty.": [
+  "Facultatif. Permet de se connecter avec un compte d’entreprise comme Google. Si vous ne l’utilisez pas, laissez la page vide.",
+  "اختیاری است و ورود با حساب سازمانی مانند گوگل را ممکن می‌کند. اگر لازم ندارید، صفحه را خالی بگذارید."
+ ],
+ "I want to use a sign-in method": [
+  "Je veux utiliser une méthode de connexion",
+  "می‌خواهم از روش ورود دیگری استفاده کنم"
+ ],
+ "Create an app at the provider, copy its client ID and client secret here, and keep Automatic registration off. With it on, anybody with an account at that provider could get an account here.": [
+  "Créez une application chez le fournisseur, copiez ici son identifiant et son secret client, et laissez l’inscription automatique désactivée. Sinon, toute personne ayant un compte chez ce fournisseur pourrait obtenir un compte ici.",
+  "نزد ارائه‌دهنده یک برنامه بسازید، شناسه و رمز آن را اینجا وارد کنید و ثبت‌نام خودکار را خاموش نگه دارید. اگر روشن باشد، هر کس نزد آن ارائه‌دهنده حساب دارد می‌تواند اینجا هم حساب بگیرد."
+ ],
+ "I cannot delete an admin": [
+  "Je ne peux pas supprimer un administrateur",
+  "نمی‌توانم مدیری را حذف کنم"
+ ],
+ "The last admin cannot be deleted. Make somebody else an admin first.": [
+  "Le dernier administrateur ne peut pas être supprimé. Nommez d’abord un autre administrateur.",
+  "آخرین مدیر حذف‌شدنی نیست. نخست شخص دیگری را مدیر کنید."
+ ],
+ "The pages under People": [
+  "Les pages sous Personnes",
+  "صفحه‌های بخش افراد"
+ ],
+ "Connections": [
+  "Connexions à distance",
+  "ارتباط‌ها"
+ ],
+ "Who connected to which computer, from which address, and when it started and ended. Not completed means that somebody tried and the session did not start.": [
+  "Qui s’est connecté à quel ordinateur, depuis quelle adresse, avec le début et la fin. Non terminée signifie qu’une tentative n’a pas ouvert de session.",
+  "چه کسی به کدام رایانه و از کدام نشانی وصل شده، و زمان آغاز و پایان. کامل نشده یعنی کسی تلاش کرده ولی نشستی آغاز نشده است."
+ ],
+ "File transfers": [
+  "Transferts de fichiers",
+  "انتقال فایل‌ها"
+ ],
+ "File names, the number of files and the direction. The files themselves are not kept.": [
+  "Les noms, le nombre et la direction des fichiers. Les fichiers eux-mêmes ne sont pas conservés.",
+  "نام و تعداد فایل‌ها و جهت انتقال. خود فایل‌ها نگه داشته نمی‌شوند."
+ ],
+ "Sign-ins": [
+  "Connexions au compte",
+  "ورودها"
+ ],
+ "Each sign-in to this panel and to Sarvdesk Technician, with the time and address.": [
+  "Chaque connexion à ce panneau et à Sarvdesk Technician, avec l’heure et l’adresse.",
+  "هر ورود به این پنل و سرودسک کارشناس، با زمان و نشانی."
+ ],
+ "To make a report for a customer, search for the ID of the computer under Connections and choose Export. The file opens in Excel. A deleted entry cannot be brought back.": [
+  "Pour préparer un rapport pour un client, recherchez l’ID de l’ordinateur dans les connexions à distance et choisissez Exporter. Le fichier s’ouvre dans Excel. Une entrée supprimée ne peut pas être rétablie.",
+  "برای ساختن گزارش مشتری، شناسهٔ رایانه را در ارتباط‌ها جست‌وجو کنید و خروجی بگیرید. فایل در اکسل باز می‌شود. موردِ حذف‌شده برنمی‌گردد."
+ ],
+ "The pages under Activity": [
+  "Les pages sous Activité",
+  "صفحه‌های بخش فعالیت‌ها"
+ ],
+ "These pages are only about you. A technician without admin rights sees them together with Messages, Apps and Help.": [
+  "Ces pages ne concernent que vous. Un technicien sans droits d’administrateur les voit avec Messages, Applications et Aide.",
+  "این صفحه‌ها فقط دربارهٔ خود شماست. کارشناسی که مدیر نیست آن‌ها را همراه با پیام‌ها، برنامه‌ها و راهنما می‌بیند."
+ ],
+ "My details": [
+  "Mes renseignements",
+  "مشخصات من"
+ ],
+ "Change your password, get new recovery codes, or move two-factor sign-in to a new phone.": [
+  "Changez votre mot de passe, obtenez de nouveaux codes de récupération ou passez la 2FA sur un nouveau téléphone.",
+  "رمز خود را عوض کنید، کدهای بازیابی تازه بگیرید یا ورود دومرحله‌ای را به گوشی تازه ببرید."
+ ],
+ "My computers": [
+  "Mes ordinateurs",
+  "رایانه‌های من"
+ ],
+ "Computers on which you signed in to the app yourself": [
+  "Les ordinateurs sur lesquels vous vous êtes connecté à l’application",
+  "رایانه‌هایی که خودتان در برنامهٔ آن‌ها وارد حساب شده‌اید"
+ ],
+ "My saved computers": [
+  "Mes ordinateurs enregistrés",
+  "رایانه‌های ذخیره‌شدهٔ من"
+ ],
+ "Your own address book entries. Add, edit or connect here.": [
+  "Vos propres entrées de carnet. Ajoutez, modifiez ou connectez-vous ici.",
+  "موارد دفترچهٔ خودتان. اینجا بیفزایید، ویرایش کنید یا وصل شوید."
+ ],
+ "My address books": [
+  "Mes carnets d’adresses",
+  "دفترچه‌های من"
+ ],
+ "Create your own books and share them with a person or a team.": [
+  "Créez vos propres carnets et partagez-les avec une personne ou une équipe.",
+  "دفترچه‌های خود را بسازید و با یک شخص یا تیم به اشتراک بگذارید."
+ ],
+ "Your own colored labels": [
+  "Vos propres étiquettes de couleur",
+  "برچسب‌های رنگی خودتان"
+ ],
+ "When and from where your account was used. Look here if you suspect somebody else.": [
+  "Quand et d’où votre compte a été utilisé. Regardez ici si vous soupçonnez quelqu’un.",
+  "حساب شما کِی و از کجا استفاده شده است. اگر به کسی شک دارید، اینجا را ببینید."
+ ],
+ "The pages under My account": [
+  "Les pages sous Mon compte",
+  "صفحه‌های بخش حساب من"
+ ],
+ "This page is for experts. Sarvdesk works without it, and a wrong setting here can stop connections. A setting made here may be lost when the server restarts.": [
+  "Cette page est destinée aux experts. Sarvdesk fonctionne sans elle, et un mauvais réglage peut bloquer les connexions. Un réglage fait ici peut disparaître au redémarrage du serveur.",
+  "این صفحه برای افراد حرفه‌ای است. سرودسک بدون آن کار می‌کند و تنظیم اشتباه می‌تواند ارتباط‌ها را قطع کند. تنظیمی که اینجا انجام شود شاید با راه‌اندازی دوبارهٔ سرور از بین برود."
+ ],
+ "Check that both servers show Available at the top.": [
+  "Vérifiez que les deux serveurs sont disponibles en haut.",
+  "بررسی کنید که بالای صفحه هر دو سرور در دسترس باشند."
+ ],
+ "Under Simple, open Usage to see which addresses use the relay now, and how much.": [
+  "Sous Simple, ouvrez Utilisation pour voir quelles adresses utilisent le relais, et combien.",
+  "در بخش ساده، مصرف را ببینید تا بدانید اکنون کدام نشانی‌ها و چقدر از رله استفاده می‌کنند."
+ ],
+ "Use Advanced only when somebody who knows the server gives you an exact command.": [
+  "N’utilisez Avancé que si une personne qui connaît le serveur vous donne une commande exacte.",
+  "بخش پیشرفته را فقط وقتی به کار ببرید که فرد آشنا با سرور دستور دقیقی به شما داده باشد."
+ ],
+ "To keep out one computer, use Block under All computers. To allow only some networks, use Customer access.": [
+  "Pour écarter un ordinateur, utilisez Bloquer sous Tous les ordinateurs. Pour n’autoriser que certains réseaux, utilisez Accès des clients.",
+  "برای کنار گذاشتن یک رایانه، در همهٔ رایانه‌ها آن را مسدود کنید. برای مجاز کردن چند شبکه، از دسترسی مشتریان استفاده کنید."
+ ],
+ "Server tools": [
+  "Outils du serveur",
+  "ابزارهای سرور"
+ ],
+ "Under Address books, choose Add, and give the book a name and an owner.": [
+  "Sous Carnets d’adresses, choisissez Ajouter et donnez au carnet un nom et un propriétaire.",
+  "در دفترچه‌های نشانی، افزودن را بزنید و نام و مالک دفترچه را تعیین کنید."
+ ],
+ "Open Sharing rules and add a rule: Read, Read and write, or Full control, for a user or a team.": [
+  "Ouvrez Règles de partage et ajoutez une règle : Lecture, Lecture et écriture ou Contrôle total, pour un utilisateur ou une équipe.",
+  "قواعد اشتراک را باز کنید و قاعده‌ای بیفزایید: خواندن، خواندن و نوشتن یا دسترسی کامل، برای یک کاربر یا تیم."
+ ],
+ "Under Address book entries, add the computers with their ID, alias, contact and note. You can also add them from All computers or from a message.": [
+  "Sous Entrées des carnets, ajoutez les ordinateurs avec leur ID, alias, contact et note. Vous pouvez aussi les ajouter depuis Tous les ordinateurs ou depuis un message.",
+  "در موارد دفترچه‌ها، رایانه‌ها را با شناسه، نام مستعار، تماس و یادداشت بیفزایید. از همهٔ رایانه‌ها یا از یک پیام هم می‌توانید."
+ ],
+ "Under Tags, create a label with a color, and then choose it in the entry.": [
+  "Sous Étiquettes, créez une étiquette avec une couleur, puis choisissez-la dans l’entrée.",
+  "در برچسب‌ها، یک برچسب رنگی بسازید و سپس آن را در مورد دفترچه انتخاب کنید."
+ ],
+ "Results: {0}": [
+  "Résultats : {0}",
+  "نتیجه‌ها: {0}"
+ ],
+ "Help with this page": [
+  "Aide sur cette page",
+  "راهنمای این صفحه"
  ]
 }

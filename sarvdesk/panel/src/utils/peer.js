@@ -1,8 +1,7 @@
 export const connectByClient = (id) => {
-  //不新开窗口打开url protocol ,格式是 rustdesk://<id>
-  // window.open(`rustdesk://${row.id}`)
+  // Opens the installed Sarvdesk Technician. The prefix is the app's name in small letters.
   let a = document.createElement('a')
-  a.href = `rustdesk://${id}`
+  a.href = `sarvdesktechnician://${id}`
   a.target = '_self'
   a.click()
 

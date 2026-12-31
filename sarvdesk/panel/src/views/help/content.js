@@ -17,6 +17,18 @@ add chain=forward action=drop protocol=udp dst-port=21116 out-interface-list=WAN
 add chain=forward action=drop protocol=tcp dst-port=21115-21119 out-interface-list=WAN comment="Sarvdesk 5: block other servers, IPv6 TCP"
 add chain=forward action=drop protocol=udp dst-port=21116 out-interface-list=WAN comment="Sarvdesk 6: block other servers, IPv6 UDP"`
 
+const installScript = String.raw`@echo off
+set SRC=\\SERVER\Deploy$\SarvdeskUnattended-1.5.5.exe
+set APP=%ProgramFiles%\SarvdeskUnattended\SarvdeskUnattended.exe
+if exist "%APP%" exit /b 0
+copy /y "%SRC%" "%SystemRoot%\Temp\SarvdeskSetup.exe" || exit /b 1
+"%SystemRoot%\Temp\SarvdeskSetup.exe" --silent-install
+for /l %%i in (1,1,24) do (
+  if exist "%APP%" exit /b 0
+  ping -n 6 127.0.0.1 >nul
+)
+exit /b 1`
+
 export const helpTopics = [
   {
     id: 'pages', title: 'What each page is for', body: [
@@ -30,6 +42,16 @@ export const helpTopics = [
         ['Activity', 'See who connected where, file transfers and sign-ins'],
         ['Server', 'See how the server is doing, and set up email alerts and backups'],
         ['My account', 'Change your own password, phone and address book'],
+      ] },
+    ],
+  },
+  {
+    id: 'overview', title: 'Overview', words: 'home dashboard server details key خانه داشبورد accueil', body: [
+      { p: 'The first page gives a quick picture and refreshes every 30 seconds.' },
+      { head: ['Part of the page', 'What it shows'], rows: [
+        ['Online now', 'Computers that reported to the server in the last minute'],
+        ['Recent connections', 'The last six sessions. Show all opens the full list.'],
+        ['Server details', 'The addresses and public key of your server. The Sarvdesk apps have them built in, so normally nobody has to type them.'],
       ] },
     ],
   },
@@ -48,7 +70,51 @@ export const helpTopics = [
     ],
   },
   {
-    id: 'support', title: 'Help a customer now', body: [
+    id: 'computers-menu', title: 'The pages under Computers, and how they work together', words: 'group tag address book new customer add مشتری جدید nouveau client', body: [
+      { head: ['Page', 'What it is for'], rows: [
+        ['All computers', 'Every computer that has opened Sarvdesk. Search, block, group or save it here.'],
+        ['Computer groups', 'Decides which technician can connect. Make one group for each customer.'],
+        ['Customer access', 'Decides which customer computers can be reached at all.'],
+        ['Address books', 'Named contact lists that you can share with a person or a team.'],
+        ['Address book entries', 'The computers saved in those books, with a name, a phone number and a note.'],
+        ['Tags', 'Colored labels that make a long list easier to sort.'],
+      ] },
+      { p: 'To add a new customer from start to finish:' },
+      { steps: [
+        'Under Computer groups, add a group with the customer\'s name.',
+        'When their computers appear under All computers, select them and choose Put the selected in a group.',
+        'Under Users, edit each technician who helps this customer, and add the group.',
+        'Under Customer access, add the WAN address of their office.',
+        'If it helps your team, save the computers in a shared address book with the contact person.',
+      ] },
+      { qa: [
+        ['What is the difference between a group and an address book?', 'A group gives permission to connect. An address book only helps to find a computer, so a technician can see it there and still be refused.'],
+        ['What is the difference between a group and Customer access?', 'Groups limit your technicians. Customer access limits the customers\' computers.'],
+      ] },
+    ],
+  },
+  {
+    id: 'all-computers', title: 'All computers: every button', words: 'export import csv excel delete filter search online connect block approve column حذف خروجی اتصال جستجو exporter supprimer', body: [
+      { p: 'A computer appears here by itself, soon after Sarvdesk is opened on it. A green dot means that it is online.' },
+      { head: ['Button or column', 'What it does'], rows: [
+        ['Search', 'Fill in one or more boxes, such as ID, computer name or IP address, and then search.'],
+        ['Connect', 'Opens Sarvdesk Technician with this computer. The app must be installed on the computer you are using.'],
+        ['Add to address book', 'Saves it in an address book, with a contact and a note.'],
+        ['Edit', 'Changes its group, or gives it an alias, for example the customer and the room.'],
+        ['Approve', 'Marks a new computer as known. The button is there only while the computer is not approved.'],
+        ['Block', 'Nobody can connect to it, and an open session ends. Unblock reverses this.'],
+        ['Delete', 'Removes it from the list. If Sarvdesk is still used there, it comes back without a group. To keep a computer out, block it.'],
+        ['Export and Import', 'Export saves the list as a CSV file for Excel. Import adds computers from such a file.'],
+        ['Gear button', 'Chooses the columns and their order.'],
+      ] },
+      { p: 'To change many computers at once, tick them in the first column. Then use Put the selected in a group, Block selected, Add selected to address book or Delete selected.' },
+      { qa: [
+        ['What do the labels next to an ID mean?', 'Blocked: you blocked it. Not approved: only approved computers is on and this one is new. Network not in the list: the white list is on and its address is not in it.'],
+      ] },
+    ],
+  },
+  {
+    id: 'support', words: 'poshtibani connect remote پشتیبانی', title: 'Help a customer now', body: [
       { steps: [
         'Ask the customer to open Sarvdesk. It shows their ID and a one-time password.',
         'Open Sarvdesk Technician, enter the ID, and connect.',
@@ -59,7 +125,7 @@ export const helpTopics = [
     ],
   },
   {
-    id: 'requests', title: 'Help requests from the app', body: [
+    id: 'requests', words: 'ticket help desk تیکت billet', title: 'Help requests from the app', body: [
       { p: 'Customers can choose Ask for help in Sarvdesk and write what is wrong. The request arrives under Messages with their Sarvdesk ID and phone number, and by email when email alerts are on.' },
       { steps: [
         'Open Messages and choose I\'ll take it. The customer sees that a technician is on it, and your colleagues see that it is yours.',
@@ -81,6 +147,12 @@ export const helpTopics = [
   {
     id: 'books', title: 'Address books, contacts and tags', body: [
       { p: 'An address book is a technician\'s list of computers, with a name, a contact and a note for each. It appears in this panel and in Sarvdesk Technician.' },
+      { steps: [
+        'Under Address books, choose Add, and give the book a name and an owner.',
+        'Open Sharing rules and add a rule: Read, Read and write, or Full control, for a user or a team.',
+        'Under Address book entries, add the computers with their ID, alias, contact and note. You can also add them from All computers or from a message.',
+        'Under Tags, create a label with a color, and then choose it in the entry.',
+      ] },
       { qa: [
         ['How do I share a book with my team?', 'Under Address books, create a book, open its sharing rules, and choose a person or a team and whether they can only read or also change it.'],
         ['Should I save passwords in it?', 'No. Keep them in a password manager.'],
@@ -89,7 +161,7 @@ export const helpTopics = [
     ],
   },
   {
-    id: 'unattended', title: 'Computers with nobody there', body: [
+    id: 'unattended', words: 'server service password bedoone hozoor بدون حضور', title: 'Computers with nobody there', body: [
       { steps: [
         'Get the customer\'s written permission.',
         'Download Sarvdesk Unattended on the Apps page, and copy it to that computer.',
@@ -103,7 +175,33 @@ export const helpTopics = [
     ],
   },
   {
-    id: 'firewall', title: 'Customer firewall rules', body: [
+    id: 'deploy', title: 'Install on many computers with Active Directory', words: 'ad gpo group policy msi exe silent install deploy domain network script اکتیو دایرکتوری گروپ پالیسی نصب گروهی شبکه دامین déployer stratégie de groupe domaine', body: [
+      { p: 'There is no MSI file, and none is needed. A group policy can install Sarvdesk Unattended with a startup script, and copy Sarvdesk (Support), which runs without installing. Try it on one computer first.' },
+      { p: 'Sarvdesk Unattended:' },
+      { steps: [
+        'Put the app in a shared folder. Give Domain Computers read access, and let only administrators change files there.',
+        'Save the script below as install-sarvdesk.bat, with your own server, folder and file name.',
+        'In Group Policy Management, create a policy for the OU that holds the computers.',
+        'Add the script under Computer Configuration > Policies > Windows Settings > Scripts > Startup.',
+        'Restart one computer, and check that it appears under All computers.',
+        'Set a different password on each computer. Until then nobody can connect to it.',
+      ] },
+      { code: installScript, copy: 'Copy the script' },
+      { p: 'Sarvdesk (Support), in the same kind of policy under Computer Configuration > Preferences > Windows Settings:' },
+      { steps: [
+        'Under Files, copy the app to C:\\Program Files\\Sarvsepid\\Sarvdesk.exe. Do not name the folder Sarvdesk, or the app believes it is installed.',
+        'Under Shortcuts, add a shortcut to it on the desktop of all users.',
+      ] },
+      { qa: [
+        ['Can the script set the password too?', 'No, this is locked on purpose. People in the network could read a password in a script.'],
+        ['How do I roll out a new version?', 'Put the new file in the folder and change its name in the script. The line that starts with if exist skips computers that already have the app, so leave that first one out until every computer is updated.'],
+        ['The computer does not appear', 'Run gpresult /r /scope computer as administrator there to see whether the policy arrived. Then check that the computer can read the shared folder and reach {server}.'],
+        ['Many computers became Not approved', 'Select them under All computers and put them in the customer\'s group. That approves them all at once.'],
+      ] },
+    ],
+  },
+  {
+    id: 'firewall', words: 'port edge fortigate sophos دیوار آتش فایروال پورت', title: 'Customer firewall rules', body: [
       { p: 'Most networks need no change, because Sarvdesk only connects outward. A business that filters its traffic can use these rules on its edge firewall, in this order.' },
       { head: ['Order', 'Direction', 'Action', 'To or from', 'Ports'], rows: firewallRules },
       { p: 'Rule 1 lets Sarvdesk reach your server. Rule 2 stops standard RustDesk from reaching other servers on its usual ports. Do not block TCP 443 to other addresses, because normal websites use it.' },
@@ -112,9 +210,9 @@ export const helpTopics = [
     ],
   },
   {
-    id: 'mikrotik', title: 'Firewall rules for MikroTik', body: [
+    id: 'mikrotik', words: 'router winbox روتر میکروتیک routeur', title: 'Firewall rules for MikroTik', body: [
       { p: 'These are the same outgoing rules for a customer with a MikroTik router. Export its configuration first.' },
-      { code: mikrotik },
+      { code: mikrotik, copy: 'Copy the rules' },
       { steps: [
         'In WinBox, open New Terminal, press Ctrl+X for safe mode, and paste the rules.',
         'Open IP > Firewall > Filter Rules, and drag Sarvdesk 1 to 4, in that order, above every rule that drops forward traffic.',
@@ -131,7 +229,7 @@ export const helpTopics = [
     ],
   },
   {
-    id: 'server', title: 'Ports on your server', body: [
+    id: 'server', words: 'port firewall cloud arvan پورت فایروال', title: 'Ports on your server', body: [
       { head: ['Port', 'Used for', 'Who needs it'], rows: [
         ['TCP 21115', 'Connection test', 'Customers and technicians'],
         ['TCP and UDP 21116', 'Finding computers by ID', 'Customers and technicians'],
@@ -148,7 +246,41 @@ export const helpTopics = [
     ],
   },
   {
-    id: 'people', title: 'Technicians and access', body: [
+    id: 'first-day', title: 'A technician\'s first day', words: 'new technician onboarding sign in app نصب کارشناس جدید nouveau', body: [
+      { p: 'An admin adds the account under Users first, with the groups this technician may open.' },
+      { steps: [
+        'Open this panel, sign in, and scan the QR code with an authenticator app.',
+        'Save the recovery codes, and change the password from the menu with your name.',
+        'Open Apps and download Sarvdesk Technician.',
+        'Open it and sign in under Settings > Account.',
+        'Connect to a test computer of your own team before the first customer.',
+      ] },
+    ],
+  },
+  {
+    id: 'team-pages', title: 'The pages under People', words: 'add user create account technician role admin team disable delete google sso oauth oidc sign-in method کاربر جدید حساب تیم مدیر ajouter utilisateur équipe', body: [
+      { p: 'To add a technician:' },
+      { steps: [
+        'Open Users, choose Add, and enter a username and a team.',
+        'Leave Admin off. An admin sees and changes everything.',
+        'Under Can connect to, choose the computer groups, and save.',
+        'Choose Reset password next to the new name and set a first password.',
+        'Give the username and password to the technician separately. They set up their phone at the first sign-in.',
+      ] },
+      { head: ['Page', 'How to use it'], rows: [
+        ['Users', 'Edit changes a person. Status turns the account on or off. Reset 2FA is for a lost phone. Delete also deletes the address books of that person, so turning the account off is often better.'],
+        ['Teams', 'Puts users together, so that you can share an address book with all of them. A team gives no permission to connect. That is the job of computer groups.'],
+        ['Active sign-ins', 'Every place where somebody is signed in now, and until when. Sign out ends that one.'],
+        ['Sign-in methods', 'Optional. Lets people sign in with a company account such as Google. If you do not use this, leave the page empty.'],
+      ] },
+      { qa: [
+        ['I want to use a sign-in method', 'Create an app at the provider, copy its client ID and client secret here, and keep Automatic registration off. With it on, anybody with an account at that provider could get an account here.'],
+        ['I cannot delete an admin', 'The last admin cannot be deleted. Make somebody else an admin first.'],
+      ] },
+    ],
+  },
+  {
+    id: 'people', words: 'user team کاربر utilisateur', title: 'Technicians and access', body: [
       { p: 'Give each technician their own account under People > Users, and keep admin rights for as few people as possible. Customers do not need an account.' },
       { qa: [
         ['A technician leaves the team', 'Disable the account under Users. From then on they cannot start a session. End a session that is still open by closing Sarvdesk on that computer, and change the passwords of the unattended computers they knew.'],
@@ -158,7 +290,7 @@ export const helpTopics = [
     ],
   },
   {
-    id: 'access', title: 'Limit a technician to a group of computers', body: [
+    id: 'access', words: 'permission limit دسترسی محدود permission', title: 'Limit a technician to a group of computers', body: [
       { p: 'A new technician cannot connect to any computer until an admin gives access.' },
       { steps: [
         'Under Computers > Computer groups, add a group, for example one for each customer.',
@@ -180,7 +312,23 @@ export const helpTopics = [
     ],
   },
   {
-    id: 'customer-access', title: 'Decide which customer computers can be reached', body: [
+    id: 'strangers', title: 'Somebody else has my server\'s details', words: 'key unknown computer rustdesk hack stranger relay decompile security کلید ناشناس هک clé inconnu', body: [
+      { p: 'The server name and the public key can be read from any app. They are not secret, and they open no computer.' },
+      { head: ['A stranger tries to', 'Result'], rows: [
+        ['Connect to a customer\'s computer', 'Refused. Only a signed-in technician with access can start a session.'],
+        ['Use the relay for other connections', 'Refused. The relay carries only sessions that the server allowed.'],
+        ['See customers, address books or this panel', 'Not possible without an account.'],
+        ['Get an ID on this server', 'Possible. The computer waits in No group assigned.'],
+      ] },
+      { qa: [
+        ['What if I leave an unknown computer without a group?', 'Nothing happens by itself. Do not connect to it, and block it under All computers.'],
+        ['Do I see every unknown computer?', 'Not always. One that was set up without the API server does not appear here. Only approved computers, under Customer access, covers those too.'],
+        ['What must stay secret?', 'The private key on the server (data/server/id_ed25519), the backup key, and everybody\'s passwords and codes.'],
+      ] },
+    ],
+  },
+  {
+    id: 'customer-access', words: 'فهرست مجاز whitelist white list ip wan allow block allowlist وایت لیست liste blanche', title: 'Decide which customer computers can be reached', body: [
       { p: 'Computers > Customer access has two rules for customer computers. Both are off at first. Technicians are not limited by them and can work from anywhere.' },
       { head: ['Rule', 'A computer can be reached when'], rows: [
         ['Only from my list of networks', 'It is connected from an internet (WAN) address in your list'],
@@ -204,7 +352,18 @@ export const helpTopics = [
     ],
   },
   {
-    id: 'account', title: 'Your own account and this panel', body: [
+    id: 'leaving', title: 'A technician leaves, or a laptop is lost', words: 'stolen fired offboarding دزدیده سرقت volé', body: [
+      { steps: [
+        'Under Users, disable the account. From then on it cannot start a session.',
+        'Under Active sign-ins, delete the entries of that person.',
+        'Change the passwords of the unattended computers they knew.',
+        'Look at Activity > Connections for the last days.',
+        'If only the laptop is lost, reset the password and 2FA, then enable the account again.',
+      ] },
+    ],
+  },
+  {
+    id: 'account', words: 'password change dark language رمز mot de passe', title: 'Your own account and this panel', body: [
       { qa: [
         ['How do I change my password?', 'Open the menu with your name in the top corner and choose Change password. After that you are signed out everywhere, also in Sarvdesk Technician, so sign in again with the new one.'],
         ['I forgot my password', 'Another admin sets a new one next to your name under Users. If you are the only admin, run on the server: cd /docker/sarvdesk && docker compose exec api ./apimain reset-admin-pwd NEW-PASSWORD'],
@@ -214,7 +373,20 @@ export const helpTopics = [
     ],
   },
   {
-    id: 'two-factor', title: 'Two-factor sign-in', body: [
+    id: 'my-pages', title: 'The pages under My account', words: 'profile email recovery codes new phone my computers گوشی تازه téléphone', body: [
+      { p: 'These pages are only about you. A technician without admin rights sees them together with Messages, Apps and Help.' },
+      { head: ['Page', 'How to use it'], rows: [
+        ['My details', 'Change your password, get new recovery codes, or move two-factor sign-in to a new phone.'],
+        ['My computers', 'Computers on which you signed in to the app yourself'],
+        ['My saved computers', 'Your own address book entries. Add, edit or connect here.'],
+        ['My address books', 'Create your own books and share them with a person or a team.'],
+        ['Tags', 'Your own colored labels'],
+        ['Sign-ins', 'When and from where your account was used. Look here if you suspect somebody else.'],
+      ] },
+    ],
+  },
+  {
+    id: 'two-factor', words: '2fa authenticator phone code lost گوشی کد téléphone', title: 'Two-factor sign-in', body: [
       { qa: [
         ['How is it set up?', 'At the first sign-in, scan the QR code with an authenticator app and save the recovery codes. Technicians do this once here in the panel before they sign in to the app.'],
         ['I have a new phone', 'With the old phone at hand, open My details and choose Move to a new phone.'],
@@ -226,7 +398,7 @@ export const helpTopics = [
     ],
   },
   {
-    id: 'problems', title: 'When a connection fails', body: [
+    id: 'problems', words: 'error offline slow cannot connect خطا کند erreur lent', title: 'When a connection fails', body: [
       { qa: [
         ['Sarvdesk does not say Ready', 'The computer cannot reach {server}. Check its internet connection, then the firewall rules above.'],
         ['The ID is offline', 'Sarvdesk is closed, the computer is asleep, or it lost its connection.'],
@@ -242,7 +414,7 @@ export const helpTopics = [
     ],
   },
   {
-    id: 'apps', title: 'Apps and new versions', body: [
+    id: 'apps', words: 'exe upload version publish download page آپلود نسخه', title: 'Apps and new versions', body: [
       { p: 'The Apps page keeps the newest version of each app. Customers always use the same link, which ends in /download, and get the newest Support app there without an account.' },
       { steps: [
         'Try the new version on a lab computer first.',
@@ -262,7 +434,17 @@ export const helpTopics = [
     ],
   },
   {
-    id: 'history', title: 'Who did what, and when', body: [
+    id: 'activity-pages', title: 'The pages under Activity', words: 'log history report connection file transfer sign-in export گزارش تاریخچه rapport historique', body: [
+      { head: ['Page', 'How to use it'], rows: [
+        ['Connections', 'Who connected to which computer, from which address, and when it started and ended. Not completed means that somebody tried and the session did not start.'],
+        ['File transfers', 'File names, the number of files and the direction. The files themselves are not kept.'],
+        ['Sign-ins', 'Each sign-in to this panel and to Sarvdesk Technician, with the time and address.'],
+      ] },
+      { p: 'To make a report for a customer, search for the ID of the computer under Connections and choose Export. The file opens in Excel. A deleted entry cannot be brought back.' },
+    ],
+  },
+  {
+    id: 'history', words: 'log audit report گزارش journal', title: 'Who did what, and when', body: [
       { qa: [
         ['Where do I see who connected to a customer?', 'Under Activity > Connections, with the technician, the computer, the start and the end.'],
         ['Where do I see copied files?', 'Under Activity > File transfers. It shows the names and the direction, not the contents.'],
@@ -271,7 +453,7 @@ export const helpTopics = [
     ],
   },
   {
-    id: 'alerts', title: 'Alerts', body: [
+    id: 'alerts', words: 'smtp mail email gmail ایمیل courriel', title: 'Alerts', body: [
       { p: 'Admins see alerts in the top corner of this panel, and the bell shows the ones you have not read. The Alerts page keeps the last 500, with a search. The server can also email them. Set that up under Email alerts.' },
       { steps: [
         'Enter your mail provider\'s SMTP server, port and encryption. Port 587 uses STARTTLS and port 465 uses TLS.',
@@ -289,7 +471,7 @@ export const helpTopics = [
     ],
   },
   {
-    id: 'status', title: 'How the server is doing', body: [
+    id: 'status', words: 'cpu memory disk ram', title: 'How the server is doing', body: [
       { p: 'Server status shows the processor, memory and disk of the server, and whether its services answer.' },
       { qa: [
         ['The disk is almost full', 'Download old backups and uploaded files you want to keep, then enlarge the disk at your provider. A full disk stops new sign-ins, history and backups.'],
@@ -299,7 +481,7 @@ export const helpTopics = [
     ],
   },
   {
-    id: 'updates', title: 'Ubuntu updates', body: [
+    id: 'updates', words: 'linux reboot patch آپدیت', title: 'Ubuntu updates', body: [
       { p: 'Ubuntu updates shows what is waiting for the server and installs it. Leave automatic updates on, and use the buttons when you do not want to wait.' },
       { steps: [
         'Make a backup, and choose a quiet hour. Remote sessions may stop for a minute.',
@@ -315,7 +497,7 @@ export const helpTopics = [
     ],
   },
   {
-    id: 'backup', title: 'Backups', body: [
+    id: 'backup', words: 'restore export پشتیبان بکاپ restaurer', title: 'Backups', body: [
       { p: 'A backup holds the accounts, two-factor sign-in, address books, devices, history, mail settings and the server key. It is always encrypted, and only your backup key opens it.' },
       { steps: [
         'Open Backup and choose Make a backup key. Store the key in a password manager or on paper, away from the server and the mailbox.',
@@ -332,7 +514,7 @@ export const helpTopics = [
     ],
   },
   {
-    id: 'move', title: 'Move to another server', body: [
+    id: 'move', words: 'migrate transfer انتقال مهاجرت migrer', title: 'Move to another server', body: [
       { p: 'Installed apps know the server by its name and its key. If they use a name, such as id.example.com, they follow you to the new server by themselves. If they use a number, such as 203.0.113.10, every app has to be replaced after a move.' },
       { steps: [
         'Prepare the new server with sarvdesk-setup.sh, using the same names as the old one, and then install-server.sh.',
@@ -345,6 +527,17 @@ export const helpTopics = [
         'When the computers are online on the new server, turn the old one off.',
       ] },
       { p: 'Lower the DNS record\'s time to live to 5 minutes the day before, so the apps follow quickly. Sessions and changes made on the old server after the backup do not move.' },
+    ],
+  },
+  {
+    id: 'server-tools', title: 'Server tools', words: 'command advanced relay usage blocklist speed traffic دستور پیشرفته مصرف commande', body: [
+      { p: 'This page is for experts. Sarvdesk works without it, and a wrong setting here can stop connections. A setting made here may be lost when the server restarts.' },
+      { steps: [
+        'Check that both servers show Available at the top.',
+        'Under Simple, open Usage to see which addresses use the relay now, and how much.',
+        'Use Advanced only when somebody who knows the server gives you an exact command.',
+      ] },
+      { p: 'To keep out one computer, use Block under All computers. To allow only some networks, use Customer access.' },
     ],
   },
   {

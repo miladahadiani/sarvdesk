@@ -56,7 +56,7 @@
 
     <el-card>
       <h2>{{ L('Restore from another server') }}</h2>
-      <p>{{ L('Use this on the new server. Uploading checks the file and changes nothing yet.') }} <router-link to="/help">{{ L('See all the steps') }}</router-link></p>
+      <p>{{ L('Use this on the new server. Uploading checks the file and changes nothing yet.') }} <router-link :to="{ name: 'Help', query: { topic: 'move' } }">{{ L('See all the steps') }}</router-link></p>
       <template v-if="uploaded">
         <p>{{ L('The backup is complete and the key fits. To replace the data on this server with it, run this on the server:') }}</p>
         <code class="command">{{ COMMAND }}</code>
