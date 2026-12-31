@@ -33,7 +33,7 @@ var downloadPage = template.Must(template.New("download").Parse(downloadHtml))
 type downloadStep struct{ No, Title, Text string }
 
 type downloadText struct {
-	Lang, Dir, Other, OtherLang                                          string
+	Lang, Dir, Other, OtherLang, Staff                                   string
 	Title, Lead, Button, Empty, Version, Warning, Company                string
 	Steps                                                                []downloadStep
 	Brand, NoInstall                                                     string
@@ -46,7 +46,7 @@ type downloadText struct {
 
 var downloadTexts = map[string]downloadText{
 	"en": {
-		Lang: "en", Dir: "ltr", Other: "فارسی", OtherLang: "fa",
+		Lang: "en", Dir: "ltr", Other: "فارسی", OtherLang: "fa", Staff: "Staff sign-in",
 		Title: "Remote help, while you watch", Lead: "Our technician sees your screen and solves the problem while you watch. Nobody connects until you accept.",
 		Button: "Download for Windows", Empty: "The app is not available yet. Please call us.", Version: "Version",
 		Steps: []downloadStep{{"1", "Open the file", "Double-click the file you downloaded."}, {"2", "Read us the ID and password", "Tell them to our technician on the phone."}, {"3", "Click Accept", "The session starts only after your click."}},
@@ -64,7 +64,7 @@ var downloadTexts = map[string]downloadText{
 		Many:  "Too many messages were sent. Please try again in an hour, or call us.",
 	},
 	"fa": {
-		Lang: "fa", Dir: "rtl", Other: "English", OtherLang: "en",
+		Lang: "fa", Dir: "rtl", Other: "English", OtherLang: "en", Staff: "ورود همکاران",
 		Title: "کمک از راه دور، جلوی چشم خودتان", Lead: "کارشناس ما صفحهٔ رایانهٔ شما را می‌بیند و مشکل را همان‌جا حل می‌کند. تا شما نپذیرید، کسی وصل نمی‌شود.",
 		Button: "دانلود برای ویندوز", Empty: "برنامه هنوز آماده نیست. لطفاً با ما تماس بگیرید.", Version: "نسخهٔ",
 		Steps: []downloadStep{{"۱", "فایل را باز کنید", "روی فایلی که دانلود شد دو بار کلیک کنید."}, {"۲", "شناسه و رمز را بخوانید", "آن‌ها را پشت تلفن به کارشناس ما بگویید."}, {"۳", "«پذیرش» را بزنید", "ارتباط فقط پس از کلیک شما آغاز می‌شود."}},

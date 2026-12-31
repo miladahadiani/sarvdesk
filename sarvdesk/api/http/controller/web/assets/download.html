@@ -15,7 +15,8 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; back
 .wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding-inline: 32px; }
 header { position: relative; z-index: 2; display: flex; align-items: center; gap: 14px; padding-block: 26px; font-size: 22px; font-weight: 700; }
 header img { width: 44px; height: 44px; }
-header a { margin-inline-start: auto; padding: 10px 4px; font-size: 16px; font-weight: 400; }
+header nav { display: flex; gap: 22px; margin-inline-start: auto; }
+header a { padding: 10px 4px; font-size: 16px; font-weight: 400; }
 a { color: var(--mint); text-underline-offset: 6px; }
 a:hover { color: #fff; }
 :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
@@ -97,7 +98,7 @@ button:hover { background: var(--mint); color: #0d2b26; }
 </style>
 </head>
 <body>
-<header class="wrap"><img src="/download/icon.svg" alt=""><span>{{.T.Brand}}</span><a href="?lang={{.T.OtherLang}}" lang="{{.T.OtherLang}}">{{.T.Other}}</a></header>
+<header class="wrap"><img src="/download/icon.svg" alt=""><span>{{.T.Brand}}</span><nav><a href="/_admin/" rel="nofollow">{{.T.Staff}}</a><a href="?lang={{.T.OtherLang}}" lang="{{.T.OtherLang}}">{{.T.Other}}</a></nav></header>
 <main>
 <section class="wrap hero">
 <div class="say">
