@@ -1,11 +1,23 @@
 <template>
   <div class="login-container">
-    <div class="login-tree"><tree/></div>
-    <div v-if="pending" class="login-card">
-      <two-factor :key="pending.challenge" :pending="pending" :platform="platform" @done="finish" @restart="restart"/>
-    </div>
-    <div v-else class="login-card">
-      <h1>{{ T('SignInTitle') }}</h1>
+    <header>
+      <span>{{ T('Brand') }}</span>
+      <nav :aria-label="T('ChangeLang')">
+        <button v-for="(v, k) in appStore.setting.langs" :key="k" type="button" :lang="k" :aria-current="k === appStore.setting.lang" @click="appStore.changeLang(k)">{{ v.name }}</button>
+      </nav>
+    </header>
+    <main>
+      <div class="scene" aria-hidden="true">
+        <i/><i/><i/>
+        <tree :level="level"/>
+      </div>
+      <div class="login-card">
+        <div class="bar">{{ L('Admin panel') }}<span v-if="ready">{{ L('Server is ready') }}</span></div>
+        <div v-if="pending" class="inside">
+          <two-factor :key="pending.challenge" :pending="pending" :platform="platform" @done="finish" @restart="restart"/>
+        </div>
+        <div v-else class="inside">
+          <h1>{{ T('SignInTitle') }}</h1>
 
       <el-form v-if="!disablePwd" label-position="top" class="login-form">
         <el-form-item :label="T('Username')">
@@ -41,16 +53,19 @@
           </el-button>
         </div>
       </div>
-    </div>
+        </div>
+      </div>
+    </main>
     <site-footer class="login-footer"/>
   </div>
 </template>
 
 <script setup>
-  import { reactive, onMounted, ref } from 'vue'
+  import { computed, reactive, onMounted, ref } from 'vue'
+  import { useAppStore } from '@/store/app'
   import { useUserStore } from '@/store/user'
   import { ElMessage } from 'element-plus'
-  import { T } from '@/utils/i18n'
+  import { L, T } from '@/utils/i18n'
   import SiteFooter from '@/components/siteFooter.vue'
   import Tree from '@/components/brand/tree.vue'
   import TwoFactor from '@/views/login/twoFactor.vue'
@@ -59,6 +74,7 @@
   import { getCode, removeCode } from '@/utils/auth'
 
   const oauthInfo = ref({})
+  const appStore = useAppStore()
   const userStore = useUserStore()
   const route = useRoute()
   const router = useRouter()
@@ -108,6 +124,7 @@
   }
 
   const pending = ref(null)
+  const level = computed(() => pending.value ? 3 : (form.username ? 1 : 0) + (form.password ? 1 : 0))
   const finish = (user) => {
     if (user) userStore.finishLogin(user)
     ElMessage.success(T('LoginSuccess'))
@@ -149,10 +166,12 @@
 
   const allowRegister = ref(false)
   const disablePwd = ref(false)
+  const ready = ref(false) // the server answered
   const loadLoginOptions = async () => {
     try {
       const res = await loginOptions().catch(_ => false)
       if (!res || !res.data) return console.error('No valid response received')
+      ready.value = true
       res.data.ops.map(option => (options.push({ name: option }))) // 创建新的对象数组
       if (res.data.auto_oidc) {
         // 如果有自动OIDC登录选项，直接调用第一个
@@ -191,56 +210,100 @@
 </script>
 
 <style scoped lang="scss">
+/* The same night green, signal and lamps as the download page. */
 .login-container {
-  display: grid;
-  grid-template-columns: 5fr 7fr;
-  grid-template-rows: 1fr auto;
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
-  background: var(--surface);
+  overflow-x: clip;
+  background: #0d2b26;
+  color: #eaf6f1;
 }
 
-/* Beside the form only, so that the green side keeps its full height. */
-.login-footer { grid-column: 2; margin-left: clamp(24px, 9vw, 140px); padding: 24px 24px 28px 0; }
+header, main, .login-footer { width: 100%; max-width: 1240px; box-sizing: border-box; margin-inline: auto; padding-inline: 32px; }
 
-.login-tree {
-  grid-row: 1 / -1;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  background: var(--cypress);
+header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-block: 26px 0;
 
-  .tree { height: min(62vh, 560px); }
+  > span { font-size: 22px; font-weight: 700; }
+  nav { display: flex; gap: 4px; margin-inline-end: -12px; }
+  button { min-height: 40px; padding: 4px 12px; border: 0; border-radius: 10px; background: none; color: #a9e6cf; font: inherit; font-size: 15px; cursor: pointer; }
+  button:hover { background: #12382f; color: #fff; }
+  button[aria-current=true] { color: #fff; font-weight: 600; }
 }
+header button:focus-visible { outline: 3px solid #ffd27a; outline-offset: 1px; }
+
+main { flex: 1; display: flex; align-items: center; justify-content: center; padding-block: 28px; }
+
+.scene {
+  position: relative;
+  flex: none;
+  width: 310px;
+  height: min(640px, calc(100vh - 190px));
+  min-height: 440px;
+  margin-inline-end: -46px;
+  direction: ltr;
+
+  .tree { position: relative; margin-inline: auto; --tree-off: #0d2b26; --tree-on: #2fb58d; }
+
+  i { position: absolute; left: 50%; top: 17%; border: 1.5px solid #a9e6cf; border-radius: 50%; translate: -50% -50%; animation: ring 7s cubic-bezier(.2, .6, .3, 1) infinite; }
+  i:nth-child(1) { width: 520px; height: 520px; opacity: .34; }
+  i:nth-child(2) { width: 880px; height: 880px; opacity: .2; animation-delay: .35s; }
+  i:nth-child(3) { width: 1280px; height: 1280px; opacity: .12; animation-delay: .7s; }
+}
+@keyframes ring { 0%, 50% { scale: .86; } 100% { scale: 1.06; } }
 
 .login-card {
-  align-self: center;
-  width: min(340px, calc(100vw - 48px));
-  margin-left: clamp(24px, 9vw, 140px);
+  position: relative;
+  z-index: 1;
+  width: min(430px, 100%);
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 30px 70px rgba(2, 15, 12, .6);
 }
+.bar { display: flex; justify-content: space-between; gap: 16px; padding: 12px 34px; background: var(--action-soft); font-weight: 600; }
+.bar span { color: var(--action); font-weight: 500; }
+.bar span::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-inline-end: 8px; border-radius: 50%; background: #1f9d79; }
+.inside { padding: 32px 34px 34px; }
 
-h1 { margin: 0 0 32px; font-size: 32px; font-weight: 620; letter-spacing: -.03em; line-height: 1.15; }
+h1 { margin: 0 0 26px; font-size: 29px; font-weight: 700; letter-spacing: -.02em; line-height: 1.3; }
+:lang(fa) h1 { letter-spacing: 0; }
 
 .login-input {
   width: 100%;
-  --el-input-height: 44px;
+  --el-input-height: 46px;
   .captcha { cursor: pointer; width: 150px; }
 }
 
 .captcha-input :deep(.el-input-group__append) { padding: 0; overflow: hidden; }
 
-.login-button { width: 100%; height: 44px; margin: 8px 0 0 !important; font-size: 15px; }
+.login-form :deep(.el-form-item:last-child) { margin-bottom: 0; }
+.login-button, .inside :deep(.go) { width: 100%; height: 50px; border-radius: 14px; font-size: 16px; font-weight: 600; }
+.login-button { margin: 8px 0 0 !important; }
 
 .divider { margin: 24px 0 12px; color: var(--ink-2); }
 
 .oidc-options { display: grid; gap: 10px; }
 .oidc-btn { width: 100%; height: 44px; }
-.oidc-icon { width: 20px; height: 20px; margin-right: 10px; }
+.oidc-icon { width: 20px; height: 20px; margin-inline-end: 10px; }
 
-@media (max-width: 760px) {
-  .login-container { grid-template-columns: 1fr; grid-template-rows: 34vh 1fr auto; }
-  .login-tree { grid-row: 1; }
-  .login-footer { grid-column: 1; margin: 0; padding: 0 24px 24px; justify-content: center; }
-  .login-tree .tree { height: 24vh; }
-  .login-card { align-self: start; margin: 40px auto; }
+.login-footer { --ink-2: #a8c9be; position: relative; z-index: 1; padding-block: 0 26px; }
+
+@media (max-width: 820px) {
+  header, main, .login-footer { padding-inline: 20px; }
+  main { flex-direction: column; justify-content: flex-start; padding-block: 12px 32px; }
+  .scene { width: 100%; height: 230px; min-height: 0; margin: 0 0 -56px; }
+  .bar { padding-inline: 24px; }
+  .inside { padding: 26px 24px 28px; }
 }
+@media (prefers-reduced-motion: reduce) { .scene i { animation: none; } }
 </style>
