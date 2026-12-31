@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [sarvdesk, sarvdesk-api]
-    paths: ["flutter/lib/**", "flutter/test/ask_for_help_test.dart", "flutter/pubspec.*", ".github/workflows/sarvdesk-app-check.yml"]
+    paths: ["flutter/lib/**", "flutter/test/ask_for_help_test.dart", "flutter/pubspec.*", "flutter/assets/**", ".github/workflows/sarvdesk-app-check.yml"]
 
 permissions:
   contents: read
