@@ -16,6 +16,7 @@ export RUSTDESK_API_LANG=en RUSTDESK_API_GIN_TRUST_PROXY=127.0.0.1 RUSTDESK_API_
 cat > Caddyfile <<EOF
 {
 	admin off
+	auto_https disable_redirects
 }
 $name {
 	tls internal
