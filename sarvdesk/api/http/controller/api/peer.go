@@ -8,7 +8,10 @@ import (
 	"github.com/lejianwen/rustdesk-api/v2/http/response"
 	"github.com/lejianwen/rustdesk-api/v2/service"
 	"net/http"
+	"regexp"
 )
+
+var computerId = regexp.MustCompile(`^[0-9A-Za-z_-]{1,64}$`)
 
 type Peer struct {
 }
@@ -30,6 +33,15 @@ func (p *Peer) SysInfo(c *gin.Context) {
 		response.Error(c, response.TranslateMsg(c, "ParamsError")+err.Error())
 		return
 	}
+	for _, v := range []*string{&f.Cpu, &f.Hostname, &f.Memory, &f.Os, &f.Username, &f.Uuid, &f.Version} {
+		if r := []rune(*v); len(r) > 200 {
+			*v = string(r[:200])
+		}
+	}
+	if !computerId.MatchString(f.Id) || f.Uuid == "" {
+		c.String(http.StatusOK, "SYSINFO_UPDATED")
+		return
+	}
 	fpe := f.ToPeer()
 	pe := service.AllService.PeerService.FindById(f.Id)
 	if pe.RowId == 0 {
@@ -41,7 +53,7 @@ func (p *Peer) SysInfo(c *gin.Context) {
 			return
 		}
 		service.AllService.AccessService.AlertNewComputer(pe, c.ClientIP())
-	} else {
+	} else if service.AllService.PeerService.Genuine(pe, f.Uuid) {
 		if pe.UserId == 0 {
 			pe.UserId = service.AllService.UserService.FindLatestUserIdFromLoginLogByUuid(pe.Uuid, pe.Id)
 		}

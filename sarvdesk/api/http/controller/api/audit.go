@@ -37,6 +37,13 @@ func (a *Audit) AuditConn(c *gin.Context) {
 	fmt.Println(ttt)*/
 	ac := af.ToAuditConn()
 	reports := service.AllService.ReportService
+	if af.Action != "" || af.ConnId != 0 {
+		// Only the computer itself reports its sessions.
+		if p := service.AllService.PeerService.FindById(af.Id); p.RowId == 0 || !service.AllService.PeerService.Genuine(p, af.Uuid) {
+			response.Success(c, "")
+			return
+		}
+	}
 	if af.Action == "" && af.ConnId == 0 && af.Note != "" {
 		// A technician wrote a note during the session. Only the two apps know its session ID.
 		reports.NoteFromSession(af.Id, ac.SessionId, af.Note)
@@ -110,6 +117,10 @@ func (a *Audit) AuditFile(c *gin.Context) {
 	//ttt := &gin.H{}
 	//c.ShouldBindBodyWith(ttt, binding.JSON)
 	//fmt.Println(ttt)
+	if p := service.AllService.PeerService.FindById(aff.Id); p.RowId == 0 || !service.AllService.PeerService.Genuine(p, aff.Uuid) {
+		response.Success(c, "")
+		return
+	}
 	af := aff.ToAuditFile()
 	service.AllService.AuditService.CreateAuditFile(af)
 	response.Success(c, "")

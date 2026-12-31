@@ -640,7 +640,7 @@
   "به‌روزرسانی‌ها را پیش از سرور اصلی روی سرور آزمایشی امتحان کنید."
  ],
  "Device key": [
-  "Clé de l’appareil",
+  "Clé d’appareil",
   "کلید دستگاه"
  ],
  "Copy the rules for the customer": [
@@ -3280,7 +3280,7 @@
   "دکمه یا ستون"
  ],
  "What it does": [
-  "Ce qu’il fait",
+  "Ce qu’elle fait",
   "کاری که می‌کند"
  ],
  "Search": [
@@ -3806,5 +3806,97 @@
  "There are too many sessions in this period. Choose a shorter one.": [
   "Il y a trop de sessions pendant cette période. Choisissez-en une plus courte.",
   "در این بازه ارتباط‌های زیادی هست. بازهٔ کوتاه‌تری انتخاب کنید."
+ ],
+ "Protection": [
+  "Protection",
+  "محافظت"
+ ],
+ "Password and phone code": [
+  "Mot de passe et code du téléphone",
+  "رمز و کد گوشی"
+ ],
+ "A stolen password alone opens nothing.": [
+  "Un mot de passe volé ne suffit pas.",
+  "رمز دزدیده‌شده به‌تنهایی چیزی را باز نمی‌کند."
+ ],
+ "Blocked addresses": [
+  "Adresses bloquées",
+  "نشانی‌های مسدود"
+ ],
+ "Too many wrong passwords block that address for a while, and you get an alert.": [
+  "Trop de mots de passe erronés bloquent cette adresse un moment, et vous recevez une alerte.",
+  "رمزهای اشتباه زیاد آن نشانی را برای مدتی مسدود می‌کند و به شما هشدار می‌دهد."
+ ],
+ "Check before each session": [
+  "Vérification avant chaque session",
+  "بررسی پیش از هر نشست"
+ ],
+ "The server looks at the account, the group, the block and the network before a computer hears of it.": [
+  "Le serveur vérifie le compte, le groupe, le blocage et le réseau avant que l’ordinateur ne soit contacté.",
+  "سرور پیش از رسیدن درخواست به رایانه، حساب، گروه، مسدودی و شبکه را بررسی می‌کند."
+ ],
+ "The screen, the keys and the files are encrypted between the two computers.": [
+  "L’écran, le clavier et les fichiers sont chiffrés entre les deux ordinateurs.",
+  "تصویر، صفحه‌کلید و فایل‌ها بین دو رایانه رمزنگاری می‌شوند."
+ ],
+ "A computer reports with its own key, so a stranger who knows an ID cannot rename it or invent sessions.": [
+  "Chaque ordinateur se signale avec sa propre clé : un inconnu qui connaît un ID ne peut ni le renommer ni inventer des sessions.",
+  "هر رایانه با کلید خودش گزارش می‌دهد. پس ناشناسی که شناسه را می‌داند نمی‌تواند نام آن را عوض کند یا نشست ساختگی ثبت کند."
+ ],
+ "Check this once a month:": [
+  "À vérifier une fois par mois :",
+  "ماهی یک بار این‌ها را بررسی کنید:"
+ ],
+ "Users: turn off the accounts nobody needs, and keep few admins.": [
+  "Utilisateurs : désactivez les comptes inutiles et gardez peu d’administrateurs.",
+  "کاربران: حساب‌های بی‌استفاده را خاموش کنید و مدیران را کم نگه دارید."
+ ],
+ "Active sign-ins and Alerts: look for addresses you do not know.": [
+  "Connexions actives et Alertes : cherchez les adresses inconnues.",
+  "ورودهای فعال و هشدارها: دنبال نشانی‌های ناآشنا بگردید."
+ ],
+ "Customer access: deal with the computers to check, and delete old networks.": [
+  "Accès des clients : traitez les ordinateurs à vérifier et supprimez les anciens réseaux.",
+  "دسترسی مشتریان: رایانه‌های نیازمند بررسی را تعیین تکلیف و شبکه‌های قدیمی را حذف کنید."
+ ],
+ "Ubuntu updates: install what is waiting.": [
+  "Mises à jour Ubuntu : installez celles en attente.",
+  "به‌روزرسانی اوبونتو: موارد در انتظار را نصب کنید."
+ ],
+ "Backup: download one, and keep it and the backup key in different places outside the server.": [
+  "Sauvegarde : téléchargez-en une et gardez-la ainsi que sa clé dans des endroits différents, hors du serveur.",
+  "پشتیبان: یکی را دانلود کنید و آن را جدا از کلید پشتیبان، بیرون از سرور نگه دارید."
+ ],
+ "Windows or an antivirus warns about the app": [
+  "Windows ou un antivirus signale l’application",
+  "ویندوز یا آنتی‌ویروس دربارهٔ برنامه هشدار می‌دهد"
+ ],
+ "The app has no signing certificate yet, so Windows does not know its publisher. Give customers only the download page of your server, never a file from somewhere else.": [
+  "L’application n’a pas encore de certificat de signature : Windows ne connaît donc pas son éditeur. Ne donnez aux clients que la page de téléchargement de votre serveur, jamais un fichier venu d’ailleurs.",
+  "برنامه هنوز گواهی امضا ندارد و ویندوز ناشر آن را نمی‌شناسد. به مشتری فقط صفحهٔ دانلود سرور خودتان را بدهید، نه فایلی از جای دیگر."
+ ],
+ "Who can open the Server pages?": [
+  "Qui peut ouvrir les pages Serveur ?",
+  "چه کسی صفحه‌های بخش سرور را باز می‌کند؟"
+ ],
+ "Only admins. The server refuses everybody else, also when they do not use this panel.": [
+  "Les administrateurs uniquement. Le serveur refuse toute autre personne, même sans passer par ce panneau.",
+  "فقط مدیران. سرور دیگران را رد می‌کند، حتی اگر از این پنل استفاده نکنند."
+ ],
+ "I think somebody got in": [
+  "Je pense que quelqu’un est entré",
+  "گمان می‌کنم کسی وارد شده است"
+ ],
+ "Disable the account, delete its active sign-ins, and block the computers concerned. Then look at Connections and Sign-ins, and change the passwords.": [
+  "Désactivez le compte, supprimez ses connexions actives et bloquez les ordinateurs concernés. Consultez ensuite l’activité et changez les mots de passe.",
+  "حساب را غیرفعال کنید، ورودهای فعالش را حذف و رایانه‌های مربوط را مسدود کنید. سپس ارتباط‌ها و ورودها را ببینید و رمزها را عوض کنید."
+ ],
+ "Security: what protects you, and what to check": [
+  "Sécurité : ce qui vous protège et ce qu’il faut vérifier",
+  "امنیت: چه چیزی از شما محافظت می‌کند و چه چیزی را بررسی کنید"
+ ],
+ "Excel report": [
+  "Rapport Excel",
+  "گزارش اکسل"
  ]
 }

@@ -33,12 +33,18 @@ export function b64_to_utf8 (str) {
   return decodeURIComponent(escape(window.atob(str)))
 }
 
+// A computer chooses its own name. Excel would run a name such as =cmd(), so it is written as text.
+const cell = v => {
+  const s = String(v ?? '')
+  return `"${(/^[=+\-@\t\r]./.test(s) && !/^-?\d+$/.test(s) ? "'" + s : s).replaceAll('"', '""')}"`
+}
+
 export function jsonToCsv (data) {
   let csv = ''
   let keys = Object.keys(data[0])
   csv += keys.join(',') + '\n'
   data.forEach(row => {
-    csv += keys.map(key => `"${row[key].toString().replaceAll('"', '""')}"`).join(',') + '\n'
+    csv += keys.map(key => cell(row[key])).join(',') + '\n'
   })
   return new Blob([csv], { type: 'text/csv' })
 }

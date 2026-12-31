@@ -2,6 +2,7 @@ package service
 
 import (
 	"slices"
+	"time"
 
 	"github.com/lejianwen/rustdesk-api/v2/model"
 	"gorm.io/gorm"
@@ -147,6 +148,12 @@ func (ps *PeerService) BatchDelete(ids []uint) error {
 	}
 	// 删除token
 	return AllService.UserService.FlushTokenByUuids(uuids)
+}
+
+// Genuine tells whether a message about this computer comes from the computer itself. Its device key
+// is not public like its ID. After a day offline a new key is accepted, for a computer that was set up again.
+func (ps *PeerService) Genuine(p *model.Peer, uuid string) bool {
+	return p.Uuid == "" || p.Uuid == uuid || p.LastOnlineTime < time.Now().Add(-24*time.Hour).Unix() && time.Time(p.UpdatedAt).Before(time.Now().Add(-24*time.Hour))
 }
 
 // SetGroup moves computers to a group, or out of every group with 0.

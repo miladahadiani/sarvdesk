@@ -80,14 +80,14 @@
     [L('Helping customers'), ['requests', 'unattended', 'deploy', 'apps']],
     [L('Your team'), ['team-pages', 'people', 'access', 'first-day', 'leaving', 'my-pages', 'account', 'two-factor', 'report', 'activity-pages', 'history']],
     [L('The customer\'s network'), ['firewall', 'mikrotik']],
-    [L('Your server'), ['server', 'strangers', 'alerts', 'status', 'updates', 'backup', 'move', 'server-tools', 'care', 'problems']],
+    [L('Your server'), ['server', 'security', 'strangers', 'alerts', 'status', 'updates', 'backup', 'move', 'server-tools', 'care', 'problems']],
   ].map(([title, ids]) => ({ title, topics: ids.map(id => all.value.find(t => t.id === id)) })))
   const topics = computed(() => groups.value.flatMap(g => g.topics))
 
   const menu = ref(false)
   const box = ref(null)
   const q = ref('')
-  const often = computed(() => [L('New customer'), L('Active Directory'), L('Change password'), L('White list'), L('Lost phone'), L('Email alerts')])
+  const often = computed(() => [L('New customer'), L('Active Directory'), L('Change password'), L('White list'), L('Excel report'), L('Security'), L('Lost phone')])
   const index = computed(() => buildIndex(all.value, helpTopics))
   const results = computed(() => search(index.value, q.value))
   const words = computed(() => searchWords(q.value))

@@ -54,7 +54,7 @@ func (i *Index) Heartbeat(c *gin.Context) {
 		res["disconnect"] = info.Conns
 	}
 	peer := service.AllService.PeerService.FindById(info.Id)
-	if peer == nil || peer.RowId == 0 {
+	if peer == nil || peer.RowId == 0 || !service.AllService.PeerService.Genuine(peer, info.Uuid) {
 		c.JSON(http.StatusOK, res)
 		return
 	}

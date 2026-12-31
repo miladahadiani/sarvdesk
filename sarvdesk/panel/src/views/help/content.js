@@ -312,6 +312,30 @@ export const helpTopics = [
     ],
   },
   {
+    id: 'security', title: 'Security: what protects you, and what to check', words: 'hack attack safe protect checklist virus smartscreen antivirus هک حمله امن محافظت چک لیست ویروس piratage attaque sécurité', body: [
+      { head: ['Protection', 'What it does'], rows: [
+        ['Password and phone code', 'A stolen password alone opens nothing.'],
+        ['Blocked addresses', 'Too many wrong passwords block that address for a while, and you get an alert.'],
+        ['Check before each session', 'The server looks at the account, the group, the block and the network before a computer hears of it.'],
+        ['Encryption', 'The screen, the keys and the files are encrypted between the two computers.'],
+        ['Device key', 'A computer reports with its own key, so a stranger who knows an ID cannot rename it or invent sessions.'],
+      ] },
+      { p: 'Check this once a month:' },
+      { steps: [
+        'Users: turn off the accounts nobody needs, and keep few admins.',
+        'Active sign-ins and Alerts: look for addresses you do not know.',
+        'Customer access: deal with the computers to check, and delete old networks.',
+        'Ubuntu updates: install what is waiting.',
+        'Backup: download one, and keep it and the backup key in different places outside the server.',
+      ] },
+      { qa: [
+        ['Windows or an antivirus warns about the app', 'The app has no signing certificate yet, so Windows does not know its publisher. Give customers only the download page of your server, never a file from somewhere else.'],
+        ['Who can open the Server pages?', 'Only admins. The server refuses everybody else, also when they do not use this panel.'],
+        ['I think somebody got in', 'Disable the account, delete its active sign-ins, and block the computers concerned. Then look at Connections and Sign-ins, and change the passwords.'],
+      ] },
+    ],
+  },
+  {
     id: 'strangers', title: 'Somebody else has my server\'s details', words: 'key unknown computer rustdesk hack stranger relay decompile security کلید ناشناس هک clé inconnu', body: [
       { p: 'The server name and the public key can be read from any app. They are not secret, and they open no computer.' },
       { head: ['A stranger tries to', 'Result'], rows: [
