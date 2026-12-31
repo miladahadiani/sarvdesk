@@ -262,46 +262,6 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('the logo and name fit in both languages', (tester) async {
-    for (final persian in [false, true]) {
-      for (final width in [280.0, 200.0]) {
-        final key = GlobalKey();
-        await tester.pumpWidget(MaterialApp(
-          theme: ThemeData(useMaterial3: false, fontFamily: 'Vazirmatn'),
-          home: Scaffold(
-            body: Align(
-              alignment: Alignment.topLeft,
-              child: RepaintBoundary(
-                key: key,
-                child: SizedBox(
-                  width: width,
-                  child: BrandHeader(
-                      persian: persian,
-                      subtitle: width == 200
-                          ? (persian ? 'کارشناس' : 'Technician')
-                          : ''),
-                ),
-              ),
-            ),
-          ),
-        ));
-        await tester.runAsync(() => precacheImage(
-            const AssetImage('assets/brand_tree.png'), key.currentContext!));
-        await tester.pumpAndSettle();
-        expect(tester.takeException(), isNull);
-        await tester.runAsync(() async {
-          final box =
-              key.currentContext!.findRenderObject() as RenderRepaintBoundary;
-          final image = await box.toImage(pixelRatio: 2);
-          final png = await image.toByteData(format: ui.ImageByteFormat.png);
-          File('build/pictures/brand-${width.toInt()}-${persian ? 'fa' : 'en'}.png')
-            ..createSync(recursive: true)
-            ..writeAsBytesSync(png!.buffer.asUint8List());
-        });
-      }
-    }
-  });
-
   testWidgets('it fits in both languages', (tester) async {
     final font = FontLoader('Vazirmatn');
     for (final weight in ['Regular', 'Medium', 'Bold']) {
@@ -353,5 +313,45 @@ void main() {
       }
     }
     await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('the logo and name fit in both languages', (tester) async {
+    for (final persian in [false, true]) {
+      for (final width in [280.0, 200.0]) {
+        final key = GlobalKey();
+        await tester.pumpWidget(MaterialApp(
+          theme: ThemeData(useMaterial3: false, fontFamily: 'Vazirmatn'),
+          home: Scaffold(
+            body: Align(
+              alignment: Alignment.topLeft,
+              child: RepaintBoundary(
+                key: key,
+                child: SizedBox(
+                  width: width,
+                  child: BrandHeader(
+                      persian: persian,
+                      subtitle: width == 200
+                          ? (persian ? 'کارشناس' : 'Technician')
+                          : ''),
+                ),
+              ),
+            ),
+          ),
+        ));
+        await tester.runAsync(() => precacheImage(
+            const AssetImage('assets/brand_tree.png'), key.currentContext!));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        await tester.runAsync(() async {
+          final box =
+              key.currentContext!.findRenderObject() as RenderRepaintBoundary;
+          final image = await box.toImage(pixelRatio: 2);
+          final png = await image.toByteData(format: ui.ImageByteFormat.png);
+          File('build/pictures/brand-${width.toInt()}-${persian ? 'fa' : 'en'}.png')
+            ..createSync(recursive: true)
+            ..writeAsBytesSync(png!.buffer.asUint8List());
+        });
+      }
+    }
   });
 }
