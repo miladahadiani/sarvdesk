@@ -65,7 +65,9 @@ class _DesktopHomePageState extends State<DesktopHomePage>
   bool get _isUnattended =>
       bind.isCustomClient() &&
       bind.isIncomingOnly() &&
-      gFFI.serverModel.verificationMethod == kUsePermanentPassword;
+      // The server model learns this only after the first build.
+      bind.mainGetOptionSync(key: kOptionVerificationMethod) ==
+          kUsePermanentPassword;
 
   @override
   Widget build(BuildContext context) {
@@ -520,12 +522,14 @@ class _DesktopHomePageState extends State<DesktopHomePage>
           if (!isOutgoingOnly)
             Text(
               translate("desk_tip"),
+              textDirection: isPersianUi() ? TextDirection.rtl : null,
               overflow: TextOverflow.clip,
               style: Theme.of(context).textTheme.bodySmall,
             ),
           if (isOutgoingOnly)
             Text(
               translate("outgoing_only_desk_tip"),
+              textDirection: isPersianUi() ? TextDirection.rtl : null,
               overflow: TextOverflow.clip,
               style: Theme.of(context).textTheme.bodySmall,
             ),
@@ -732,14 +736,17 @@ class _DesktopHomePageState extends State<DesktopHomePage>
               0, marginTop, 0, bind.isIncomingOnly() ? marginTop : 0),
           child: Container(
               decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                begin: Alignment.centerLeft,
-                end: Alignment.centerRight,
-                colors: [
-                  Color.fromARGB(255, 226, 66, 188),
-                  Color.fromARGB(255, 244, 114, 124),
-                ],
-              )),
+                  color: bind.isCustomClient() ? MyTheme.accent : null,
+                  gradient: bind.isCustomClient()
+                      ? null
+                      : LinearGradient(
+                          begin: Alignment.centerLeft,
+                          end: Alignment.centerRight,
+                          colors: [
+                            Color.fromARGB(255, 226, 66, 188),
+                            Color.fromARGB(255, 244, 114, 124),
+                          ],
+                        )),
               padding: EdgeInsets.all(20),
               child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
