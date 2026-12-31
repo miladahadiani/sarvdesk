@@ -35,7 +35,8 @@ healthy() {
 
 if [[ "${1:-}" == "remove" ]]; then
   rm -f docker-compose.override.yml
-  systemctl disable --quiet --now sarvdesk-host.path sarvdesk-host.timer 2>/dev/null || true
+  systemctl disable --quiet --now sarvdesk-host.path sarvdesk-host.timer sarvdesk-net.timer 2>/dev/null || true
+  ip route change $(ip -4 route show default | head -1 | sed 's/ initrwnd [0-9]*//') 2>/dev/null || true
   docker compose up -d --force-recreate
   echo "The original panel and ID server are back. Sign-in needs only a password again,"
   echo "and anyone with the technician app can connect without signing in."
@@ -160,8 +161,41 @@ OnUnitInactiveSec=15min
 [Install]
 WantedBy=timers.target
 EOF
+
+# On some networks a computer's first message is lost when it is larger than one packet, so Chrome and
+# Edge cannot open the page. With a small first window it arrives in confirmed steps. The provider's
+# network renews the route now and then, so this is looked at every minute.
+NET_PROGRAM="${NET_PROGRAM:-/usr/local/sbin/sarvdesk-net}"
+cat > "$NET_PROGRAM" <<'EOF'
+#!/bin/sh
+route=$(ip -4 route show default | head -1)
+case "$route" in
+  *initrwnd*) exit 0 ;;
+  *" via "*) exec ip route change $route initrwnd 1 ;;
+esac
+EOF
+chmod 0755 "$NET_PROGRAM"
+cat > "$UNITS/sarvdesk-net.service" <<EOF
+[Unit]
+Description=Small first window, so that browsers reach Sarvdesk from every network
+After=network-online.target
+[Service]
+Type=oneshot
+ExecStart=$NET_PROGRAM
+EOF
+cat > "$UNITS/sarvdesk-net.timer" <<'EOF'
+[Unit]
+Description=Keeps the small first window after the network changes
+[Timer]
+OnBootSec=15s
+OnUnitInactiveSec=1min
+AccuracySec=5s
+[Install]
+WantedBy=timers.target
+EOF
 systemctl daemon-reload
-systemctl enable --quiet --now sarvdesk-host.path sarvdesk-host.timer
+systemctl enable --quiet --now sarvdesk-host.path sarvdesk-host.timer sarvdesk-net.timer
+systemctl start --no-block sarvdesk-net.service
 systemctl start --no-block sarvdesk-host.service
 
 cat > docker-compose.override.yml <<'EOF'

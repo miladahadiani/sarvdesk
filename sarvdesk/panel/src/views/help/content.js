@@ -425,6 +425,7 @@ export const helpTopics = [
     id: 'problems', words: 'error offline slow cannot connect خطا کند erreur lent', title: 'When a connection fails', body: [
       { qa: [
         ['Sarvdesk does not say Ready', 'The computer cannot reach {server}. Check its internet connection, then the firewall rules above.'],
+        ['The download page does not open in Chrome, but other sites do', 'Update the server first, because older versions could not be reached from some networks. If it still fails, try another internet connection, such as a phone hotspot, to see whether the network is the cause.'],
         ['The ID is offline', 'Sarvdesk is closed, the computer is asleep, or it lost its connection.'],
         ['Key mismatch', 'The app was made for another server. Download it again from your own page.'],
         ['This computer is not in an allowed network', 'The customer is outside your list of networks. Add the address under Customer access, or allow every network for an hour.'],

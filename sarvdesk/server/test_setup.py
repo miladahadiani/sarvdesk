@@ -1,5 +1,5 @@
 """Answers setup.sh's questions like a person, then installs Sarvdesk and looks at the result. Changes this machine."""
-import json, os, ssl, subprocess, sys, urllib.request
+import json, os, ssl, subprocess, sys, time, urllib.request
 sys.path[:0] = ["/home/runner/.local/lib/python3.12/site-packages"]
 import pexpect
 
@@ -41,6 +41,12 @@ check("the time zone is kept", "TIMEZONE=Asia/Tehran" in open("/docker/sarvdesk/
 firewall = sh("ufw status")
 check("the panel's own port is closed", "21114" not in firewall and "443" in firewall and "21116/udp" in firewall, firewall)
 
+time.sleep(3)
+check("browsers start with a small step", "initrwnd 1" in sh("ip -4 route show default"), sh("ip -4 route show default"))
+sh("ip route change $(ip -4 route show default | head -1 | sed 's/ initrwnd [0-9]*//')")
+gone = "initrwnd" not in sh("ip -4 route show default")
+time.sleep(75)
+check("also after the network was renewed", gone and "initrwnd 1" in sh("ip -4 route show default"), sh("ip -4 route show default; systemctl status sarvdesk-net.timer sarvdesk-net.service"))
 check("Sarvdesk is installed", "Technicians now have to sign in" in text and os.path.exists("/docker/sarvdesk/app/apimain"))
 
 ctx = ssl._create_unverified_context()

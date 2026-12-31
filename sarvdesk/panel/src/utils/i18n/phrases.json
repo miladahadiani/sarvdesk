@@ -3898,5 +3898,13 @@
  "Excel report": [
   "Rapport Excel",
   "گزارش اکسل"
+ ],
+ "The download page does not open in Chrome, but other sites do": [
+  "La page de téléchargement ne s’ouvre pas dans Chrome, mais les autres sites oui",
+  "صفحهٔ دانلود در کروم باز نمی‌شود، ولی سایت‌های دیگر باز می‌شوند"
+ ],
+ "Update the server first, because older versions could not be reached from some networks. If it still fails, try another internet connection, such as a phone hotspot, to see whether the network is the cause.": [
+  "Mettez d’abord le serveur à jour, car les anciennes versions étaient injoignables depuis certains réseaux. Si le problème persiste, essayez une autre connexion Internet, comme le partage de connexion d’un téléphone, pour voir si le réseau est en cause.",
+  "نخست سرور را به‌روز کنید، چون نسخه‌های قدیمی از برخی شبکه‌ها در دسترس نبودند. اگر باز هم نشد، اینترنت دیگری مانند هات‌اسپات گوشی را امتحان کنید تا معلوم شود مشکل از شبکه است یا نه."
  ]
 }
