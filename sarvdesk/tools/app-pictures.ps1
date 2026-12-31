@@ -70,4 +70,9 @@ foreach ($app in 'Sarvdesk', 'SarvdeskUnattended', 'SarvdeskTechnician') {
     Start-Sleep 3
   }
 }
+# Also in the log, for places that cannot download the pictures.
+foreach ($f in Get-ChildItem pictures\*.png -Exclude *-screen.png) {
+  $t = [Convert]::ToBase64String([IO.File]::ReadAllBytes($f.FullName))
+  for ($i = 0; $i -lt $t.Length; $i += 4000) { "PIC $($f.BaseName) $($t.Substring($i, [Math]::Min(4000, $t.Length - $i)))" }
+}
 if ($missing) { throw "No window appeared for: $($missing -join ', ')" }
