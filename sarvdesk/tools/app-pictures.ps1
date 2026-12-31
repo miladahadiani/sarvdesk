@@ -48,6 +48,8 @@ function Save($rect, $file) {
   $b.Save((Join-Path (Resolve-Path pictures) $file)); $b.Dispose()
 }
 
+# The apps have this built in. Written here too, the test also runs with apps from before that.
+$https = "[options]`nallow-websocket = 'Y'`n"
 $missing = @()
 foreach ($app in 'Sarvdesk', 'SarvdeskUnattended', 'SarvdeskTechnician') {
   $exe = (Get-ChildItem "apps\$app-1*.exe").FullName
@@ -55,6 +57,7 @@ foreach ($app in 'Sarvdesk', 'SarvdeskUnattended', 'SarvdeskTechnician') {
     $config = "$env:APPDATA\$app\config"
     New-Item -ItemType Directory -Force $config | Out-Null
     [IO.File]::WriteAllText("$config\${app}_local.toml", "[options]`nlang = '$($look[0])'`ntheme = '$($look[1])'`n")
+    [IO.File]::WriteAllText("$config\${app}2.toml", $https)
     $before = (Get-Process).Id
     Start-Process $exe
     $windows = @()
@@ -88,6 +91,7 @@ function Config($app, $text, $local) {
   Remove-Item "$env:APPDATA\$app" -Recurse -Force -ErrorAction SilentlyContinue
   New-Item -ItemType Directory -Force $config | Out-Null
   [IO.File]::WriteAllText("$config\$app.toml", $text)
+  [IO.File]::WriteAllText("$config\${app}2.toml", $https)
   [IO.File]::WriteAllText("$config\${app}_local.toml", "[options]`nlang = 'en'`ntheme = 'light'`n$local")
 }
 $screen = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
