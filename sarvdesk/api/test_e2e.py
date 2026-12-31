@@ -642,65 +642,68 @@ try:
     check("with that right it works", book(tech_token, A, book=shared["id"], name="Ali", note="1") == 0 and entries()[1, shared["id"]]["alias"] == "Ali", entries())
     check("a wrong ID or a long note is refused", book(token, "x") == book(token, A, note="x" * 301) == book(token, A, name="x" * 101) == 101)
 
-    # The report: connections become supports, with a note.
-    def web(method, path, body=None, tok=None):
-        r = urllib.request.Request(BASE + path, json.dumps(body).encode() if body is not None else None, {"content-type": "application/json", **({"authorization": "Bearer " + tok, "api-token": tok, "accept-language": "en"} if tok else {})}, method=method)
-        try:
-            with urllib.request.urlopen(r) as x: return x.status, json.loads(x.read() or "null")
-        except urllib.error.HTTPError as e: return e.code, None
-    SID = 17446744073709551557  # larger than a float can hold exactly
-    audit = lambda **k: web("POST", "/api/audit/conn", {"id": A, "uuid": "u" + A, "session_id": SID, **k})
-    report = lambda t=token, back=3600: web("GET", f"/api/admin/report?from={int(time.time()) - back}&to={int(time.time()) + 60}", tok=t)[1]["data"]["list"]
-    active = lambda t=tech_token, kind=0, sid=SID: web("GET", f"/api/audit/conn/active?id={A}&session_id={sid}&conn_type={kind}", tok=t)
-    audit(action="new", conn_id=900, ip="198.51.100.1", session_id=0)
-    check("a try that did not start is not in the report", report() == [], report())
-    asks(A, "203.0.113.99", tech_token)
-    audit(conn_id=900, peer=["999", "PC"], type=0)
-    r = report()
-    check("a running session is in the report", len(r) == 1 and (r[0]["computer"], r[0]["user"], r[0]["ended"], r[0]["kinds"]) == (A, "tech", False, [0]), r)
-    guid = active()
-    check("the app finds its own session", guid[0] == 200 and len(guid[1]) == 32 and active(sid=SID - 1)[1] == "" and active(kind=1)[1] == "" and active(token)[1] == "" and active(None)[0] == 401, guid)
-    audit(action="new", conn_id=901, ip="198.51.100.1", session_id=0), audit(conn_id=901, peer=["999", "PC"], type=1, session_id=5)
-    audit(action="close", conn_id=900), audit(action="close", conn_id=901)
-    check("the note at the end is saved", web("PUT", "/api/audit", {"guid": guid[1], "note": " Printer driver \n"}, tech_token)[0] == 200 and web("PUT", "/api/audit", {"guid": guid[1], "note": "x"}, token)[0] == 404 and web("PUT", "/api/audit", {"guid": guid[1], "note": "x"})[0] == 401)
-    r = report()
-    check("two connections are one support", len(r) == 1 and (r[0]["note"], r[0]["ended"], r[0]["kinds"], len(r[0]["ids"])) == ("Printer driver", True, [0, 1], 2), r)
-    note = lambda t, text, ids=None: web("POST", "/api/admin/report/note", {"ids": ids or r[0]["ids"], "note": text}, t)[1]["code"]
-    check("the note can be changed", note(token, "Printer") == 0 and report()[0]["note"] == "Printer" and note(tech_token, "چاپگر") == 0 and report(tech_token)[0]["note"] == "چاپگر" and note(token, "x" * 501) == 101 and note(token, "x", [99999]) == 101)
-    audit(note="From the toolbar")
-    check("a note from the toolbar", "From the toolbar" in report()[0]["note"], report())
-    call("/api/admin/user/create", {"username": "other", "group_id": 1, "is_admin": False, "status": 1}, token)
-    other_id = next(u["id"] for u in call("/api/admin/user/list?page=1&page_size=99", token=token)[1]["data"]["list"] if u["username"] == "other")
-    call("/api/admin/user/changePwd", {"id": other_id, "password": TECH_PASSWORD}, token)
-    other = login("other", TECH_PASSWORD)["data"]
-    if "token" not in other:
-        other = second(other["challenge"], totp(other["secret"]))["data"]
-    other = other["token"]
-    check("a technician sees only their own supports", report(other) == [] and note(other, "x") == 101 and web("GET", "/api/admin/report?from=5&to=2", tok=token)[1]["code"] == 101)
-    call("/api/admin/user/delete", {"id": other_id}, token)
+    def report_and_strangers():
+        # The report: connections become supports, with a note.
+        def web(method, path, body=None, tok=None):
+            r = urllib.request.Request(BASE + path, json.dumps(body).encode() if body is not None else None, {"content-type": "application/json", **({"authorization": "Bearer " + tok, "api-token": tok, "accept-language": "en"} if tok else {})}, method=method)
+            try:
+                with urllib.request.urlopen(r) as x: return x.status, json.loads(x.read() or "null")
+            except urllib.error.HTTPError as e: return e.code, None
+        SID = 17446744073709551557  # larger than a float can hold exactly
+        audit = lambda **k: web("POST", "/api/audit/conn", {"id": A, "uuid": "u" + A, "session_id": SID, **k})
+        report = lambda t=token, back=3600: web("GET", f"/api/admin/report?from={int(time.time()) - back}&to={int(time.time()) + 60}", tok=t)[1]["data"]["list"]
+        active = lambda t=tech_token, kind=0, sid=SID: web("GET", f"/api/audit/conn/active?id={A}&session_id={sid}&conn_type={kind}", tok=t)
+        audit(action="new", conn_id=900, ip="198.51.100.1", session_id=0)
+        check("a try that did not start is not in the report", report() == [], report())
+        asks(A, "203.0.113.99", tech_token)
+        audit(conn_id=900, peer=["999", "PC"], type=0)
+        r = report()
+        check("a running session is in the report", len(r) == 1 and (r[0]["computer"], r[0]["user"], r[0]["ended"], r[0]["kinds"]) == (A, "tech", False, [0]), r)
+        guid = active()
+        check("the app finds its own session", guid[0] == 200 and len(guid[1]) == 32 and active(sid=SID - 1)[1] == "" and active(kind=1)[1] == "" and active(token)[1] == "" and active(None)[0] == 401, guid)
+        audit(action="new", conn_id=901, ip="198.51.100.1", session_id=0), audit(conn_id=901, peer=["999", "PC"], type=1, session_id=5)
+        audit(action="close", conn_id=900), audit(action="close", conn_id=901)
+        check("the note at the end is saved", web("PUT", "/api/audit", {"guid": guid[1], "note": " Printer driver \n"}, tech_token)[0] == 200 and web("PUT", "/api/audit", {"guid": guid[1], "note": "x"}, token)[0] == 404 and web("PUT", "/api/audit", {"guid": guid[1], "note": "x"})[0] == 401)
+        r = report()
+        check("two connections are one support", len(r) == 1 and (r[0]["note"], r[0]["ended"], r[0]["kinds"], len(r[0]["ids"])) == ("Printer driver", True, [0, 1], 2), r)
+        note = lambda t, text, ids=None: web("POST", "/api/admin/report/note", {"ids": ids or r[0]["ids"], "note": text}, t)[1]["code"]
+        check("the note can be changed", note(token, "Printer") == 0 and report()[0]["note"] == "Printer" and note(tech_token, "چاپگر") == 0 and report(tech_token)[0]["note"] == "چاپگر" and note(token, "x" * 501) == 101 and note(token, "x", [99999]) == 101)
+        audit(note="From the toolbar")
+        check("a note from the toolbar", "From the toolbar" in report()[0]["note"], report())
+        call("/api/admin/user/create", {"username": "other", "group_id": 1, "is_admin": False, "status": 1}, token)
+        other_id = next(u["id"] for u in call("/api/admin/user/list?page=1&page_size=99", token=token)[1]["data"]["list"] if u["username"] == "other")
+        call("/api/admin/user/changePwd", {"id": other_id, "password": TECH_PASSWORD}, token)
+        other = login("other", TECH_PASSWORD)["data"]
+        if "token" not in other:
+            other = second(other["challenge"], totp(other["secret"]))["data"]
+        other = other["token"]
+        check("a technician sees only their own supports", report(other) == [] and note(other, "x") == 101 and web("GET", "/api/admin/report?from=5&to=2", tok=token)[1]["code"] == 101)
+        call("/api/admin/user/delete", {"id": other_id}, token)
 
-    # A stranger or an ordinary technician must not get further than this.
-    for path, body in (("rustdesk/cmdList", None), ("rustdesk/sendCmd", {"cmd": "h", "target": "21115"}), ("rustdesk/cmdCreate", {"cmd": "x"}), ("rustdesk/cmdDelete", {"id": 1}), ("access", None), ("system", None), ("system/updates", None),
-                       ("backup", None), ("backup/run", {}), ("alert", None), ("peer/list", None), ("peer/delete", {"row_id": 1}), ("user/list", None), ("user/update", {"id": tech_id, "is_admin": True}), ("device_group/list", None),
-                       ("audit_conn/list", None), ("audit_file/list", None), ("login_log/list", None), ("user_token/list", None), ("oauth/list", None), ("address_book/list", None), ("tag/list", None)):
-        a, b = call("/api/admin/" + path, body, tech_token), call("/api/admin/" + path, body)
-        check("only for admins: " + path, a[1].get("code") == 403 and b[1].get("code") == 403, (a, b))
-    name = lambda: next(p for p in call("/api/admin/peer/list?page=1&page_size=99", token=token)[1]["data"]["list"] if p["id"] == A)["hostname"]
-    was, supports = name(), len(report())
-    call("/api/sysinfo", {"id": A, "uuid": "stranger", "hostname": "FAKE"})
-    check("a stranger cannot rename a computer", name() == was and call("/api/sysinfo", {"id": A, "uuid": "u" + A, "hostname": was + "2"})[0] == 200 and name() == was + "2", (was, name()))
-    for u in ("stranger", ""):
-        web("POST", "/api/audit/conn", {"id": A, "uuid": u, "action": "new", "conn_id": 950}), web("POST", "/api/audit/conn", {"id": A, "uuid": u, "conn_id": 950, "peer": ["1", "x"]})
-    check("a stranger cannot invent a session", len(report()) == supports)
-    try:
-        h = urllib.request.urlopen(urllib.request.Request(BASE + "/_admin/", headers={"x-forwarded-proto": "https"})).headers
-    except urllib.error.HTTPError as e:
-        h = e.headers  # the panel itself is not part of this test
-    check("browsers get the rules", "frame-ancestors 'none'" in h["content-security-policy"] and h["x-frame-options"] == "DENY" and "max-age" in h["strict-transport-security"], dict(h))
-    n = len(call("/api/admin/peer/list?page=1&page_size=99", token=token)[1]["data"]["list"])
-    call("/api/sysinfo", {"id": "", "uuid": "x"}), call("/api/sysinfo", {"id": "<b>1</b>", "uuid": "x"})
-    check("a wrong ID makes no computer", len(call("/api/admin/peer/list?page=1&page_size=99", token=token)[1]["data"]["list"]) == n)
-    check("a huge message is refused", call("/api/login", {"username": "x" * (5 << 20), "password": "y"})[0] in (400, 413))
+        # A stranger or an ordinary technician must not get further than this.
+        for path, body in (("rustdesk/cmdList", None), ("rustdesk/sendCmd", {"cmd": "h", "target": "21115"}), ("rustdesk/cmdCreate", {"cmd": "x"}), ("rustdesk/cmdDelete", {"id": 1}), ("access", None), ("system", None), ("system/updates", None),
+                           ("backup", None), ("backup/run", {}), ("alert", None), ("peer/list", None), ("peer/delete", {"row_id": 1}), ("user/list", None), ("user/update", {"id": tech_id, "is_admin": True}), ("device_group/list", None),
+                           ("audit_conn/list", None), ("audit_file/list", None), ("login_log/list", None), ("user_token/list", None), ("oauth/list", None), ("address_book/list", None), ("tag/list", None)):
+            a, b = call("/api/admin/" + path, body, tech_token), call("/api/admin/" + path, body)
+            check("only for admins: " + path, a[1].get("code") == 403 and b[1].get("code") == 403, (a, b))
+        name = lambda: next(p for p in call("/api/admin/peer/list?page=1&page_size=99", token=token)[1]["data"]["list"] if p["id"] == A)["hostname"]
+        was, supports = name(), len(report())
+        call("/api/sysinfo", {"id": A, "uuid": "stranger", "hostname": "FAKE"})
+        check("a stranger cannot rename a computer", name() == was and call("/api/sysinfo", {"id": A, "uuid": "u" + A, "hostname": was + "2"})[0] == 200 and name() == was + "2", (was, name()))
+        for u in ("stranger", ""):
+            web("POST", "/api/audit/conn", {"id": A, "uuid": u, "action": "new", "conn_id": 950}), web("POST", "/api/audit/conn", {"id": A, "uuid": u, "conn_id": 950, "peer": ["1", "x"]})
+        check("a stranger cannot invent a session", len(report()) == supports)
+        try:
+            h = urllib.request.urlopen(urllib.request.Request(BASE + "/_admin/", headers={"x-forwarded-proto": "https"})).headers
+        except urllib.error.HTTPError as e:
+            h = e.headers  # the panel itself is not part of this test
+        check("browsers get the rules", "frame-ancestors 'none'" in h["content-security-policy"] and h["x-frame-options"] == "DENY" and "max-age" in h["strict-transport-security"], dict(h))
+        n = len(call("/api/admin/peer/list?page=1&page_size=99", token=token)[1]["data"]["list"])
+        call("/api/sysinfo", {"id": "", "uuid": "x"}), call("/api/sysinfo", {"id": "<b>1</b>", "uuid": "x"})
+        check("a wrong ID makes no computer", len(call("/api/admin/peer/list?page=1&page_size=99", token=token)[1]["data"]["list"]) == n)
+        check("a huge message is refused", call("/api/login", {"username": "x" * (5 << 20), "password": "y"})[0] in (400, 413))
+
+    report_and_strangers()
 
     # Tickets: both sides write, and a closed one can be opened again.
     ticket = lambda t: call("/api/help/state", {"token": t})[1]["data"]
