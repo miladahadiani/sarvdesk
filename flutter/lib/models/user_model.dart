@@ -113,6 +113,26 @@ class UserModel {
     }
   }
 
+  /// Tells the server that a signed-in technician has the app open, for the map in the admin panel.
+  Future<void> stayOnline() async {
+    final token = bind.mainGetLocalOption(key: 'access_token');
+    if (token == '') return;
+    try {
+      final url = await bind.mainGetApiServer();
+      await http.post(Uri.parse('$url/api/currentUser'),
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer $token'
+          },
+          body: json.encode({
+            'id': await bind.mainGetMyId(),
+            'uuid': await bind.mainGetUuid()
+          }));
+    } catch (e) {
+      debugPrint('Failed to tell the server that the app is open: $e');
+    }
+  }
+
   static Map<String, dynamic>? getLocalUserInfo() {
     final userInfo = bind.mainGetLocalOption(key: 'user_info');
     if (userInfo == '') {

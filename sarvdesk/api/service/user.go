@@ -510,6 +510,15 @@ func (us *UserService) RefreshAccessToken(ut *model.UserToken) {
 	DB.Model(ut).Update("expired_at", ut.ExpiredAt)
 }
 
+// Seen keeps when and from where a sign-in was used, at most every 30 seconds.
+func (us *UserService) Seen(ut *model.UserToken, ip string, byApp bool) {
+	now := time.Now().Unix()
+	if now-ut.LastSeen < 30 && ut.LastIp == ip {
+		return
+	}
+	DB.Model(&model.UserToken{}).Where("id = ?", ut.Id).UpdateColumns(map[string]any{"last_seen": now, "last_ip": ip, "by_app": byApp})
+}
+
 func (us *UserService) AutoRefreshAccessToken(ut *model.UserToken) {
 	if ut.ExpiredAt-time.Now().Unix() < Config.App.TokenExpire.Milliseconds()/3000 {
 		us.RefreshAccessToken(ut)

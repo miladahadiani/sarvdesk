@@ -628,6 +628,14 @@ try:
     check("renaming the group keeps that", admin("device_group/update", id=g1, name="Bank 2")["code"] == 0 and seen_at()["800000001"][0] == "Yazd")
     check("wrong places are refused", all(admin("map/group", **{"id": g1, "name": "x", "lat": 1, "lon": 1, **k})["code"] == 101 for k in ({"lat": 91}, {"lon": -181}, {"name": "x" * 61}, {"id": 0}, {"id": 9999})))
     check("without a name the address decides again", admin("map/group", id=g1, name="")["code"] == 0 and seen_at()["800000001"][0] == "Shiraz")
+    # Technicians on the map, for admins only.
+    team = lambda: {x["name"]: x for x in call("/api/admin/map", token=token, ip="70.1.2.4")[1]["data"]["technicians"]}
+    call("/api/currentUser", {}, tech_token, app=True, ip="5.0.0.9")
+    who = team()
+    check("an admin sees the open Technician app and its place", "tech" in who and who["tech"]["app"] and who["tech"]["place"] == "Shiraz" and not who["tech"]["admin"], who)
+    call("/api/connect?id=1", token=tech_token, app=True)
+    check("the ID server's question does not move a technician", team()["tech"]["place"] == "Shiraz", team())
+    check("a technician does not learn where others are", "technicians" not in call("/api/admin/map", token=tech_token)[1]["data"])
     with open(places + "/places.bin", "wb") as f:
         f.write(b"SDPLACE1 broken")
     os.utime(places + "/places.bin", (1, 1))

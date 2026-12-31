@@ -54,6 +54,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
   var watchIsInputMonitoring = false;
   var watchIsCanRecordAudio = false;
   Timer? _updateTimer;
+  Timer? _onlineTimer;
   bool isCardClosed = false;
 
   final RxBool _editHover = false.obs;
@@ -830,6 +831,10 @@ class _DesktopHomePageState extends State<DesktopHomePage>
   @override
   void initState() {
     super.initState();
+    if (bind.isOutgoingOnly()) {
+      _onlineTimer = Timer.periodic(
+          const Duration(minutes: 1), (_) => gFFI.userModel.stayOnline());
+    }
     _updateTimer = periodic_immediate(const Duration(seconds: 1), () async {
       await gFFI.serverModel.fetchID();
       final error = await bind.mainGetError();
@@ -1006,6 +1011,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
     _uniLinksSubscription?.cancel();
     Get.delete<RxBool>(tag: 'stop-service');
     _updateTimer?.cancel();
+    _onlineTimer?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }

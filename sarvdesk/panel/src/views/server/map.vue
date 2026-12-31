@@ -13,6 +13,12 @@
           <text class="count" :x="p.x" :y="p.y">{{ p.list.length }}</text>
           <text v-if="p.label" class="city" :x="p.x" :y="p.y + p.r + 17">{{ p.name }}</text>
         </g>
+        <g v-for="t in people" :key="`t${t.list[0].id}`" class="person" :class="{ on: t.list.some(p => p.id === person) }" role="img" :aria-label="`${L('Technicians')}: ${t.names}`">
+          <title>{{ t.names }}</title>
+          <rect :x="t.x - 15" :y="t.y - 15" width="30" height="30" rx="9"/>
+          <text v-if="t.list.length > 1" class="count" :x="t.x" :y="t.y">{{ t.list.length }}</text>
+          <path v-else :transform="`translate(${t.x} ${t.y})`" d="M0-8.5a4 4 0 1 1 0 8 4 4 0 0 1 0-8M-7.5 8a7.5 6.5 0 0 1 15 0z"/>
+        </g>
         <g v-if="spot" class="spot"><circle :cx="spot[0] * view.k + view.x" :cy="spot[1] * view.k + view.y" r="9"/></g>
       </svg>
       <div class="views">
@@ -38,6 +44,14 @@
         <el-button @click="startPlacing">{{ L(fixed ? 'Change the place of this group' : 'Set the place of this group') }}</el-button>
         <el-button v-if="fixed" text @click="save('', 0, 0)">{{ L('Use the internet address again') }}</el-button>
       </div>
+      <section v-if="technicians && !placing" class="team">
+        <label><span>{{ L('Technicians') }} <b>{{ technicians.length }}</b></span><el-switch v-model="showTeam" :aria-label="L('Show technicians on the map')"/></label>
+        <ol v-if="showTeam">
+          <li v-for="t in technicians" :key="t.id" :class="{ on: person === t.id }">
+            <button type="button" :disabled="!t.by" @click="goTo(t)"><span><bdi>{{ t.name }}</bdi><small>{{ L(t.app ? 'In the Technician app' : 'In this panel') }}</small></span><bdi class="id">{{ t.by ? cityName(t.place) : L('Place not known') }}</bdi></button>
+          </li>
+        </ol>
+      </section>
       <p v-if="!shown.length" class="none">{{ L('No computer is online now.') }}</p>
       <ul v-else>
         <li v-for="p in places" :key="p.key" :class="{ open: chosen === p.key }">
@@ -76,6 +90,11 @@
 
   const list = ref(null)
   const canPlace = ref(false)
+  // Only admins get these.
+  const technicians = ref(null)
+  const showTeam = ref(true)
+  const person = ref()
+  const cityName = place => (persian && CITIES[place]) || place
   const group = ref()
   const chosen = ref('')
   const groups = computed(() => [...new Map((list.value || []).filter(c => c.group_id).map(c => [c.group_id, { id: c.group_id, name: c.group }])).values()].sort((a, b) => a.name.localeCompare(b.name)))
@@ -86,7 +105,7 @@
     const m = new Map()
     for (const c of shown.value) {
       const key = c.by ? `${c.place}|${c.country}|${c.lat}|${c.lon}` : ''
-      if (!m.has(key)) m.set(key, { key, name: c.by ? (persian && CITIES[c.place]) || c.place : L('Place not known'), at: c.by ? project([c.lon, Math.max(-84, Math.min(84, c.lat))]) : null, list: [] })
+      if (!m.has(key)) m.set(key, { key, name: c.by ? cityName(c.place) : L('Place not known'), at: c.by ? project([c.lon, Math.max(-84, Math.min(84, c.lat))]) : null, list: [] })
       m.get(key).list.push(c)
     }
     return [...m.values()].sort((a, b) => !a.at - !b.at || b.list.length - a.list.length || a.name.localeCompare(b.name))
@@ -149,6 +168,28 @@
     for (const p of done) p.label = !done.some(o => o !== p && Math.abs(o.x - p.x) < 60 && o.y - o.r < p.y + p.r + 20 && o.y + o.r > p.y + p.r + 4)
     return done
   })
+  // Technicians stand beside the dot of a place, never on it.
+  const people = computed(() => {
+    const v = view.value, done = []
+    for (const t of showTeam.value && !placing.value && technicians.value || []) {
+      if (!t.by) continue
+      const at = project([t.lon, t.lat])
+      let x = at[0] * v.k + v.x, y = at[1] * v.k + v.y
+      const dot = pins.value.find(p => Math.hypot(p.x - x, p.y - y) < p.r + 16)
+      if (dot) { x = dot.x + dot.r + 19; y = dot.y - 8 }
+      const near = done.find(o => Math.hypot(o.x - x, o.y - y) < 30)
+      if (near) near.list.push(t)
+      else done.push({ x, y, list: [t] })
+    }
+    for (const o of done) o.names = o.list.map(t => t.name).join(persian ? '، ' : ', ')
+    return done
+  })
+  const goTo = t => {
+    if (person.value === t.id) { person.value = null; return fit() }
+    person.value = t.id
+    const [x, y] = project([t.lon, t.lat]), k = Math.max(view.value.k, 1.5)
+    view.value = { k, x: W / 2 - x * k, y: H / 2 - y * k }
+  }
   const names = computed(() => view.value.k < .6 ? [] : labels.map(c => ({ ...c, x: c.at[0] * view.value.k + view.value.x, y: c.at[1] * view.value.k + view.value.y }))
     .filter(c => c.x > 50 && c.x < W - 50 && c.y > 80 && c.y < H - 60 && !pins.value.some(p => Math.abs(p.x - c.x) < 62 && Math.abs(p.y + 8 - c.y) < p.r + 24)))
   const choose = p => {
@@ -176,6 +217,7 @@
     const first = !list.value
     list.value = d.list
     canPlace.value = d.can_place
+    technicians.value = d.technicians || null
     if (first) { chosen.value = null; await nextTick(); fit() }
   }
   watch(group, () => { chosen.value = null; fit() })
@@ -205,6 +247,16 @@ svg:active { cursor: grabbing; }
 .spot circle { stroke: #1b3d38; stroke-width: 3; pointer-events: none; }
 .count { fill: #0f2a25; font-size: 14px; font-weight: 650; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
 .city { fill: #e4f1ec; font-size: 13.5px; font-weight: 550; text-anchor: middle; paint-order: stroke; stroke: #1b3d38; stroke-width: 3px; pointer-events: none; }
+.person rect { fill: #a9d4ff; stroke: #1b3d38; stroke-width: 2; }
+.person path { fill: #16324a; }
+.person .count { fill: #16324a; }
+.person.on rect { fill: #ffd27a; }
+.team label { display: flex; justify-content: space-between; align-items: center; color: var(--ink); font-weight: 550; cursor: pointer; }
+.team ol { padding: 4px 0 0; }
+.team ol li { padding: 0; }
+.team button { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; padding: 7px 2px; border: 0; background: none; color: var(--ink); font: inherit; text-align: start; cursor: pointer; }
+.team button:disabled { cursor: default; }
+.team button:not(:disabled):hover, .team .on button { color: var(--action); }
 .views { position: absolute; inset-block-start: 16px; inset-inline: 16px; display: flex; flex-wrap: wrap; gap: 6px; pointer-events: none; }
 .views button { height: 36px; min-width: 36px; margin: 0; padding: 0; border: 0; border-radius: 10px; background: #44675f; color: #fff; font: inherit; font-size: 18px; cursor: pointer; pointer-events: auto; }
 .views .wide { padding: 0 14px; font-size: 13.5px; }

@@ -4178,5 +4178,33 @@
  "It appears until the apps are signed. For customers with Active Directory, see Sign the apps for Active Directory customers.": [
   "Il apparaît tant que les applications ne sont pas signées. Pour les clients avec Active Directory, voyez Signer les applications pour les clients Active Directory.",
   "تا وقتی برنامه‌ها امضا نشده‌اند نشان داده می‌شود. برای مشتری‌های دارای اکتیو دایرکتوری، بخش «امضای برنامه‌ها برای مشتری‌های دارای اکتیو دایرکتوری» را ببینید."
+ ],
+ "Show technicians on the map": [
+  "Afficher les techniciens sur la carte",
+  "نمایش کارشناسان روی نقشه"
+ ],
+ "In the Technician app": [
+  "Dans l’application Technician",
+  "در برنامهٔ کارشناس"
+ ],
+ "In this panel": [
+  "Dans ce panneau",
+  "در این پنل"
+ ],
+ "Can I see my technicians on the map?": [
+  "Puis-je voir mes techniciens sur la carte ?",
+  "آیا کارشناسانم را روی نقشه می‌بینم؟"
+ ],
+ "Yes, as an admin. The blue squares are people who have Sarvdesk Technician or this panel open now, and the list on the side has their names. Click a name to go there, or turn them off with the switch. Technicians do not see each other.": [
+  "Oui, si vous êtes administrateur. Les carrés bleus sont les personnes qui ont Sarvdesk Technician ou ce panneau ouvert en ce moment, et la liste sur le côté donne leurs noms. Cliquez sur un nom pour y aller, ou masquez-les avec l’interrupteur. Les techniciens ne se voient pas entre eux.",
+  "بله، اگر مدیر باشید. مربع‌های آبی کسانی هستند که همین حالا سرودسک کارشناس یا این پنل را باز دارند و نامشان در فهرست کناری است. روی یک نام کلیک کنید تا نقشه به آن‌جا برود، یا با کلید خاموششان کنید. کارشناسان یکدیگر را نمی‌بینند."
+ ],
+ "Why is a technician not there?": [
+  "Pourquoi un technicien n’y est-il pas ?",
+  "چرا یک کارشناس آن‌جا نیست؟"
+ ],
+ "They are signed out, or have closed the app for more than about two minutes. Apps from before this feature only show up for a moment when they are opened. Tell your team that admins see their approximate city.": [
+  "La personne est déconnectée ou a fermé l’application depuis plus de deux minutes environ. Les applications plus anciennes n’apparaissent qu’un moment à leur ouverture. Dites à votre équipe que les administrateurs voient leur ville approximative.",
+  "از حساب خارج شده یا بیش از حدود دو دقیقه است که برنامه را بسته. برنامه‌های قدیمی‌تر فقط هنگام باز شدن برای لحظه‌ای دیده می‌شوند. به تیم خود بگویید که مدیران شهر تقریبی آن‌ها را می‌بینند."
  ]
 }

@@ -34,6 +34,7 @@ func BackendUserAuth() gin.HandlerFunc {
 
 		c.Set("curUser", user)
 		c.Set("token", token)
+		service.AllService.UserService.Seen(ut, c.ClientIP(), false)
 		//如果时间小于1天,token自动续期
 		// The panel asks for news by itself, which must not keep a forgotten tab signed in.
 		switch c.FullPath() {

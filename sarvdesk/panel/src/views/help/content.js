@@ -77,6 +77,8 @@ export const helpTopics = [
         ['Why is a computer in the wrong city?', 'The place is a guess from the internet address, and many providers use addresses of another city, often Tehran. It is never an exact location. A VPN shows the place of the VPN.'],
         ['How do I correct it?', 'Choose the customer group on the map, then Set the place of this group. Click on the map, write the name and save. All computers of that group are shown there from then on. Only admins can do this.'],
         ['What does Place not known mean?', 'The address is a local one, uses IPv6, or is not in the list of places. Such computers are only in the list on the side.'],
+        ['Can I see my technicians on the map?', 'Yes, as an admin. The blue squares are people who have Sarvdesk Technician or this panel open now, and the list on the side has their names. Click a name to go there, or turn them off with the switch. Technicians do not see each other.'],
+        ['Why is a technician not there?', 'They are signed out, or have closed the app for more than about two minutes. Apps from before this feature only show up for a moment when they are opened. Tell your team that admins see their approximate city.'],
         ['Does anybody else learn where my customers are?', 'No. The list of places is on your own server, and no address is sent anywhere.'],
       ] },
     ],

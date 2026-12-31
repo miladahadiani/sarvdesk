@@ -61,6 +61,10 @@ func RustAuth() gin.HandlerFunc {
 
 		c.Set("curUser", user)
 		c.Set("token", token)
+		// The ID server asks this on behalf of a technician, so its address says nothing about them.
+		if c.FullPath() != "/api/connect" {
+			service.AllService.UserService.Seen(ut, c.ClientIP(), true)
+		}
 
 		service.AllService.UserService.AutoRefreshAccessToken(ut)
 

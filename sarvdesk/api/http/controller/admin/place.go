@@ -17,7 +17,17 @@ func (ct *Place) Online(c *gin.Context) {
 		response.Fail(c, 101, response.TranslateMsg(c, "OperationFailed"))
 		return
 	}
-	response.Success(c, gin.H{"list": list, "can_place": service.AllService.UserService.IsAdmin(u)})
+	answer := gin.H{"list": list, "can_place": false}
+	// Where the team works is only for admins.
+	if service.AllService.UserService.IsAdmin(u) {
+		technicians, err := service.AllService.PlaceService.Technicians()
+		if err != nil {
+			response.Fail(c, 101, response.TranslateMsg(c, "OperationFailed"))
+			return
+		}
+		answer["can_place"], answer["technicians"] = true, technicians
+	}
+	response.Success(c, answer)
 }
 
 func (ct *Place) Group(c *gin.Context) {

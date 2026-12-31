@@ -20,7 +20,9 @@ import (
 const (
 	// Computers report every 15 seconds, and the time is kept every 30.
 	onlineSeconds = 60
-	placesMagic   = "SDPLACE1"
+	// The Technician app says every minute that it is open, and the panel asks for news more often.
+	workingSeconds = 150
+	placesMagic    = "SDPLACE1"
 )
 
 var (
@@ -161,6 +163,52 @@ func (s *PlaceService) Online(u *model.User) ([]*OnlineComputer, error) {
 			world.find(p.LastOnlineIp, c)
 		}
 		list = append(list, c)
+	}
+	return list, nil
+}
+
+type OnlineTechnician struct {
+	Id      uint    `json:"id"`
+	Name    string  `json:"name"`
+	Admin   bool    `json:"admin"`
+	App     bool    `json:"app"`
+	Place   string  `json:"place"`
+	Country string  `json:"country"`
+	Lat     float64 `json:"lat"`
+	Lon     float64 `json:"lon"`
+	By      string  `json:"by"`
+}
+
+// Technicians lists who has the Technician app or the panel open. Somebody with both is listed by the app.
+func (s *PlaceService) Technicians() ([]*OnlineTechnician, error) {
+	now := time.Now().Unix()
+	var tokens []*model.UserToken
+	err := DB.Where("last_seen > ? and expired_at > ?", now-workingSeconds, now).Order("by_app desc, last_seen desc").Find(&tokens).Error
+	if err != nil {
+		return nil, err
+	}
+	first, ids := map[uint]*model.UserToken{}, []uint{}
+	for _, t := range tokens {
+		if first[t.UserId] == nil {
+			first[t.UserId] = t
+			ids = append(ids, t.UserId)
+		}
+	}
+	var users []*model.User
+	if err = DB.Where("id in ? and status = ?", ids, model.COMMON_STATUS_ENABLE).Order("username").Find(&users).Error; err != nil {
+		return nil, err
+	}
+	world.lock.Lock()
+	defer world.lock.Unlock()
+	list := []*OnlineTechnician{}
+	for _, u := range users {
+		t, c := first[u.Id], &OnlineComputer{}
+		world.find(t.LastIp, c)
+		name := u.Nickname
+		if name == "" {
+			name = u.Username
+		}
+		list = append(list, &OnlineTechnician{u.Id, name, AllService.UserService.IsAdmin(u), t.ByApp, c.Place, c.Country, c.Lat, c.Lon, c.By})
 	}
 	return list, nil
 }
