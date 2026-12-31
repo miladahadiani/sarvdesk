@@ -55,6 +55,8 @@ func Init(g *gin.Engine) {
 	AppsBind(adg)
 	HelpRequestBind(adg)
 	AccessBind(adg)
+	adg.GET("/report", (&admin.Report{}).List)
+	adg.POST("/report/note", (&admin.Report{}).Note)
 	SystemBind(adg)
 	//访问静态文件
 	//g.StaticFS("/upload", http.Dir(global.Config.Gin.ResourcesPath+"/upload"))

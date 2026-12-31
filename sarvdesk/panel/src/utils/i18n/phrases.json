@@ -3562,5 +3562,249 @@
  "Server is ready": [
   "Le serveur est prêt",
   "سرور آماده است"
+ ],
+ "Activity > Reports shows which customers needed the most support, how long it took and what it was about. An admin sees everybody. A technician sees only their own supports.": [
+  "Activité > Rapports montre quels clients ont eu le plus besoin d’aide, combien de temps et à quel sujet. Un administrateur voit tout le monde. Un technicien ne voit que ses propres interventions.",
+  "فعالیت‌ها > گزارش‌ها نشان می‌دهد کدام مشتری‌ها بیشترین پشتیبانی را گرفته‌اند، چقدر طول کشیده و دربارهٔ چه بوده است. مدیر همه را می‌بیند و کارشناس فقط پشتیبانی‌های خودش را."
+ ],
+ "Choose a period, or your own dates.": [
+  "Choisissez une période ou vos propres dates.",
+  "یک بازه یا تاریخ‌های دلخواه را انتخاب کنید."
+ ],
+ "If you like, choose one customer group or one technician.": [
+  "Si vous le souhaitez, choisissez un groupe de clients ou un technicien.",
+  "اگر خواستید، یک گروه مشتری یا یک کارشناس را انتخاب کنید."
+ ],
+ "Click a name in the ranking to see its details.": [
+  "Cliquez sur un nom du classement pour voir ses détails.",
+  "برای دیدن جزئیات، روی نام در فهرست رتبه‌بندی بزنید."
+ ],
+ "Choose Export to Excel. The file has what is on the page: one sheet for groups, computers, technicians and each support.": [
+  "Choisissez Exporter vers Excel. Le fichier contient ce que montre la page : une feuille pour les groupes, les ordinateurs, les techniciens et chaque intervention.",
+  "خروجی اکسل را بزنید. فایل همان اطلاعات صفحه را دارد: یک برگه برای گروه‌ها، رایانه‌ها، کارشناسان و هر پشتیبانی."
+ ],
+ "Where does the description come from?": [
+  "D’où vient la description ?",
+  "توضیح از کجا می‌آید؟"
+ ],
+ "From the technician, who can write it when a session ends, or here at any time by clicking the text. If nobody wrote one, the help request of that customer is shown.": [
+  "Du technicien, qui peut l’écrire à la fin d’une session, ou ici à tout moment en cliquant sur le texte. Si personne n’a rien écrit, la demande d’aide du client s’affiche.",
+  "از کارشناس، که می‌تواند آن را در پایان ارتباط یا هر زمان همین‌جا با کلیک روی متن بنویسد. اگر کسی چیزی ننوشته باشد، درخواست کمک همان مشتری نشان داده می‌شود."
+ ],
+ "How does the app ask for it?": [
+  "Comment l’application le demande-t-elle ?",
+  "برنامه چطور آن را می‌پرسد؟"
+ ],
+ "In Sarvdesk Technician, open Settings > General and turn on the note at the end of a connection. The technician must be signed in.": [
+  "Dans Sarvdesk Technician, ouvrez Paramètres > Général et activez la note en fin de connexion. Le technicien doit être connecté à son compte.",
+  "در سرودسک کارشناس، تنظیمات > عمومی را باز کنید و یادداشت پایان اتصال را روشن کنید. کارشناس باید وارد حساب خود شده باشد."
+ ],
+ "What counts as one support?": [
+  "Qu’est-ce qui compte comme une intervention ?",
+  "چه چیزی یک پشتیبانی حساب می‌شود؟"
+ ],
+ "All connections of one technician to one computer with less than ten minutes between them, for example the screen and a file transfer.": [
+  "Toutes les connexions d’un technicien à un ordinateur séparées de moins de dix minutes, par exemple l’écran et un transfert de fichiers.",
+  "همهٔ ارتباط‌های یک کارشناس با یک رایانه که کمتر از ده دقیقه با هم فاصله دارند، مانند دیدن صفحه و انتقال فایل."
+ ],
+ "The time is missing or a support says Not ended yet": [
+  "La durée manque ou une intervention indique Pas encore terminée",
+  "زمان خالی است یا نوشته هنوز پایان نیافته"
+ ],
+ "The session is still open, or the computer lost its connection and could not report the end. Such a support counts, but without its time.": [
+  "La session est encore ouverte, ou l’ordinateur a perdu sa connexion et n’a pas pu signaler la fin. L’intervention compte, mais sans sa durée.",
+  "ارتباط هنوز باز است، یا رایانه قطع شده و نتوانسته پایان آن را خبر دهد. این پشتیبانی شمرده می‌شود، ولی بدون زمان."
+ ],
+ "A customer is under No group assigned": [
+  "Un client figure sous Aucun groupe attribué",
+  "مشتری زیر بدون گروه آمده است"
+ ],
+ "Put its computers in a group under All computers. The report uses the group that a computer has now, also for older supports.": [
+  "Placez ses ordinateurs dans un groupe sous Tous les ordinateurs. Le rapport utilise le groupe actuel de l’ordinateur, même pour les anciennes interventions.",
+  "رایانه‌های او را در همهٔ رایانه‌ها در یک گروه بگذارید. گزارش، گروه کنونی هر رایانه را حتی برای پشتیبانی‌های قدیمی به کار می‌برد."
+ ],
+ "Support reports": [
+  "Rapports d’assistance",
+  "گزارش پشتیبانی"
+ ],
+ "Today": [
+  "Aujourd’hui",
+  "امروز"
+ ],
+ "Last 7 days": [
+  "7 derniers jours",
+  "۷ روز گذشته"
+ ],
+ "Last 30 days": [
+  "30 derniers jours",
+  "۳۰ روز گذشته"
+ ],
+ "This month": [
+  "Ce mois-ci",
+  "این ماه (میلادی)"
+ ],
+ "Last month": [
+  "Le mois dernier",
+  "ماه گذشته (میلادی)"
+ ],
+ "This year": [
+  "Cette année",
+  "امسال (میلادی)"
+ ],
+ "This month (solar)": [
+  "Ce mois-ci (solaire)",
+  "این ماه (شمسی)"
+ ],
+ "Last month (solar)": [
+  "Le mois dernier (solaire)",
+  "ماه گذشته (شمسی)"
+ ],
+ "{0} min": [
+  "{0} min",
+  "{0} دقیقه"
+ ],
+ "{0} h {1} min": [
+  "{0} h {1} min",
+  "{0} ساعت و {1} دقیقه"
+ ],
+ "Remote control": [
+  "Contrôle à distance",
+  "کنترل از راه دور"
+ ],
+ "File transfer": [
+  "Transfert de fichiers",
+  "انتقال فایل"
+ ],
+ "Tunnel": [
+  "Tunnel",
+  "تونل"
+ ],
+ "Camera": [
+  "Caméra",
+  "دوربین"
+ ],
+ "Terminal": [
+  "Terminal",
+  "ترمینال"
+ ],
+ "Ticket #{0}: {1}": [
+  "Billet no {0} : {1}",
+  "تیکت {0}: {1}"
+ ],
+ "Supports": [
+  "Interventions",
+  "پشتیبانی‌ها"
+ ],
+ "Minutes": [
+  "Minutes",
+  "دقیقه"
+ ],
+ "Computer": [
+  "Ordinateur",
+  "رایانه"
+ ],
+ "Technicians": [
+  "Techniciens",
+  "کارشناسان"
+ ],
+ "Technician": [
+  "Technicien",
+  "کارشناس"
+ ],
+ "Last support": [
+  "Dernière intervention",
+  "آخرین پشتیبانی"
+ ],
+ "Solar date": [
+  "Date solaire",
+  "تاریخ شمسی"
+ ],
+ "Customer groups": [
+  "Groupes de clients",
+  "گروه‌های مشتری"
+ ],
+ "Customer group": [
+  "Groupe de clients",
+  "گروه مشتری"
+ ],
+ "Start": [
+  "Début",
+  "آغاز"
+ ],
+ "Sarvdesk ID": [
+  "ID Sarvdesk",
+  "شناسهٔ سرودسک"
+ ],
+ "What it was about": [
+  "Sujet",
+  "موضوع"
+ ],
+ "What was it about?": [
+  "Quel était le sujet ?",
+  "موضوع چه بود؟"
+ ],
+ "Period": [
+  "Période",
+  "بازه"
+ ],
+ "Own dates": [
+  "Dates au choix",
+  "تاریخ دلخواه"
+ ],
+ "From": [
+  "Du",
+  "از"
+ ],
+ "To": [
+  "Au",
+  "تا"
+ ],
+ "All customer groups": [
+  "Tous les groupes de clients",
+  "همهٔ گروه‌های مشتری"
+ ],
+ "All technicians": [
+  "Tous les techniciens",
+  "همهٔ کارشناسان"
+ ],
+ "Computer, ID or description": [
+  "Ordinateur, ID ou description",
+  "رایانه، شناسه یا توضیح"
+ ],
+ "Export to Excel": [
+  "Exporter vers Excel",
+  "خروجی اکسل"
+ ],
+ "Total time": [
+  "Durée totale",
+  "زمان کل"
+ ],
+ "Without a description": [
+  "Sans description",
+  "بدون توضیح"
+ ],
+ "Who needed the most support": [
+  "Qui a eu le plus besoin d’aide",
+  "چه کسی بیشترین پشتیبانی را گرفته است"
+ ],
+ "Each support": [
+  "Chaque intervention",
+  "هر پشتیبانی"
+ ],
+ "Nothing matches these filters.": [
+  "Aucun résultat pour ces filtres.",
+  "با این فیلترها چیزی پیدا نشد."
+ ],
+ "There were no supports in this period.": [
+  "Il n’y a eu aucune intervention pendant cette période.",
+  "در این بازه پشتیبانی‌ای نبوده است."
+ ],
+ "Not ended yet": [
+  "Pas encore terminée",
+  "هنوز پایان نیافته"
+ ],
+ "There are too many sessions in this period. Choose a shorter one.": [
+  "Il y a trop de sessions pendant cette période. Choisissez-en une plus courte.",
+  "در این بازه ارتباط‌های زیادی هست. بازهٔ کوتاه‌تری انتخاب کنید."
  ]
 }

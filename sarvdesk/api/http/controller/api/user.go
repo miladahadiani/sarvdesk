@@ -68,6 +68,7 @@ func (u *User) Connect(c *gin.Context) {
 	case service.RefusedNetwork:
 		c.JSON(http.StatusUnavailableForLegalReasons, gin.H{"error": why})
 	default:
+		service.AllService.ReportService.Allowed(user.Id, id)
 		c.JSON(http.StatusOK, gin.H{})
 	}
 }

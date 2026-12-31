@@ -34,6 +34,6 @@ type UserList struct {
 }
 
 var UserRouteNames = []string{
-	"Apps", "Messages", "Help", "MyTagList", "MyAddressBookList", "MyInfo", "MyAddressBookCollection", "MyPeer", "MyShareRecordList", "MyLoginLog",
+	"Apps", "Messages", "Report", "Help", "MyTagList", "MyAddressBookList", "MyInfo", "MyAddressBookCollection", "MyPeer", "MyShareRecordList", "MyLoginLog",
 }
 var AdminRouteNames = []string{"*"}

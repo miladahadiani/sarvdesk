@@ -434,6 +434,24 @@ export const helpTopics = [
     ],
   },
   {
+    id: 'report', title: 'Support reports', words: 'report excel xlsx export statistics invoice billing month description note گزارش اکسل صورتحساب آمار ماهانه یادداشت rapport facture statistiques', body: [
+      { p: 'Activity > Reports shows which customers needed the most support, how long it took and what it was about. An admin sees everybody. A technician sees only their own supports.' },
+      { steps: [
+        'Choose a period, or your own dates.',
+        'If you like, choose one customer group or one technician.',
+        'Click a name in the ranking to see its details.',
+        'Choose Export to Excel. The file has what is on the page: one sheet for groups, computers, technicians and each support.',
+      ] },
+      { qa: [
+        ['Where does the description come from?', 'From the technician, who can write it when a session ends, or here at any time by clicking the text. If nobody wrote one, the help request of that customer is shown.'],
+        ['How does the app ask for it?', 'In Sarvdesk Technician, open Settings > General and turn on the note at the end of a connection. The technician must be signed in.'],
+        ['What counts as one support?', 'All connections of one technician to one computer with less than ten minutes between them, for example the screen and a file transfer.'],
+        ['The time is missing or a support says Not ended yet', 'The session is still open, or the computer lost its connection and could not report the end. Such a support counts, but without its time.'],
+        ['A customer is under No group assigned', 'Put its computers in a group under All computers. The report uses the group that a computer has now, also for older supports.'],
+      ] },
+    ],
+  },
+  {
     id: 'activity-pages', title: 'The pages under Activity', words: 'log history report connection file transfer sign-in export گزارش تاریخچه rapport historique', body: [
       { head: ['Page', 'How to use it'], rows: [
         ['Connections', 'Who connected to which computer, from which address, and when it started and ended. Not completed means that somebody tried and the session did not start.'],

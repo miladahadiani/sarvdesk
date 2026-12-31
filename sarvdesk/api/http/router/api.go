@@ -88,6 +88,9 @@ func ApiInit(g *gin.Engine) {
 		frg.GET("/user/info", u.Info)
 		frg.POST("/currentUser", u.Info)
 		frg.GET("/connect", u.Connect)
+		au := &api.Audit{}
+		frg.GET("/audit/conn/active", au.Active)
+		frg.PUT("/audit", au.Note)
 	}
 	{
 		l := &api.Login{}

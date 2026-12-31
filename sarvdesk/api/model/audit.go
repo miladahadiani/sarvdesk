@@ -17,6 +17,10 @@ type AuditConn struct {
 	Type      int    `json:"type" gorm:"default:0;not null;"`
 	Uuid      string `json:"uuid" gorm:"default:'';not null;"`
 	CloseTime int64  `json:"close_time" gorm:"default:0;not null;"`
+	// UserId is the technician's account. Note says what the session was about.
+	UserId uint   `json:"user_id" gorm:"default:0;not null;index"`
+	Note   string `json:"note" gorm:"type:text;"`
+	Guid   string `json:"-" gorm:"index;size:64;default:'';not null;"`
 	TimeModel
 }
 

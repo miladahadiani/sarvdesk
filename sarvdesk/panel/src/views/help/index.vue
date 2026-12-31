@@ -78,7 +78,7 @@
     [L('Start here'), ['pages', 'overview', 'start', 'support']],
     [L('Computers'), ['computers-menu', 'all-computers', 'customer-access', 'books']],
     [L('Helping customers'), ['requests', 'unattended', 'deploy', 'apps']],
-    [L('Your team'), ['team-pages', 'people', 'access', 'first-day', 'leaving', 'my-pages', 'account', 'two-factor', 'activity-pages', 'history']],
+    [L('Your team'), ['team-pages', 'people', 'access', 'first-day', 'leaving', 'my-pages', 'account', 'two-factor', 'report', 'activity-pages', 'history']],
     [L('The customer\'s network'), ['firewall', 'mikrotik']],
     [L('Your server'), ['server', 'strangers', 'alerts', 'status', 'updates', 'backup', 'move', 'server-tools', 'care', 'problems']],
   ].map(([title, ids]) => ({ title, topics: ids.map(id => all.value.find(t => t.id === id)) })))

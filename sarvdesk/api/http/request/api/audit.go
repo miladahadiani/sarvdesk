@@ -4,18 +4,18 @@ import (
 	"encoding/json"
 	"github.com/lejianwen/rustdesk-api/v2/global"
 	"github.com/lejianwen/rustdesk-api/v2/model"
-	"strconv"
 )
 
 type AuditConnForm struct {
-	Action    string   `json:"action"`
-	ConnId    int64    `json:"conn_id"`
-	Id        string   `json:"id"`
-	Peer      []string `json:"peer"`
-	Ip        string   `json:"ip"`
-	SessionId float64  `json:"session_id"`
-	Type      int      `json:"type"`
-	Uuid      string   `json:"uuid"`
+	Action    string      `json:"action"`
+	ConnId    int64       `json:"conn_id"`
+	Id        string      `json:"id"`
+	Peer      []string    `json:"peer"`
+	Ip        string      `json:"ip"`
+	SessionId json.Number `json:"session_id"` // too large for a float
+	Note      string      `json:"note"`
+	Type      int         `json:"type"`
+	Uuid      string      `json:"uuid"`
 }
 
 func (a *AuditConnForm) ToAuditConn() *model.AuditConn {
@@ -27,7 +27,6 @@ func (a *AuditConnForm) ToAuditConn() *model.AuditConn {
 			fn = a.Peer[1]
 		}
 	}
-	ssid := strconv.FormatFloat(a.SessionId, 'f', -1, 64)
 	return &model.AuditConn{
 		Action:    a.Action,
 		ConnId:    a.ConnId,
@@ -35,7 +34,7 @@ func (a *AuditConnForm) ToAuditConn() *model.AuditConn {
 		FromPeer:  fp,
 		FromName:  fn,
 		Ip:        a.Ip,
-		SessionId: ssid,
+		SessionId: a.SessionId.String(),
 		Type:      a.Type,
 		Uuid:      a.Uuid,
 	}

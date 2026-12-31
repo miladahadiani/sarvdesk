@@ -782,5 +782,8 @@
   },
   "CustomerAccess": {
     "One": "Customer access"
+  },
+  "Report": {
+    "One": "Reports"
   }
 }

@@ -199,6 +199,12 @@ export const asyncRoutes = [
         component: () => import('@/views/login/log.vue'),
       },
       {
+        path: '/report',
+        name: 'Report',
+        meta: { title: 'Report', icon: 'DataAnalysis' },
+        component: () => import('@/views/server/report.vue'),
+      },
+      {
         path: '/auditConn',
         name: 'AuditConn',
         meta: { title: 'AuditConnLog', icon: 'Tickets' /*keepAlive: true*/ },
