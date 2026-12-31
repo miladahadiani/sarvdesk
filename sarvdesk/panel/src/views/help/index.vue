@@ -119,8 +119,8 @@ nav { gap: 18px; }
 h3 { margin: 0; padding: 0 12px 4px; color: var(--ink-2); font-size: 12.5px; font-weight: 550; }
 .toggle { display: none; }
 .find { position: sticky; top: 72px; z-index: 5; margin: -14px 0 8px; padding: 14px 0 10px; background: var(--page); }
-.often { margin: 0 0 26px; color: var(--ink-2); }
-.often button, .more { padding: 4px 12px; margin: 0 0 6px 6px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); color: var(--ink); font: inherit; font-size: 13.5px; cursor: pointer; }
+.often { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0 28px; color: var(--ink-2); }
+.often button, .more { padding: 4px 12px; margin: 0; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); color: var(--ink); font: inherit; font-size: 13.5px; cursor: pointer; }
 .often button:hover, .more:hover { border-color: var(--action); color: var(--action); }
 .find :deep(.el-input__prefix) { margin-inline-end: 8px; }
 .count { color: var(--ink-2); }
