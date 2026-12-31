@@ -57,7 +57,7 @@ def page(path, data=None):
     except urllib.error.HTTPError as e:
         return e.code, e.headers.get("location") or e.read().decode()
 check("the panel answers over HTTPS", page("/_admin/")[0] == 200)
-check("the download page answers", "Sarvdesk" in page("/download")[1])
+check("the download page answers", "Sarvdesk" in page("/download?lang=en")[1] and "سرودسک" in page("/download")[1])
 check("the bare name leads to the download page", page("/") == (302, "/download"), page("/"))
 password = open("/docker/sarvdesk/admin-password.txt").read().strip()
 r = page("/api/admin/login", {"username": "admin", "password": password})

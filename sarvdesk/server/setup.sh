@@ -335,7 +335,7 @@ $ADMIN_HOST {$TLS
 }
 EOF
   systemctl enable caddy >/dev/null 2>&1
-  systemctl restart caddy
+  systemctl restart caddy || { sleep 10; systemctl restart caddy; }   # right after an update it can fail once
 fi
 
 # ---------------------------------------------------------------- report
