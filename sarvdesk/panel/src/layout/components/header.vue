@@ -4,8 +4,11 @@
       <el-icon :size="18"><el-icon-expand v-if="appStore.setting.sideIsCollapse || !wide"/><el-icon-fold v-else/></el-icon>
     </button>
     <h1>{{ T(route.meta?.title) }}</h1>
-    <router-link v-if="topic" class="about" :to="{ name: 'Help', query: { topic } }" :title="L('Help with this page')" :aria-label="L('Help with this page')"><el-icon :size="17"><el-icon-question-filled/></el-icon></router-link>
-    <div class="end"><bell/><setting/></div>
+    <div class="end">
+      <router-link v-if="topic" class="about" :to="{ name: 'Help', query: { topic } }" :title="L('Help with this page')" :aria-label="L('Help with this page')"><el-icon :size="20"><el-icon-question-filled/></el-icon></router-link>
+      <bell/>
+      <setting/>
+    </div>
   </header>
 </template>
 
@@ -46,7 +49,7 @@
 
 h1 { margin: 0; font-size: 24px; font-weight: 620; letter-spacing: -.02em; white-space: nowrap; }
 
-.about { display: grid; place-items: center; width: 30px; height: 30px; margin-inline-start: -8px; border-radius: 9px; color: var(--ink-2); }
+.about { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 9px; color: var(--ink-2); }
 .about:hover { background: var(--action-soft); color: var(--action); }
 .end { display: flex; align-items: center; gap: 12px; margin-inline-start: auto; }
 
@@ -66,9 +69,9 @@ h1 { margin: 0; font-size: 24px; font-weight: 620; letter-spacing: -.02em; white
 }
 @media (max-width: 820px) {
   .bar { height: 64px; gap: 8px; }
-  .end { gap: 8px; }
+  .end { gap: 0; }
   .fold { width: 44px; height: 44px; margin-left: -12px; }
-  .about { width: 32px; height: 44px; }
+  .about { width: 34px; height: 44px; }
   h1 { overflow: hidden; font-size: 20px; text-overflow: ellipsis; }
 }
 </style>

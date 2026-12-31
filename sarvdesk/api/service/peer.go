@@ -182,6 +182,22 @@ func (ps *PeerService) MayConnect(u *model.User, id string) bool {
 	return true
 }
 
+// Openable keeps the rows whose computer this user may open, by the same rule as MayConnect.
+func (ps *PeerService) Openable(q *gorm.DB, column string, u *model.User) *gorm.DB {
+	if AllService.UserService.IsAdmin(u) || u.Limited != nil && !*u.Limited {
+		return q
+	}
+	if len(u.AccessGroups) == 0 {
+		return q.Where("1 = 0")
+	}
+	peers := func() *gorm.DB { return DB.Model(&model.Peer{}).Select("id").Where("group_id > 0") }
+	q = q.Where(column+" not in (?)", peers().Where("group_id not in ?", u.AccessGroups))
+	if !slices.Contains(u.AccessGroups, 0) {
+		q = q.Where(column+" in (?)", peers().Where("group_id in ?", u.AccessGroups))
+	}
+	return q
+}
+
 // Update 更新
 func (ps *PeerService) Update(u *model.Peer) error {
 	return DB.Model(u).Updates(u).Error

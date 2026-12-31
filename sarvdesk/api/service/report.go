@@ -42,6 +42,8 @@ type Support struct {
 	Note     string `json:"note"`
 	Ticket   uint   `json:"ticket"`
 	Asked    string `json:"asked"`
+	// Whether this user may write the note: an admin, or the technician who gave the support.
+	CanEdit bool `json:"can_edit"`
 }
 
 type allowedUser struct {
@@ -127,7 +129,7 @@ func (rs *ReportService) NoteFromSession(computer, session, note string) {
 	}
 }
 
-// own limits a technician to their own sessions. Admins see all of them.
+// own limits a technician to their own sessions, for writing. Admins may change all of them.
 func (rs *ReportService) own(tx *gorm.DB, u *model.User) *gorm.DB {
 	if AllService.UserService.IsAdmin(u) {
 		return tx
@@ -139,7 +141,7 @@ func (rs *ReportService) own(tx *gorm.DB, u *model.User) *gorm.DB {
 // SetNote saves the note of one support, which can have more than one connection.
 func (rs *ReportService) SetNote(u *model.User, ids []uint, note string) error {
 	var found []uint
-	if err := rs.own(DB.Model(&model.AuditConn{}), u).Where("id in ?", ids).Order("id").Pluck("id", &found).Error; err != nil {
+	if err := AllService.PeerService.Openable(rs.own(DB.Model(&model.AuditConn{}), u), "peer_id", u).Where("id in ?", ids).Order("id").Pluck("id", &found).Error; err != nil {
 		return err
 	}
 	if len(found) == 0 || len(found) != len(ids) {
@@ -153,10 +155,11 @@ func (rs *ReportService) SetNote(u *model.User, ids []uint, note string) error {
 	})
 }
 
-// Supports lists the supports that started between two times, the newest first.
+// Supports lists the supports that started between two times, the newest first. A technician gets those of
+// the computers in their own groups, also when a colleague helped.
 func (rs *ReportService) Supports(u *model.User, from, to int64) ([]*Support, error) {
 	var rows []*model.AuditConn
-	err := rs.own(DB.Model(&model.AuditConn{}), u).Where("from_peer <> '' and created_at >= ? and created_at < ?", time.Unix(from, 0), time.Unix(to, 0)).
+	err := AllService.PeerService.Openable(DB.Model(&model.AuditConn{}), "peer_id", u).Where("from_peer <> '' and created_at >= ? and created_at < ?", time.Unix(from, 0), time.Unix(to, 0)).
 		Order("id").Limit(reportMost + 1).Find(&rows).Error
 	if err != nil {
 		return nil, err
@@ -195,6 +198,7 @@ func (rs *ReportService) Supports(u *model.User, from, to int64) ([]*Support, er
 		askedBy[h.Device] = append(askedBy[h.Device], h)
 	}
 
+	admin := AllService.UserService.IsAdmin(u)
 	list := []*Support{}
 	last := map[string]*Support{}
 	for _, r := range rows {
@@ -214,7 +218,7 @@ func (rs *ReportService) Supports(u *model.User, from, to int64) ([]*Support, er
 		key := r.PeerId + "\n" + name
 		s := last[key]
 		if s == nil || start > s.End+supportGap {
-			s = &Support{At: start, End: start, Ended: true, Computer: r.PeerId, UserId: who, User: name, Kinds: []int{}}
+			s = &Support{At: start, End: start, Ended: true, Computer: r.PeerId, UserId: who, User: name, Kinds: []int{}, CanEdit: admin || who == u.Id}
 			if p := peerBy[r.PeerId]; p != nil {
 				s.Name, s.GroupId, s.Group = p.Alias, p.GroupId, groupBy[p.GroupId]
 				if s.Name == "" {

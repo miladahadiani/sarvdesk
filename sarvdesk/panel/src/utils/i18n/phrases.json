@@ -3559,9 +3559,9 @@
   "Le serveur est prêt",
   "سرور آماده است"
  ],
- "Activity > Reports shows which customers needed the most support, how long it took and what it was about. An admin sees everybody. A technician sees only their own supports.": [
-  "Activité > Rapports montre quels clients ont eu le plus besoin d’aide, combien de temps et à quel sujet. Un administrateur voit tout le monde. Un technicien ne voit que ses propres interventions.",
-  "فعالیت‌ها > گزارش‌ها نشان می‌دهد کدام مشتری‌ها بیشترین پشتیبانی را گرفته‌اند، چقدر طول کشیده و دربارهٔ چه بوده است. مدیر همه را می‌بیند و کارشناس فقط پشتیبانی‌های خودش را."
+ "Activity > Reports shows which customers needed the most support, how long it took and what it was about. An admin sees everybody. A technician sees only the supports of computers in their own groups, and can change only their own descriptions.": [
+  "Activité > Rapports montre quels clients ont eu le plus besoin d’aide, combien de temps et pour quel sujet. Un administrateur voit tout le monde. Un technicien voit seulement les interventions sur les ordinateurs de ses propres groupes et ne modifie que ses propres descriptions.",
+  "فعالیت‌ها > گزارش‌ها نشان می‌دهد کدام مشتری‌ها بیشترین پشتیبانی را گرفته‌اند، چقدر طول کشیده و موضوع چه بوده است. مدیر همه را می‌بیند. کارشناس فقط پشتیبانی رایانه‌های گروه‌های خودش را می‌بیند و فقط توضیح‌های خودش را تغییر می‌دهد."
  ],
  "Choose a period, or your own dates.": [
   "Choisissez une période ou vos propres dates.",
@@ -3954,5 +3954,37 @@
  "Ticket": [
   "Billet",
   "تیکت"
+ ],
+ "What a technician sees": [
+  "Ce qu’un technicien voit",
+  "کارشناس چه می‌بیند"
+ ],
+ "Requests from the computers in their groups. No messages from the download page.": [
+  "Les demandes des ordinateurs de ses groupes. Aucun message de la page de téléchargement.",
+  "درخواست‌های رایانه‌های گروه‌های خودش. پیام‌های صفحهٔ دانلود را نمی‌بیند."
+ ],
+ "Reports": [
+  "Rapports",
+  "گزارش‌ها"
+ ],
+ "Supports of the computers in their groups, also those by colleagues.": [
+  "Les interventions sur les ordinateurs de ses groupes, y compris celles des collègues.",
+  "پشتیبانی‌های رایانه‌های گروه‌های خودش، همراه با پشتیبانی همکاران."
+ ],
+ "Their own books, and books that were shared with them.": [
+  "Ses propres carnets et ceux partagés avec lui.",
+  "دفترچه‌های خودش و دفترچه‌هایی که با او به اشتراک گذاشته شده است."
+ ],
+ "Downloading only.": [
+  "Téléchargement seulement.",
+  "فقط دانلود."
+ ],
+ "Everything else": [
+  "Tout le reste",
+  "بقیهٔ صفحه‌ها"
+ ],
+ "Nothing. Users, all computers, sign-ins, alerts and the server are for admins.": [
+  "Rien. Les utilisateurs, tous les ordinateurs, les connexions, les alertes et le serveur sont réservés aux administrateurs.",
+  "هیچ. کاربران، همهٔ رایانه‌ها، ورودها، هشدارها و سرور فقط برای مدیران است."
  ]
 }

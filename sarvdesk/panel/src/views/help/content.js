@@ -305,6 +305,13 @@ export const helpTopics = [
         ['No group assigned', 'Admins, and technicians you give this access. Every new computer starts here.'],
         ['A group', 'Admins, technicians with that group, and technicians with access to all computers'],
       ] },
+      { head: ['Page', 'What a technician sees'], rows: [
+        ['Messages', 'Requests from the computers in their groups. No messages from the download page.'],
+        ['Reports', 'Supports of the computers in their groups, also those by colleagues.'],
+        ['Address books', 'Their own books, and books that were shared with them.'],
+        ['Apps', 'Downloading only.'],
+        ['Everything else', 'Nothing. Users, all computers, sign-ins, alerts and the server are for admins.'],
+      ] },
       { qa: [
         ['Does it help if they know the password?', 'No. The server refuses the session before the computer hears of it, and admins get an alert.'],
         ['Who helps a new customer?', 'An admin. To let a technician do it, give that technician No group assigned as well.'],
@@ -466,7 +473,7 @@ export const helpTopics = [
   },
   {
     id: 'report', title: 'Support reports', words: 'report excel xlsx export statistics invoice billing month description note گزارش اکسل صورتحساب آمار ماهانه یادداشت rapport facture statistiques', body: [
-      { p: 'Activity > Reports shows which customers needed the most support, how long it took and what it was about. An admin sees everybody. A technician sees only their own supports.' },
+      { p: 'Activity > Reports shows which customers needed the most support, how long it took and what it was about. An admin sees everybody. A technician sees only the supports of computers in their own groups, and can change only their own descriptions.' },
       { steps: [
         'Choose a period, or your own dates.',
         'If you like, choose one customer group or one technician.',

@@ -70,6 +70,7 @@
                 <el-button native-type="submit" type="primary" size="small">{{ L('Save') }}</el-button>
                 <el-button size="small" @click="editing = 0">{{ L('Cancel') }}</el-button>
               </form>
+              <p v-else-if="!s.can_edit" dir="auto">{{ about(s) || '-' }}</p>
               <button v-else type="button" :class="{ none: !about(s) }" :title="L('Change')" @click="edit(s)"><bdi>{{ about(s) || L('What was it about?') }}</bdi></button>
             </div>
           </li>
@@ -173,6 +174,7 @@ li { display: grid; grid-template-columns: 180px minmax(180px, 1fr) minmax(0, 1.
 li strong { display: block; font-weight: 600; }
 li small { display: block; margin-top: 2px; color: var(--ink-2); font-size: 13px; }
 .what button { width: 100%; padding: 8px 12px; border-radius: 9px; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+.what p { margin: 0; padding: 8px 12px; max-width: none; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
 .what button:hover { background: var(--action-soft); }
 .what .none { color: var(--ink-2); }
 .what form .el-button { margin: 8px 0 0; margin-inline-end: 8px; }

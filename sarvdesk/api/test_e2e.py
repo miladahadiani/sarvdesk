@@ -736,7 +736,19 @@ try:
         if "token" not in other:
             other = second(other["challenge"], totp(other["secret"]))["data"]
         other = other["token"]
-        check("a technician sees only their own supports", report(other) == [] and note(other, "x") == 101 and web("GET", "/api/admin/report?from=5&to=2", tok=token)[1]["code"] == 101)
+        def reach(who, name, **k):
+            return admin("user/update", id=who, username=name, group_id=1, is_admin=False, status=1, **k)["code"] == 0
+        check("a technician without a group sees no supports", report(other) == [] and note(other, "x") == 101)
+        g8, g9 = group("Report A"), group("Report B")
+        row = next(p for p in call("/api/admin/peer/list?page=1&page_size=99", token=token)[1]["data"]["list"] if p["id"] == A)
+        admin("peer/setGroup", row_ids=[row["row_id"]], group_id=g8)
+        check("nor the supports of another group", reach(other_id, "other", limited=True, access_groups=[g9]) and report(other) == [])
+        check("but those of the own group, also by a colleague, to read only", reach(other_id, "other", limited=True, access_groups=[g8]) and [x["can_edit"] for x in report(other)] == [False] and note(other, "x") == 101, report(other))
+        check("the one who helped can write the note", [x["can_edit"] for x in report(tech_token)] == [True] == [x["can_edit"] for x in report()])
+        check("without the group the own supports are gone too", reach(tech_id, "tech", limited=True, access_groups=[g9]) and report(tech_token) == [] and note(tech_token, "x") == 101 and len(report()) == 1)
+        reach(tech_id, "tech", limited=False, access_groups=[])
+        admin("peer/setGroup", row_ids=[row["row_id"]], group_id=row["group_id"])
+        check("wrong dates are refused", web("GET", "/api/admin/report?from=5&to=2", tok=token)[1]["code"] == 101)
         call("/api/admin/user/delete", {"id": other_id}, token)
 
         # A stranger or an ordinary technician must not get further than this.

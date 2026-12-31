@@ -4,7 +4,6 @@ import (
 	"errors"
 	"fmt"
 	"regexp"
-	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -231,26 +230,14 @@ func (s *HelpRequestService) TakeHelpRequest(id uint, take bool, by string) (boo
 	return res.RowsAffected == 1, res.Error
 }
 
-// visibleTo limits a technician to requests from computers they may open, by the rule of MayConnect.
+// visibleTo limits a technician to requests from computers they may open.
 // Messages from the download page belong to no computer, so they are for admins only.
 func visibleTo(u *model.User) *gorm.DB {
 	q := DB.Model(&model.HelpRequest{})
 	if AllService.UserService.IsAdmin(u) {
 		return q
 	}
-	q = q.Where("device <> ''")
-	if u.Limited != nil && !*u.Limited {
-		return q
-	}
-	if len(u.AccessGroups) == 0 {
-		return q.Where("1 = 0")
-	}
-	peers := func() *gorm.DB { return DB.Model(&model.Peer{}).Select("id").Where("group_id > 0") }
-	q = q.Where("device not in (?)", peers().Where("group_id not in ?", u.AccessGroups))
-	if !slices.Contains(u.AccessGroups, 0) {
-		q = q.Where("device in (?)", peers().Where("group_id in ?", u.AccessGroups))
-	}
-	return q
+	return AllService.PeerService.Openable(q.Where("device <> ''"), "device", u)
 }
 
 // MaySee tells whether this user may read and answer this request.
