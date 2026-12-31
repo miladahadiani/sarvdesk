@@ -98,7 +98,11 @@ class _DesktopHomePageState extends State<DesktopHomePage>
         BrandHeader(
           persian: isPersianUi(),
           subtitle: isOutgoingOnly
-              ? (isPersianUi() ? 'کارشناس' : 'Technician')
+              ? (isPersianUi()
+                  ? 'کارشناس'
+                  : isFrenchUi()
+                      ? 'Technicien'
+                      : 'Technician')
               : _isUnattended
                   ? (isPersianUi() ? 'بدون حضور' : 'Unattended')
                   : '',
@@ -195,6 +199,13 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                 Expanded(child: Container())
               ],
             ),
+            if (isOutgoingOnly && bind.isCustomClient())
+              Positioned(
+                bottom: 4,
+                left: 42,
+                right: 8,
+                child: _buildLanguages(context),
+              ),
             if (isOutgoingOnly)
               Positioned(
                 bottom: 6,
@@ -235,7 +246,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
           ? Column(
               children: [
                 Expanded(child: ConnectionPage()),
-                CompanyFooter(persian: isPersianUi()),
+                CompanyFooter(persian: isPersianUi(), french: isFrenchUi()),
               ],
             )
           : ConnectionPage(),
@@ -314,6 +325,46 @@ class _DesktopHomePageState extends State<DesktopHomePage>
     );
   }
 
+  Future<void> _setLanguage(String lang) async {
+    await bind.mainSetLocalOption(key: kCommConfKeyLang, value: lang);
+    reloadAllWindows();
+    bind.mainChangeLanguage(lang: lang);
+  }
+
+  /// The languages of the admin panel, for technicians.
+  Widget _buildLanguages(BuildContext context) {
+    final current = isPersianUi()
+        ? 'fa'
+        : isFrenchUi()
+            ? 'fr'
+            : 'en';
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      textDirection: TextDirection.ltr,
+      children: [
+        for (final l in const [
+          ['en', 'English'],
+          ['fr', 'Français'],
+          ['fa', 'فارسی']
+        ])
+          TextButton(
+            style: TextButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              minimumSize: const Size(0, 26),
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              foregroundColor: MyTheme.accent,
+            ),
+            onPressed: l[0] == current ? null : () => _setLanguage(l[0]),
+            child: Text(l[1],
+                style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: l[0] == current ? FontWeight.w600 : null,
+                    fontFamily: l[0] == 'fa' ? 'Vazirmatn' : null)),
+          ),
+      ],
+    );
+  }
+
   // Settings are locked in this app, so the language is switched here.
   Widget buildLanguageSwitch(BuildContext context) {
     final isPersian = isPersianUi();
@@ -323,12 +374,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
         minimumSize: const Size(0, 25),
         foregroundColor: MyTheme.accent,
       ),
-      onPressed: () async {
-        final lang = isPersian ? 'en' : 'fa';
-        await bind.mainSetLocalOption(key: kCommConfKeyLang, value: lang);
-        reloadAllWindows();
-        bind.mainChangeLanguage(lang: lang);
-      },
+      onPressed: () => _setLanguage(isPersian ? 'en' : 'fa'),
       child: Text(isPersian ? 'English' : 'فارسی',
           style: TextStyle(
               fontSize: 13, fontFamily: isPersian ? null : 'Vazirmatn')),

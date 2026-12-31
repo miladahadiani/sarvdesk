@@ -516,6 +516,7 @@ export const helpTopics = [
         ['Do installed apps update by themselves?', 'No. They keep their version until someone downloads and opens the new one. The ID stays the same when it is installed over the old version.'],
         ['Can customers ask for a Mac or phone version?', 'Yes. The page says that only Windows is available now, and has a form. What they write arrives under Messages, and by email when email alerts are on.'],
         ['Where do technicians get their app?', 'They sign in to this panel and open Apps. The Technician app is never on the public page.'],
+        ['In which languages is the Technician app?', 'English, French and Persian, like this panel. Choose one at the bottom left of its window. The customer apps have English and Persian.'],
         ['What do people who get an app have to know about the license?', 'Sarvdesk is based on RustDesk and has the same license, AGPL-3.0. They may ask for the source, and the page {server}/license says where it is. Tell customers that address, for example in your contract.'],
         ['Windows shows a warning about an unknown publisher', 'It appears until the apps are signed. For customers with Active Directory, see Sign the apps for Active Directory customers.'],
         ['The new version has a problem', 'Upload the previous file again. Keep a copy of every version you publish.'],

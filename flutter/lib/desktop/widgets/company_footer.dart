@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 
 class CompanyFooter extends StatelessWidget {
   final bool persian;
-  const CompanyFooter({Key? key, required this.persian}) : super(key: key);
+  final bool french;
+  const CompanyFooter({Key? key, required this.persian, this.french = false})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +18,9 @@ class CompanyFooter extends StatelessWidget {
         child: Text(
           persian
               ? '© $year شرکت سروسپید. بر پایهٔ RustDesk'
-              : '© $year Sarvsepid Company. Based on RustDesk',
+              : french
+                  ? '© $year Société Sarvsepid. Basé sur RustDesk'
+                  : '© $year Sarvsepid Company. Based on RustDesk',
           style: TextStyle(fontSize: 11, height: 1.5, color: color),
         ),
       ),

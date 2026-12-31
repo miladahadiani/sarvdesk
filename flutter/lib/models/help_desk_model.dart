@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter_hbb/consts.dart';
 import 'package:flutter_hbb/desktop/widgets/ask_for_help.dart';
 import 'package:flutter_hbb/models/platform_model.dart';
+import 'package:flutter_hbb/models/server_model.dart' show kUsePermanentPassword;
 import 'package:flutter_hbb/utils/http_service.dart' as http;
 
 /// Sends help requests to the Sarvdesk API server.

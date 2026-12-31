@@ -56,7 +56,8 @@ $https = "[options]`nallow-websocket = 'Y'`n"
 $missing = @()
 foreach ($app in 'Sarvdesk', 'SarvdeskUnattended', 'SarvdeskTechnician') {
   $exe = (Get-ChildItem "apps\$app-1*.exe").FullName
-  foreach ($look in @('en', 'light'), @('fa', 'light'), @('en', 'dark')) {
+  foreach ($look in @('en', 'light'), @('fa', 'light'), @('en', 'dark'), @('fr', 'light')) {
+    if ($look[0] -eq 'fr' -and $app -ne 'SarvdeskTechnician') { continue }
     $config = "$env:APPDATA\$app\config"
     New-Item -ItemType Directory -Force $config | Out-Null
     [IO.File]::WriteAllText("$config\${app}_local.toml", "[options]`nlang = '$($look[0])'`ntheme = '$($look[1])'`n")

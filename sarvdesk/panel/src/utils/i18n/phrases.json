@@ -4234,5 +4234,13 @@
  "No password: the app is closed now, or it is Sarvdesk Unattended or an older version.": [
   "Pas de mot de passe : l’application est fermée, ou c’est Sarvdesk Unattended ou une ancienne version.",
   "رمزی نیست: برنامه الان بسته است، یا نسخهٔ بدون حضور یا نسخهٔ قدیمی‌تر است."
+ ],
+ "In which languages is the Technician app?": [
+  "Dans quelles langues est l’application Technician ?",
+  "برنامهٔ کارشناس به چه زبان‌هایی است؟"
+ ],
+ "English, French and Persian, like this panel. Choose one at the bottom left of its window. The customer apps have English and Persian.": [
+  "Anglais, français et persan, comme ce panneau. Choisissez la langue en bas à gauche de la fenêtre. Les applications des clients sont en anglais et en persan.",
+  "انگلیسی، فرانسوی و فارسی، مثل همین پنل. زبان را در پایین سمت چپ پنجرهٔ آن انتخاب کنید. برنامه‌های مشتری انگلیسی و فارسی هستند."
  ]
 }

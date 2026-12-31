@@ -2857,14 +2857,17 @@ void reloadCurrentWindow() {
   }
 }
 
-bool isPersianUi() {
+bool _isUiLanguage(String code) {
   final lang = bind.mainGetLocalOption(key: kCommConfKeyLang);
   if (lang.isEmpty || lang == defaultOptionLang) {
     return WidgetsBinding.instance.platformDispatcher.locale.languageCode ==
-        'fa';
+        code;
   }
-  return lang.startsWith('fa');
+  return lang.startsWith(code);
 }
+
+bool isPersianUi() => _isUiLanguage('fa');
+bool isFrenchUi() => _isUiLanguage('fr');
 
 /// call this to reload all windows, including main + all sub windows.
 Future<void> reloadAllWindows() async {
