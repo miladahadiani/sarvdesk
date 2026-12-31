@@ -37,6 +37,7 @@ func (h *Help) Ask(c *gin.Context) {
 		Name    string `json:"name"`
 		Contact string `json:"contact"`
 		Message string `json:"message"`
+		helpSecret
 	}{}
 	if !readHelp(c, f) {
 		return
@@ -45,6 +46,7 @@ func (h *Help) Ask(c *gin.Context) {
 	err := service.AllService.HelpRequestService.AddHelpRequest(r)
 	switch {
 	case err == nil:
+		service.AllService.HelpRequestService.SharePassword(r.Token, f.Password)
 		response.Success(c, gin.H{"token": r.Token})
 	case errors.Is(err, service.ErrRequestText):
 		response.Fail(c, helpTextWrong, err.Error())
@@ -60,9 +62,18 @@ type helpToken struct {
 	Token string `json:"token"`
 }
 
+// helpSecret is the one-time password. Only the Support app sends it, where the customer still has to accept.
+type helpSecret struct {
+	Password string `json:"password"`
+}
+
 func (h *Help) State(c *gin.Context) {
-	f := &helpToken{}
+	f := &struct {
+		helpToken
+		helpSecret
+	}{}
 	if readHelp(c, f) {
+		service.AllService.HelpRequestService.SharePassword(f.Token, f.Password)
 		response.Success(c, service.AllService.HelpRequestService.CustomerTicket(f.Token))
 	}
 }

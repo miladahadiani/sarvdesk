@@ -85,7 +85,7 @@ func (s *HelpRequestService) AddHelpRequest(r *model.HelpRequest) error {
 	if all < requestMailsPerHour {
 		subject, device, next := "message from a customer", "", "Answer the customer yourself, then mark the message as done on the Messages page."
 		if fromApp {
-			subject, device, next = "help request from "+r.Contact, "Sarvdesk ID: "+r.Device+"\n", "Open the Messages page and choose I'll take it, so the customer and your colleagues know. Then call the customer for the password."
+			subject, device, next = "help request from "+r.Contact, "Sarvdesk ID: "+r.Device+"\n", "Open the Messages page and choose I'll take it, so the customer and your colleagues know. The one-time password is there too while the customer has the app open."
 		}
 		AllService.AlertService.SendAlert(fmt.Sprint("request:", r.Id), subject,
 			fmt.Sprintf("Name: %s\nContact: %s\n%sAddress: %s\n\n%s\n\n%s", r.Name, r.Contact, device, r.Ip, r.Message, next))
@@ -249,6 +249,11 @@ func (s *HelpRequestService) MaySee(u *model.User, id uint) bool {
 func (s *HelpRequestService) HelpRequests(u *model.User) (list []*model.HelpRequest) {
 	visibleTo(u).Order("done_at > 0, id desc").Limit(requestsShown).Find(&list)
 	addReplies(list)
+	for _, r := range list {
+		if r.Device != "" && r.DoneAt == 0 {
+			r.Password = sharedPassword(r.Id)
+		}
+	}
 	return list
 }
 

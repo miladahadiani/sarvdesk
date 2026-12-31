@@ -12,6 +12,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 class _FakeDesk implements HelpDesk {
   @override
+  bool sharesPassword = true;
+  @override
   List<String> savedTokens = [];
   @override
   HelpContact savedContact = const HelpContact('', '');
@@ -136,6 +138,21 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('0912'), findsOneWidget);
     expect(find.text('Printer'), findsNothing);
+  });
+
+  testWidgets('the customer reads what is sent along', (tester) async {
+    final desk = _FakeDesk();
+    await tester.pumpWidget(app(desk));
+    await tester.tap(find.text('Ask for help'));
+    await tester.pump();
+    expect(find.textContaining('one-time password'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+    desk.sharesPassword = false;
+    await tester.pumpWidget(app(desk));
+    await tester.tap(find.text('Ask for help'));
+    await tester.pump();
+    expect(find.textContaining('one-time password'), findsNothing);
+    await tester.pumpWidget(const SizedBox());
   });
 
   testWidgets('a failure keeps what was written', (tester) async {

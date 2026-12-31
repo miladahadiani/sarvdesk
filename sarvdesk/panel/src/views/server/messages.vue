@@ -18,6 +18,8 @@
       </form>
       <p>{{ L('Contact:') }} <bdi class="contact">{{ m.contact }}</bdi> <el-button text circle size="small" class="copy" :title="L('Copy the contact')" :aria-label="L('Copy the contact')" @click="handleClipboard(m.contact, $event)"><el-icon><CopyDocument/></el-icon></el-button></p>
       <p v-if="m.device">{{ L('Sarvdesk ID:') }} <bdi class="contact">{{ m.device }}</bdi></p>
+      <p v-if="m.password">{{ L('One-time password:') }} <bdi class="contact secret" dir="ltr">{{ m.password }}</bdi> <el-button text circle size="small" class="copy" :title="L('Copy the password')" :aria-label="L('Copy the password')" @click="handleClipboard(m.password, $event)"><el-icon><CopyDocument/></el-icon></el-button></p>
+      <p v-else-if="m.device && !m.done_at">{{ L('No password: the app is closed now, or it is Sarvdesk Unattended or an older version.') }}</p>
       <p v-if="m.taken_at && !m.done_at" class="taken">{{ L('{0} is helping since {1}', [m.taken_by, day(m.taken_at)]) }}</p>
       <p v-if="m.done_at">{{ L('Done by {0}, {1}', [m.done_by === 'the customer' ? L('the customer') : m.done_by, day(m.done_at)]) }}</p>
       <el-button v-if="m.device && !m.done_at" :type="m.taken_at ? '' : 'primary'" @click="take(m)">{{ L(m.taken_at ? 'Give it back' : 'I\'ll take it') }}</el-button>
@@ -52,7 +54,7 @@
 </template>
 
 <script setup>
-  import { reactive, ref, watch } from 'vue'
+  import { onBeforeUnmount, reactive, ref, watch } from 'vue'
   import { ElMessage, ElMessageBox } from 'element-plus'
   import { CopyDocument } from '@element-plus/icons-vue'
   import { answerMessage, contactToBook, deleteMessage, markMessage, messageBooks, messages, takeMessage } from '@/api/server'
@@ -64,9 +66,13 @@
   const state = ref(null)
   const drafts = ref({})
   const sending = ref(0)
-  const load = async () => { state.value = (await messages().catch(_ => null))?.data }
+  const load = async () => { state.value = (await messages().catch(_ => null))?.data || state.value }
   load()
   watch(() => [waiting.open, waiting.newest, waiting.answer], load)
+
+  // The one-time password changes, and goes away when the customer closes the app.
+  const timer = setInterval(() => { if (!document.hidden && state.value?.list.some(m => m.device && !m.done_at)) load() }, 10000)
+  onBeforeUnmount(() => clearInterval(timer))
 
   const day = s => showDate(s, true)
   const waits = m => !m.done_at && m.replies.length && !m.replies.at(-1).by
@@ -118,6 +124,7 @@
 .copy { margin: 0 !important; vertical-align: middle; }
 .hint { margin: -8px 0 16px; color: var(--ink-2); line-height: 1.5; }
 .contact { color: var(--ink); overflow-wrap: anywhere; }
+.secret { font-family: ui-monospace, Consolas, monospace; font-size: 1.1em; letter-spacing: .06em; }
 .el-card p.taken { color: var(--action); font-weight: 550; }
 .el-button { margin: 0 10px 8px 0; }
 .done { opacity: .7; }

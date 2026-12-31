@@ -135,14 +135,6 @@
   "Ouvrez Messages et choisissez Je m’en occupe. Le client voit qu’un technicien s’en occupe, et vos collègues voient que c’est vous.",
   "پیام‌ها را باز کنید و «رسیدگی می‌کنم» را انتخاب کنید. مشتری می‌بیند که کارشناسی در حال رسیدگی است و همکارانتان می‌بینند که آن شما هستید."
  ],
- "Call the customer at the number in the request, and ask for the one-time password.": [
-  "Appelez le client au numéro indiqué dans la demande et demandez le mot de passe à usage unique.",
-  "با شمارهٔ نوشته‌شده در درخواست با مشتری تماس بگیرید و رمز یک‌بارمصرف را بپرسید."
- ],
- "Copy the ID into Sarvdesk Technician and connect. The customer clicks Accept.": [
-  "Copiez l’ID dans Sarvdesk Technician et connectez-vous. Le client clique sur Accepter.",
-  "شناسه را در Sarvdesk Technician وارد کنید و وصل شوید. مشتری روی پذیرش کلیک می‌کند."
- ],
  "Can I trust the ID in a request?": [
   "Puis-je me fier à l’ID d’une demande?",
   "آیا می‌توانم به شناسهٔ درون درخواست اعتماد کنم؟"
@@ -4206,5 +4198,41 @@
  "They are signed out, or have closed the app for more than about two minutes. Apps from before this feature only show up for a moment when they are opened. Tell your team that admins see their approximate city.": [
   "La personne est déconnectée ou a fermé l’application depuis plus de deux minutes environ. Les applications plus anciennes n’apparaissent qu’un moment à leur ouverture. Dites à votre équipe que les administrateurs voient leur ville approximative.",
   "از حساب خارج شده یا بیش از حدود دو دقیقه است که برنامه را بسته. برنامه‌های قدیمی‌تر فقط هنگام باز شدن برای لحظه‌ای دیده می‌شوند. به تیم خود بگویید که مدیران شهر تقریبی آن‌ها را می‌بینند."
+ ],
+ "Copy the ID and the one-time password from the request into Sarvdesk Technician, and connect. The customer clicks Accept.": [
+  "Copiez l’ID et le mot de passe à usage unique de la demande dans Sarvdesk Technician, puis connectez-vous. Le client clique sur Accepter.",
+  "شناسه و رمز یک‌بارمصرف را از درخواست در سرودسک کارشناس کپی کنید و وصل شوید. مشتری «پذیرش» را می‌زند."
+ ],
+ "Call the customer at the number in the request, so that they expect you.": [
+  "Appelez le client au numéro indiqué dans la demande, pour qu’il s’attende à votre connexion.",
+  "با شماره‌ای که در درخواست است به مشتری زنگ بزنید تا منتظر شما باشد."
+ ],
+ "Why does a request show no password?": [
+  "Pourquoi une demande n’affiche-t-elle aucun mot de passe ?",
+  "چرا یک درخواست رمز ندارد؟"
+ ],
+ "It is there only while the customer has the Support app open with the ticket, and it goes away about half a minute after they close it. Sarvdesk Unattended never sends its password, and versions from before this feature do not either. Ask for it on the phone then.": [
+  "Il n’apparaît que pendant que le client garde l’application d’assistance ouverte sur le billet, et disparaît environ une demi-minute après sa fermeture. Sarvdesk Unattended n’envoie jamais son mot de passe, ni les versions antérieures à cette fonction. Demandez-le alors au téléphone.",
+  "رمز فقط تا وقتی دیده می‌شود که مشتری برنامهٔ پشتیبانی را با همان تیکت باز دارد و حدود نیم دقیقه بعد از بستن برنامه پاک می‌شود. نسخهٔ بدون حضور هرگز رمزش را نمی‌فرستد و نسخه‌های قدیمی‌تر هم نمی‌فرستند. در این حالت رمز را تلفنی بپرسید."
+ ],
+ "Is it safe to see the password here?": [
+  "Est-ce sûr de voir le mot de passe ici ?",
+  "آیا دیدن رمز در این‌جا امن است؟"
+ ],
+ "Yes. It is a one-time password that changes after each connection, and nobody gets in until the customer clicks Accept. Only people who may see the request see it. It is not stored, and it is never in an email or a backup.": [
+  "Oui. C’est un mot de passe à usage unique qui change après chaque connexion, et personne n’entre avant que le client clique sur Accepter. Seules les personnes qui peuvent voir la demande le voient. Il n’est pas enregistré et ne figure jamais dans un courriel ou une sauvegarde.",
+  "بله. این رمز یک‌بارمصرف است و بعد از هر اتصال عوض می‌شود و تا مشتری «پذیرش» را نزند کسی وارد نمی‌شود. فقط کسانی که اجازهٔ دیدن درخواست را دارند آن را می‌بینند. رمز ذخیره نمی‌شود و هرگز در ایمیل یا پشتیبان نیست."
+ ],
+ "One-time password:": [
+  "Mot de passe à usage unique :",
+  "رمز یک‌بارمصرف:"
+ ],
+ "Copy the password": [
+  "Copier le mot de passe",
+  "کپی رمز"
+ ],
+ "No password: the app is closed now, or it is Sarvdesk Unattended or an older version.": [
+  "Pas de mot de passe : l’application est fermée, ou c’est Sarvdesk Unattended ou une ancienne version.",
+  "رمزی نیست: برنامه الان بسته است، یا نسخهٔ بدون حضور یا نسخهٔ قدیمی‌تر است."
  ]
 }

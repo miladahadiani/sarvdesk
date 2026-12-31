@@ -38,6 +38,9 @@ class HelpTicket {
 
 /// The server and the saved values, kept apart so that the widget can be tested alone.
 abstract class HelpDesk {
+  /// Whether the technician gets the one-time password with an open ticket.
+  bool get sharesPassword;
+
   /// The newest ticket is first.
   List<String> get savedTokens;
   HelpContact get savedContact;
@@ -67,6 +70,8 @@ const _en = {
   'taken':
       'A technician is taking care of your request, and will answer here or call you.',
   'secret': 'Tell the password only to the technician who calls you.',
+  'shared':
+      'The technician also gets your ID and one-time password. Nobody can connect until you click Accept.',
   'closed': 'This ticket is closed. Write here to open it again.',
   'withdraw': 'Close the ticket',
   'ticket': 'Ticket',
@@ -97,6 +102,8 @@ const _fa = {
   'taken':
       'یک کارشناس درخواست شما را پیگیری می‌کند و همین‌جا جواب می‌دهد یا تماس می‌گیرد.',
   'secret': 'رمز عبور را فقط به کارشناسی بگویید که با شما تماس می‌گیرد.',
+  'shared':
+      'شناسه و رمز یک‌بارمصرف شما هم برای کارشناس فرستاده می‌شود. تا «پذیرش» را نزنید، کسی وصل نمی‌شود.',
   'closed': 'این تیکت بسته شده است. برای باز کردن دوباره، همین‌جا بنویسید.',
   'withdraw': 'بستن تیکت',
   'ticket': 'تیکت',
@@ -412,7 +419,8 @@ class _AskForHelpState extends State<AskForHelp> {
           child: Text(_t('send')),
         ),
         const SizedBox(height: 10),
-        if (ticket.open) _text(_t('secret')),
+        if (ticket.open)
+          _text(_t(widget.desk.sharesPassword ? 'shared' : 'secret')),
         ticket.open
             ? _quiet('withdraw', _withdraw)
             : _quiet('home', () => _go(_View.home)),
@@ -463,6 +471,7 @@ class _AskForHelpState extends State<AskForHelp> {
         _field(_name, 'name', 100),
         _field(_contact, 'contact', 200),
         _field(_message, 'message', 2000, lines: 3),
+        if (widget.desk.sharesPassword) _text(_t('shared')),
         ...problem,
         ElevatedButton(
           onPressed: _busy ? null : _send,

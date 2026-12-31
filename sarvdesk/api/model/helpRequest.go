@@ -20,6 +20,8 @@ type HelpRequest struct {
 
 	Number  uint         `json:"number" gorm:"-"`
 	Replies []*HelpReply `json:"replies" gorm:"-"`
+	// The one-time password of the Support app while it is open, never stored.
+	Password string `json:"password" gorm:"-"`
 	TimeModel
 }
 

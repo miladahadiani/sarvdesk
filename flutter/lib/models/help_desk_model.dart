@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter_hbb/consts.dart';
 import 'package:flutter_hbb/desktop/widgets/ask_for_help.dart';
 import 'package:flutter_hbb/models/platform_model.dart';
 import 'package:flutter_hbb/utils/http_service.dart' as http;
@@ -10,6 +11,16 @@ class ServerHelpDesk implements HelpDesk {
   static const _nameKey = 'sarvdesk-help-name';
   static const _contactKey = 'sarvdesk-help-contact';
   static const _tooMany = 102;
+
+  @override
+  bool get sharesPassword =>
+      bind.mainGetOptionSync(key: kOptionVerificationMethod) !=
+      kUsePermanentPassword;
+
+  /// Only the one-time password, which opens nothing until the customer accepts.
+  Future<Map<String, String>> _password() async => sharesPassword
+      ? {'password': await bind.mainGetTemporaryPassword()}
+      : {};
 
   @override
   List<String> get savedTokens => bind
@@ -52,6 +63,7 @@ class ServerHelpDesk implements HelpDesk {
       'name': contact.name,
       'contact': contact.contact,
       'message': message,
+      ...await _password(),
     });
     return data['token'];
   }
@@ -69,7 +81,8 @@ class ServerHelpDesk implements HelpDesk {
 
   @override
   Future<HelpTicket> ticket(String token) async =>
-      _read(token, await _post('/state', {'token': token}));
+      _read(
+      token, await _post('/state', {'token': token, ...await _password()}));
 
   @override
   Future<List<HelpTicket>> tickets(List<String> tokens) async => [
