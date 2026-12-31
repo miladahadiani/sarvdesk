@@ -14,6 +14,7 @@ import 'package:flutter_hbb/desktop/pages/connection_page.dart';
 import 'package:flutter_hbb/desktop/pages/desktop_setting_page.dart';
 import 'package:flutter_hbb/desktop/pages/desktop_tab_page.dart';
 import 'package:flutter_hbb/desktop/widgets/ask_for_help.dart';
+import 'package:flutter_hbb/desktop/widgets/brand_header.dart';
 import 'package:flutter_hbb/desktop/widgets/own_password.dart';
 import 'package:flutter_hbb/desktop/widgets/company_footer.dart';
 import 'package:flutter_hbb/desktop/widgets/update_progress.dart';
@@ -90,6 +91,15 @@ class _DesktopHomePageState extends State<DesktopHomePage>
     final isIncomingOnly = bind.isIncomingOnly();
     final isOutgoingOnly = bind.isOutgoingOnly();
     final children = <Widget>[
+      if (bind.isCustomClient())
+        BrandHeader(
+          persian: isPersianUi(),
+          subtitle: isOutgoingOnly
+              ? (isPersianUi() ? 'کارشناس' : 'Technician')
+              : _isUnattended
+                  ? (isPersianUi() ? 'بدون حضور' : 'Unattended')
+                  : '',
+        ),
       if (!isOutgoingOnly) buildPresetPasswordWarning(),
       if (bind.isCustomClient())
         Align(
