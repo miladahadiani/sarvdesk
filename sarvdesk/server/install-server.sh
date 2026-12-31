@@ -7,11 +7,15 @@
 #   bash install-server.sh remove   go back to the original (accounts and data stay)
 set -Eeuo pipefail
 BASE="${BASE:-/docker/sarvdesk}"
-RELEASE="server-67"
-SHA256="c1c9ac14e7823b8948d7fb2a437e2292990a53f135e31b42ca3408939e73541a"
+RELEASE="server-68"
+SHA256="bf462c12198ea11f020da6d928aac425a59f811c7b495ad89e60904b41b4aeb2"
 ID_RELEASE="idserver-13"
 ID_SHA256="5348f1cf2573113b339e9b7519cc3d6daf97430b3a01acf7c881a49696c16452"
 SOURCE="${SOURCE:-https://github.com/miladahadiani/sarvdesk/releases/download}"
+# Where internet addresses are, for the map in the panel.
+PLACES_RELEASE="places-1"
+PLACES_SHA256="167b0129beb71c48187ff0d656d31303869bbbd48d1d89a5278c29377d2ced7f"
+PLACES_SOURCE="${PLACES_SOURCE:-https://github.com/miladahadiani/sarvdesk/releases/download}"
 HEALTH="${HEALTH:-http://127.0.0.1:21114/api/version}"
 cd "$BASE"
 [[ -f docker-compose.yml && -d data/api ]] || { echo "ERROR: $BASE has no Sarvdesk server." >&2; exit 1; }
@@ -110,6 +114,22 @@ echo "$ID_SHA256  $tmp/idserver.tar.gz" | sha256sum -c --quiet - \
   || { echo "ERROR: the ID server's download does not match. Nothing was changed." >&2; exit 1; }
 tar -xzf "$tmp/server.tar.gz" -C "$tmp" --no-same-owner
 tar -xzf "$tmp/idserver.tar.gz" -C "$tmp" --no-same-owner
+# Only the map needs this file, so an update goes on without it.
+install -d -m 0755 data/places
+if [[ ! -s data/places/places.bin || "$(cat data/places/release 2>/dev/null)" != "$PLACES_RELEASE" ]]; then
+  echo "Downloading $PLACES_RELEASE"
+  if curl -fsSL --retry 3 "$PLACES_SOURCE/$PLACES_RELEASE/sarvdesk-places.tar.gz" -o "$tmp/places.tar.gz" \
+    && echo "$PLACES_SHA256  $tmp/places.tar.gz" | sha256sum -c --quiet - \
+    && tar -xzf "$tmp/places.tar.gz" -C "$tmp" --no-same-owner \
+    && install -m 0644 "$tmp/sarvdesk-places/places.bin" data/places/places.new \
+    && install -m 0644 "$tmp/sarvdesk-places/DBIP-LICENSE" data/places/; then
+    mv data/places/places.new data/places/places.bin
+    echo "$PLACES_RELEASE" > data/places/release
+  else
+    rm -f data/places/places.new
+    echo "WARNING: the list of places did not arrive, so the map cannot show new places yet. Run this again later." >&2
+  fi
+fi
 
 echo "Saving a copy of the accounts and data"
 docker compose stop api
@@ -211,6 +231,7 @@ services:
       - /etc/os-release:/app/host-release:ro
       - ./data/host/ask:/app/host/ask
       - ./data/host/state:/app/host/state:ro
+      - ./data/places:/app/places:ro
   # Only technicians who are signed in can start a session, and every session goes through this server.
   hbbs:
     environment:

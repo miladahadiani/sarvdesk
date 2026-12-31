@@ -80,6 +80,7 @@ check("it is gone for the test", "/ws/" not in open(caddy).read() and web("/ws/i
 update = subprocess.run(["bash", HERE + "/install-server.sh"], capture_output=True, text=True, env={**os.environ, "BASE": "/docker/sarvdesk"})
 time.sleep(2)
 check("an update adds it", update.returncode == 0 and open(caddy).read() == full and web("/ws/id") == web("/ws/relay") == "101" and page("/_admin/")[0] == 200, update.stdout[-2000:] + update.stderr[-2000:] + open(caddy).read())
+check("the list of places is there for the map", int(sh("stat -Lc %s /docker/sarvdesk/data/places/places.bin")) > 30_000_000 and "/app/places" in sh("docker inspect sarvdesk-api"))
 check("connecting needs a sign-in", page("/api/connect?id=1")[0] == 401)
 check("the ID server checks it", "Technicians have to sign in: true" in sh("docker logs sarvdesk-hbbs 2>&1"))
 
