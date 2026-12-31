@@ -7,8 +7,8 @@
 #   bash install-server.sh remove   go back to the original (accounts and data stay)
 set -Eeuo pipefail
 BASE="${BASE:-/docker/sarvdesk}"
-RELEASE="server-73"
-SHA256="4331fb3a7e75e3d97cf5b983422672b8497c91f12f92bd6c4559756da67d1f28"
+RELEASE="server-77"
+SHA256="6a7f783a508fefadcfa336943b230c371647d7e1e89376dd4ff3a29bf9f113b9"
 ID_RELEASE="idserver-13"
 ID_SHA256="5348f1cf2573113b339e9b7519cc3d6daf97430b3a01acf7c881a49696c16452"
 SOURCE="${SOURCE:-https://github.com/miladahadiani/sarvdesk/releases/download}"
