@@ -359,10 +359,6 @@
   "Sarvdesk n’indique pas qu’il est prêt",
   "سرودسک وضعیت آماده را نشان نمی‌دهد"
  ],
- "The computer cannot reach {server}. Check its internet connection, then the firewall rules above.": [
-  "L’ordinateur ne peut pas joindre {server}. Vérifiez sa connexion Internet, puis les règles de pare-feu ci-dessus.",
-  "رایانه به {server} نمی‌رسد. اتصال اینترنت آن و سپس قواعد فایروال بالا را بررسی کنید."
- ],
  "The ID is offline": [
   "L’ID est hors ligne",
   "شناسه آفلاین است"
@@ -3906,5 +3902,25 @@
  "Update the server first, because older versions could not be reached from some networks. If it still fails, try another internet connection, such as a phone hotspot, to see whether the network is the cause.": [
   "Mettez d’abord le serveur à jour, car les anciennes versions étaient injoignables depuis certains réseaux. Si le problème persiste, essayez une autre connexion Internet, comme le partage de connexion d’un téléphone, pour voir si le réseau est en cause.",
   "نخست سرور را به‌روز کنید، چون نسخه‌های قدیمی از برخی شبکه‌ها در دسترس نبودند. اگر باز هم نشد، اینترنت دیگری مانند هات‌اسپات گوشی را امتحان کنید تا معلوم شود مشکل از شبکه است یا نه."
+ ],
+ "The computer cannot reach {server}. Check its internet connection, then the firewall rules above. In a network without UDP, the app switches to TCP by itself after about 10 seconds.": [
+  "L’ordinateur ne peut pas joindre {server}. Vérifiez sa connexion Internet, puis les règles de pare-feu ci-dessus. Dans un réseau sans UDP, l’application passe d’elle-même au TCP après environ 10 secondes.",
+  "رایانه به {server} نمی‌رسد. اتصال اینترنت آن و سپس قواعد فایروال بالا را بررسی کنید. در شبکهٔ بدون UDP، برنامه پس از حدود ۱۰ ثانیه خودش به TCP می‌رود."
+ ],
+ "The panel says online, but the app is not ready": [
+  "Le panneau indique en ligne, mais l’application n’est pas prête",
+  "پنل آنلاین نشان می‌دهد، ولی برنامه آماده نیست"
+ ],
+ "The panel uses the website port, and the app needs port 21116. Allow TCP 21116 and 21117 in that network, and use the newest app.": [
+  "Le panneau utilise le port du site Web, et l’application a besoin du port 21116. Autorisez les ports TCP 21116 et 21117 dans ce réseau et utilisez la dernière application.",
+  "پنل از درگاه وب‌سایت استفاده می‌کند و برنامه به درگاه 21116 نیاز دارد. درگاه‌های TCP 21116 و 21117 را در آن شبکه باز کنید و تازه‌ترین برنامه را به کار ببرید."
+ ],
+ "How do I sign out of Sarvdesk Technician?": [
+  "Comment me déconnecter de Sarvdesk Technician ?",
+  "چطور از سرودسک کارشناس خارج شوم؟"
+ ],
+ "Choose Logout on the left of the main window, or under Settings > Account. In this panel, use the menu with your name.": [
+  "Choisissez la déconnexion à gauche de la fenêtre principale, ou sous Paramètres > Compte. Dans ce panneau, utilisez le menu à votre nom.",
+  "در سمت چپ پنجرهٔ اصلی یا در تنظیمات > حساب کاربری، خروج از حساب را بزنید. در این پنل از منوی نام خود استفاده کنید."
  ]
 }

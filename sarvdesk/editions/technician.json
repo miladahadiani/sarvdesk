@@ -1,6 +1,9 @@
 {
   "app-name": "SarvdeskTechnician",
   "conn-type": "outgoing",
+  "default-settings": {
+    "allow-ask-for-note": "Y"
+  },
   "override-settings": {
     "direct-server": "N",
     "enable-lan-discovery": "N",

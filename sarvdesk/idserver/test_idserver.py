@@ -38,6 +38,7 @@ class Conn:
         self.s = socket.create_connection((ADDRESS, port), timeout=8)
         self.out = self.inn = None
         self.n = [0, 0]
+        self.alive = True
         if secure is not None:
             self.handshake(secure)
 
@@ -82,6 +83,10 @@ class Conn:
         size = (first[0] & 3) + 1
         n = int.from_bytes(first + self.read(size - 1), "little") >> 2
         b = self.read(n)
+        if not b:  # a sign of life, never encrypted
+            if self.alive:
+                self.s.sendall(b"\0")
+            return r.RendezvousMessage()
         if self.inn:
             b = sodium.crypto_secretbox_open(b, self.nonce(1), self.inn)
         return r.RendezvousMessage.FromString(b)
@@ -89,7 +94,7 @@ class Conn:
     def answer(self):
         while True:
             m = self.get()
-            if m.WhichOneof("union") != "key_exchange":
+            if m.WhichOneof("union") not in ("key_exchange", None):
                 return m
 
 
@@ -253,6 +258,72 @@ try:
         check("a broken handshake ends the connection", True)
 
     GOOD = "nobody"
+    # A computer in a network without UDP stays connected by TCP instead.
+    def by_tcp(who, uuid=b"tcp", key=os.urandom(32), secure=1):
+        c = Conn(secure=secure)
+        m = r.RendezvousMessage()
+        m.register_pk.id, m.register_pk.uuid, m.register_pk.pk = who, uuid, key
+        c.send(m)
+        return c, (c.answer().register_pk_response.result if secure else None)
+
+    def is_online(*ids):
+        c = Conn(PORT - 1)
+        m = r.RendezvousMessage()
+        m.online_request.id = "1"
+        m.online_request.peers.extend(ids)
+        c.send(m)
+        b = c.answer().online_response.states
+        return [bool(b[i // 8] >> (7 - i % 8) & 1) for i in range(len(ids))]
+
+    def ask(who, token=GOOD):
+        c = Conn(secure=1)
+        m = r.RendezvousMessage()
+        m.punch_hole_request.id, m.punch_hole_request.token, m.punch_hole_request.licence_key = who, token, KEY
+        c.send(m)
+        return c
+
+    T, KEY_T = "222333444", os.urandom(32)
+    far, res = by_tcp(T, key=KEY_T)
+    check("a computer registers by TCP", res == r.RegisterPkResponse.OK and is_online(T, "999999999") == [True, False], res)
+    check("not without encryption", by_tcp("222333445", secure=None)[1] is None and is_online("222333445") == [False])
+    check("another computer cannot take its ID", by_tcp(T, uuid=b"thief")[1] == r.RegisterPkResponse.UUID_MISMATCH and is_online(T) == [True])
+    check("it needs the sign-in too", refused(ask(T, "x")) == "Sign in first, then connect.")
+    tech = ask(T)
+    heard = far.answer()
+    check("a technician reaches it, over the relay", heard.WhichOneof("union") == "punch_hole" and heard.punch_hole.nat_type == r.SYMMETRIC, heard)
+    back = Conn(secure=1)
+    m = r.RendezvousMessage()
+    m.relay_response.socket_addr, m.relay_response.uuid, m.relay_response.relay_server, m.relay_response.id, m.relay_response.version = heard.punch_hole.socket_addr, "tcp-1", "relay.example", T, "1.5.5"
+    back.send(m)
+    check("and hears its answer", tech.answer().relay_response.uuid == "tcp-1")
+    ends = [leg("tcp-1"), leg("tcp-1")]
+    ends[0].sendall(b"by tcp")
+    check("the relay carries that session", ends[1].recv(100) == b"by tcp")
+
+    def stay(c):
+        try:
+            while True:
+                c.get()
+        except (EOFError, OSError):
+            pass
+    far.s.settimeout(60)
+    threading.Thread(target=stay, args=(far,), daemon=True).start()
+    dead, _ = by_tcp("222333446")
+    dead.alive = False
+    time.sleep(34)
+    check("it stays online by itself, one that stopped answering does not", is_online(T, "222333446") == [True, False], is_online(T, "222333446"))
+    again, res = by_tcp(T, key=KEY_T)
+    time.sleep(12)
+    again.get()
+    check("after a new connection it is still reachable", res == r.RegisterPkResponse.OK and ask(T) and again.answer().WhichOneof("union") == "punch_hole")
+    again.s.close()
+    time.sleep(1)
+    asked = {a.split("&")[0] for a in ASKED}
+    check("when it leaves it is offline at once", is_online(T) == [False] and ask(T).answer().punch_hole_response.failure == r.PunchHoleResponse.OFFLINE)
+    check("the API is asked about that computer too", "/check?id=" + T in asked, asked)
+    ASKED.clear()
+    online()
+
     check("a blocked technician is refused at once", refused(punch("good-token", 1)) == "Sign in first, then connect.")
     GOOD = "good-token"
     check("the API is asked about this computer", set(ASKED) == {f"/check?id={ID}&ip={ADDRESS}"}, set(ASKED))

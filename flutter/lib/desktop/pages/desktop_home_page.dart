@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_hbb/common.dart';
 import 'package:flutter_hbb/common/widgets/animated_rotation_widget.dart';
 import 'package:flutter_hbb/common/widgets/custom_password.dart';
+import 'package:flutter_hbb/common/widgets/login.dart';
 import 'package:flutter_hbb/consts.dart';
 import 'package:flutter_hbb/desktop/pages/connection_page.dart';
 import 'package:flutter_hbb/desktop/pages/desktop_setting_page.dart';
@@ -100,6 +101,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
         child: loadLogo(),
       ),
       buildTip(context),
+      if (isOutgoingOnly && bind.isCustomClient()) _buildAccount(context),
       if (!isOutgoingOnly) buildIDBoard(context),
       if (!isOutgoingOnly && !_isUnattended) buildPasswordBoard(context),
       if (_isUnattended)
@@ -451,6 +453,34 @@ class _DesktopHomePageState extends State<DesktopHomePage>
         ],
       ),
     );
+  }
+
+  /// Who is signed in, with a button to sign out. Also under Settings > Account.
+  Widget _buildAccount(BuildContext context) {
+    return Obx(() {
+      final name = gFFI.userModel.userName.value;
+      return Padding(
+        padding: const EdgeInsets.fromLTRB(20, 14, 16, 0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (name.isNotEmpty)
+              Text(
+                gFFI.userModel.displayNameOrUserName,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(fontWeight: FontWeight.w600),
+              ).marginOnly(bottom: 8),
+            OutlinedButton(
+              onPressed: name.isEmpty
+                  ? () => loginDialog()
+                  : () => logOutConfirmDialog(),
+              child: Text(translate(name.isEmpty ? 'Login' : 'Logout')),
+            ),
+          ],
+        ),
+      );
+    });
   }
 
   buildTip(BuildContext context) {

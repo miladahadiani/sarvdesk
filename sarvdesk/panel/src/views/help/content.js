@@ -391,6 +391,7 @@ export const helpTopics = [
       { qa: [
         ['How do I change my password?', 'Open the menu with your name in the top corner and choose Change password. After that you are signed out everywhere, also in Sarvdesk Technician, so sign in again with the new one.'],
         ['I forgot my password', 'Another admin sets a new one next to your name under Users. If you are the only admin, run on the server: cd /docker/sarvdesk && docker compose exec api ./apimain reset-admin-pwd NEW-PASSWORD'],
+        ['How do I sign out of Sarvdesk Technician?', 'Choose Logout on the left of the main window, or under Settings > Account. In this panel, use the menu with your name.'],
         ['How do I change the language or the dark mode?', 'Use the two buttons in the top corner. Each browser remembers its own choice.'],
         ['I see a sign-in that was not me', 'Change your password right away. That also ends the other sign-in. Then look at Sign-ins for the address it came from.'],
       ] },
@@ -424,7 +425,8 @@ export const helpTopics = [
   {
     id: 'problems', words: 'error offline slow cannot connect خطا کند erreur lent', title: 'When a connection fails', body: [
       { qa: [
-        ['Sarvdesk does not say Ready', 'The computer cannot reach {server}. Check its internet connection, then the firewall rules above.'],
+        ['Sarvdesk does not say Ready', 'The computer cannot reach {server}. Check its internet connection, then the firewall rules above. In a network without UDP, the app switches to TCP by itself after about 10 seconds.'],
+        ['The panel says online, but the app is not ready', 'The panel uses the website port, and the app needs port 21116. Allow TCP 21116 and 21117 in that network, and use the newest app.'],
         ['The download page does not open in Chrome, but other sites do', 'Update the server first, because older versions could not be reached from some networks. If it still fails, try another internet connection, such as a phone hotspot, to see whether the network is the cause.'],
         ['The ID is offline', 'Sarvdesk is closed, the computer is asleep, or it lost its connection.'],
         ['Key mismatch', 'The app was made for another server. Download it again from your own page.'],
