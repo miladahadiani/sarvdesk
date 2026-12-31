@@ -28,6 +28,10 @@ public class Win {
   [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out Rect r);
   [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
   [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
+  [DllImport("user32.dll")] static extern bool SetCursorPos(int x, int y);
+  [DllImport("user32.dll")] static extern void mouse_event(uint f, uint x, uint y, uint d, UIntPtr e);
+  public static void Click(int x, int y, int times) { SetCursorPos(x, y); System.Threading.Thread.Sleep(300);
+    for (int i = 0; i < times; i++) { mouse_event(2, 0, 0, 0, UIntPtr.Zero); mouse_event(4, 0, 0, 0, UIntPtr.Zero); System.Threading.Thread.Sleep(80); } }
   [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr h, IntPtr a, int x, int y, int w, int t, uint f);
   public static string Title(IntPtr h) { var s = new StringBuilder(200); GetWindowText(h, s, 200); return s.ToString(); }
   public static List<IntPtr> Of(HashSet<uint> pids) {
@@ -118,8 +122,47 @@ Start-Sleep 30
 Save $screen 'session-1.png'
 Start-Process (Keyed 'SarvdeskTechnician') -ArgumentList '--connect', '900000002', '--password', 'Together-2026'
 foreach ($n in 2..5) { Start-Sleep 10; Save $screen "session-$n.png" }
+
+# The same with the Support app: the technician types the one-time password, and only then the customer sees Accept.
+Get-Process | Where-Object { $_.ProcessName -like 'Sarvdesk*' } | Stop-Process -Force -ErrorAction SilentlyContinue
+Start-Sleep 3
+function Windows($app) {
+  $ids = New-Object 'System.Collections.Generic.HashSet[uint32]'
+  Get-Process $app -ErrorAction SilentlyContinue | ForEach-Object { [void]$ids.Add([uint32]$_.Id) }
+  foreach ($w in [Win]::Of($ids)) {
+    $r = New-Object Win+Rect; [Win]::GetWindowRect($w, [ref]$r) | Out-Null
+    [pscustomobject]@{ Handle = $w; X = $r.L; Y = $r.T; Width = $r.R - $r.L; Height = $r.B - $r.T; Title = [Win]::Title($w) }
+  }
+}
+Config 'Sarvdesk' "id = '900000003'`n" ''
+Start-Process (Keyed 'Sarvdesk')
+Start-Sleep 30
+$support = @(Windows 'Sarvdesk')[0]
+[Win]::SetWindowPos($support.Handle, [IntPtr]::Zero, 20, 60, 0, 0, 1) | Out-Null
+[Win]::SetForegroundWindow($support.Handle) | Out-Null
+Start-Sleep 2
+# A double click on the one-time password copies it.
+[Win]::Click(20 + [int]($support.Width * 0.2), 60 + [int]($support.Height * 0.59), 2)
+Start-Sleep 1
+$password = [System.Windows.Forms.Clipboard]::GetText()
+"The one-time password has $($password.Length) characters."
+Save $screen 'support-1.png'
+Start-Process "$env:LOCALAPPDATA\sarvdesktechnician\SarvdeskTechnician.exe" -ArgumentList '--connect', '900000003'
+Start-Sleep 20
+Windows 'Sarvdesk' | Format-Table | Out-String
+Windows 'SarvdeskTechnician' | Format-Table | Out-String
+if (@(Windows 'Sarvdesk').Count -gt 1) { $missing += 'Support: Accept appeared before the password' }
+Save $screen 'support-2.png'
+$w = @(Windows 'SarvdeskTechnician')[0]
+[Win]::SetForegroundWindow($w.Handle) | Out-Null
+Start-Sleep 1
+[System.Windows.Forms.SendKeys]::SendWait("$password{ENTER}")
+Start-Sleep 8
+Windows 'Sarvdesk' | Format-Table | Out-String
+Save $screen 'support-3.png'
+if (@(Windows 'Sarvdesk').Count -lt 2) { $missing += 'Support: Accept after the password' }
 Logs
-foreach ($app in 'SarvdeskUnattended', 'SarvdeskTechnician') {
+foreach ($app in 'Sarvdesk', 'SarvdeskUnattended', 'SarvdeskTechnician') {
   Get-ChildItem "$env:APPDATA\$app\log" -Recurse -File -Filter *.log | ForEach-Object { "== $app $($_.Directory.Name)"; Get-Content $_.FullName -Tail 60 }
 }
 
