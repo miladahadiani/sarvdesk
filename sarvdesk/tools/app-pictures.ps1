@@ -148,7 +148,8 @@ $password = [System.Windows.Forms.Clipboard]::GetText()
 "The one-time password has $($password.Length) characters."
 Save $screen 'support-1.png'
 Start-Process "$env:LOCALAPPDATA\sarvdesktechnician\SarvdeskTechnician.exe" -ArgumentList '--connect', '900000003'
-Start-Sleep 20
+# Longer than the Accept window's program waits without a request.
+Start-Sleep 25
 Windows 'Sarvdesk' | Format-Table | Out-String
 Windows 'SarvdeskTechnician' | Format-Table | Out-String
 if (@(Windows 'Sarvdesk').Count -gt 1) { $missing += 'Support: Accept appeared before the password' }
@@ -157,10 +158,26 @@ $w = @(Windows 'SarvdeskTechnician')[0]
 [Win]::SetForegroundWindow($w.Handle) | Out-Null
 Start-Sleep 1
 [System.Windows.Forms.SendKeys]::SendWait("$password{ENTER}")
-Start-Sleep 8
+Start-Sleep 10
 Windows 'Sarvdesk' | Format-Table | Out-String
 Save $screen 'support-3.png'
-if (@(Windows 'Sarvdesk').Count -lt 2) { $missing += 'Support: Accept after the password' }
+$ask = @(Windows 'Sarvdesk' | Where-Object { $_.Handle -ne $support.Handle })[0]
+if (-not $ask) { $missing += 'Support: Accept after the password' }
+else {
+  Save (New-Object System.Drawing.Rectangle $ask.X, $ask.Y, $ask.Width, $ask.Height) 'support-accept.png'
+  # The first green button from the bottom is Accept, or it is above the one that also gives more rights.
+  $b = New-Object System.Drawing.Bitmap $ask.Width, $ask.Height
+  [System.Drawing.Graphics]::FromImage($b).CopyFromScreen($ask.X, $ask.Y, 0, 0, $b.Size)
+  $spot = $null
+  for ($y = $ask.Height - 8; $y -gt $ask.Height / 2 -and -not $spot; $y -= 2) {
+    $c = $b.GetPixel([int]($ask.Width * 0.15), $y)
+    if ($c.G -gt $c.R + 40 -and $c.G -gt $c.B + 10) { $spot = $y }
+  }
+  "Accept is at $spot of $($ask.Height)."
+  if ($spot) { [Win]::Click($ask.X + [int]($ask.Width * 0.15), $ask.Y + $spot - 8, 1) }
+  Start-Sleep 12
+  Save $screen 'support-4.png'
+}
 Logs
 foreach ($app in 'Sarvdesk', 'SarvdeskUnattended', 'SarvdeskTechnician') {
   Get-ChildItem "$env:APPDATA\$app\log" -Recurse -File -Filter *.log | ForEach-Object { "== $app $($_.Directory.Name)"; Get-Content $_.FullName -Tail 60 }

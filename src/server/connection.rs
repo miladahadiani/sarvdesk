@@ -2520,6 +2520,10 @@ impl Connection<'_> {
             privacy_mode: self.privacy_mode,
             from_switch: self.from_switch,
         });
+        #[cfg(not(any(target_os = "android", target_os = "ios")))]
+        if crate::sarvdesk::password_and_click() {
+            self.try_start_cm_ipc();
+        }
     }
 
     #[inline]
@@ -3157,7 +3161,11 @@ impl Connection<'_> {
             }
 
             #[cfg(not(any(target_os = "android", target_os = "ios")))]
-            if !should_use_terminal_os_login_scope(self.terminal, &lr.os_login.username) {
+            // The connection manager closes itself after a few seconds without a client. When the person
+            // sees the request only after the password, it starts then, in try_start_cm.
+            if !crate::sarvdesk::password_and_click()
+                && !should_use_terminal_os_login_scope(self.terminal, &lr.os_login.username)
+            {
                 self.try_start_cm_ipc();
             }
 
