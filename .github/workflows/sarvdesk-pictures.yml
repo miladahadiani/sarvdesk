@@ -1,20 +1,51 @@
 name: Sarvdesk app pictures
 
-# Opens the three finished Windows apps and takes a picture of each window.
+# Opens the three finished Windows apps with a complete server beside them, connects from the technician's
+# app to a customer's computer, and takes pictures.
 on:
   workflow_dispatch:
   push:
     branches: [sarvdesk-api]
-    paths: ["sarvdesk/tools/app-pictures.ps1", ".github/workflows/sarvdesk-pictures.yml"]
+    paths: ["sarvdesk/tools/app-pictures.ps1", "sarvdesk/tools/together.sh", ".github/workflows/sarvdesk-pictures.yml"]
 
 permissions:
   contents: read
   actions: read
 
 jobs:
+  server:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - name: Put the newest server programs into a small system
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p box/sarvdesk
+          tar -xzf sarvdesk/server/runtime.tar.gz -C box/sarvdesk
+          for part in server idserver; do
+            tag=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq "[.[].tag_name|select(startswith(\"$part-\"))]|max_by(split(\"-\")[1]|tonumber)")
+            echo "$tag"
+            gh release download "$tag" -R "$GITHUB_REPOSITORY" -O - | tar -xz -C box
+          done
+          cp box/sarvdesk-server/apimain box/sarvdesk-idserver/hbb[sr] sarvdesk/tools/together.sh box/sarvdesk/
+          cat > box/Dockerfile <<'EOF'
+          FROM ubuntu:24.04
+          RUN apt-get update && apt-get install -y --no-install-recommends caddy curl ca-certificates
+          COPY sarvdesk /sarvdesk
+          EOF
+          docker build -q -t box box
+          docker export "$(docker create box)" | gzip -1 > box.tar.gz
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: box
+          path: box.tar.gz
+          retention-days: 1
+
   pictures:
+    needs: server
     runs-on: windows-2022
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
       - name: Get the newest finished apps
@@ -27,6 +58,9 @@ jobs:
             gh run download "$run" -R "$GITHUB_REPOSITORY" -n "$app-production" -D apps
           done
           ls -l apps
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: box
       - name: Take the pictures
         shell: powershell
         run: ./sarvdesk/tools/app-pictures.ps1

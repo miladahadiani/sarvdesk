@@ -1,8 +1,20 @@
 # Opens each app in apps\ and saves pictures of its window in pictures\. Only for a throwaway test machine.
 $ErrorActionPreference = 'Stop'
-# The test machine must not appear in the customers' panel, so the real server is out of reach here.
+# The test machine must not appear in the customers' panel, so the real server is out of reach here,
+# and a complete server of our own answers under its name.
 Add-Content "$env:windir\System32\drivers\etc\hosts" "`r`n127.0.0.1 desk.sarvsepid.ir"
 New-NetFirewallRule -DisplayName 'No Sarvdesk server' -Direction Outbound -Action Block -RemoteAddress 37.152.179.32 | Out-Null
+$ErrorActionPreference = 'Continue'
+New-Item -ItemType Directory -Force C:\box, C:\out | Out-Null
+wsl --import box C:\box box.tar.gz --version 1
+$key = (Get-Content sarvdesk\servers\production.json -Raw | ConvertFrom-Json).key
+Start-Process wsl -ArgumentList "-d box -u root -- /bin/bash /sarvdesk/together.sh /sarvdesk /mnt/c/out $key" -WindowStyle Hidden `
+  -RedirectStandardOutput C:\out\box.log -RedirectStandardError C:\out\box.err
+for ($i = 0; $i -lt 60 -and -not (Test-Path C:\out\ready); $i++) { Start-Sleep 2 }
+function Logs { foreach ($f in Get-ChildItem C:\out\*.log, C:\out\*.err) { "== $($f.Name)"; Get-Content $f.FullName -Tail 40 } }
+if (-not (Test-Path C:\out\ready)) { Logs; throw 'The server did not start.' }
+certutil -addstore Root C:\out\root.crt | Out-Null
+$ErrorActionPreference = 'Stop'
 
 Add-Type -AssemblyName System.Drawing, System.Windows.Forms
 Add-Type @'
@@ -70,6 +82,28 @@ foreach ($app in 'Sarvdesk', 'SarvdeskUnattended', 'SarvdeskTechnician') {
     Start-Sleep 3
   }
 }
+# A technician connects to an unattended computer. Both are this machine, so they get different IDs.
+function Config($app, $text, $local) {
+  $config = "$env:APPDATA\$app\config"
+  Remove-Item "$env:APPDATA\$app" -Recurse -Force -ErrorAction SilentlyContinue
+  New-Item -ItemType Directory -Force $config | Out-Null
+  [IO.File]::WriteAllText("$config\$app.toml", $text)
+  [IO.File]::WriteAllText("$config\${app}_local.toml", "[options]`nlang = 'en'`ntheme = 'light'`n$local")
+}
+$screen = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+$login = Get-Content C:\out\login.json -Raw | ConvertFrom-Json
+Config 'SarvdeskUnattended' "id = '900000002'`npassword = 'Together-2026'`n" ''
+Config 'SarvdeskTechnician' "id = '900000001'`n" ("access_token = '$($login.access_token)'`nuser_info = '" + ($login.user | ConvertTo-Json -Compress) + "'`n")
+Start-Process (Get-ChildItem 'apps\SarvdeskUnattended-1*.exe').FullName
+Start-Sleep 30
+Save $screen 'session-1.png'
+Start-Process (Get-ChildItem 'apps\SarvdeskTechnician-1*.exe').FullName -ArgumentList '--connect', '900000002', '--password', 'Together-2026'
+foreach ($n in 2..5) { Start-Sleep 10; Save $screen "session-$n.png" }
+Logs
+foreach ($app in 'SarvdeskUnattended', 'SarvdeskTechnician') {
+  Get-ChildItem "$env:APPDATA\$app\log" -Recurse -File -Filter *.log | ForEach-Object { "== $app $($_.Directory.Name)"; Get-Content $_.FullName -Tail 60 }
+}
+
 # Also in the log, for places that cannot download the pictures.
 foreach ($f in Get-ChildItem pictures\*.png -Exclude *-screen.png) {
   $t = [Convert]::ToBase64String([IO.File]::ReadAllBytes($f.FullName))
