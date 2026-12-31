@@ -29,6 +29,13 @@ for /l %%i in (1,1,24) do (
 )
 exit /b 1`
 
+const makeCertificate = String.raw`$cert = New-SelfSignedCertificate -Type CodeSigningCert -Subject "CN=Sarvsepid Company" -KeyAlgorithm RSA -KeyLength 3072 -HashAlgorithm SHA256 -NotAfter (Get-Date).AddYears(5) -CertStoreLocation Cert:\CurrentUser\My
+Export-Certificate -Cert $cert -FilePath .\sarvsepid.cer
+Export-PfxCertificate -Cert $cert -FilePath .\sarvsepid-private.pfx -Password (Read-Host -AsSecureString "New password for the backup")`
+
+const signApps = String.raw`$cert = Get-ChildItem Cert:\CurrentUser\My -CodeSigningCert | Where-Object Subject -eq "CN=Sarvsepid Company" | Sort-Object NotAfter | Select-Object -Last 1
+Get-ChildItem .\Sarvdesk*.exe | ForEach-Object { Set-AuthenticodeSignature $_.FullName -Certificate $cert -HashAlgorithm SHA256 -TimestampServer http://timestamp.digicert.com }`
+
 export const forTechnicians = ['overview', 'map', 'support', 'requests', 'books', 'unattended', 'deploy', 'apps', 'first-day', 'my-pages', 'account', 'two-factor', 'report', 'firewall', 'mikrotik', 'problems']
 
 export const helpTopics = [
@@ -218,6 +225,28 @@ export const helpTopics = [
         ['How do I roll out a new version?', 'Put the new file in the folder and change its name in the script. The line that starts with if exist skips computers that already have the app, so leave that first one out until every computer is updated.'],
         ['The computer does not appear', 'Run gpresult /r /scope computer as administrator there to see whether the policy arrived. Then check that the computer can read the shared folder and reach {server}.'],
         ['Many computers became Not approved', 'Select them under All computers and put them in the customer\'s group. That approves them all at once.'],
+      ] },
+    ],
+  },
+  {
+    id: 'signing', title: 'Sign the apps for Active Directory customers', words: 'certificate signature code signing publisher unknown trusted gpo self-signed smartscreen امضا گواهی ناشر ناشناس signature certificat éditeur inconnu', body: [
+      { p: 'With your own free certificate, Windows shows Sarvsepid Company as the publisher instead of an unknown one. This works only on computers where the certificate is installed, so it is for customers with Active Directory.' },
+      { p: 'Once, make the certificate. On your own Windows computer, open PowerShell in an empty folder and run this. It asks for a new password.' },
+      { code: makeCertificate, copy: 'Copy the commands' },
+      { p: 'For every new version, put the apps in that folder and run this:' },
+      { code: signApps, copy: 'Copy the commands' },
+      { p: 'At the customer, in Group Policy Management:' },
+      { steps: [
+        'Create a policy for the OU that holds the computers, or use the one that installs Sarvdesk.',
+        'Open Computer Configuration > Policies > Windows Settings > Security Settings > Public Key Policies.',
+        'Import sarvsepid.cer under Trusted Root Certification Authorities, and again under Trusted Publishers.',
+        'Run gpupdate /force on one computer. In the properties of the app, the Digital Signatures tab must say that the signature is OK.',
+      ] },
+      { qa: [
+        ['Which file must stay secret?', 'sarvsepid-private.pfx. Whoever has it and its password can sign any program in your name, and your customers’ computers would trust it. Keep it offline, and never send it or upload it. Customers get only sarvsepid.cer.'],
+        ['PowerShell says UnknownError after signing', 'That is normal while your own computer does not trust the certificate. The file is signed.'],
+        ['Does this help customers without Active Directory?', 'No. They still see the warning about an unknown publisher. That needs a certificate from a public company. Do not ask customers to install yours by hand.'],
+        ['Is the installed program signed too?', 'No, only the file that you hand out. A rule that allows programs by publisher, such as AppLocker, does not cover the installed one.'],
       ] },
     ],
   },
@@ -484,7 +513,7 @@ export const helpTopics = [
         ['Can customers ask for a Mac or phone version?', 'Yes. The page says that only Windows is available now, and has a form. What they write arrives under Messages, and by email when email alerts are on.'],
         ['Where do technicians get their app?', 'They sign in to this panel and open Apps. The Technician app is never on the public page.'],
         ['What do people who get an app have to know about the license?', 'Sarvdesk is based on RustDesk and has the same license, AGPL-3.0. They may ask for the source, and the page {server}/license says where it is. Tell customers that address, for example in your contract.'],
-        ['Windows shows a warning about an unknown publisher', 'It appears until the apps are signed with your company\'s certificate.'],
+        ['Windows shows a warning about an unknown publisher', 'It appears until the apps are signed. For customers with Active Directory, see Sign the apps for Active Directory customers.'],
         ['The new version has a problem', 'Upload the previous file again. Keep a copy of every version you publish.'],
       ] },
     ],

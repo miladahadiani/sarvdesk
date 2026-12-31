@@ -1,0 +1,53 @@
+name: Sarvdesk signing commands
+
+# Runs the signing commands from the panel's Help with a throwaway certificate on a real app.
+on:
+  workflow_dispatch:
+  push:
+    branches: [sarvdesk-api]
+    paths: ["sarvdesk/panel/src/views/help/content.js", ".github/workflows/sarvdesk-signing.yml"]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  sign:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - name: Get a finished app and the commands
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/sarvdesk-windows.yml/runs?status=success&branch=sarvdesk&per_page=1" --jq '.workflow_runs[0].id')
+          mkdir box
+          for app in Sarvdesk SarvdeskUnattended; do gh run download "$run" -R "$GITHUB_REPOSITORY" -n "$app-production" -D box; done
+          cp sarvdesk/panel/src/views/help/content.js content.mjs
+          node --input-type=module -e "
+            import { helpTopics } from './content.mjs'; import fs from 'fs'
+            helpTopics.find(t => t.id === 'signing').body.filter(b => b.code).forEach((b, i) => fs.writeFileSync('box/' + (i + 1) + '.ps1', b.code))"
+      - name: Sign, trust and start
+        shell: powershell
+        run: |
+          cd box
+          function Read-Host { ConvertTo-SecureString 'throwaway-test' -AsPlainText -Force }
+          . .\1.ps1
+          . .\2.ps1 | Format-List Path, Status, StatusMessage
+          $apps = Get-ChildItem .\Sarvdesk*.exe
+          foreach ($a in $apps) { if (-not (Get-AuthenticodeSignature $a).SignerCertificate) { throw "$a is not signed" } }
+          foreach ($store in 'Root', 'TrustedPublisher') { Import-Certificate .\sarvsepid.cer -CertStoreLocation Cert:\LocalMachine\$store | Out-Null }
+          foreach ($a in $apps) {
+            $s = Get-AuthenticodeSignature $a
+            "$($a.Name): $($s.Status), $($s.SignerCertificate.Subject), time stamp $([bool]$s.TimeStamperCertificate)"
+            if ($s.Status -ne 'Valid' -or -not $s.TimeStamperCertificate) { throw "The signature of $a is not good." }
+          }
+          if (-not (Test-Path .\sarvsepid-private.pfx)) { throw 'No backup of the key.' }
+          New-NetFirewallRule -DisplayName 'No Sarvdesk server' -Direction Outbound -Action Block -RemoteAddress 37.152.179.32 | Out-Null
+          Start-Process (Get-ChildItem .\Sarvdesk-1*.exe).FullName
+          Start-Sleep 25
+          if (-not (Get-Process Sarvdesk -ErrorAction SilentlyContinue)) { throw 'The signed app does not start.' }
+          'The signed app starts.'
+          Get-Process Sarvdesk* | Stop-Process -Force

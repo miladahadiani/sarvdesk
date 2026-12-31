@@ -451,10 +451,6 @@
   "Windows affiche un avertissement sur un éditeur inconnu",
   "ویندوز هشدار ناشر ناشناس می‌دهد"
  ],
- "It appears until the apps are signed with your company's certificate.": [
-  "Il apparaît tant que les applications ne sont pas signées avec le certificat de votre entreprise.",
-  "تا وقتی برنامه‌ها با گواهی شرکت شما امضا نشده باشند این هشدار دیده می‌شود."
- ],
  "The new version has a problem": [
   "La nouvelle version a un problème",
   "نسخهٔ تازه مشکل دارد"
@@ -4106,5 +4102,81 @@
  "No. The list of places is on your own server, and no address is sent anywhere.": [
   "Non. La liste des lieux est sur votre propre serveur et aucune adresse n’est envoyée ailleurs.",
   "نه. فهرست مکان‌ها روی سرور خودتان است و هیچ نشانی‌ای به جایی فرستاده نمی‌شود."
+ ],
+ "Sign the apps for Active Directory customers": [
+  "Signer les applications pour les clients Active Directory",
+  "امضای برنامه‌ها برای مشتری‌های دارای اکتیو دایرکتوری"
+ ],
+ "With your own free certificate, Windows shows Sarvsepid Company as the publisher instead of an unknown one. This works only on computers where the certificate is installed, so it is for customers with Active Directory.": [
+  "Avec votre propre certificat gratuit, Windows affiche Sarvsepid Company comme éditeur au lieu d’un éditeur inconnu. Cela fonctionne seulement sur les ordinateurs où le certificat est installé, donc pour les clients qui ont Active Directory.",
+  "با گواهی رایگان خودتان، ویندوز به‌جای ناشر ناشناس نام Sarvsepid Company را نشان می‌دهد. این فقط روی رایانه‌هایی کار می‌کند که گواهی روی آن‌ها نصب شده، پس برای مشتری‌های دارای اکتیو دایرکتوری است."
+ ],
+ "Once, make the certificate. On your own Windows computer, open PowerShell in an empty folder and run this. It asks for a new password.": [
+  "Une seule fois, créez le certificat. Sur votre propre ordinateur Windows, ouvrez PowerShell dans un dossier vide et exécutez ceci. Un nouveau mot de passe est demandé.",
+  "فقط یک بار گواهی را بسازید. روی رایانهٔ ویندوزی خودتان PowerShell را در یک پوشهٔ خالی باز کنید و این را اجرا کنید. یک رمز تازه می‌پرسد."
+ ],
+ "Copy the commands": [
+  "Copier les commandes",
+  "کپی دستورها"
+ ],
+ "For every new version, put the apps in that folder and run this:": [
+  "Pour chaque nouvelle version, placez les applications dans ce dossier et exécutez ceci :",
+  "برای هر نسخهٔ تازه، برنامه‌ها را در همان پوشه بگذارید و این را اجرا کنید:"
+ ],
+ "At the customer, in Group Policy Management:": [
+  "Chez le client, dans Gestion des stratégies de groupe :",
+  "نزد مشتری، در Group Policy Management:"
+ ],
+ "Create a policy for the OU that holds the computers, or use the one that installs Sarvdesk.": [
+  "Créez une stratégie pour l’unité d’organisation qui contient les ordinateurs, ou utilisez celle qui installe Sarvdesk.",
+  "برای OU رایانه‌ها یک پالیسی بسازید، یا از همان پالیسی نصب سرودسک استفاده کنید."
+ ],
+ "Open Computer Configuration > Policies > Windows Settings > Security Settings > Public Key Policies.": [
+  "Ouvrez Computer Configuration > Policies > Windows Settings > Security Settings > Public Key Policies.",
+  "مسیر Computer Configuration > Policies > Windows Settings > Security Settings > Public Key Policies را باز کنید."
+ ],
+ "Import sarvsepid.cer under Trusted Root Certification Authorities, and again under Trusted Publishers.": [
+  "Importez sarvsepid.cer sous Trusted Root Certification Authorities, puis de nouveau sous Trusted Publishers.",
+  "فایل sarvsepid.cer را در Trusted Root Certification Authorities و یک بار هم در Trusted Publishers وارد کنید."
+ ],
+ "Run gpupdate /force on one computer. In the properties of the app, the Digital Signatures tab must say that the signature is OK.": [
+  "Exécutez gpupdate /force sur un ordinateur. Dans les propriétés de l’application, l’onglet Signatures numériques doit indiquer que la signature est valide.",
+  "روی یک رایانه gpupdate /force را اجرا کنید. در ویژگی‌های برنامه، زبانهٔ Digital Signatures باید بگوید که امضا درست است."
+ ],
+ "Which file must stay secret?": [
+  "Quel fichier doit rester secret ?",
+  "کدام فایل باید محرمانه بماند؟"
+ ],
+ "sarvsepid-private.pfx. Whoever has it and its password can sign any program in your name, and your customers’ computers would trust it. Keep it offline, and never send it or upload it. Customers get only sarvsepid.cer.": [
+  "sarvsepid-private.pfx. Quiconque possède ce fichier et son mot de passe peut signer n’importe quel programme en votre nom, et les ordinateurs de vos clients lui feraient confiance. Gardez-le hors ligne, sans jamais l’envoyer ni le téléverser. Les clients reçoivent seulement sarvsepid.cer.",
+  "فایل sarvsepid-private.pfx. هر کس آن و رمزش را داشته باشد می‌تواند هر برنامه‌ای را به نام شما امضا کند و رایانهٔ مشتری‌ها به آن اعتماد می‌کند. آن را آفلاین نگه دارید و هرگز نفرستید و بارگذاری نکنید. به مشتری فقط sarvsepid.cer بدهید."
+ ],
+ "PowerShell says UnknownError after signing": [
+  "PowerShell affiche UnknownError après la signature",
+  "PowerShell بعد از امضا UnknownError نشان می‌دهد"
+ ],
+ "That is normal while your own computer does not trust the certificate. The file is signed.": [
+  "C’est normal tant que votre propre ordinateur ne fait pas confiance au certificat. Le fichier est signé.",
+  "تا وقتی رایانهٔ خودتان به گواهی اعتماد ندارد، این عادی است. فایل امضا شده است."
+ ],
+ "Does this help customers without Active Directory?": [
+  "Est-ce utile aux clients sans Active Directory ?",
+  "آیا برای مشتری بدون اکتیو دایرکتوری فایده دارد؟"
+ ],
+ "No. They still see the warning about an unknown publisher. That needs a certificate from a public company. Do not ask customers to install yours by hand.": [
+  "Non. Ils voient toujours l’avertissement sur un éditeur inconnu. Il faut pour cela un certificat d’une autorité publique. Ne demandez pas aux clients d’installer le vôtre à la main.",
+  "نه. آن‌ها هنوز هشدار ناشر ناشناس را می‌بینند. برای آن گواهی یک شرکت معتبر عمومی لازم است. از مشتری نخواهید گواهی شما را دستی نصب کند."
+ ],
+ "Is the installed program signed too?": [
+  "Le programme installé est-il signé aussi ?",
+  "آیا برنامهٔ نصب‌شده هم امضا دارد؟"
+ ],
+ "No, only the file that you hand out. A rule that allows programs by publisher, such as AppLocker, does not cover the installed one.": [
+  "Non, seulement le fichier que vous distribuez. Une règle qui autorise les programmes par éditeur, comme AppLocker, ne couvre pas le programme installé.",
+  "نه، فقط فایلی که تحویل می‌دهید. قانونی که برنامه‌ها را بر اساس ناشر مجاز می‌کند، مثل AppLocker، شامل برنامهٔ نصب‌شده نمی‌شود."
+ ],
+ "It appears until the apps are signed. For customers with Active Directory, see Sign the apps for Active Directory customers.": [
+  "Il apparaît tant que les applications ne sont pas signées. Pour les clients avec Active Directory, voyez Signer les applications pour les clients Active Directory.",
+  "تا وقتی برنامه‌ها امضا نشده‌اند نشان داده می‌شود. برای مشتری‌های دارای اکتیو دایرکتوری، بخش «امضای برنامه‌ها برای مشتری‌های دارای اکتیو دایرکتوری» را ببینید."
  ]
 }

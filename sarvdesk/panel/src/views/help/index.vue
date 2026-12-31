@@ -81,7 +81,7 @@
   const groups = computed(() => [
     [L('Start here'), ['pages', 'overview', 'map', 'start', 'support']],
     [L('Computers'), ['computers-menu', 'all-computers', 'customer-access', 'books']],
-    [L('Helping customers'), ['requests', 'unattended', 'deploy', 'apps']],
+    [L('Helping customers'), ['requests', 'unattended', 'deploy', 'signing', 'apps']],
     [L('Your team'), ['team-pages', 'people', 'access', 'first-day', 'leaving', 'my-pages', 'account', 'two-factor', 'report', 'activity-pages', 'history']],
     [L('The customer\'s network'), ['firewall', 'mikrotik']],
     [L('Your server'), ['server', 'security', 'strangers', 'alerts', 'status', 'updates', 'backup', 'move', 'server-tools', 'care', 'problems']],
