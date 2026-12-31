@@ -1,0 +1,37 @@
+name: Sarvdesk app pictures
+
+# Opens the three finished Windows apps and takes a picture of each window.
+on:
+  workflow_dispatch:
+  push:
+    branches: [sarvdesk-api]
+    paths: ["sarvdesk/tools/app-pictures.ps1", ".github/workflows/sarvdesk-pictures.yml"]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  pictures:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - name: Get the newest finished apps
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/sarvdesk-windows.yml/runs?status=success&branch=sarvdesk&per_page=1" --jq '.workflow_runs[0].id')
+          for app in Sarvdesk SarvdeskUnattended SarvdeskTechnician; do
+            gh run download "$run" -R "$GITHUB_REPOSITORY" -n "$app-production" -D apps
+          done
+          ls -l apps
+      - name: Take the pictures
+        shell: powershell
+        run: ./sarvdesk/tools/app-pictures.ps1
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        if: always()
+        with:
+          name: app-pictures
+          path: pictures/*
