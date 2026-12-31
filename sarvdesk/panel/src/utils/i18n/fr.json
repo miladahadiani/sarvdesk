@@ -785,5 +785,8 @@
   },
   "Report": {
     "One": "Rapports"
+  },
+  "Map": {
+    "One": "Carte"
   }
 }

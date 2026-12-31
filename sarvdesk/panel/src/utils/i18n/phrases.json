@@ -3986,5 +3986,125 @@
  "Nothing. Users, all computers, sign-ins, alerts and the server are for admins.": [
   "Rien. Les utilisateurs, tous les ordinateurs, les connexions, les alertes et le serveur sont réservés aux administrateurs.",
   "هیچ. کاربران، همهٔ رایانه‌ها، ورودها، هشدارها و سرور فقط برای مدیران است."
+ ],
+ "Online computers on a map": [
+  "Ordinateurs en ligne sur une carte",
+  "رایانه‌های آنلاین روی نقشه"
+ ],
+ "Zoom in": [
+  "Agrandir",
+  "بزرگ‌تر"
+ ],
+ "Zoom out": [
+  "Réduire",
+  "کوچک‌تر"
+ ],
+ "My customers": [
+  "Mes clients",
+  "مشتریان من"
+ ],
+ "Whole world": [
+  "Monde entier",
+  "همهٔ جهان"
+ ],
+ "Places come from internet addresses, so they are approximate.": [
+  "Les lieux viennent des adresses Internet : ils sont approximatifs.",
+  "مکان‌ها از روی نشانی اینترنت به دست می‌آیند و تقریبی هستند."
+ ],
+ "Click on the map where this customer is, and write the name of the place.": [
+  "Cliquez sur la carte à l’endroit où se trouve ce client et écrivez le nom du lieu.",
+  "روی نقشه جای این مشتری را بزنید و نام آن محل را بنویسید."
+ ],
+ "Name of the place, for example Shiraz": [
+  "Nom du lieu, par exemple Chiraz",
+  "نام محل، مثلاً شیراز"
+ ],
+ "Name of the place": [
+  "Nom du lieu",
+  "نام محل"
+ ],
+ "Set the place of this group": [
+  "Définir le lieu de ce groupe",
+  "تعیین محل این گروه"
+ ],
+ "Change the place of this group": [
+  "Changer le lieu de ce groupe",
+  "تغییر محل این گروه"
+ ],
+ "Use the internet address again": [
+  "Utiliser de nouveau l’adresse Internet",
+  "استفادهٔ دوباره از نشانی اینترنت"
+ ],
+ "No computer is online now.": [
+  "Aucun ordinateur n’est en ligne.",
+  "اکنون هیچ رایانه‌ای آنلاین نیست."
+ ],
+ "Place not known": [
+  "Lieu inconnu",
+  "محل نامعلوم"
+ ],
+ "Map": [
+  "Carte",
+  "نقشه"
+ ],
+ "See where the online computers are": [
+  "Voir où sont les ordinateurs en ligne",
+  "دیدن محل رایانه‌های آنلاین"
+ ],
+ "The online computers of their groups.": [
+  "Les ordinateurs en ligne de ses groupes.",
+  "رایانه‌های آنلاین گروه‌های خودش."
+ ],
+ "The map of online computers": [
+  "La carte des ordinateurs en ligne",
+  "نقشهٔ رایانه‌های آنلاین"
+ ],
+ "Map shows the computers that are online now, and refreshes every 30 seconds. The number in a dot is how many there are. An admin sees all of them, and a technician those of their own groups.": [
+  "Carte montre les ordinateurs en ligne et s’actualise toutes les 30 secondes. Le nombre dans un point indique combien il y en a. Un administrateur les voit tous, un technicien ceux de ses propres groupes.",
+  "نقشه رایانه‌های آنلاین را نشان می‌دهد و هر ۳۰ ثانیه تازه می‌شود. عدد داخل هر نقطه تعداد رایانه‌هاست. مدیر همه را می‌بیند و کارشناس رایانه‌های گروه‌های خودش را."
+ ],
+ "Click a dot or a place in the list to see its computers, with their group and ID.": [
+  "Cliquez sur un point ou un lieu de la liste pour voir ses ordinateurs, avec leur groupe et leur ID.",
+  "روی یک نقطه یا یک محل در فهرست بزنید تا رایانه‌های آن را با گروه و شناسه ببینید."
+ ],
+ "Choose a customer group to see only that one.": [
+  "Choisissez un groupe de clients pour ne voir que celui-ci.",
+  "یک گروه مشتری را انتخاب کنید تا فقط همان را ببینید."
+ ],
+ "Zoom with the mouse wheel or + and −, and drag the map to move it. My customers goes back to where most computers are.": [
+  "Zoomez avec la molette ou + et −, et faites glisser la carte pour la déplacer. Mes clients revient là où se trouvent la plupart des ordinateurs.",
+  "با چرخ موس یا دکمه‌های + و − نقشه را بزرگ و کوچک کنید و برای جابه‌جایی آن را بکشید. «مشتریان من» به جایی برمی‌گردد که بیشتر رایانه‌ها هستند."
+ ],
+ "Why is a computer in the wrong city?": [
+  "Pourquoi un ordinateur est-il dans la mauvaise ville ?",
+  "چرا رایانه‌ای در شهر اشتباه است؟"
+ ],
+ "The place is a guess from the internet address, and many providers use addresses of another city, often Tehran. It is never an exact location. A VPN shows the place of the VPN.": [
+  "Le lieu est estimé d’après l’adresse Internet, et beaucoup de fournisseurs utilisent des adresses d’une autre ville, souvent Téhéran. Ce n’est jamais une position exacte. Un VPN montre le lieu du VPN.",
+  "محل از روی نشانی اینترنت حدس زده می‌شود و بسیاری از شرکت‌های اینترنت نشانی شهر دیگری، اغلب تهران، را به کار می‌برند. این هرگز محل دقیق نیست. با VPN محل VPN نشان داده می‌شود."
+ ],
+ "How do I correct it?": [
+  "Comment le corriger ?",
+  "چگونه آن را درست کنم؟"
+ ],
+ "Choose the customer group on the map, then Set the place of this group. Click on the map, write the name and save. All computers of that group are shown there from then on. Only admins can do this.": [
+  "Choisissez le groupe de clients sur la carte, puis Définir le lieu de ce groupe. Cliquez sur la carte, écrivez le nom et enregistrez. Tous les ordinateurs de ce groupe y sont alors affichés. Seuls les administrateurs peuvent le faire.",
+  "در نقشه گروه مشتری و سپس «تعیین محل این گروه» را بزنید. روی نقشه کلیک کنید، نام را بنویسید و ذخیره کنید. از آن پس همهٔ رایانه‌های آن گروه آنجا نمایش داده می‌شوند. فقط مدیر می‌تواند این کار را بکند."
+ ],
+ "What does Place not known mean?": [
+  "Que veut dire Lieu inconnu ?",
+  "«محل نامعلوم» یعنی چه؟"
+ ],
+ "The address is a local one, uses IPv6, or is not in the list of places. Such computers are only in the list on the side.": [
+  "L’adresse est locale, en IPv6 ou absente de la liste des lieux. Ces ordinateurs apparaissent seulement dans la liste à côté.",
+  "نشانی محلی یا IPv6 است یا در فهرست مکان‌ها نیست. این رایانه‌ها فقط در فهرست کنار نقشه هستند."
+ ],
+ "Does anybody else learn where my customers are?": [
+  "Quelqu’un d’autre apprend-il où sont mes clients ?",
+  "آیا کس دیگری از محل مشتری‌های من باخبر می‌شود؟"
+ ],
+ "No. The list of places is on your own server, and no address is sent anywhere.": [
+  "Non. La liste des lieux est sur votre propre serveur et aucune adresse n’est envoyée ailleurs.",
+  "نه. فهرست مکان‌ها روی سرور خودتان است و هیچ نشانی‌ای به جایی فرستاده نمی‌شود."
  ]
 }

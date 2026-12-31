@@ -54,6 +54,7 @@ def start(data, ours, *env):
     for e in env:
         args += ["-e", e]
     if ours:
+        args += ["-v", f"{places}:/app/places:ro"]
         args += ["-v", f"{server_data}:/app/server-data:ro", "-v", f"{host}/ask:/app/host/ask", "-v", f"{host}/state:/app/host/state:ro"]
         args += ["-v", f"{BINARY}:/app/apimain:ro"]
     docker(*args, IMAGE)
@@ -152,6 +153,8 @@ def make_due():
 data = tempfile.mkdtemp()
 server_data = tempfile.mkdtemp()
 host = tempfile.mkdtemp()
+places = tempfile.mkdtemp()
+os.chmod(places, 0o755)
 os.makedirs(f"{host}/ask")
 os.makedirs(f"{host}/state")
 # Stands in for the relay, so that one of the two services runs.
@@ -606,6 +609,30 @@ try:
     for i in ids.values():
         call("/api/admin/messages/delete", {"id": i}, token)
 
+    # The map: online computers, where their address or their group says they are.
+    PLACES = [["", "", "", 0, 0], ["Shiraz", "Fars", "IR", 29.62, 52.53], ["", "Ontario", "CA", 44, -79]]
+    def places_file(where):
+        table, first = json.dumps(PLACES).encode(), [0, 5 << 24, (5 << 24) + 256, 70 << 24, 71 << 24]
+        with open(where, "wb") as f:
+            f.write(b"SDPLACE1" + struct.pack("<II", 5, len(table)) + struct.pack("<10I", *first, 0, 1, 0, 2, 0) + table)
+    onmap = lambda t=token: {x["id"]: x for x in call("/api/admin/map", token=t)[1]["data"]["list"] if x["id"] in rows}
+    beat = lambda i, ip: call("/api/heartbeat", {"id": i, "uuid": "u" + i, "ver": 1}, ip=ip)
+    check("computers that are not online are not on the map", onmap() == {})
+    beat("800000001", "5.0.0.77"), beat("800000002", "70.1.2.3"), beat("800000003", "5.0.1.0")
+    check("without the file of places they are listed without one", len(onmap()) == 3 and {x["by"] for x in onmap().values()} == {""}, onmap())
+    places_file(places + "/places.bin")
+    seen_at = lambda t=token: {i: (x["place"], x["country"], x["by"]) for i, x in onmap(t).items()}
+    check("the address tells the place", seen_at() == {"800000001": ("Shiraz", "IR", "address"), "800000002": ("Ontario", "CA", "address"), "800000003": ("", "", "")}, seen_at())
+    check("a technician sees only their own groups there", access(limited=True, access_groups=[g1]) and list(seen_at(tech_token)) == ["800000001"], seen_at(tech_token))
+    check("an admin can say where a group is", admin("map/group", id=g1, name="Yazd", lat=31.9, lon=54.37)["code"] == 0 and seen_at()["800000001"] == ("Yazd", "", "group") and onmap()["800000001"]["lat"] == 31.9, seen_at())
+    check("renaming the group keeps that", admin("device_group/update", id=g1, name="Bank 2")["code"] == 0 and seen_at()["800000001"][0] == "Yazd")
+    check("wrong places are refused", all(admin("map/group", **{"id": g1, "name": "x", "lat": 1, "lon": 1, **k})["code"] == 101 for k in ({"lat": 91}, {"lon": -181}, {"name": "x" * 61}, {"id": 0}, {"id": 9999})))
+    check("without a name the address decides again", admin("map/group", id=g1, name="")["code"] == 0 and seen_at()["800000001"][0] == "Shiraz")
+    with open(places + "/places.bin", "wb") as f:
+        f.write(b"SDPLACE1 broken")
+    os.utime(places + "/places.bin", (1, 1))
+    check("a broken file does no harm", len(onmap()) == 3 and onmap()["800000001"]["by"] == "", onmap())
+
     # Nothing about other computers and people leaks another way.
     access(limited=True, access_groups=[g1])
     call("/api/admin/messages/toBook", {"book": 0, "computer": "800000002", "name": "x", "note": ""}, tech_token)
@@ -619,7 +646,7 @@ try:
     check("the server's details are for admins", not conf(tech_token)["key"] and not conf(tech_token)["id_server"] and "key" in conf(token), conf(tech_token))
 
     # Every command of the server, tried by a technician. A new one is refused here until it is added on purpose.
-    allowed = {"/api/admin/" + p for p in """apps apps/file messages messages/open messages/done messages/take messages/reply messages/books messages/toBook report report/note
+    allowed = {"/api/admin/" + p for p in """map apps apps/file messages messages/open messages/done messages/take messages/reply messages/books messages/toBook report report/note
         config/admin config/server config/app login login/2fa login-options logout captcha oidc/auth oidc/auth-query user/register
         user/current user/changeCurPwd user/2fa user/2fa/recovery user/2fa/reset user/myOauth user/groupUsers address_book/shareByWebClient peer/simpleData
         oauth/confirm oauth/bind oauth/bindConfirm oauth/unbind oauth/info""".split()}

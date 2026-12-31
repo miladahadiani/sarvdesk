@@ -48,5 +48,8 @@ export const saveAccessAddress = data => post('/access/address', data)
 export const deleteAccessAddress = id => post('/access/address/delete', { id })
 export const decideComputers = (ids, state) => post('/access/computers', { ids, state })
 
+export const onlineMap = () => request({ url: '/map' })
+export const setGroupPlace = data => post('/map/group', data)
+
 export const report = (from, to) => request({ url: '/report', params: { from, to } })
 export const saveReportNote = (ids, note) => post('/report/note', { ids, note })

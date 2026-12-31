@@ -26,7 +26,7 @@
   import Tree from '@/components/brand/tree.vue'
 
   const layout = [
-    { title: '', names: ['Overview', 'Messages', 'Apps', 'Help'] },
+    { title: '', names: ['Overview', 'Map', 'Messages', 'Apps', 'Help'] },
     { title: 'NavComputers', names: ['Peer', 'DeviceGroup', 'CustomerAccess', 'UserAddressBook', 'UserAddressBookName', 'UserTag'] },
     { title: 'NavPeople', names: ['UserList', 'UserGroup', 'UserToken', 'Oauth'] },
     { title: 'NavActivity', names: ['Report', 'AuditConn', 'AuditFile', 'LoginLog', 'ShareRecord'] },

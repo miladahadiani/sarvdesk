@@ -23,7 +23,7 @@
 
   // Where the help explains each page.
   const TOPICS = {
-    Overview: 'overview', Messages: 'requests', Alerts: 'alerts', Apps: 'apps', Peer: 'all-computers', DeviceGroup: 'access', CustomerAccess: 'customer-access',
+    Overview: 'overview', Map: 'map', Messages: 'requests', Alerts: 'alerts', Apps: 'apps', Peer: 'all-computers', DeviceGroup: 'access', CustomerAccess: 'customer-access',
     UserAddressBook: 'books', UserAddressBookName: 'books', UserTag: 'books', UserList: 'team-pages', UserAdd: 'team-pages', UserEdit: 'team-pages', UserGroup: 'team-pages', UserToken: 'team-pages', Oauth: 'team-pages',
     Report: 'report', AuditConn: 'activity-pages', AuditFile: 'activity-pages', LoginLog: 'activity-pages', ServerStatus: 'status', UbuntuUpdates: 'updates', EmailAlerts: 'alerts', Backup: 'backup', ServerCmd: 'server-tools',
     MyInfo: 'my-pages', MyPeer: 'my-pages', MyAddressBookList: 'my-pages', MyAddressBookCollection: 'my-pages', MyTagList: 'my-pages', MyLoginLog: 'my-pages',

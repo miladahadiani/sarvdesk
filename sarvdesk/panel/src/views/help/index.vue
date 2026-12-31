@@ -79,7 +79,7 @@
   const rulesText = computed(() => translate(firewallRules).map(r => r.join(' | ')).join('\n'))
   // The order in the menu is also the order on the page.
   const groups = computed(() => [
-    [L('Start here'), ['pages', 'overview', 'start', 'support']],
+    [L('Start here'), ['pages', 'overview', 'map', 'start', 'support']],
     [L('Computers'), ['computers-menu', 'all-computers', 'customer-access', 'books']],
     [L('Helping customers'), ['requests', 'unattended', 'deploy', 'apps']],
     [L('Your team'), ['team-pages', 'people', 'access', 'first-day', 'leaving', 'my-pages', 'account', 'two-factor', 'report', 'activity-pages', 'history']],

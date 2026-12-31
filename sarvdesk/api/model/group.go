@@ -20,6 +20,10 @@ type GroupList struct {
 type DeviceGroup struct {
 	IdModel
 	Name string `json:"name" gorm:"default:'';not null;"`
+	// Where its computers are on the map, when an admin has set it.
+	Place string  `json:"place" gorm:"default:'';not null;"`
+	Lat   float64 `json:"lat" gorm:"default:0;not null;"`
+	Lon   float64 `json:"lon" gorm:"default:0;not null;"`
 	TimeModel
 }
 

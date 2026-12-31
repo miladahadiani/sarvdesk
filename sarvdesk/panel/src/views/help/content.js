@@ -29,13 +29,14 @@ for /l %%i in (1,1,24) do (
 )
 exit /b 1`
 
-export const forTechnicians = ['overview', 'support', 'requests', 'books', 'unattended', 'deploy', 'apps', 'first-day', 'my-pages', 'account', 'two-factor', 'report', 'firewall', 'mikrotik', 'problems']
+export const forTechnicians = ['overview', 'map', 'support', 'requests', 'books', 'unattended', 'deploy', 'apps', 'first-day', 'my-pages', 'account', 'two-factor', 'report', 'firewall', 'mikrotik', 'problems']
 
 export const helpTopics = [
   {
     id: 'pages', title: 'What each page is for', body: [
       { head: ['Part of the menu', 'Use it to'], rows: [
         ['Overview', 'See what is online and what happened lately'],
+        ['Map', 'See where the online computers are'],
         ['Messages', 'Answer help requests from the app and messages from the download page'],
         ['Alerts', 'See everything the server warned you about'],
         ['Apps', 'Copy the customers\' download link, and publish new versions'],
@@ -54,6 +55,22 @@ export const helpTopics = [
         ['Online now', 'Computers that reported to the server in the last minute'],
         ['Recent connections', 'The last six sessions. Show all opens the full list.'],
         ['Server details', 'Only for admins: the addresses and public key of your server. The Sarvdesk apps have them built in, so normally nobody has to type them.'],
+      ] },
+    ],
+  },
+  {
+    id: 'map', title: 'The map of online computers', words: 'location city country place geo network نقشه مکان شهر carte lieu ville', body: [
+      { p: 'Map shows the computers that are online now, and refreshes every 30 seconds. The number in a dot is how many there are. An admin sees all of them, and a technician those of their own groups.' },
+      { steps: [
+        'Click a dot or a place in the list to see its computers, with their group and ID.',
+        'Choose a customer group to see only that one.',
+        'Zoom with the mouse wheel or + and −, and drag the map to move it. My customers goes back to where most computers are.',
+      ] },
+      { qa: [
+        ['Why is a computer in the wrong city?', 'The place is a guess from the internet address, and many providers use addresses of another city, often Tehran. It is never an exact location. A VPN shows the place of the VPN.'],
+        ['How do I correct it?', 'Choose the customer group on the map, then Set the place of this group. Click on the map, write the name and save. All computers of that group are shown there from then on. Only admins can do this.'],
+        ['What does Place not known mean?', 'The address is a local one, uses IPv6, or is not in the list of places. Such computers are only in the list on the side.'],
+        ['Does anybody else learn where my customers are?', 'No. The list of places is on your own server, and no address is sent anywhere.'],
       ] },
     ],
   },
@@ -307,6 +324,7 @@ export const helpTopics = [
       ] },
       { head: ['Page', 'What a technician sees'], rows: [
         ['Messages', 'Requests from the computers in their groups. No messages from the download page.'],
+        ['Map', 'The online computers of their groups.'],
         ['Reports', 'Supports of the computers in their groups, also those by colleagues.'],
         ['Address books', 'Their own books, and books that were shared with them.'],
         ['Apps', 'Downloading only.'],

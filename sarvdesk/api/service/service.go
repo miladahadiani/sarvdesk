@@ -31,6 +31,7 @@ type Service struct {
 	*HelpRequestService
 	*AccessService
 	*ReportService
+	*PlaceService
 	*SystemService
 	*HostService
 }

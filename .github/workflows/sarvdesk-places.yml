@@ -1,0 +1,33 @@
+name: Sarvdesk places
+
+# Makes the file behind the panel's map from DB-IP's free list of cities (CC BY 4.0).
+on:
+  workflow_dispatch:
+  push:
+    branches: [sarvdesk-api]
+    paths: ["sarvdesk/api/make_places.py", ".github/workflows/sarvdesk-places.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  places:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          persist-credentials: false
+      - run: |
+          pip install --break-system-packages maxminddb==3.3.0
+          npm pack @ip-location-db/dbip-city-mmdb@2.3.2026060513
+          tar -xzf ip-location-db-dbip-city-mmdb-*.tgz
+          python3 sarvdesk/api/make_places.py package/dbip-city-ipv4.mmdb places.bin
+          mkdir sarvdesk-places && cp places.bin package/DBIP-LICENSE sarvdesk-places/
+          tar --sort=name --owner=0 --group=0 --mtime=@0 -c sarvdesk-places | gzip -9n > sarvdesk-places.tar.gz
+          ls -l sarvdesk-places.tar.gz && sha256sum sarvdesk-places.tar.gz
+          gh release create "places-${{ github.run_number }}" sarvdesk-places.tar.gz --repo "$GITHUB_REPOSITORY" --prerelease \
+            --title "Places for the map ${{ github.run_number }}" --notes "IP Geolocation by DB-IP (https://db-ip.com), CC BY 4.0, from $GITHUB_SHA."
+        env:
+          GH_TOKEN: ${{ github.token }}
