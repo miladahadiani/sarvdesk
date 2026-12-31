@@ -259,6 +259,11 @@ if ! { healthy && connected && guarded; }; then
   exit 1
 fi
 rm -rf app.old panel hello.html
+# Only the newest three copies stay, and only folders this script made are ever removed.
+old=(backups/api-[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]-[0-9][0-9][0-9][0-9][0-9][0-9])
+for ((i = 0; i < ${#old[@]} - 3; i++)); do
+  [[ "${old[i]}" == "$backup" || ! -d "${old[i]}" ]] || rm -rf "${old[i]}" || true
+done
 echo
 echo "Done. A copy of the data from before is in $BASE/$backup"
 echo "Technicians now have to sign in to Sarvdesk Technician before they can connect."

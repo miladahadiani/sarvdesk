@@ -75,8 +75,14 @@ key = sh("grep ^PUBLIC_KEY= /docker/sarvdesk/.env")
 code, text = run([])
 check("a second run asks nothing and keeps the key", code == 0 and "questions" not in text and key and key == sh("grep ^PUBLIC_KEY= /docker/sarvdesk/.env"))
 check("and keeps our version", "Technicians have to sign in: true" in sh("docker logs sarvdesk-hbbs 2>&1"))
+old = "/docker/sarvdesk/backups/"
+for name in ("api-20200101-000000", "api-20200102-000000", "api-20200103-000000", "mine"):
+    os.makedirs(old + name)
 code, text = run([], {"PROXY_IP": "10.0.0.5"})
 firewall = sh("ufw status")
 check("it can move behind a proxy", code == 0 and "21114/tcp                  ALLOW       10.0.0.5" in firewall and "443" not in firewall and "inactive" in sh("systemctl is-active caddy"), firewall)
+left = sorted(os.listdir(old))
+copies = [n for n in left if n.startswith("api-")]
+check("the newest three copies stay, and nothing else is removed", len(copies) == 3 and copies[-1] > "api-2026" and "api-20200101-000000" not in copies and "mine" in left, left)
 check("and only that proxy is trusted", "10.0.0.5" in sh("docker inspect sarvdesk-api"))
 print("The setup works.")
