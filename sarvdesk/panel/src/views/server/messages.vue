@@ -1,6 +1,6 @@
 <template>
   <div v-if="state" class="stack">
-    <p class="lead">{{ L('Help requests from the Sarvdesk app, and messages from your download page. New ones appear here by themselves.') }}</p>
+    <p class="lead">{{ L(state.can_delete ? 'Help requests from the Sarvdesk app, and messages from your download page. New ones appear here by themselves.' : 'Help requests from the computers you may open. New ones appear here by themselves.') }}</p>
     <el-card v-if="!state.list.length"><p style="margin: 0">{{ L('There are no messages yet.') }}</p></el-card>
     <el-card v-for="m in state.list" :key="m.id" :class="{ done: m.done_at }">
       <h2><bdi>{{ m.name || L('No name given') }}</bdi> <bdi class="number">#{{ m.number }}</bdi> <el-tag v-if="waits(m)" type="warning" size="small">{{ L('The customer waits for an answer') }}</el-tag></h2>

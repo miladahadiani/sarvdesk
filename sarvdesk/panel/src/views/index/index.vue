@@ -25,7 +25,7 @@
       </div>
     </section>
 
-    <section class="setup">
+    <section v-if="isAdmin" class="setup">
       <div>
         <h2>{{ T('ServerDetails') }}</h2>
         <p>{{ T('ServerDetailsNote') }}</p>

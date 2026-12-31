@@ -309,10 +309,15 @@ func (ct *User) MyOauth(c *gin.Context) {
 func (ct *User) GroupUsers(c *gin.Context) {
 	aG := service.AllService.GroupService.List(1, 999, nil)
 	aU := service.AllService.UserService.List(1, 9999, nil)
-	response.Success(c, gin.H{
-		"groups": aG.Groups,
-		"users":  aU.Users,
-	})
+	// Every user can read this, to share an address book. So it holds names only, no email or access.
+	groups, users := []gin.H{}, []gin.H{}
+	for _, g := range aG.Groups {
+		groups = append(groups, gin.H{"id": g.Id, "name": g.Name})
+	}
+	for _, u := range aU.Users {
+		users = append(users, gin.H{"id": u.Id, "username": u.Username, "group_id": u.GroupId})
+	}
+	response.Success(c, gin.H{"groups": groups, "users": users})
 }
 
 // Register

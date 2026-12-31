@@ -7,6 +7,7 @@ import (
 	"github.com/lejianwen/rustdesk-api/v2/http/response"
 	"github.com/lejianwen/rustdesk-api/v2/service"
 	"gorm.io/gorm"
+	"slices"
 	"strconv"
 	"time"
 )
@@ -249,6 +250,8 @@ func (ct *Peer) SimpleData(c *gin.Context) {
 		response.Fail(c, 101, response.TranslateMsg(c, "ParamsError"))
 		return
 	}
+	u := service.AllService.UserService.CurUser(c)
+	f.Ids = slices.DeleteFunc(f.Ids, func(id string) bool { return !service.AllService.PeerService.MayConnect(u, id) })
 	res := service.AllService.PeerService.List(1, 99999, func(tx *gorm.DB) {
 		//可以公开的情报
 		tx.Select("id,version")

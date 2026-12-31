@@ -18,22 +18,35 @@ type helpRequestForm struct {
 
 func (ct *HelpRequest) List(c *gin.Context) {
 	u := service.AllService.UserService.CurUser(c)
-	response.Success(c, gin.H{"list": service.AllService.HelpRequestService.HelpRequests(), "can_delete": service.AllService.UserService.IsAdmin(u)})
+	response.Success(c, gin.H{"list": service.AllService.HelpRequestService.HelpRequests(u), "can_delete": service.AllService.UserService.IsAdmin(u)})
 }
 
 func (ct *HelpRequest) Open(c *gin.Context) {
-	open, newest := service.AllService.HelpRequestService.OpenHelpRequests()
-	res := gin.H{"open": open, "newest": newest, "answer": service.AllService.HelpRequestService.NewestCustomerReply(), "alert": uint(0)}
-	if u := service.AllService.UserService.CurUser(c); service.AllService.UserService.IsAdmin(u) {
+	u := service.AllService.UserService.CurUser(c)
+	open, newest := service.AllService.HelpRequestService.OpenHelpRequests(u)
+	res := gin.H{"open": open, "newest": newest, "answer": service.AllService.HelpRequestService.NewestCustomerReply(u), "alert": uint(0)}
+	if service.AllService.UserService.IsAdmin(u) {
 		res["alert"] = service.AllService.AlertService.NewestAlert()
 	}
 	response.Success(c, res)
+}
+
+// mayChange answers with an error when this request is not one that the user can see.
+func mayChange(c *gin.Context, id uint) bool {
+	if service.AllService.HelpRequestService.MaySee(service.AllService.UserService.CurUser(c), id) {
+		return true
+	}
+	response.Fail(c, 403, response.TranslateMsg(c, "NoAccess"))
+	return false
 }
 
 func changeHelpRequest(c *gin.Context, change func(f *helpRequestForm) error) {
 	f := &helpRequestForm{}
 	if err := c.ShouldBindJSON(f); err != nil || f.Id == 0 {
 		response.Fail(c, 101, response.TranslateMsg(c, "ParamsError"))
+		return
+	}
+	if !mayChange(c, f.Id) {
 		return
 	}
 	if err := change(f); err != nil {
@@ -57,6 +70,9 @@ func (ct *HelpRequest) Take(c *gin.Context) {
 		response.Fail(c, 101, response.TranslateMsg(c, "ParamsError"))
 		return
 	}
+	if !mayChange(c, f.Id) {
+		return
+	}
 	ok, err := service.AllService.HelpRequestService.TakeHelpRequest(f.Id, f.Take, u.Username)
 	if err != nil {
 		response.Fail(c, 101, response.TranslateMsg(c, "OperationFailed"))
@@ -76,6 +92,9 @@ func (ct *HelpRequest) Reply(c *gin.Context) {
 	}{}
 	if err := c.ShouldBindJSON(f); err != nil {
 		response.Fail(c, 101, response.TranslateMsg(c, "ParamsError"))
+		return
+	}
+	if !mayChange(c, f.Id) {
 		return
 	}
 	u := service.AllService.UserService.CurUser(c)

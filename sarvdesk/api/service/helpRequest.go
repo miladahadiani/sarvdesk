@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"regexp"
+	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -230,24 +231,52 @@ func (s *HelpRequestService) TakeHelpRequest(id uint, take bool, by string) (boo
 	return res.RowsAffected == 1, res.Error
 }
 
-func (s *HelpRequestService) HelpRequests() (list []*model.HelpRequest) {
-	DB.Order("done_at > 0, id desc").Limit(requestsShown).Find(&list)
+// visibleTo limits a technician to requests from computers they may open, by the rule of MayConnect.
+// Messages from the download page belong to no computer, so they are for admins only.
+func visibleTo(u *model.User) *gorm.DB {
+	q := DB.Model(&model.HelpRequest{})
+	if AllService.UserService.IsAdmin(u) {
+		return q
+	}
+	q = q.Where("device <> ''")
+	if u.Limited != nil && !*u.Limited {
+		return q
+	}
+	if len(u.AccessGroups) == 0 {
+		return q.Where("1 = 0")
+	}
+	peers := func() *gorm.DB { return DB.Model(&model.Peer{}).Select("id").Where("group_id > 0") }
+	q = q.Where("device not in (?)", peers().Where("group_id not in ?", u.AccessGroups))
+	if !slices.Contains(u.AccessGroups, 0) {
+		q = q.Where("device in (?)", peers().Where("group_id in ?", u.AccessGroups))
+	}
+	return q
+}
+
+// MaySee tells whether this user may read and answer this request.
+func (s *HelpRequestService) MaySee(u *model.User, id uint) bool {
+	var n int64
+	return visibleTo(u).Where("id = ?", id).Count(&n).Error == nil && n == 1
+}
+
+func (s *HelpRequestService) HelpRequests(u *model.User) (list []*model.HelpRequest) {
+	visibleTo(u).Order("done_at > 0, id desc").Limit(requestsShown).Find(&list)
 	addReplies(list)
 	return list
 }
 
 // NewestCustomerReply returns the id of the last thing a customer added to a ticket.
-func (s *HelpRequestService) NewestCustomerReply() uint {
+func (s *HelpRequestService) NewestCustomerReply(u *model.User) uint {
 	p := &model.HelpReply{}
-	DB.Select("id").Where("written_by = ''").Order("id desc").Limit(1).Find(p)
+	DB.Select("id").Where("written_by = '' and request_id in (?)", visibleTo(u).Select("id")).Order("id desc").Limit(1).Find(p)
 	return p.Id
 }
 
 // OpenHelpRequests returns how many are open and the number of the newest one.
-func (s *HelpRequestService) OpenHelpRequests() (open int64, newest uint) {
-	DB.Model(&model.HelpRequest{}).Where("done_at = 0").Count(&open)
+func (s *HelpRequestService) OpenHelpRequests(u *model.User) (open int64, newest uint) {
+	visibleTo(u).Where("done_at = 0").Count(&open)
 	r := &model.HelpRequest{}
-	DB.Select("id").Where("done_at = 0").Order("id desc").Limit(1).Find(r)
+	visibleTo(u).Select("id").Where("done_at = 0").Order("id desc").Limit(1).Find(r)
 	return open, r.Id
 }
 
@@ -309,7 +338,8 @@ func (s *HelpRequestService) ToBook(u *model.User, book uint, computer, name, no
 	old := AllService.AddressBookService.InfoByUserIdAndIdAndCid(owner, computer, book)
 	if old.RowId == 0 {
 		a := &model.AddressBook{Id: computer, Tags: []byte("[]")}
-		if p := AllService.PeerService.FindById(computer); p.RowId > 0 {
+		// The details of a computer that this user may not open stay unknown to them.
+		if p := AllService.PeerService.FindById(computer); p.RowId > 0 && AllService.PeerService.MayConnect(u, computer) {
 			a = AllService.AddressBookService.FromPeer(p)
 			a.Tags = []byte("[]")
 		}

@@ -24,6 +24,11 @@ type Config struct {
 // @Router /admin/config/server [get]
 // @Security token
 func (co *Config) ServerConfig(c *gin.Context) {
+	// Technicians get these built into their app. The panel's help only needs the address.
+	if !service.AllService.UserService.IsAdmin(service.AllService.UserService.CurUser(c)) {
+		response.Success(c, &response.ServerConfigResponse{ApiServer: global.Config.Rustdesk.ApiServer})
+		return
+	}
 	cf := &response.ServerConfigResponse{
 		IdServer:    global.Config.Rustdesk.IdServer,
 		Key:         global.Config.Rustdesk.Key,

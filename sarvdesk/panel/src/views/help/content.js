@@ -29,6 +29,8 @@ for /l %%i in (1,1,24) do (
 )
 exit /b 1`
 
+export const forTechnicians = ['overview', 'support', 'requests', 'books', 'unattended', 'deploy', 'apps', 'first-day', 'my-pages', 'account', 'two-factor', 'report', 'firewall', 'mikrotik', 'problems']
+
 export const helpTopics = [
   {
     id: 'pages', title: 'What each page is for', body: [
@@ -51,7 +53,7 @@ export const helpTopics = [
       { head: ['Part of the page', 'What it shows'], rows: [
         ['Online now', 'Computers that reported to the server in the last minute'],
         ['Recent connections', 'The last six sessions. Show all opens the full list.'],
-        ['Server details', 'The addresses and public key of your server. The Sarvdesk apps have them built in, so normally nobody has to type them.'],
+        ['Server details', 'Only for admins: the addresses and public key of your server. The Sarvdesk apps have them built in, so normally nobody has to type them.'],
       ] },
     ],
   },
@@ -135,6 +137,8 @@ export const helpTopics = [
         'When you are finished, choose Mark as done.',
       ] },
       { qa: [
+        ['Who sees which request?', 'A technician sees, takes and answers only the requests from computers in their own groups. Admins see all of them. A new computer has no group yet, so only admins see its requests, and technicians who were given No group assigned.'],
+        ['Who sees the messages from the download page?', 'Only admins, because they belong to no computer.'],
         ['How do I keep the phone number of a customer?', 'Choose Add to address book under the message. The name and contact are saved with the computer\'s ID.'],
         ['Can I trust the ID in a request?', 'Treat it as a note, not as proof, because anyone can write a request. The call, the password and the Accept click are what protect the customer.'],
         ['I took it by mistake', 'Choose Give it back. The customer sees that the request is waiting again.'],

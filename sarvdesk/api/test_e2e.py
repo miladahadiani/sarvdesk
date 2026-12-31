@@ -2,7 +2,7 @@
 
     python3 test_e2e.py ./apimain
 """
-import base64, concurrent.futures, hashlib, hmac, io, json, os, shutil, socketserver, sqlite3, struct, subprocess, sys, tempfile, threading, time, zipfile
+import base64, concurrent.futures, hashlib, hmac, io, json, os, re, shutil, socketserver, sqlite3, struct, subprocess, sys, tempfile, threading, time, zipfile
 import email, email.header
 import urllib.error, urllib.request
 
@@ -97,6 +97,15 @@ def app_login(user, password, device="123456789", **extra):
 def app_second(secret, code, device="123456789", user="tech"):
     return call("/api/login", {"username": user, "secret": secret, "tfaCode": code, "verificationCode": code, "id": device,
                                "uuid": "dXVpZA==", "type": "email_code", "deviceInfo": {"os": "windows", "type": "client", "name": "PC"}})
+
+
+def every_route():
+    """The program lists its commands when it starts in debug mode."""
+    docker("run", "-d", "--name", "routes", "-e", "RUSTDESK_API_GIN_MODE=debug", "-v", f"{BINARY}:/app/apimain:ro", IMAGE)
+    time.sleep(5)
+    log = subprocess.run(["docker", "logs", "routes"], capture_output=True, text=True)
+    docker("rm", "-f", "routes")
+    return re.findall(r"\[GIN-debug\] (GET|POST|PUT|DELETE)\s+(\S+)", log.stdout + log.stderr)
 
 
 class Mailbox(socketserver.StreamRequestHandler):
@@ -454,9 +463,11 @@ try:
     time.sleep(3)
     check("a flood does not flood the mailbox", sum("message from a customer" in m[1] for m in Mailbox.mails) == 9, [m[1] for m in Mailbox.mails])
     check("messages need a sign-in", call("/api/admin/messages")[1]["code"] == 403)
-    first = next(x for x in inbox(tech_token)["data"]["list"] if x["name"] == "Ali")
-    check("a technician marks it done", call("/api/admin/messages/done", {"id": first["id"], "done": True}, tech_token)[1]["code"] == 0 and call("/api/admin/messages/open", token=token)[1]["data"]["open"] == 25)
-    check("done messages go last, with a name", inbox()["data"]["list"][-1]["done_by"] == "tech")
+    first = next(x for x in inbox()["data"]["list"] if x["name"] == "Ali")
+    check("messages from the download page are only for admins", inbox(tech_token)["data"]["list"] == [] and call("/api/admin/messages/open", token=tech_token)[1]["data"]["open"] == 0
+          and call("/api/admin/messages/done", {"id": first["id"], "done": True}, tech_token)[1]["code"] == 403)
+    check("an admin marks it done", call("/api/admin/messages/done", {"id": first["id"], "done": True}, token)[1]["code"] == 0 and call("/api/admin/messages/open", token=token)[1]["data"]["open"] == 25)
+    check("done messages go last, with a name", inbox()["data"]["list"][-1]["done_by"] == "admin")
     check("only admins delete messages", call("/api/admin/messages/delete", {"id": first["id"]}, tech_token)[1]["code"] == 403 and call("/api/admin/messages/delete", {"id": first["id"]}, token)[1]["code"] == 0 and len(inbox()["data"]["list"]) == 25)
 
     check("alerts are only for admins", recent(tech_token)["code"] == 403 and call("/api/admin/alert/recent")[1]["code"] == 403 and call("/api/admin/messages/open", token=tech_token)[1]["data"]["alert"] == 0)
@@ -571,6 +582,54 @@ try:
     check("a group with computers stays", "still computers" in admin("device_group/delete", id=g1)["message"])
     admin("peer/setGroup", row_ids=[rows["800000001"]], group_id=g2)
     check("an empty group can go, also from the technicians", admin("device_group/delete", id=g1)["code"] == 0 and next(u for u in call("/api/admin/user/list?page=1&page_size=99", token=token)[1]["data"]["list"] if u["id"] == tech_id)["access_groups"] == [0])
+
+    # A technician sees only the requests from those computers.
+    g1 = group("Bank")
+    admin("peer/setGroup", row_ids=[rows["800000001"]], group_id=g1)
+    sent = {i: ask(ip="10.6.0.1", id=i, message="from " + i) for i in ("800000001", "800000002", "800000003", "800000009")}
+    check("each computer asks for help", all(r["code"] == 0 for r in sent.values()), sent)
+    ids = {x["device"]: x["id"] for x in inbox()["data"]["list"] if x["message"].startswith("from ")}
+    seen = lambda: sorted(x["device"] for x in inbox(tech_token)["data"]["list"] if x["device"] in ids)
+    news = lambda t=tech_token: call("/api/admin/messages/open", token=t)[1]["data"]
+    act = lambda name, i, **k: call("/api/admin/messages/" + name, {"id": ids[i], **k}, tech_token)[1]["code"]
+    check("only from the technician's group", access(limited=True, access_groups=[g1]) and seen() == ["800000001"], seen())
+    check("the counter and the newest too", news()["open"] == 1 and news()["newest"] == ids["800000001"] and news(token)["open"] >= 4, news())
+    for i in ("800000002", "800000003", "800000009"):
+        check(f"nothing can be done with the others ({i})", act("take", i, take=True) == act("done", i, done=True) == act("reply", i, text="x") == 403)
+    check("with the own ones it can", act("take", "800000001", take=True) == act("reply", "800000001", text="Hello") == 0)
+    call("/api/help/reply", {"token": sent["800000002"]["data"]["token"], "text": "still broken"})
+    check("an answer in another group is not announced", news()["answer"] == 0 and news(token)["answer"] > 0, news())
+    check("two groups", access(limited=True, access_groups=[g1, g2]) and seen() == ["800000001", "800000002"], seen())
+    check("new computers only with that access", access(limited=True, access_groups=[0]) and seen() == ["800000003", "800000009"], seen())
+    check("without a group nothing", access(limited=True, access_groups=[]) and seen() == [] and news()["open"] == 0)
+    check("access to all computers shows all of them, but no web messages", access(limited=False, access_groups=[]) and len(seen()) == 4 and all(x["device"] for x in inbox(tech_token)["data"]["list"]))
+    for i in ids.values():
+        call("/api/admin/messages/delete", {"id": i}, token)
+
+    # Nothing about other computers and people leaks another way.
+    access(limited=True, access_groups=[g1])
+    call("/api/admin/messages/toBook", {"book": 0, "computer": "800000002", "name": "x", "note": ""}, tech_token)
+    mine = lambda i: next((x["hostname"] for x in call("/api/admin/my/address_book/list?page=1&page_size=99", token=tech_token)[1]["data"]["list"] if x["id"] == i), None)
+    check("an address book does not tell the name of a computer in another group", mine("800000002") == "", mine("800000002"))
+    known = call("/api/admin/peer/simpleData", {"ids": ["800000001", "800000002"]}, tech_token)[1]["data"]["list"]
+    check("nor its version", [p["id"] for p in known] == ["800000001"], known)
+    people = call("/api/admin/user/groupUsers", {}, tech_token)[1]["data"]
+    check("colleagues are names only", all(set(u) == {"id", "username", "group_id"} for u in people["users"]) and all(set(g) == {"id", "name"} for g in people["groups"]), people)
+    conf = lambda t: call("/api/admin/config/server", token=t)[1]["data"]
+    check("the server's details are for admins", not conf(tech_token)["key"] and not conf(tech_token)["id_server"] and "key" in conf(token), conf(tech_token))
+
+    # Every command of the server, tried by a technician. A new one is refused here until it is added on purpose.
+    allowed = {"/api/admin/" + p for p in """apps apps/file messages messages/open messages/done messages/take messages/reply messages/books messages/toBook report report/note
+        config/admin config/server config/app login login/2fa login-options logout captcha oidc/auth oidc/auth-query user/register
+        user/current user/changeCurPwd user/2fa user/2fa/recovery user/2fa/reset user/myOauth user/groupUsers address_book/shareByWebClient peer/simpleData
+        oauth/confirm oauth/bind oauth/bindConfirm oauth/unbind oauth/info""".split()}
+    routes = [(m, p) for m, p in every_route() if p.startswith("/api/admin/")]
+    open_to = [p for m, p in routes if p not in allowed and not p.startswith("/api/admin/my/")
+               and call(p.replace(":id", "1"), None if m == "GET" else {}, tech_token)[1].get("code") != 403]
+    check(f"a technician is refused everywhere else ({len(routes)} commands)", len(routes) > 100 and open_to == [], open_to)
+    open_to = [p for m, p in routes if p not in allowed - {"/api/admin/apps", "/api/admin/messages"} and call(p.replace(":id", "1"), None if m == "GET" else {})[1].get("code") != 403]
+    check("without a sign-in everything is refused", open_to == [], open_to)
+
     check("the limit can be taken away", access(limited=False, access_groups=[]) and len(opens(tech_token)) == 4)
 
     # Which computers can be reached at all: blocked ones, unknown ones, and the list of networks.

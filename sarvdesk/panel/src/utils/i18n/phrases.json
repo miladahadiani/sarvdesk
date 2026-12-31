@@ -3263,9 +3263,9 @@
   "Les six dernières sessions. Tout afficher ouvre la liste complète.",
   "شش نشست آخر. نمایش همه فهرست کامل را باز می‌کند."
  ],
- "The addresses and public key of your server. The Sarvdesk apps have them built in, so normally nobody has to type them.": [
-  "Les adresses et la clé publique de votre serveur. Les applications Sarvdesk les contiennent déjà : personne n’a normalement à les saisir.",
-  "نشانی‌ها و کلید عمومی سرور شما. برنامه‌های سرودسک آن‌ها را از پیش دارند و معمولاً لازم نیست کسی واردشان کند."
+ "Only for admins: the addresses and public key of your server. The Sarvdesk apps have them built in, so normally nobody has to type them.": [
+  "Pour les administrateurs seulement : les adresses et la clé publique de votre serveur. Les applications Sarvdesk les contiennent déjà : personne n’a normalement à les saisir.",
+  "فقط برای مدیران: نشانی‌ها و کلید عمومی سرور شما. برنامه‌های سرودسک آن‌ها را از پیش دارند و معمولاً لازم نیست کسی واردشان کند."
  ],
  "A computer appears here by itself, soon after Sarvdesk is opened on it. A green dot means that it is online.": [
   "Un ordinateur apparaît ici de lui-même, peu après l’ouverture de Sarvdesk. Un point vert signifie qu’il est en ligne.",
@@ -3930,5 +3930,29 @@
  "Everyone": [
   "Tout le monde",
   "همه"
+ ],
+ "Help requests from the computers you may open. New ones appear here by themselves.": [
+  "Demandes d’aide des ordinateurs que vous pouvez ouvrir. Les nouvelles apparaissent ici d’elles-mêmes.",
+  "درخواست‌های کمک از رایانه‌هایی که اجازهٔ باز کردنشان را دارید. موردهای تازه خودشان اینجا نمایش داده می‌شوند."
+ ],
+ "Who sees which request?": [
+  "Qui voit quelle demande ?",
+  "چه کسی کدام درخواست را می‌بیند؟"
+ ],
+ "A technician sees, takes and answers only the requests from computers in their own groups. Admins see all of them. A new computer has no group yet, so only admins see its requests, and technicians who were given No group assigned.": [
+  "Un technicien voit, prend et traite seulement les demandes des ordinateurs de ses propres groupes. Les administrateurs les voient toutes. Un nouvel ordinateur n’a pas encore de groupe : seuls les administrateurs voient ses demandes, ainsi que les techniciens qui ont l’accès Aucun groupe attribué.",
+  "کارشناس فقط درخواست‌های رایانه‌های گروه‌های خودش را می‌بیند، برمی‌دارد و پاسخ می‌دهد. مدیران همه را می‌بینند. رایانهٔ تازه هنوز گروهی ندارد؛ پس درخواست‌های آن را فقط مدیران می‌بینند و کارشناسانی که دسترسی «بدون گروه» دارند."
+ ],
+ "Who sees the messages from the download page?": [
+  "Qui voit les messages de la page de téléchargement ?",
+  "پیام‌های صفحهٔ دانلود را چه کسی می‌بیند؟"
+ ],
+ "Only admins, because they belong to no computer.": [
+  "Seulement les administrateurs, car ils ne sont liés à aucun ordinateur.",
+  "فقط مدیران، چون به هیچ رایانه‌ای مربوط نیستند."
+ ],
+ "Ticket": [
+  "Billet",
+  "تیکت"
  ]
 }

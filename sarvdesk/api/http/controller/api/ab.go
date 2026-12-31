@@ -597,7 +597,8 @@ func (a *Ab) PeerAdd(c *gin.Context) {
 	ab.CollectionId = cid
 	if ab.Platform == "" || ab.Username == "" || ab.Hostname == "" {
 		peer := service.AllService.PeerService.FindById(ab.Id)
-		if peer.RowId != 0 {
+		// Not for a computer that this user may not open, or its name would leak.
+		if peer.RowId != 0 && service.AllService.PeerService.MayConnect(u, ab.Id) {
 			ab.Platform = service.AllService.AddressBookService.PlatformFromOs(peer.Os)
 			ab.Username = peer.Username
 			ab.Hostname = peer.Hostname

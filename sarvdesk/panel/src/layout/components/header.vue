@@ -5,8 +5,7 @@
     </button>
     <h1>{{ T(route.meta?.title) }}</h1>
     <router-link v-if="topic" class="about" :to="{ name: 'Help', query: { topic } }" :title="L('Help with this page')" :aria-label="L('Help with this page')"><el-icon :size="17"><el-icon-question-filled/></el-icon></router-link>
-    <bell/>
-    <setting/>
+    <div class="end"><bell/><setting/></div>
   </header>
 </template>
 
@@ -49,7 +48,7 @@ h1 { margin: 0; font-size: 24px; font-weight: 620; letter-spacing: -.02em; white
 
 .about { display: grid; place-items: center; width: 30px; height: 30px; margin-inline-start: -8px; border-radius: 9px; color: var(--ink-2); }
 .about:hover { background: var(--action-soft); color: var(--action); }
-.bar > :nth-last-child(2) { margin-inline-start: auto; }
+.end { display: flex; align-items: center; gap: 12px; margin-inline-start: auto; }
 
 .fold {
   display: grid;
@@ -67,6 +66,7 @@ h1 { margin: 0; font-size: 24px; font-weight: 620; letter-spacing: -.02em; white
 }
 @media (max-width: 820px) {
   .bar { height: 64px; gap: 8px; }
+  .end { gap: 8px; }
   .fold { width: 44px; height: 44px; margin-left: -12px; }
   .about { width: 32px; height: 44px; }
   h1 { overflow: hidden; font-size: 20px; text-overflow: ellipsis; }

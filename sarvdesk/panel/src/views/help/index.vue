@@ -57,21 +57,25 @@
   import { useRoute } from 'vue-router'
   import { Search } from '@element-plus/icons-vue'
   import { useAppStore } from '@/store/app'
+  import { useUserStore } from '@/store/user'
   import { handleClipboard } from '@/utils/clipboard'
   import { L, T } from '@/utils/i18n'
-  import { helpTopics, firewallRules } from '@/views/help/content'
+  import { helpTopics, firewallRules, forTechnicians } from '@/views/help/content'
   import { buildIndex, marked, search, searchWords } from '@/views/help/search'
 
   const conf = computed(() => useAppStore().setting.rustdeskConfig)
-  const server = computed(() => (conf.value.id_server || '').replace(/:\d+$/, '') || L('your server'))
-  const panel = computed(() => (conf.value.api_server || '').match(/^https?:\/\/[^:/]+(?::(\d+))?/))
-  const apiPort = computed(() => panel.value?.[1] || (conf.value.api_server?.startsWith('https') ? '443' : '80'))
+  const panel = computed(() => (conf.value.api_server || '').match(/^https?:\/\/([^:/]+)(?::(\d+))?/))
+  const server = computed(() => (conf.value.id_server || '').replace(/:\d+$/, '') || panel.value?.[1] || L('your server'))
+  const apiPort = computed(() => panel.value?.[2] || (conf.value.api_server?.startsWith('https') ? '443' : '80'))
   const fill = text => text.replaceAll('{server}', server.value).replaceAll('{port}', apiPort.value)
   const translate = v => typeof v === 'string'
     ? fill(L(v))
     : Array.isArray(v) ? v.map(translate)
       : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === 'id' || k === 'words' ? x : k === 'code' ? fill(x) : translate(x)]))
-  const all = computed(() => translate(helpTopics))
+  // Pages and work that only admins have are left out for technicians.
+  const isAdmin = computed(() => useUserStore().route_names.includes('*'))
+  const shown = computed(() => isAdmin.value ? helpTopics : helpTopics.filter(t => forTechnicians.includes(t.id)))
+  const all = computed(() => translate(shown.value))
   const rulesText = computed(() => translate(firewallRules).map(r => r.join(' | ')).join('\n'))
   // The order in the menu is also the order on the page.
   const groups = computed(() => [
@@ -81,14 +85,14 @@
     [L('Your team'), ['team-pages', 'people', 'access', 'first-day', 'leaving', 'my-pages', 'account', 'two-factor', 'report', 'activity-pages', 'history']],
     [L('The customer\'s network'), ['firewall', 'mikrotik']],
     [L('Your server'), ['server', 'security', 'strangers', 'alerts', 'status', 'updates', 'backup', 'move', 'server-tools', 'care', 'problems']],
-  ].map(([title, ids]) => ({ title, topics: ids.map(id => all.value.find(t => t.id === id)) })))
+  ].map(([title, ids]) => ({ title, topics: ids.map(id => all.value.find(t => t.id === id)).filter(Boolean) })).filter(g => g.topics.length))
   const topics = computed(() => groups.value.flatMap(g => g.topics))
 
   const menu = ref(false)
   const box = ref(null)
   const q = ref('')
-  const often = computed(() => [L('New customer'), L('Active Directory'), L('Change password'), L('White list'), L('Excel report'), L('Security'), L('Lost phone')])
-  const index = computed(() => buildIndex(all.value, helpTopics))
+  const often = computed(() => !isAdmin.value ? [L('Ticket'), L('Change password'), L('Lost phone'), L('Excel report')] : [L('New customer'), L('Active Directory'), L('Change password'), L('White list'), L('Excel report'), L('Security'), L('Lost phone')])
+  const index = computed(() => buildIndex(all.value, shown.value))
   const results = computed(() => search(index.value, q.value))
   const words = computed(() => searchWords(q.value))
   const mark = text => marked(text, words.value)
