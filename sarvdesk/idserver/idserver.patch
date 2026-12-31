@@ -156,7 +156,7 @@ index 3773d49..e7e4758 100644
                      let mut peers = PEERS.lock().await;
                      if let Some((_, mut peer)) = peers.remove(&rf.uuid) {
 diff --git a/src/rendezvous_server.rs b/src/rendezvous_server.rs
-index 9555bed..e17bfcf 100644
+index 9555bed..f45ef4e 100644
 --- a/src/rendezvous_server.rs
 +++ b/src/rendezvous_server.rs
 @@ -16,7 +16,7 @@ use hbb_common::{
@@ -277,9 +277,7 @@ index 9555bed..e17bfcf 100644
 -                        req_pk.0 = 0;
 -                    } else if req_pk.0 > 2 {
 -                        return send_rk_res(socket, addr, TOO_FREQUENT).await;
-+                    if let Some(res) = self.register_pk(rk, addr).await {
-+                        return send_rk_res(socket, addr, res).await;
-                     }
+-                    }
 -                    req_pk.0 += 1;
 -                    req_pk.1 = Instant::now();
 -                    peer.write().await.reg_pk = req_pk;
@@ -304,7 +302,9 @@ index 9555bed..e17bfcf 100644
 -                    }
 -                    if changed {
 -                        self.pm.update_pk(id, peer, addr, rk.uuid, rk.pk, ip).await;
--                    }
++                    if let Some(res) = self.register_pk(rk, addr).await {
++                        return send_rk_res(socket, addr, res).await;
+                     }
 -                    let mut msg_out = RendezvousMessage::new();
 -                    msg_out.set_register_pk_response(RegisterPkResponse {
 -                        result: register_pk_response::Result::OK.into(),
@@ -314,7 +314,7 @@ index 9555bed..e17bfcf 100644
                  }
                  Some(rendezvous_message::Union::PunchHoleRequest(ph)) => {
                      // UDP PunchHoleRequest is intentionally unsupported.
-@@ -574,6 +506,196 @@ impl RendezvousServer {
+@@ -574,6 +506,200 @@ impl RendezvousServer {
          Ok(())
      }
  
@@ -404,8 +404,8 @@ index 9555bed..e17bfcf 100644
 +        Some(register_pk_response::Result::OK)
 +    }
 +
-+    /// Keeps a computer online that cannot use UDP. Its connection stays open, and requests for
-+    /// it arrive here through `tcp_peers`.
++    /// Keeps a computer online that uses TCP or HTTPS instead of UDP. Its connection stays open,
++    /// and requests for it arrive here through `tcp_peers`.
 +    async fn serve_tcp_peer<S>(
 +        &mut self,
 +        rk: RegisterPk,
@@ -423,7 +423,8 @@ index 9555bed..e17bfcf 100644
 +            // The app may choose another ID now, and ask again.
 +            return Ok(true);
 +        }
-+        log::info!("{} is connected by TCP from {}", id, addr);
++        let way = if matches!(sink, Some(Sink::Ws(_))) { "HTTPS" } else { "TCP" };
++        log::info!("{} is connected by {} from {}", id, way, addr);
 +        self.tcp_peers.lock().await.insert(addr, tx);
 +        let mut beat = interval(TCP_PEER_BEAT);
 +        let mut last = Instant::now();
@@ -434,10 +435,13 @@ index 9555bed..e17bfcf 100644
 +                        break Ok(false);
 +                    }
 +                    // The app answers an empty message with an empty one. Those are never encrypted.
-+                    if let Some(Sink::TcpStream(s, _)) = sink.as_mut() {
-+                        if s.send(Bytes::new()).await.is_err() {
-+                            break Ok(false);
-+                        }
++                    let sent = match sink.as_mut() {
++                        Some(Sink::TcpStream(s, _)) => s.send(Bytes::new()).await.is_ok(),
++                        Some(Sink::Ws(s)) => s.send(tungstenite::Message::Binary(Bytes::new())).await.is_ok(),
++                        None => false,
++                    };
++                    if !sent {
++                        break Ok(false);
 +                    }
 +                }
 +                Some(msg) = requests.recv() => Self::send_to_sink(sink, msg).await,
@@ -477,7 +481,7 @@ index 9555bed..e17bfcf 100644
 +                peer.last_reg_time = get_expired_time();
 +            }
 +        }
-+        log::info!("{} is no longer connected by TCP", id);
++        log::info!("{} is no longer connected by {}", id, way);
 +        res
 +    }
 +
@@ -511,7 +515,7 @@ index 9555bed..e17bfcf 100644
      #[inline]
      async fn handle_tcp(
          &mut self,
-@@ -601,6 +723,16 @@ impl RendezvousServer {
+@@ -601,6 +727,16 @@ impl RendezvousServer {
                          );
                          return false;
                      }
@@ -528,7 +532,7 @@ index 9555bed..e17bfcf 100644
                      // there maybe several attempt, so sink can be none
                      if let Some(sink) = sink.take() {
                          self.tcp_punch.lock().await.insert(try_into_v4(addr), sink);
-@@ -623,6 +755,11 @@ impl RendezvousServer {
+@@ -623,6 +759,11 @@ impl RendezvousServer {
                      }
                      let addr_b = AddrMangle::decode(&rr.socket_addr);
                      rr.socket_addr = Default::default();
@@ -540,7 +544,7 @@ index 9555bed..e17bfcf 100644
                      let id = rr.id();
                      if !id.is_empty() {
                          let pk = self.get_pk(&rr.version, id.to_owned()).await;
-@@ -804,6 +941,15 @@ impl RendezvousServer {
+@@ -804,6 +945,15 @@ impl RendezvousServer {
              });
              return Ok((msg_out, None));
          }
@@ -556,7 +560,7 @@ index 9555bed..e17bfcf 100644
          let id = ph.id;
          // punch hole request from A, relay to B,
          // check if in same intranet first,
-@@ -843,7 +989,9 @@ impl RendezvousServer {
+@@ -843,7 +993,9 @@ impl RendezvousServer {
                  }
                  ph.nat_type = NatType::SYMMETRIC.into(); // will force relay
              }
@@ -566,7 +570,31 @@ index 9555bed..e17bfcf 100644
                  && (peer_is_lan && is_lan || {
                      match (peer_addr, addr) {
                          (SocketAddr::V4(a), SocketAddr::V4(b)) => a.ip() == b.ip(),
-@@ -926,12 +1074,23 @@ impl RendezvousServer {
+@@ -890,11 +1042,7 @@ impl RendezvousServer {
+     }
+ 
+     #[inline]
+-    async fn handle_online_request(
+-        &mut self,
+-        stream: &mut FramedStream,
+-        peers: Vec<String>,
+-    ) -> ResultType<()> {
++    async fn online_response(&self, peers: Vec<String>) -> RendezvousMessage {
+         let mut states = BytesMut::zeroed((peers.len() + 7) / 8);
+         for (i, peer_id) in peers.iter().enumerate() {
+             if let Some(peer) = self.pm.get_in_memory(peer_id).await {
+@@ -913,9 +1061,7 @@ impl RendezvousServer {
+             states: states.into(),
+             ..Default::default()
+         });
+-        stream.send(&msg_out).await?;
+-
+-        Ok(())
++        msg_out
+     }
+ 
+     #[inline]
+@@ -926,12 +1072,23 @@ impl RendezvousServer {
          });
      }
  
@@ -591,7 +619,65 @@ index 9555bed..e17bfcf 100644
                          allow_err!(s.send(Bytes::from(bytes)).await);
                      }
                      Sink::Ws(ws) => {
-@@ -1294,8 +1453,47 @@ impl RendezvousServer {
+@@ -1237,7 +1394,7 @@ impl RendezvousServer {
+                             stream.send(&msg_out).await.ok();
+                         }
+                         Some(rendezvous_message::Union::OnlineRequest(or)) => {
+-                            allow_err!(rs.handle_online_request(&mut stream, or.peers).await);
++                            allow_err!(stream.send(&rs.online_response(or.peers).await).await);
+                         }
+                         _ => {}
+                     }
+@@ -1266,6 +1423,9 @@ impl RendezvousServer {
+     ) -> ResultType<()> {
+         let mut sink;
+         if ws {
++            // Our web server on this machine passes on what arrived by HTTPS. Nobody else may register
++            // here, because that would not be encrypted.
++            let by_https = try_into_v4(addr).ip().is_loopback();
+             use tokio_tungstenite::tungstenite::handshake::server::{Request, Response};
+             let callback = |req: &Request, response: Response| {
+                 addr = websocket_client_addr(addr, req.headers());
+@@ -1281,21 +1441,81 @@ impl RendezvousServer {
+                 tokio_tungstenite::accept_hdr_async_with_config(stream, callback, Some(ws_config)),
+             )
+             .await??;
+-            let (a, mut b) = ws_stream.split();
++            let (a, b) = ws_stream.split();
+             sink = Some(Sink::Ws(a));
+-            while let Ok(Some(Ok(msg))) = timeout(30_000, b.next()).await {
+-                if let tungstenite::Message::Binary(bytes) = msg {
+-                    if !self.handle_tcp(&bytes, &mut sink, addr, key, ws).await {
+-                        break;
++            let mut b = b.filter_map(|msg| {
++                std::future::ready(match msg {
++                    Ok(tungstenite::Message::Binary(bytes)) => Some(Ok(BytesMut::from(&bytes[..]))),
++                    Ok(_) => None,
++                    Err(err) => Some(Err(std::io::Error::new(std::io::ErrorKind::Other, err))),
++                })
++            });
++            while let Ok(Some(Ok(bytes))) = timeout(30_000, b.next()).await {
++                if by_https {
++                    match RendezvousMessage::parse_from_bytes(&bytes).ok().and_then(|x| x.union) {
++                        Some(rendezvous_message::Union::RegisterPk(rk)) => {
++                            if self.serve_tcp_peer(rk, addr, &mut sink, &mut None, &mut b).await? {
++                                continue;
++                            }
++                            return Ok(());
++                        }
++                        Some(rendezvous_message::Union::OnlineRequest(or)) => {
++                            let msg_out = self.online_response(or.peers).await;
++                            Self::send_to_sink(&mut sink, msg_out).await;
++                            continue;
++                        }
++                        _ => {}
+                     }
+                 }
++                if !self.handle_tcp(&bytes, &mut sink, addr, key, ws).await {
++                    break;
++                }
+             }
+         } else {
              let mut framed = Framed::new(stream, BytesCodec::new());
              framed.codec_mut().set_max_packet_length(*MAX_MESSAGE);
              let (a, mut b) = framed.split();

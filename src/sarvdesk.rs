@@ -88,6 +88,8 @@ mod tests {
         }
         let production = &build_config("support", "production").unwrap()["override-settings"];
         assert_eq!(production["api-server"], "https://desk.sarvsepid.ir");
+        // Everything by HTTPS, which also passes networks that drop what they do not know.
+        assert_eq!(production["allow-websocket"], "Y");
         assert_eq!(
             build_config("support", "lab").unwrap()["conn-type"],
             "incoming"

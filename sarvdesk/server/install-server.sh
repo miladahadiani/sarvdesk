@@ -217,12 +217,17 @@ services:
       SARVDESK_SIGN_IN_URL: http://127.0.0.1:21114/api/connect
       ALWAYS_USE_RELAY: "Y"
       SARVDESK_RELAY_PERMITS: 127.0.0.1:21117
+      # Only Caddy on this server says from where a computer came by HTTPS.
+      IP_HEADER: X-Real-IP
+      TRUSTED_PROXY_CIDRS: 127.0.0.1/32
     volumes:
       - ./app/idserver/hbbs:/usr/bin/hbbs:ro
   # The relay carries only the sessions that the ID server allowed.
   hbbr:
     environment:
       SARVDESK_RELAY_PERMITS: 127.0.0.1:21117
+      IP_HEADER: X-Real-IP
+      TRUSTED_PROXY_CIDRS: 127.0.0.1/32
     volumes:
       - ./app/idserver/hbbr:/usr/bin/hbbr:ro
 EOF
@@ -259,6 +264,28 @@ if ! { healthy && connected && guarded; }; then
   exit 1
 fi
 rm -rf app.old panel hello.html
+
+# The apps do everything by HTTPS, so Caddy passes their connections on to the ID server and the relay.
+CADDYFILE="${CADDYFILE:-/etc/caddy/Caddyfile}"
+if [[ -f "$CADDYFILE" ]] && ! grep -q "/ws/id" "$CADDYFILE"; then
+  if [[ "$(grep -c "^[[:space:]]*reverse_proxy 127.0.0.1:21114$" "$CADDYFILE")" == 1 ]]; then
+    cp -p "$CADDYFILE" "$tmp/Caddyfile.before"
+    awk '/^[[:space:]]*reverse_proxy 127.0.0.1:21114$/ {
+      print "\treverse_proxy /ws/id 127.0.0.1:21118 {\n\t\theader_up X-Real-IP {remote_host}\n\t}"
+      print "\treverse_proxy /ws/relay 127.0.0.1:21119 {\n\t\theader_up X-Real-IP {remote_host}\n\t}"
+    } { print }' "$tmp/Caddyfile.before" > "$CADDYFILE"
+    if caddy validate --adapter caddyfile --config "$CADDYFILE" >/dev/null 2>&1 && systemctl restart caddy; then
+      echo "The apps can now connect by HTTPS."
+    else
+      cat "$tmp/Caddyfile.before" > "$CADDYFILE"
+      systemctl restart caddy || true
+      echo "WARNING: Caddy did not take the new settings, so the old ones are back. The apps cannot connect by HTTPS yet." >&2
+    fi
+  else
+    echo "WARNING: $CADDYFILE was changed by hand. Pass /ws/id to 127.0.0.1:21118 and /ws/relay to 127.0.0.1:21119 there." >&2
+  fi
+fi
+
 # Only the newest three copies stay, and only folders this script made are ever removed.
 old=(backups/api-[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]-[0-9][0-9][0-9][0-9][0-9][0-9])
 for ((i = 0; i < ${#old[@]} - 3; i++)); do

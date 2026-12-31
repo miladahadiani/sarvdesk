@@ -412,8 +412,7 @@ impl RendezvousMediator {
             .unwrap_or(host.to_owned())
     }
 
-    /// Returns true when the server does not answer by UDP, which some networks do not let through.
-    pub async fn start_udp(server: ServerPtr, host: String) -> ResultType<bool> {
+    pub async fn start_udp(server: ServerPtr, host: String) -> ResultType<()> {
         let host = check_port(&host, RENDEZVOUS_PORT);
         log::info!("start udp: {host}");
         let (mut socket, mut addr) = new_udp_for(&host, CONNECT_TIMEOUT).await?;
@@ -506,10 +505,6 @@ impl RendezvousMediator {
                     if timeout || (last_register_sent.is_none() && expired) {
                         if timeout {
                             fails += 1;
-                            // Three questions without any answer so far, or a longer silence later on.
-                            if fails > MAX_FAILS1 && last_register_resp.is_none() || fails > MAX_FAILS2 {
-                                return Ok(true);
-                            }
                             if fails >= MAX_FAILS2 {
                                 Config::update_latency(&host, -1);
                                 old_latency = 0;
@@ -534,7 +529,7 @@ impl RendezvousMediator {
                 }
             }
         }
-        Ok(false)
+        Ok(())
     }
 
     #[inline]
@@ -707,12 +702,7 @@ impl RendezvousMediator {
         {
             Self::start_tcp(server, host).await
         } else {
-            if Self::start_udp(server.clone(), host.clone()).await? {
-                log::info!("{} does not answer by UDP, trying TCP", host);
-                // When this connection ends, UDP is tried first again.
-                Self::start_tcp(server, host).await?;
-            }
-            Ok(())
+            Self::start_udp(server, host).await
         }
     }
 

@@ -1,5 +1,5 @@
 """Answers setup.sh's questions like a person, then installs Sarvdesk and looks at the result. Changes this machine."""
-import json, os, ssl, subprocess, sys, time, urllib.request
+import json, os, re, ssl, subprocess, sys, time, urllib.request
 sys.path[:0] = ["/home/runner/.local/lib/python3.12/site-packages"]
 import pexpect
 
@@ -68,6 +68,18 @@ check("the bare name leads to the download page", page("/") == (302, "/download"
 password = open("/docker/sarvdesk/admin-password.txt").read().strip()
 r = page("/api/admin/login", {"username": "admin", "password": password})
 check("the first password works", r[0] == 200 and "error" not in r[1].lower(), r[1][:300])
+web = lambda path: sh(f"curl -sk --http1.1 -m 3 -o /dev/null -w '%{{http_code}}' -H 'Connection: Upgrade' -H 'Upgrade: websocket' -H 'Sec-WebSocket-Version: 13' -H 'Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==' https://{NAME}{path}")
+check("the apps get through by HTTPS", web("/ws/id") == web("/ws/relay") == "101", web("/ws/id") + web("/ws/relay"))
+# A server from before that gets it with its next update.
+caddy = "/etc/caddy/Caddyfile"
+full = open(caddy).read()
+with open(caddy, "w") as f:
+    f.write(re.sub(r"\treverse_proxy /ws/\w+ .*?\n\t}\n", "", full, flags=re.S))
+sh("systemctl restart caddy")
+check("it is gone for the test", "/ws/" not in open(caddy).read() and web("/ws/id") != "101")
+update = subprocess.run(["bash", HERE + "/install-server.sh"], capture_output=True, text=True, env={**os.environ, "BASE": "/docker/sarvdesk"})
+time.sleep(2)
+check("an update adds it", update.returncode == 0 and open(caddy).read() == full and web("/ws/id") == web("/ws/relay") == "101" and page("/_admin/")[0] == 200, update.stdout[-2000:] + update.stderr[-2000:] + open(caddy).read())
 check("connecting needs a sign-in", page("/api/connect?id=1")[0] == 401)
 check("the ID server checks it", "Technicians have to sign in: true" in sh("docker logs sarvdesk-hbbs 2>&1"))
 

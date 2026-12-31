@@ -234,7 +234,7 @@ export const helpTopics = [
         ['TCP 21115', 'Connection test', 'Customers and technicians'],
         ['TCP and UDP 21116', 'Finding computers by ID', 'Customers and technicians'],
         ['TCP 21117', 'Relay for remote sessions', 'Customers and technicians'],
-        ['TCP {port}', 'Sign-in and this panel', 'Technicians and admins'],
+        ['TCP {port}', 'Everything in the newest apps, sign-in and this panel', 'Everyone'],
         ['TCP 22', 'Server maintenance (SSH)', 'Only your own address'],
       ] },
       { qa: [
@@ -425,8 +425,8 @@ export const helpTopics = [
   {
     id: 'problems', words: 'error offline slow cannot connect خطا کند erreur lent', title: 'When a connection fails', body: [
       { qa: [
-        ['Sarvdesk does not say Ready', 'The computer cannot reach {server}. Check its internet connection, then the firewall rules above. In a network without UDP, the app switches to TCP by itself after about 10 seconds.'],
-        ['The panel says online, but the app is not ready', 'The panel uses the website port, and the app needs port 21116. Allow TCP 21116 and 21117 in that network, and use the newest app.'],
+        ['Sarvdesk does not say Ready', 'The computer cannot reach {server}. Open this page\'s address in its browser: if that fails too, check its internet connection and the firewall. The app needs only TCP {port}, like a website.'],
+        ['The panel says online, but the app is not ready', 'That computer has an older app, which also needs ports 21116 and 21117. Download the newest app there, which works by HTTPS only.'],
         ['The download page does not open in Chrome, but other sites do', 'Update the server first, because older versions could not be reached from some networks. If it still fails, try another internet connection, such as a phone hotspot, to see whether the network is the cause.'],
         ['The ID is offline', 'Sarvdesk is closed, the computer is asleep, or it lost its connection.'],
         ['Key mismatch', 'The app was made for another server. Download it again from your own page.'],

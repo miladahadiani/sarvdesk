@@ -98,6 +98,43 @@ class Conn:
                 return m
 
 
+class Web(Conn):
+    """The same by HTTPS: our web server takes the encryption off and says who it is for."""
+    def __init__(self, port=PORT + 2, ip="198.51.100.7", host="127.0.0.1", forged=""):
+        self.s = socket.create_connection((host, port), timeout=8)
+        self.out = self.inn = None
+        self.alive = True
+        self.s.sendall((f"GET / HTTP/1.1\r\nHost: x\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Version: 13\r\n"
+                        f"Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nX-Forwarded-For: {forged}\r\nX-Real-IP: {ip}\r\n\r\n").encode())
+        head = b""
+        while not head.endswith(b"\r\n\r\n"):
+            head += self.read(1)
+        assert b" 101 " in head, head
+
+    def frame(self, b):
+        n = len(b)
+        size = bytes([0x80 | n]) if n < 126 else b"\xfe" + struct.pack(">H", n)
+        self.s.sendall(b"\x82" + size + bytes(4) + b)
+
+    def send(self, m):
+        self.frame(m.SerializeToString())
+
+    def frame_in(self):
+        kind, n = self.read(2)
+        if n == 126:
+            n = struct.unpack(">H", self.read(2))[0]
+        b = self.read(n)
+        if kind & 15 == 8:
+            raise EOFError
+        return b
+
+    def get(self):
+        b = self.frame_in()
+        if not b and self.alive:
+            self.frame(b"")
+        return r.RendezvousMessage.FromString(b)
+
+
 def check(name, ok, more=""):
     print(("ok    " if ok else "WRONG ") + name, "" if ok else more, flush=True)
     if not ok:
@@ -116,8 +153,9 @@ def start(program, port, **env):
 
 
 PERMITS = f"127.0.0.1:{PORT + 1}"
-hbbr = start(HBBR, PORT + 1, SARVDESK_RELAY_PERMITS=PERMITS)
-hbbs = start(HBBS, PORT, SARVDESK_SIGN_IN_URL=f"http://127.0.0.1:{api.server_address[1]}/check", ALWAYS_USE_RELAY="Y", SARVDESK_RELAY_PERMITS=PERMITS)
+WEB = dict(IP_HEADER="X-Real-IP", TRUSTED_PROXY_CIDRS="127.0.0.1/32")
+hbbr = start(HBBR, PORT + 1, SARVDESK_RELAY_PERMITS=PERMITS, **WEB)
+hbbs = start(HBBS, PORT, SARVDESK_SIGN_IN_URL=f"http://127.0.0.1:{api.server_address[1]}/check", ALWAYS_USE_RELAY="Y", SARVDESK_RELAY_PERMITS=PERMITS, **WEB)
 try:
     import base64
     KEY = open(work + "/id_ed25519.pub").read().strip()
@@ -300,6 +338,75 @@ try:
     ends[0].sendall(b"by tcp")
     check("the relay carries that session", ends[1].recv(100) == b"by tcp")
 
+    def ws_dropped(c):
+        try:
+            c.frame_in()
+            return False
+        except (EOFError, OSError):
+            return True
+
+    # The same for everything by HTTPS, which is how our apps work.
+    def by_web(who, uuid=b"web", key=os.urandom(32), **more):
+        c = Web(**more)
+        m = r.RendezvousMessage()
+        m.register_pk.id, m.register_pk.uuid, m.register_pk.pk = who, uuid, key
+        c.send(m)
+        return c, c.answer().register_pk_response.result
+
+    def web_leg(uuid):
+        c = Web(PORT + 3)
+        m = r.RendezvousMessage()
+        m.request_relay.uuid, m.request_relay.licence_key = uuid, KEY
+        c.send(m)
+        return c
+
+    W, KEY_W = "333444555", os.urandom(32)
+    web, res = by_web(W, key=KEY_W, forged="203.0.113.99")
+    office, res2 = by_web("333444556")
+    check("a computer registers by HTTPS, and a second one in the same office", res == res2 == r.RegisterPkResponse.OK and is_online(W, "333444556") == [True, True], (res, res2))
+    check("nobody registers there from outside, without HTTPS", by_web("333444557", host=ADDRESS)[1] == r.RegisterPkResponse.NOT_SUPPORT and is_online("333444557") == [False])
+    check("another computer cannot take its ID either", by_web(W, uuid=b"thief")[1] == r.RegisterPkResponse.UUID_MISMATCH and is_online(W) == [True])
+    c = Web()
+    m = r.RendezvousMessage()
+    m.online_request.id = "1"
+    m.online_request.peers.extend([W, "999999999"])
+    c.send(m)
+    check("a technician sees by HTTPS who is online", c.answer().online_response.states == b"\x80")
+
+    def ask_web(token):
+        c = Web(ip="198.51.100.8")
+        m = r.RendezvousMessage()
+        m.punch_hole_request.id, m.punch_hole_request.token, m.punch_hole_request.licence_key = W, token, KEY
+        c.send(m)
+        return c
+    check("by HTTPS a session needs the sign-in too", refused(ask_web("x")) == "Sign in first, then connect.")
+    ASKED.clear()
+    tech = ask_web(GOOD)
+    heard = web.answer()
+    check("by HTTPS a technician reaches it", heard.WhichOneof("union") == "punch_hole", heard)
+    check("the white list sees its real address, not a forged one", ASKED == [f"/check?id={W}&ip=198.51.100.7"], ASKED)
+    back = Web()
+    m = r.RendezvousMessage()
+    m.relay_response.socket_addr, m.relay_response.uuid, m.relay_response.relay_server, m.relay_response.id, m.relay_response.version = heard.punch_hole.socket_addr, "web-1", "relay.example", W, "1.5.5"
+    back.send(m)
+    check("and hears its answer by HTTPS", tech.answer().relay_response.uuid == "web-1")
+    ends = [web_leg("web-1"), web_leg("web-1")]
+    time.sleep(0.3)
+    ends[0].frame(b"p" * 60000)
+    check("the relay carries the session by HTTPS", ends[1].frame_in() == b"p" * 60000)
+    ends[1].frame(b"back")
+    check("in both directions", ends[0].frame_in() == b"back")
+    check("strangers get no relay by HTTPS", ws_dropped(web_leg("web-strangers")))
+    relay_web = Web(ip="198.51.100.8")
+    m = r.RendezvousMessage()
+    m.request_relay.id, m.request_relay.uuid, m.request_relay.token, m.request_relay.relay_server = W, "web-2", GOOD, "relay.example"
+    relay_web.send(m)
+    check("a technician can ask for the relay by HTTPS", web.answer().request_relay.uuid == "web-2")
+    ends = [web_leg("web-2"), leg("web-2")]
+    time.sleep(0.3)
+    ends[0].frame(b"mixed")
+    check("one side by HTTPS and one by TCP work together", ends[1].recv(100) == b"\x14mixed")
+
     def stay(c):
         try:
             while True:
@@ -308,10 +415,17 @@ try:
             pass
     far.s.settimeout(60)
     threading.Thread(target=stay, args=(far,), daemon=True).start()
+    for c in (web, office):
+        c.s.settimeout(60)
+        threading.Thread(target=stay, args=(c,), daemon=True).start()
     dead, _ = by_tcp("222333446")
     dead.alive = False
     time.sleep(34)
     check("it stays online by itself, one that stopped answering does not", is_online(T, "222333446") == [True, False], is_online(T, "222333446"))
+    check("by HTTPS it stays online too", is_online(W, "333444556") == [True, True])
+    office.s.close()
+    time.sleep(1)
+    check("and is offline at once when it leaves", is_online(W, "333444556") == [True, False])
     again, res = by_tcp(T, key=KEY_T)
     time.sleep(12)
     again.get()

@@ -10,8 +10,8 @@ The official [rustdesk-server](https://github.com/rustdesk/rustdesk-server) (AGP
   the encrypted handshake that signed-in apps use, sends sessions within one network over the relay when
   `ALWAYS_USE_RELAY=Y`, and no longer calls RustDesk's update server.
   With `SARVDESK_RELAY_PERMITS` set for both programs, the relay carries only sessions that the ID server allowed.
-  A computer in a network without UDP registers over an encrypted TCP connection to the same port, which stays
-  open. The app does this by itself when the server does not answer by UDP.
+  Our apps register by HTTPS through Caddy (`/ws/id`, and `/ws/relay` for sessions), because some networks drop
+  what they do not know. The connection stays open. An encrypted TCP connection to port 21116 works the same way.
 - `protocol.patch`: the message fields that this handshake needs.
 
 `test_idserver.py` runs both programs and checks this.

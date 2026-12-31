@@ -331,6 +331,12 @@ if [[ $CADDY == 1 ]]; then
 }
 $ADMIN_HOST {$TLS
 	redir / /download
+	reverse_proxy /ws/id 127.0.0.1:21118 {
+		header_up X-Real-IP {remote_host}
+	}
+	reverse_proxy /ws/relay 127.0.0.1:21119 {
+		header_up X-Real-IP {remote_host}
+	}
 	reverse_proxy 127.0.0.1:21114
 }
 EOF
